@@ -102,3 +102,16 @@ test('the browser benchmark is featured with both images while the agent benchma
   assert.match(related, />The AI Cost of Marionette<\/h2>/);
   assert.match(article, /property="og:type" content="article"/);
 });
+
+test('the Backbone AI story is a registered, dated Story article', async () => {
+  const { irreconcilableDiffs } = await import('../content/news/irreconcilable-diffs/index.mjs');
+  assert.ok(newsItems.includes(irreconcilableDiffs));
+  assert.deepEqual(irreconcilableDiffs.categories, ['Story']);
+  const article = await readFile(new URL('../dist/news/irreconcilable-diffs/index.html', import.meta.url), 'utf8');
+  assert.match(article, /<h1>Irreconcilable Diffs<span>\.<\/span><\/h1>/);
+  assert.match(article, /<time datetime="2026-11-29">November 29, 2026<\/time>/);
+  assert.match(article, /href="https:\/\/github\.com\/jashkenas\/backbone\/pull\/4311"/);
+  assert.match(article, /property="og:type" content="article"/);
+  const feed = await readFile(new URL('../dist/news/index.html', import.meta.url), 'utf8');
+  assert.match(feed, /data-news-path="\/news\/irreconcilable-diffs\/"/);
+});
