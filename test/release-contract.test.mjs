@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readRuntimeMetadata, runtimePackages, runtimeRelease, validateRuntimeRelease } from '../scripts/release-contract.mjs';
+import { readRuntimeMetadata, runtimePackages, runtimeRelease, stableRelease, validateRuntimeRelease } from '../scripts/release-contract.mjs';
 import { fileURLToPath } from 'node:url';
 import { readFile } from 'node:fs/promises';
 import { release, revision } from '../scripts/agent-setup.mjs';
@@ -63,7 +63,7 @@ test('agent installation follows locally validated package metadata without regi
     assert.equal(publication.releaseEvidence.packageVersion, archived.packageVersion);
     assert.equal(publication.releaseEvidence.sourceRevision, archived.sourceRevision);
     assert.equal(publication.releaseEvidence.contentSha256, archived.contentSha256);
-    assert.notEqual(archived.packageVersion, version, 'A runtime patch does not rewrite the documentation archive');
+    assert.equal(archived.packageVersion, stableRelease, 'The documentation archive follows its own release pin');
     const docs = JSON.parse(await readFile(new URL('../node_modules/marionette-docs/docs-manifest.json', import.meta.url)));
     assert.deepEqual(docs, archived, 'The documentation archive still matches its installed release');
     const { version: docsVersion, resolved, integrity } = lock.packages['node_modules/marionette-docs'];

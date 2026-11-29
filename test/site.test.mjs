@@ -97,9 +97,11 @@ test('all local JavaScript imports and CSS imports resolve in the built output',
 
 test('published demo runtime matches the installed artifact',async()=>{
   const provenance=JSON.parse(await readFile(resolve(out,'reference/provenance.json'),'utf8'));
-  assert.equal(provenance.packageVersion, '5.1.1');
   const homepage = await readFile(resolve(out,'index.html'),'utf8');
-  assert.match(homepage, /MARIONETTE 5\.1/);
+  const releaseMinor = manifest.packageVersion.split('.').slice(0, 2).join('.');
+  assert.ok(homepage.includes(`data-release-minor="${releaseMinor}"`));
+  assert.ok(homepage.includes(`MARIONETTE ${releaseMinor}</p>`));
+  assert.ok(homepage.includes(`Demo runtime: Marionette ${provenance.packageVersion} ·`));
   assert.doesNotMatch(homepage, /Marionette 5 RC|MARIONETTE 5\.0 · RC/);
   assert.match(provenance.libraryRevision,/^[a-f0-9]{40}$/);
   const hash=createHash('sha256').update(await readFile(resolve(out,'vendor/marionette.js'))).digest('hex');

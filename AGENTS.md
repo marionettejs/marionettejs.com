@@ -1,7 +1,7 @@
 # Website prototype
 
 This integration uses the exact published package in package-lock.json for the
-browser demos and workshops: Marionette 5.1.1 stable.
+browser demos and workshops: Marionette 5.2.0 stable.
 The documentation archive remains separately pinned in content/library-docs/manifest.json.
 README.md records the verified publication and import procedure. Preserve historical
 RC evidence in case studies, benchmarks and Git history.
