@@ -49,7 +49,7 @@ try {
   assert.ok(response.ok());
   const { packageVersion } = await response.json();
   const releaseMinor = packageVersion.split('.').slice(0, 2).join('.');
-  assert.equal((await page.locator('[data-home-hero] .night-copy .eyebrow').innerText()).trim(),
+  assert.equal((await page.locator('[data-home-hero] .night-copy .eyebrow').innerText()).replace(/\s+/g, ' ').trim(),
     `MARIONETTE ${releaseMinor} THIS HEADER IS AN APP`);
   const order = await page.evaluate(() => window.heroRevealOrder);
   assert.deepEqual(order.map(item => item.name), ['code', 'heading', 'ready']);
