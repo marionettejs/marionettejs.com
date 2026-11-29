@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { marked } from 'marked';
 import { escapeHtml as escape } from '../../../scripts/html.mjs';
 
-const backbonePolicy = { label: 'Backbone, CONTRIBUTING.md', href: 'https://github.com/jashkenas/backbone/pull/4311' };
+const backbonePolicy = { label: 'Backbone, CONTRIBUTING.md', href: 'https://github.com/jashkenas/backbone/blob/94260d91dcf4050360f055506271b61f7b24e5e3/CONTRIBUTING.md' };
 const launchInterview = { label: 'Paul Falgout, “Introducing Marionette 5”', href: '/news/introducing-marionette-5/' };
 const inlineCode = text => escape(text).replace(/`([^`]+)`/g, '<code>$1</code>');
 const source = ({ label, href }) => `<a href="${escape(href)}">${escape(label)}</a>`;
@@ -51,7 +51,7 @@ const elements = {
   timeline: `<figure class="news-break news-timeline"><ol>${timeline.map(([when, what]) =>
     `<li><span class="news-timeline-date">${escape(when)}</span><span>${escape(what)}</span></li>`).join('')}</ol><figcaption>Fifteen years, one family.</figcaption></figure>`,
   floor: `<figure class="news-break news-floor"><div class="news-floor-head"><span>Backbone asks contributors</span><span>Marionette tells its agents</span></div>${floor.map(([backbone, marionette]) =>
-    `<div class="news-floor-row"><p><span class="news-floor-label">Backbone</span>${inlineCode(backbone)}</p><p><span class="news-floor-label">Marionette</span>${inlineCode(marionette)}</p></div>`).join('')}<figcaption>Backbone’s rules paraphrased from its <a href="https://github.com/jashkenas/backbone/pull/4311">CONTRIBUTING file</a>. Marionette’s quoted from its <a href="https://github.com/marionettejs/marionette/blob/84b3d55c9b0bbc0f98be40edb4670882fef0854f/AGENTS.md">AGENTS.md as of September 2026</a>.</figcaption></figure>`,
+    `<div class="news-floor-row"><p><span class="news-floor-label">Backbone</span>${inlineCode(backbone)}</p><p><span class="news-floor-label">Marionette</span>${inlineCode(marionette)}</p></div>`).join('')}<figcaption>Backbone’s rules paraphrased from its ${source({ ...backbonePolicy, label: 'CONTRIBUTING file' })}. Marionette’s quoted from its <a href="https://github.com/marionettejs/marionette/blob/84b3d55c9b0bbc0f98be40edb4670882fef0854f/AGENTS.md">AGENTS.md as of September 2026</a>.</figcaption></figure>`,
   spectrum: `<figure class="news-break news-spectrum"><ol>${spectrum.map(({ name, when, stance, href }) =>
     `<li${name === 'Backbone' || name === 'Marionette' ? ' class="is-family"' : ''}><span class="news-spectrum-name"><a href="${escape(href)}">${escape(name)}</a>${when ? `<span class="news-spectrum-when">${escape(when)}</span>` : ''}</span><span class="news-spectrum-stance">${escape(stance)}</span></li>`).join('')}</ol><figcaption>How a few other projects handle AI.</figcaption></figure>`,
   'private-workflow': quote('In general, consider generative AI part of your private workflow.', backbonePolicy),
