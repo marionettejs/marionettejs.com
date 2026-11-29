@@ -45,6 +45,12 @@ try {
   await page.screenshot({ path: 'output/playwright/hero-loading-desktop.png' });
   await ready();
   await stable(loadingGeometry, 'Startup loader → ready');
+  const response = await page.request.get(new URL('/docs/manifest.json', base).href);
+  assert.ok(response.ok());
+  const { packageVersion } = await response.json();
+  const releaseMinor = packageVersion.split('.').slice(0, 2).join('.');
+  assert.equal((await page.locator('[data-home-hero] .night-copy .eyebrow').innerText()).trim(),
+    `MARIONETTE ${releaseMinor} THIS HEADER IS AN APP`);
   const order = await page.evaluate(() => window.heroRevealOrder);
   assert.deepEqual(order.map(item => item.name), ['code', 'heading', 'ready']);
   assert.ok(order[1].time - order[0].time < 700, 'First reveal is quick');

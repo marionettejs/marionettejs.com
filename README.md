@@ -27,7 +27,7 @@ in `site/agent-prompt.md`, and runnable demo modules in `site/demos/projects/`.
 
 ## Runtime and documentation
 
-The browser demos and Backstage use Marionette and `@mnjs/data` **5.1.1**, with
+The browser demos and Backstage use Marionette and `@mnjs/data` **5.2.0**, with
 `@mnjs/html` **1.0.0**. Package pins, installed archive identities, bundle hashes
 and licenses travel together through the preview and exports.
 
@@ -397,12 +397,12 @@ packages and stay outside the documentation export. Pin core/data together when
 updating the browser runtime:
 
 ```sh
-npm install --save-dev --save-exact marionette@5.1.1 @mnjs/data@5.1.1 @mnjs/html@1.0.0
+npm install --save-dev --save-exact marionette@5.2.0 @mnjs/data@5.2.0 @mnjs/html@1.0.0
 npm ls marionette @mnjs/data @mnjs/radio @mnjs/utils
 ```
 
 Require all four core/data/radio/utils versions to match; HTML is versioned separately.
-The browser demos and Backstage currently use core/data 5.1.1 and HTML 1.0.0.
+The browser demos and Backstage currently use core/data 5.2.0 and HTML 1.0.0.
 The immutable documentation archive and its release evidence are at 5.2.0;
 `marionette-docs` installs that exact npm alias for the build publication gate.
 Downloaded demos include `vendor/runtime.json` with runtime source, versions,
@@ -493,6 +493,7 @@ preserved for source and social previews, with unchanged artwork and dimensions.
 See [the 5.2.0 archive receipt](release/5.2.0-readiness.md) for the current docs
 import and publication sequence. The historical
 [5.1 website and MCP handoff](release/5.1.0-readiness.md) retains its registry-backed
-import, companion-package checks, announcement and deployment gates. Browser
-examples remain on 5.1.1 while the immutable docs and MCP corpus are 5.2.0.
+import, companion-package checks, announcement and deployment gates. The homepage
+heading follows the stable documentation release; the footer reports the exact
+bundled demo runtime. Check both when promoting a release.
 An authorized merge publishes the website and MCP through the shared workflow.

@@ -1180,6 +1180,9 @@ var DomApi = {
   setContents(el, html) {
     el.innerHTML = html ?? "";
   },
+  setUnsafeHtml(el, markup) {
+    el.innerHTML = markup;
+  },
   setAttributes(el, attrs) {
     const attrsType = typeof attrs;
     if (attrs == null || attrsType !== "object" && attrsType !== "function") {
@@ -3966,7 +3969,7 @@ var ApplicationBase = /* @__PURE__ */ ((methods) => {
     return this._preparedView || this._displayedView;
   }
 });
-var version = "5.1.1";
+var version = "5.2.0";
 function copyApi(api) {
   return {
     ...api

@@ -1,8 +1,8 @@
 {
-  "coreSha256": "8cf46737671d5c85a4759c0a8fc6e881b8d5827df8cb4b5c62cf67a6c0e371d7",
-  "dataVersion": "5.1.1",
-  "dataIntegrity": "sha512-mLatTdpSeYoqwZhbL/Mz+v1x1WSzzhqmk9cBXbdSRpwb+mgwINHecL9KXYDDTfud+hHee/996esLWMg+qTpQmw==",
+  "coreSha256": "8917e8562fb827dcc612c48f64a340a63c0cc5b2f32e01916bbcf1337eb4a0a0",
+  "dataVersion": "5.2.0",
+  "dataIntegrity": "sha512-TYrkI3Ja34jKYEsDBT4HDbwv4UsB49AtQtiG+bTG0MGdbKKwUW0DjJegQdd7eXmeGxoGgifs4L4AckwiRbCF1A==",
   "htmlVersion": "1.0.0",
   "htmlIntegrity": "sha512-bx1iwgog6I9ePIZXxd+W5Z7CRf6MRkYxFuwgPogWWKv6n1d2s7m0KEav4emTVwVjC3dFt0Ep4igB851cMUrG/w==",
-  "bundleSha256": "5b65410bbb8518d566db7319cef8343d32a6bcc71087038aebe984b6631c0341"
+  "bundleSha256": "a51c9e8552e39832063d82f19f54c623a02e5505ab02e11e4ecfdb61ae948b49"
 }
