@@ -3,7 +3,7 @@ import { loadSnapshot } from './load.mjs';
 import { createDocsServerFactory } from './tools.mjs';
 
 async function main() {
-  const server = createDocsServerFactory(await loadSnapshot())();
+  const server = await createDocsServerFactory(await loadSnapshot())();
   const transport = new StdioServerTransport();
   await server.connect(transport);
   process.stdin.once('end', () => { void server.close(); });

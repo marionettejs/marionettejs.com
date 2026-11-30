@@ -1,0 +1,13 @@
+---
+name: marionette
+description: Build, debug, review, or test Marionette applications against the contracts of the installed version.
+---
+
+# Work with Marionette
+
+1. Identify the package the feature imports. `marionette` is v5; `backbone.marionette` is legacy. Read the installed package version, its `docs-manifest.json` if present, and the configured renderer, data provider, and router. Do not upgrade or change the stack just to apply this guidance.
+2. Prefer the installed package's Markdown. If using Docs MCP, read `marionette://catalog` and compare its package version and source revision with the installed docs. Use the server only if both match. Pass the exact `version` and `sourceRevision` to its documentation tools. If they do not match or cannot be established, use the exact installed release or known source revision instead. Check separately installed companion packages against their own versions.
+3. Use `search_sections` and `get_sections` for focused contracts. Check `omitted` and read related lifecycle and ownership sections; use `get_doc` and follow `nextOffset` for a whole document. Use `get_symbol` for exact signatures and `get_diagnostic` for MN error codes.
+4. Let Views own their templates, Regions own displayed child Views, and CollectionView own data-driven child lists when appropriate. Use Application for coordinated readiness and lifetime, not just because a URL or request exists. Preserve the application's existing conventions where compatible.
+
+Verify the changed interaction and cleanup in the application. Distinguish tests you ran from contracts or examples you only read. See the [Marionette agent workflow](https://marionettejs.com/docs/agents/) for the full task index and optional installed helper.

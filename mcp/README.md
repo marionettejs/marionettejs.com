@@ -54,6 +54,15 @@ claude mcp add --transport http --scope project marionette-docs https://mcp.mari
 Use `/mcp` to inspect the connection. See
 [Claude Code MCP setup](https://code.claude.com/docs/en/mcp).
 
+In a supported interactive Claude Code session (2.1.331 or later), run
+`/marionette-docs:marionette` to load the version-matched documentation workflow.
+[Skills over MCP](https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers)
+is in beta and depends on the client and your organization's settings. If the
+skill isn't available, the docs tools still work and you can install the
+[standalone skill](https://marionettejs.com/docs/tooling/#agent-installation)
+for local lookup. The served skill is Markdown only; it does not bundle the local
+lookup scripts or become part of the browser workshop.
+
 ### VS Code
 
 Add this to `.vscode/mcp.json`, merging with existing servers:
