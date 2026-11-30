@@ -9,9 +9,8 @@ export function createDocsHttpHandler(factory, revision) {
   const handler = createMcpHandler(async context => {
     const server = await factory(context);
     // A legacy reverse request cannot receive its reply on a stateless endpoint.
-    // SDK 2.3.1 has no legacy reverse-request policy option. Retain this
-    // adapter until one exists; test/mcp-handler.test.mjs exercises a real
-    // legacy reverse request and must keep passing on every SDK upgrade.
+    // Keep this fail-fast adapter with SDK 2.4.0. The real legacy reverse-request
+    // check in test/mcp-handler.test.mjs must pass on every SDK upgrade.
     if (context.era === 'legacy') {
       const connect = server.connect.bind(server);
       server.connect = transport => {

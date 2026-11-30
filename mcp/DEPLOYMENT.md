@@ -107,7 +107,8 @@ deployment. Before this work, that deployment was
 production version at deployment time. There are no data migrations or sessions
 to roll back. Never roll the library package or npm dist-tags as part of this task.
 
-Implementation checked against the installed official SDK 2.3.1; reference documentation:
+The local handler and Worker/stdio verification use the lockfile's official SDK
+client and server 2.4.0. Reference documentation:
 - https://developers.cloudflare.com/workers/platform/limits/
 - https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
 - https://ts.sdk.modelcontextprotocol.io/v2/serving/web-standard.html

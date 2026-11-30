@@ -40,8 +40,8 @@ test('official MCP client initializes a subprocess, retrieves exact contracts an
   assert.deepEqual(tools.map(tool => tool.name).sort(), ['get_diagnostic', 'get_doc', 'get_example', 'get_sections', 'get_symbol', 'search_docs', 'search_sections']);
   assert.ok(tools.every(tool => tool.annotations.readOnlyHint && !tool.annotations.openWorldHint));
   const { resources } = await client.listResources();
-  assert.deepEqual(resources.map(resource => resource.uri), ['marionette://catalog']);
-  const catalog = JSON.parse((await client.readResource({ uri: resources[0].uri })).contents[0].text);
+  assert.deepEqual(resources.map(resource => resource.uri).sort(), ['marionette://catalog', 'skill://marionette/SKILL.md']);
+  const catalog = JSON.parse((await client.readResource({ uri: 'marionette://catalog' })).contents[0].text);
   assert.equal(catalog.provenance.packageVersion, version);
   assert.deepEqual(catalog.examples.map(example => example.id), ['records']);
   assert.equal(catalog.documentCount, corpus.documents.length);
@@ -238,7 +238,7 @@ test('server refuses stale provenance and tampered Markdown before serving tools
   await cp(new URL('content/supplemental-docs', root), join(fixture, 'content/supplemental-docs'), { recursive: true });
   await cp(new URL('dist/docs/supplemental-manifest.json', root), join(fixture, 'dist/docs/supplemental-manifest.json'));
   await cp(new URL('content/library-docs', root), join(fixture, 'content/library-docs'), { recursive: true });
-  for (const path of ['package-lock.json', 'scripts/heading-ids.mjs', 'mcp/index-sections.mjs', 'mcp/sections.mjs', 'mcp/server.mjs', 'mcp/load.mjs', 'mcp/tools.mjs', 'mcp/search.mjs', 'content/docs-publication-edits.json', 'content/provenance.json', 'scripts/library-docs.mjs', 'scripts/html.mjs', 'scripts/search-index.mjs', 'scripts/published-docs.mjs', 'scripts/publication-status.mjs', 'scripts/agent-discovery.mjs', 'scripts/agent-setup.mjs']) {
+  for (const path of ['package-lock.json', 'scripts/heading-ids.mjs', 'mcp/index-sections.mjs', 'mcp/sections.mjs', 'mcp/server.mjs', 'mcp/load.mjs', 'mcp/skills/marionette/SKILL.md', 'mcp/tools.mjs', 'mcp/search.mjs', 'content/docs-publication-edits.json', 'content/provenance.json', 'scripts/library-docs.mjs', 'scripts/html.mjs', 'scripts/search-index.mjs', 'scripts/published-docs.mjs', 'scripts/publication-status.mjs', 'scripts/agent-discovery.mjs', 'scripts/agent-setup.mjs']) {
     await cp(new URL(path, root), join(fixture, path));
   }
   await writeFile(join(fixture, 'package.json'), '{"type":"module"}');

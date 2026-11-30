@@ -2,6 +2,7 @@ import { isCandidatePublication } from '../scripts/publication-status.mjs';
 import { searchSections, selectSections, sectionMetadata } from './sections.mjs';
 import { prepareSectionSearch } from '../content/library-docs/skills/marionette/scripts/search.mjs';
 import { McpServer } from '@modelcontextprotocol/server';
+import { memorySkillFiles, SkillsExtension } from '@modelcontextprotocol/server/ext/skills';
 import * as z from 'zod/v4';
 import { findSymbols, validateSymbolIndex } from '../content/library-docs/skills/marionette/scripts/symbols.mjs';
 import { tokenize } from './search.mjs';
@@ -60,7 +61,11 @@ export function createDocsServerFactory(snapshot) {
     symbols: 'get_symbol returns exact packaged signatures and section IDs; get_diagnostic returns catalog remediation and a retrievable document ID. Both require the installed version identity.',
     read: 'Use a result id as get_doc.path. Follow nextOffset to retrieve the complete Markdown.',
   });
-  return () => {
+  let skillCatalog;
+  return async () => {
+    // Build the fixed catalog once per process or Worker isolate. No request can change its files.
+    skillCatalog ??= SkillsExtension.load(memorySkillFiles({ 'marionette/SKILL.md': snapshot.skillMarkdown }), { strict: true });
+    const skills = await skillCatalog;
     const server = new McpServer({ name: 'marionette-docs', version: '1.0.0' }, {
       instructions: 'Read marionette://catalog first. Select the exact installed Marionette version and compare its source revision. Supply sourceRevision on every local candidate request; a version label alone cannot identify candidate code. Use search_sections and get_sections for focused reading, including related lifecycle and ownership contracts. Check omitted sections; the content budget excludes metadata and is not a token limit. Use get_doc with nextOffset when a full document is needed; search snippets are not complete contracts. Example checks are expected behavior, not evidence that a user app has passed. All operations read the verified package artifact; website reading-copy edits and supplemental guides are excluded; none run examples or fetch URLs.',
     });
@@ -143,6 +148,7 @@ export function createDocsServerFactory(snapshot) {
       const text = example.text;
       return { name, format: 'application/json', sha256: example.sha256, ...slice(text, offset, limit) };
     }));
+    skills.attach(server);
     return server;
   };
 }

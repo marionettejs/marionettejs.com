@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import { SkillsClient } from '@modelcontextprotocol/client/ext/skills';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 
 export async function verifyMcp(endpoint, expectedRevision) {
@@ -25,6 +26,22 @@ export async function verifyMcp(endpoint, expectedRevision) {
     return response;
   } });
   const stdio = new StdioClientTransport({ command: process.execPath, args: [fileURLToPath(new URL('../mcp/server.mjs', import.meta.url))], stderr: 'pipe' });
+  const skillUri = 'skill://marionette/SKILL.md';
+  const verifySkill = async client => {
+    const skills = new SkillsClient(client);
+    assert.ok(skills.supported);
+    const { skills: entries } = await skills.list();
+    assert.deepEqual(entries.map(entry => entry.uri), [skillUri]);
+    const { skill } = await skills.get(skillUri);
+    assert.deepEqual(skill, entries[0]);
+    assert.equal(skill.resources.length, 1);
+    const file = await skills.read(skill);
+    assert.equal(file.mimeType, 'text/markdown');
+    assert.equal(file.verified, true);
+    assert.equal(file.text, snapshot.skillMarkdown);
+    await assert.rejects(client.readResource({ uri: 'skill://marionette/scripts/docs.mjs' }));
+    return skill;
+  };
   let calls = 0;
   try {
     await clients[0].connect(http); await clients[1].connect(stdio);
@@ -34,6 +51,8 @@ export async function verifyMcp(endpoint, expectedRevision) {
     assert.deepEqual(tools.tools.map(t => t.name).sort(), ['get_diagnostic', 'get_doc', 'get_example', 'get_sections', 'get_symbol', 'search_docs', 'search_sections']);
     assert.ok(tools.tools.every(t => t.annotations.readOnlyHint && !t.annotations.openWorldHint));
     assert.deepEqual(await clients[0].listResources(), await clients[1].listResources());
+    const skills = await Promise.all(clients.map(verifySkill));
+    assert.deepEqual(skills[0], skills[1]);
     const catalogs = await Promise.all(clients.map(c => c.readResource({ uri: 'marionette://catalog' })));
     assert.deepEqual(catalogs[0], catalogs[1]);
     const catalog = JSON.parse(catalogs[0].contents[0].text);
@@ -134,6 +153,7 @@ export async function verifyMcp(endpoint, expectedRevision) {
     try {
       await modern.connect(new StreamableHTTPClientTransport(new URL(endpoint)));
       assert.deepEqual((await modern.listTools()).tools, tools.tools);
+      assert.deepEqual(await verifySkill(modern), skills[0]);
       const result = await modern.callTool({ name: 'search_docs', arguments: { query: 'Region', version, sourceRevision: corpus.sourceRevision } });
       assert.deepEqual(result.structuredContent, await call('search_docs', { query: 'Region' }));
     } finally { await modern.close(); }
@@ -152,7 +172,7 @@ export async function verifyMcp(endpoint, expectedRevision) {
     const stream = new ReadableStream({ start(controller) { controller.enqueue(new TextEncoder().encode('x'.repeat(16_385))); controller.close(); } });
     assert.equal((await fetch(endpoint, { method: 'POST', headers, body: stream, duplex: 'half' })).status, 413);
     assert.equal((await fetch(new URL('/other', endpoint))).status, 404);
-    return { endpoint, deploymentRevision: observedRevision, verifiedAt: new Date().toISOString(), provenance: catalog.provenance, documents: corpus.documents.length, examples: catalog.examples.length, equivalentToolCalls: calls, httpResponses: responses.length, maxResponseBytes: Math.max(...responses.map(r => r.bytes)), sessions: false, checks: ['initialization', 'discovery', 'search pagination', 'every complete document', 'every complete example', 'content and provenance parity', 'version mismatch', 'invalid inputs', 'HTTP methods', 'Origins', 'body size including streaming'] };
+    return { endpoint, deploymentRevision: observedRevision, verifiedAt: new Date().toISOString(), provenance: catalog.provenance, documents: corpus.documents.length, examples: catalog.examples.length, equivalentToolCalls: calls, httpResponses: responses.length, maxResponseBytes: Math.max(...responses.map(r => r.bytes)), sessions: false, checks: ['initialization', 'discovery', 'search pagination', 'every complete document', 'every complete example', 'verified static skill', 'content and provenance parity', 'version mismatch', 'invalid inputs', 'HTTP methods', 'Origins', 'body size including streaming'] };
   } finally { await Promise.allSettled(clients.map(c => c.close())); }
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
