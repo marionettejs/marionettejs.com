@@ -1,13 +1,13 @@
 {
   "libraryRepository": "https://github.com/marionettejs/marionette",
-  "libraryRevision": "8e4b36dbb9b926a733cd4f2aebd68ed19fb15288",
-  "packageVersion": "5.1.1",
+  "libraryRevision": "1b694b5420391f4800f00cb032981262d0b3b2a0",
+  "packageVersion": "5.2.0",
   "sourceStatus": "Published npm stable release",
   "libraryBuild": "Browser ESM bundle of the exact npm core, radio, and utils packages pinned in package-lock.json; built with esbuild",
-  "packageIntegrity": "sha512-pnoq3NQyIXEeUaH0VAyOxJ6EYPsGhWL4rnhVU2sRqK9yHk4AjxRXDyVwRIrZzYqzk4U8Fn38CqG4JZhI9Na1Lw==",
+  "packageIntegrity": "sha512-Q09O7w60rya+4BSuNWL+OXEBZ6gXyKF/uH1i5Uf+wLHGa9cceciwsmiNvkpux1h69FxkIte27zlOoTGuNnLQYA==",
   "brandSource": "marionettejs/branding assets/marionette-mark.svg and assets/marionette-horizontal.svg",
-  "publication": "Marionette 5.1.1 public website",
-  "bundleSha256": "8cf46737671d5c85a4759c0a8fc6e881b8d5827df8cb4b5c62cf67a6c0e371d7",
+  "publication": "Marionette 5.2.0 public website",
+  "bundleSha256": "8917e8562fb827dcc612c48f64a340a63c0cc5b2f32e01916bbcf1337eb4a0a0",
   "documentationManifest": "/docs/manifest.json",
   "documentationNote": "Browser examples use this published runtime. The separately pinned documentation archive and reading copies are identified by /docs/manifest.json and /docs/publication.json."
 }

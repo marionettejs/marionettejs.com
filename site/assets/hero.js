@@ -351,9 +351,10 @@ const ListAnswer = View.extend({
 const HeroShell = View.extend({
   className: 'hero-shell',
   createState() { return { answers: null, selection: '', panel: 0, idea: 0 }; },
-  template: () => html`
+  templateContext() { return { releaseMinor: this.getOption('releaseMinor') }; },
+  template: ({ releaseMinor }) => html`
     <div class="hero-ambient" aria-hidden="true"><div class="hero-ambient-light"></div><div class="hero-ambient-texture"></div></div>
-    <div class="night-copy"><p class="eyebrow"><span class="signal-dot"></span> MARIONETTE 5.1 <span class="hero-app-label">THIS HEADER IS AN APP</span></p>
+    <div class="night-copy"><p class="eyebrow"><span class="signal-dot"></span> MARIONETTE ${releaseMinor} <span class="hero-app-label">THIS HEADER IS AN APP</span></p>
       <div class="hero-heading-slot"></div>
       <div class="hero-content-stage"><div class="hero-loading-slot"></div><div class="hero-support">
       <p class="night-intro">A JavaScript UI library for<br><strong>agent-led development.</strong></p>
@@ -555,7 +556,7 @@ const HeroApplication = Application.extend({
     this.showApp(answers);
   },
   showLoader() {
-    this.shell ||= new HeroShell({ codeDisclosureOpen: this.codeDisclosureOpen });
+    this.shell ||= new HeroShell({ codeDisclosureOpen: this.codeDisclosureOpen, releaseMinor: this.getOption('releaseMinor') });
     this.showView(this.shell);
     this.shell.cancelPendingIdea();
     Object.assign(this.shell.getState(), { answers: null, selection: '' });
@@ -602,7 +603,7 @@ const fallbackCode = fallbackRig?.open ? fallbackRig.querySelector('.hero-code-p
 const focused = fallbackCode === document.activeElement;
 const codeReading = fallbackCode && (focused || fallbackCode.scrollTop || fallbackCode.scrollLeft)
   ? { focused, top: fallbackCode.scrollTop, left: fallbackCode.scrollLeft } : null;
-const application = new HeroApplication({ region: { el: host }, codeReading, codeDisclosureOpen: fallbackRig?.open });
+const application = new HeroApplication({ region: { el: host }, codeReading, codeDisclosureOpen: fallbackRig?.open, releaseMinor: host.dataset.releaseMinor });
 Object.defineProperty(window, 'MarionetteHero', { configurable: true, value: Object.freeze({
   inspect() {
     const shell = application.getView();

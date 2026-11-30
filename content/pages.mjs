@@ -1,4 +1,4 @@
-import { runtimeRelease } from '../scripts/release-contract.mjs';
+import { runtimeRelease, stableRelease } from '../scripts/release-contract.mjs';
 import { demosInvitation } from './examples.mjs';
 import { invitation } from './playground.mjs';
 export { why } from './why.mjs';
@@ -7,10 +7,12 @@ import { openingHeroRig } from './hero-code.mjs';
 
 if (provenance.packageVersion !== runtimeRelease) throw new Error(`Expected a Marionette 5 package version, received ${provenance.packageVersion}.`);
 
+const releaseMinor = stableRelease.split('.').slice(0, 2).join('.');
+
 export const home = {title:`Marionette 5 — JavaScript library for agent-led development`,description:'A JavaScript UI library for agent-led development. Your agent learns the patterns; you direct the application and follow the code. Build with Marionette 5.',active:'home',body:`
 <div class="opening-act"><svg class="opening-thread" aria-hidden="true"><path/></svg>
-<section class="night-hero interactive-hero" id="demo" data-home-hero>
-  <div class="hero-shell"><div class="night-copy"><p class="eyebrow"><span class="signal-dot"></span> MARIONETTE ${provenance.packageVersion.split('.').slice(0, 2).join('.')}</p><h1>Pull a few<br><em>strings.</em></h1><p class="night-intro">A JavaScript UI library for<br><strong>agent-led development.</strong></p><div class="night-actions hero-choices"><a class="button" href="/why/">Explore Marionette <span aria-hidden="true">↗</span></a><a class="text-link" href="/docs/agent-start/">Equip your agent →</a></div><div class="hero-answer"><p class="hero-initial-purpose">Your agent learns the patterns.<br>You direct the application.<br>The code stays yours to follow.</p><noscript><p>Enable JavaScript to try the list, changing panels, and async Application.</p></noscript></div></div>
+<section class="night-hero interactive-hero" id="demo" data-home-hero data-release-minor="${releaseMinor}">
+  <div class="hero-shell"><div class="night-copy"><p class="eyebrow"><span class="signal-dot"></span> MARIONETTE ${releaseMinor}</p><h1>Pull a few<br><em>strings.</em></h1><p class="night-intro">A JavaScript UI library for<br><strong>agent-led development.</strong></p><div class="night-actions hero-choices"><a class="button" href="/why/">Explore Marionette <span aria-hidden="true">↗</span></a><a class="text-link" href="/docs/agent-start/">Equip your agent →</a></div><div class="hero-answer"><p class="hero-initial-purpose">Your agent learns the patterns.<br>You direct the application.<br>The code stays yours to follow.</p><noscript><p>Enable JavaScript to try the list, changing panels, and async Application.</p></noscript></div></div>
   ${openingHeroRig()}</div>
 </section>
 ${invitation}

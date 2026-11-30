@@ -50,7 +50,7 @@ test('built articles have chosen dates, canonical images and publishers', async 
     assert.equal(data.publisher.name, 'Marionette project');
     assert.match(html, /robots" content="index, follow"/);
     assert.equal(html.match(/property="og:image" content="([^"]+)"/)[1], data.image.url);
-    assert.equal(data.image.url, `https://marionettejs.com${post.image.src}`);
+    assert.equal(data.image.url, `https://marionettejs.com${(post.socialImage || post.image).src}`);
     if (post.path === maintenanceResearch.path) {
       assert.equal(data.author['@type'], 'Organization');
       assert.equal(data.author.name, 'Marionette project');
