@@ -15,10 +15,10 @@ independent of the library's working directory.
 
 ## Preview and publish
 
-Merging reviewed changes to `main` publishes and verifies the site and
-documentation MCP in the same workflow. Follow the deployment section of
-[README.md](README.md). A local build or import does not establish deployment or
-authorize out-of-band publication.
+Merging to `main` publishes and verifies the site and documentation MCP in the
+same workflow. Merge and deployment require explicit authorization. Approval in
+PR review alone is not permission to merge or deploy. Follow the deployment
+section of [README.md](README.md); do not publish out of band.
 
 `www.marionettejs.com` and `v5.marionettejs.com` also work; the v5 mirror has a
 `noindex` directive. Preserve old documentation links through the
