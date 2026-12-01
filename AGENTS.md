@@ -1,28 +1,32 @@
-# Website prototype
+# Working on the Marionette website
 
-This integration uses the exact published package in package-lock.json for the
-browser demos and workshops: Marionette 5.2.0 stable.
-The documentation archive remains separately pinned in content/library-docs/manifest.json.
-README.md records the verified publication and import procedure. Preserve historical
-RC evidence in case studies, benchmarks and Git history.
-A build or import does not establish deployment or publication approval.
-Merging to `main` publishes the site and documentation MCP and verifies both
-in the same run; see the deployment section of README.md.
-www.marionettejs.com and v5.marionettejs.com also work; v5 is a mirror with a `noindex` directive.
-The RC2 website launch was authorized and completed on September 9, 2026
-(Asia/Seoul). That launch does not authorize the pending stable cutover.
-Do not publish out of band; let the workflow deploy what has been merged and
-reviewed. Preserve old documentation links via the
-v4.marionettejs.com GitHub Pages archive while those releases have consumers.
+This repository publishes the Marionette website and documentation MCP. Keep it
+independent of the library's working directory.
 
-This is the independent website repository. The earlier prototype and design
-options remain in their existing checkouts; preserve them. Keep the website independent of the library's working directory.
-Use the exact published release pinned in package-lock.json for the demos and
-personal workshop. Runtime versions and source revisions must
-match the installed artifact; a local build does not establish deployment.
-Rebuild core with `npm run vendor:build`,
-then the core/data consumer bundle with `npm run vendor:demos`; never substitute
-a moving local build.
+## Choose the source of truth
+
+- **Demo and workshop runtime:** use the exact published packages in
+  `package-lock.json`. Verify their versions and source revisions against vendor
+  provenance. Rebuild core with `npm run vendor:build`, then the consumer bundle
+  with `npm run vendor:demos`. Do not substitute a moving local build.
+- **Library documentation:** use the separately pinned reading copy identified by
+  `content/library-docs/manifest.json`. Follow the import procedure in
+  [README.md](README.md), not a local library checkout.
+
+## Preview and publish
+
+Merging to `main` publishes and verifies the site and documentation MCP in the
+same workflow. Merge and deployment require explicit authorization. Approval in
+PR review alone is not permission to merge or deploy. Follow the deployment
+section of [README.md](README.md); do not publish out of band.
+
+`www.marionettejs.com` and `v5.marionettejs.com` also work; the v5 mirror has a
+`noindex` directive. Preserve old documentation links through the
+`v4.marionettejs.com` archive while those releases have consumers. Keep historical
+RC evidence in case studies, benchmarks, and Git history, not in current
+publication instructions.
+
+## Work on demos and workshops
 
 The personal-app brief is `site/agent-prompt.md`. Its executable starter is authored
 in `site/workshop/app.js` and `style.css`; `npm run build` generates the runtime
