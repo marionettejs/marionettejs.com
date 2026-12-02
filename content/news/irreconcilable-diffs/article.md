@@ -30,7 +30,9 @@ Gentoo keeps AI out, citing copyright, quality and ethics. Codeberg’s members 
 
 ## Two tales
 
-**Backbone’s tale is about protecting a commons.** Backbone is mature. A lot of software depends on it staying the way it is, and the scarcest thing in the project is its maintainers’ attention. From there, the biggest AI risk is obvious: a flood of plausible, machine-generated issues and pull requests that cost a few people a lot of time. Even the way Backbone decided fits: the policy was drafted in the open, and its reviewers were asked to be as critical as they could.
+**Backbone’s tale is about protecting a commons.** Backbone is mature. A lot of software depends on it staying the way it is, and the scarcest thing in the project is its maintainers’ attention. From there, the biggest AI risk is obvious: a flood of plausible, machine-generated issues and pull requests that cost a few people a lot of time.
+
+The policy grew out of [an AI-generated pull request](https://github.com/jashkenas/backbone/pull/4307) from @abouchard11 that Backbone had merged. [Johan](https://github.com/jashkenas/backbone/pull/4311#issuecomment-7353482825) drafted the policy in the open and deliberately asked two people from opposite sides of the debate to critique the policy itself: @jdittrich, an AI skeptic, and @abouchard11, an AI adopter.
 
 <!-- element:private-workflow -->
 
@@ -40,7 +42,7 @@ Gentoo keeps AI out, citing copyright, quality and ethics. Codeberg’s members 
 
 The answer was encouraging enough to keep going, and to go further. The agent became a contributor, and we say so. It also became a user we design for: we write [a guide for it](/docs/agent-start/), run an [MCP server](/docs/mcp/) for it, and ask of every API whether an agent can use it correctly and whether you can follow what it did.
 
-One project decided about AI by asking skeptical people. The other decided with AI, and then had to work out how much to trust the answer.
+Backbone asked people who disagreed about AI to critique the same policy. Marionette asked AI what it wanted from a framework, then had to work out how much to trust the answer.
 
 ## What counts as evidence?
 
