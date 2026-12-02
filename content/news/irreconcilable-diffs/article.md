@@ -79,3 +79,5 @@ Not really. We share the floor and disagree about the rest of the house. If you 
 Backbone and Marionette answered differently, and we think both answers are serious ones. We’d like to hear yours, especially if you think we’re wrong. [Join the conversation on GitHub](https://github.com/marionettejs/marionette/discussions).
 
 Backbone, save us a seat for the holidays. We’ll bring a pie. The agent baked it, but we tasted it first.
+
+*Correction (December 2, 2026): An earlier version implied that both reviewers of Backbone’s AI policy were AI skeptics. One was an AI skeptic and the other was an AI adopter. Both were asked to critique the policy itself. We also clarified that a merged AI-generated pull request prompted the policy.*
