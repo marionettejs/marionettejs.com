@@ -40,7 +40,7 @@ Gentoo keeps AI out, citing copyright, quality and ethics. Codeberg’s members 
 
 The answer was encouraging enough to keep going, and to go further. The agent became a contributor, and we say so. It also became a user we design for: we write [a guide for it](/docs/agent-start/), run an [MCP server](/docs/mcp/) for it, and ask of every API whether an agent can use it correctly and whether you can follow what it did.
 
-Backbone asked people who disagreed about AI to critique the same policy. Marionette asked AI what it wanted from a framework, then had to work out how much to trust the answer.
+One project asked people on both sides of the AI debate to critique its policy. The other wrote its policy with AI and said so.
 
 ## What counts as evidence?
 
