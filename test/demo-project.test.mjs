@@ -35,9 +35,18 @@ test('demo package facades expose their own exports and share the vendored runti
   const vendorURL = new URL('../site/vendor/demos.js', import.meta.url).href;
   const toURL = source => 'data:text/javascript;base64,' + Buffer.from(source).toString('base64');
   const facade = name => toURL(`${vendorModules[name].declaration} from ${JSON.stringify(vendorURL)};`);
-  const [core, data, html, adapter, live, repeat, vendor] = await Promise.all([
-    ...Object.keys(vendorModules).map(name => import(facade(name))), import(vendorURL),
-  ]);
+  const modules = Object.fromEntries(await Promise.all(
+    Object.keys(vendorModules).map(async name => [name, await import(facade(name))]),
+  ));
+  const {
+    marionette: core,
+    '@mnjs/data': data,
+    '@mnjs/html': html,
+    '@mnjs/html/marionette': adapter,
+    '@mnjs/html/directives/live.js': live,
+    '@mnjs/html/directives/repeat.js': repeat,
+  } = modules;
+  const vendor = await import(vendorURL);
   assert.equal(core.View, vendor.View);
   assert.equal(core.Region, vendor.Region);
   assert.equal(data.Model, vendor.Model);

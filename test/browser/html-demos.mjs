@@ -94,6 +94,9 @@ try {
     for (const { id } of recipes.find(recipe => recipe.id === 'list-detail').checks) {
       assert.equal(todoChecks.find(check => check.id === id)?.observed, true, id);
     }
+    // The inspector records what has been tried in this lesson, not the last interaction.
+    await frame().locator('#change-list').click();
+    assert.equal((await api('inspect')).preview.recipe.checks.find(check => check.id === 'focus-preserved')?.observed, true);
     assert.ok(await frame().locator('.source-excerpt .syntax-name').count());
     assert.match(await frame().locator('.source-lines code').first().textContent(), /changeNeighbor/);
     await page.locator('.example-preview').screenshot({ path: 'output/playwright/html-todos-desktop.png' });

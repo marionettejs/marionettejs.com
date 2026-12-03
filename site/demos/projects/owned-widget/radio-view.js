@@ -115,7 +115,7 @@ const Radio = View.extend({
   },
   onDomRemove() {
     // Marionette calls this before an attached render or detach (including destroy).
-    this.widget.destroy();
+    this.widget?.destroy();
   },
 });
 const RetiredRadio = View.extend({
