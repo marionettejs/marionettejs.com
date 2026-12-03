@@ -38,14 +38,6 @@ export function createDocsServerFactory(snapshot) {
     if ((isCandidatePublication(provenance.publication) || sourceRevision !== undefined) && sourceRevision !== provenance.sourceRevision) throw new Error('Source revision mismatch. Compare the catalog with installed docs and supply the matching sourceRevision; candidate versions alone do not identify a snapshot.');
   };
   const result = data => ({ content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data });
-  const tool = handler => async args => {
-    try {
-      assertVersion(args.version, args.sourceRevision);
-      return result({ provenance, ...handler(args) });
-    } catch (error) {
-      return { isError: true, content: [{ type: 'text', text: error.message }] };
-    }
-  };
   const slice = (text, offset, limit) => {
     if (offset > text.length) throw new Error(`Offset exceeds content length (${text.length}).`);
     const end = Math.min(offset + limit, text.length);
@@ -62,7 +54,27 @@ export function createDocsServerFactory(snapshot) {
     read: 'Use a result id as get_doc.path. Follow nextOffset to retrieve the complete Markdown.',
   });
   let skillCatalog;
-  return async () => {
+  return async (_context, observeTool) => {
+    // Fixed registration names and outcome labels only; no arguments or result
+    // contents reach the observer. A resolved document ID comes from the corpus.
+    const tool = (name, handler) => async args => {
+      let outcome = 'ok', docId;
+      try {
+        assertVersion(args.version, args.sourceRevision);
+        const data = handler(args);
+        if ((name === 'search_docs' || name === 'search_sections') && data.total === 0) outcome = 'no_match';
+        if (name === 'get_doc') docId = data.document.id;
+        return result({ provenance, ...data });
+      } catch (error) {
+        outcome = 'tool_error';
+        return { isError: true, content: [{ type: 'text', text: error.message }] };
+      } finally {
+        if (observeTool) {
+          try { observeTool(name, outcome, docId); }
+          catch { /* Analytics cannot alter the tool result. */ }
+        }
+      }
+    };
     // Build the fixed catalog once per process or Worker isolate. No request can change its files.
     skillCatalog ??= SkillsExtension.load(memorySkillFiles({ 'marionette/SKILL.md': snapshot.skillMarkdown }), { strict: true });
     const skills = await skillCatalog;
@@ -75,7 +87,7 @@ export function createDocsServerFactory(snapshot) {
     server.registerTool('search_docs', {
       description: 'Search exact packaged Markdown and diagnostics from the identified artifact. Case-insensitive lexical search ranks word matches, favors titles and multiple matching terms, and ignores common function words. Returns matchedTerms, bounded snippets, and canonical links; a match need not contain every query term.',
       inputSchema: searchInput, annotations,
-    }, tool(({ query, offset, limit }) => {
+    }, tool('search_docs', ({ query, offset, limit }) => {
       const terms = tokenize(query);
       if (!terms.length) throw new Error('Query must include an API name, diagnostic code, or substantive search word.');
       const candidates = new Map();
@@ -101,7 +113,7 @@ export function createDocsServerFactory(snapshot) {
     server.registerTool('search_sections', {
       description: 'Rank versioned documentation sections with the imported consumer skill: identifier components, BM25 body scoring, heading weight and ancestor context. Returns up to five exact IDs, heading ancestry, source links and character sizes. Search separately for related APIs; results do not establish dependency completeness.',
       inputSchema: sectionSearchInput, annotations,
-    }, tool(({ query, offset, limit }) => {
+    }, tool('search_sections', ({ query, offset, limit }) => {
       const ranked = searchSections(snapshot.sections, query, snapshot.sectionIndex, sections, preparedSearch);
       return { results: ranked.slice(offset, offset + limit).map(sectionMetadata), total: ranked.length, offset,
         nextOffset: offset + limit < ranked.length ? offset + limit : null };
@@ -109,11 +121,11 @@ export function createDocsServerFactory(snapshot) {
     server.registerTool('get_sections', {
       description: 'Read exact section IDs in requested priority order under a UTF-16 code-unit budget (metadata excluded). Includes nested subsections, deduplicates overlap, never truncates a section. Reports budget omissions; use get_doc for oversized sections. Does not infer related contracts.',
       inputSchema: sectionsInput, annotations,
-    }, tool(({ ids, maxCharacters }) => selectSections(snapshot.sections, ids, maxCharacters, sections)));
+    }, tool('get_sections', ({ ids, maxCharacters }) => selectSections(snapshot.sections, ids, maxCharacters, sections)));
     server.registerTool('get_doc', {
       description: 'Read a document by exact id from search_docs. Returns complete Markdown through bounded chunks with nextOffset. Paths are identifiers, never filesystem paths or URLs.',
       inputSchema: docInput, annotations,
-    }, tool(({ path, offset, limit }) => {
+    }, tool('get_doc', ({ path, offset, limit }) => {
       const document = documents.get(path);
       if (!document) throw new Error('Unknown document id. Use an exact id returned by search_docs.');
       return { document: metadata(document), ...slice(document.markdown, offset, limit) };
@@ -122,7 +134,7 @@ export function createDocsServerFactory(snapshot) {
       description: 'Look up an exact export, Export.member, or member name in the packaged symbol index. Returns signatures, primary contract sections, and mentions using the installed skill algorithm. Paginate ambiguous names; never substitute a similarly named API.',
       inputSchema: z.object({ name: z.string().min(1).max(200), version: versionInput, sourceRevision: sourceRevisionInput,
         offset: z.number().int().min(0).max(100_000).default(0), limit: z.number().int().min(1).max(5).default(5) }).strict(), annotations,
-    }, tool(({ name, offset, limit }) => {
+    }, tool('get_symbol', ({ name, offset, limit }) => {
       const found = findSymbols(snapshot.symbols, snapshot.lookupSections, lookupFiles, name);
       const matches = found.matches.slice(offset, offset + limit);
       const ids = [...new Set(matches.flatMap(match => match.contracts))];
@@ -132,7 +144,7 @@ export function createDocsServerFactory(snapshot) {
     server.registerTool('get_diagnostic', {
       description: 'Read an exact MNxxxx code from the packaged diagnostic catalog, including retired codes. Returns remediation, a get_doc document ID, and related contract section IDs for get_sections.',
       inputSchema: z.object({ code: z.string().regex(/^MN[0-9]{4}$/), version: versionInput, sourceRevision: sourceRevisionInput }).strict(), annotations,
-    }, tool(({ code }) => {
+    }, tool('get_diagnostic', ({ code }) => {
       const diagnostic = snapshot.diagnostics.find(item => item.code === code);
       if (!diagnostic) throw new Error(`Unknown diagnostic code: ${code}`);
       const relatedSections = [...new Set(Object.values(snapshot.symbols.contracts)
@@ -142,7 +154,7 @@ export function createDocsServerFactory(snapshot) {
     server.registerTool('get_example', {
       description: 'Read a packaged example and its source identity by name from marionette://catalog. Content is a JSON string containing the example sources, chunked with nextOffset. This tool does not execute code or certify checks.',
       inputSchema: exampleInput, annotations,
-    }, tool(({ name, offset, limit }) => {
+    }, tool('get_example', ({ name, offset, limit }) => {
       const example = examples.get(name);
       if (!example) throw new Error('Unknown example name. Read marionette://catalog for available examples.');
       const text = example.text;

@@ -117,3 +117,29 @@ client and server 2.4.0. Reference documentation:
 The Miniflare-only `sharp` override pins 0.35.4 for GHSA-rgj7-g3m4-5g8c.
 Remove the override once Wrangler/Miniflare pins a patched version upstream.
 It is local development tooling and is not included in the deployed Worker.
+
+## Optional PostHog MCP pilot
+
+Telemetry is off unless the Worker has both `MCP_ANALYTICS_PROJECT_TOKEN`
+(the EU project's **ingestion** token, not a personal API key) and
+`MCP_ANALYTICS_MODE` set to `on` or `test`. Keep these out of source control;
+no telemetry settings are committed to the deployment configuration. Shipping
+this code does not activate collection; unset, `off` or any mode other than
+`on` or `test` (including `false`) sends no outbound request.
+
+Use `test` only in a controlled synthetic preview: it tags every event
+`analytics_test: true`. Confirm a tagged capture can be read back with just
+the allowlisted fields, and that normal dashboards exclude it. Verify the
+approved public privacy wording and working endpoint before separately
+enabling `on` for live traffic. Remove the mode (or set it to `off`) to
+disable collection. The exporter uses one best-effort EU capture per
+executed tool callback, with a short timeout, no retries and no dependency
+on its success for a tool response. SDK-level request rejections, resource
+reads, handshakes, and the local stdio process are not instrumented.
+
+Use tool-call counts, success/errors and empty searches for product analysis;
+successful `get_doc` calls carry a verified corpus ID. The duration is tool
+time from Worker request arrival to the tool result, not client round-trip
+latency. PostHog requires distinct and session IDs; both carry the same
+fresh per-event UUID, never reused or derived from a caller. Do not use unique
+users, person counts, or sessions as adoption measures.

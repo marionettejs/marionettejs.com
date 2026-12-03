@@ -6,8 +6,9 @@ const hosts = ['mcp.marionettejs.com', 'localhost', '127.0.0.1'];
 const origins = ['marionettejs.com', 'www.marionettejs.com', 'v5.marionettejs.com', 'mcp.marionettejs.com', 'localhost', '127.0.0.1'];
 
 export function createDocsHttpHandler(factory, revision) {
+  const observers = new WeakMap();
   const handler = createMcpHandler(async context => {
-    const server = await factory(context);
+    const server = await factory(context, observers.get(context.requestInfo));
     // A legacy reverse request cannot receive its reply on a stateless endpoint.
     // Keep this fail-fast adapter with SDK 2.4.0. The real legacy reverse-request
     // check in test/mcp-handler.test.mjs must pass on every SDK upgrade.
@@ -30,7 +31,7 @@ export function createDocsHttpHandler(factory, revision) {
     return server;
   }, { responseMode: 'json', maxSubscriptions: 0, legacy: 'stateless', onerror: reportError });
 
-  async function serve(request) {
+  async function serve(request, observeTool) {
     if (new URL(request.url).pathname !== '/mcp') return new Response('Not found', { status: 404 });
     const rejection = hostHeaderValidationResponse(request, hosts) ?? originValidationResponse(request, origins);
     if (rejection) return rejection;
@@ -63,13 +64,19 @@ export function createDocsHttpHandler(factory, revision) {
     if (!parsedBody || typeof parsedBody !== 'object' || Array.isArray(parsedBody)) {
       return new Response('One MCP request object is required; batches are unsupported', { status: 400 });
     }
-    return handler.fetch(new Request(request, { body: bytes }), { parsedBody });
+    const forwarded = new Request(request, { body: bytes });
+    if (observeTool && parsedBody.method === 'tools/call') observers.set(forwarded, observeTool);
+    try {
+      return await handler.fetch(forwarded, { parsedBody });
+    } finally {
+      observers.delete(forwarded);
+    }
   }
 
   return {
-    async fetch(request) {
+    async fetch(request, observeTool) {
       let response;
-      try { response = await serve(request); }
+      try { response = await serve(request, observeTool); }
       catch (error) {
         reportError(error);
         response = Response.json({ jsonrpc: '2.0', id: null, error: { code: -32603, message: 'Internal server error' } }, { status: 500 });
