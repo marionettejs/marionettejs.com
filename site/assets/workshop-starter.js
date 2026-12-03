@@ -8,7 +8,7 @@ export const runtime = {
   "package": "marionette",
   "version": "5.2.0",
   "revision": "1b694b5420391f4800f00cb032981262d0b3b2a0",
-  "bundleSha256": "a51c9e8552e39832063d82f19f54c623a02e5505ab02e11e4ecfdb61ae948b49",
+  "bundleSha256": "cd939d0a989418aab9c8c1082b34451d4c280d2dcbe633bdab43407f77cc054a",
   "data": {
     "package": "@mnjs/data",
     "version": "5.2.0",

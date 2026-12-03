@@ -211,7 +211,7 @@ export const recipes = [
     { label: '1. Data becomes a row', file: 'todo-views.js', symbol: 'TodoList.childView', detail: 'TodoList → childView: TodoItem. CollectionView observes Collection membership.' },
     { label: '2. A row changes its Model', file: 'todo-views.js', symbol: 'TodoItem.onChangeCompleted', detail: 'TodoItem.onChangeCompleted → model.set. Its modelEvents render the changed row.' },
     { label: '3. Child events reach the owner', file: 'todo-views.js', symbol: 'TodoList.onClickRemove', detail: 'TodoList.onClickRemove handles click:remove from a child, then removes its Model.' },
-    { label: '4. Independent Regions', file: 'app.js', symbol: 'Todos.refresh', detail: 'Todos.refresh changes the list filter without rerendering the notes View.' },
+    { label: '4. Independent Regions', file: 'app.js', symbol: 'Todos.onChangeRoute', detail: 'The hash changes the list filter without rerendering the notes View.' },
   ],
   sourceFiles: projects['list-detail']
 },
@@ -219,7 +219,7 @@ export const recipes = [
   "id": "owned-widget",
   nextChange: {'request': 'Add a Reset tuning button to the tuner that restores frequency 4 without restarting playback or replacing the radio. Keep widget ownership and cleanup in the Radio View.', 'acceptance': 'Change frequency with the keyboard, pause, reset tuning, and resume with Space repeatedly: retain the controls and focus, reset to 4, and preserve playback state. Swap twice, broadcast after each swap, then close: each retired widget must dispose once and hear no new broadcasts.'},
   "title": "Radio Ghostbusters",
-  "summary": "A View explicitly releases an application-owned widget subscription in onBeforeDestroy. Region replacement destroys its previous View; parent teardown destroys the replacement.",
+  "summary": "A View mounts an external widget when its DOM is ready and releases it before rerender or detach. Region replacement destroys its previous View; parent teardown destroys the replacement.",
   "docs": [
     "/docs/api/view/",
     "/docs/api/region/"
@@ -248,7 +248,7 @@ export const recipes = [
   ],
   css: css + lessonCSS + spacingCSS + motionCSS,
   readingGuide: [
-    { label: '1. Attach the integration', file: 'radio-view.js', symbol: 'Radio.onAttach', detail: 'Radio.onAttach creates the widget. Read releaseWidget and the detach/destroy hooks in this same View.' },
+    { label: '1. Mount the integration', file: 'radio-view.js', symbol: 'Radio.onDomRefresh', detail: 'The View creates the widget when its DOM is ready. Read onDomRemove for its matching cleanup during render, detach or destroy.' },
     { label: '2. Keep tuner controls', file: 'radio-view.js', symbol: 'RadioTuner.template', detail: 'RadioTuner uses @mnjs/html at one template call site. Global HtmlDomApi setup in main.js keeps the button and slider across playback renders.' },
     { label: '3. Replace the child', file: 'app.js', symbol: 'RadioStation.onClickReplaceRadio', detail: 'RadioStation.onClickReplaceRadio replaces a Region child. Marionette invokes cleanup on the old View.' },
     { label: '4. Challenge the retired receiver', file: 'app.js', symbol: 'RadioStation.onClickBroadcast', detail: 'RadioStation.onClickBroadcast sends an external broadcast. RadioLesson checks that only the live widget received it.' },

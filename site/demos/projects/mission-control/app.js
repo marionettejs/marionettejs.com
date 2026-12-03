@@ -72,7 +72,7 @@ const StationConsole = View.extend({
   async onClickOpen() {
     if (this.phase === 'opening') {
       this.preparationStep = this.getChildView('loader').advance();
-      this.showControls();
+      this.updateControls();
       return;
     }
     const attempt = ++this.attempt;
@@ -130,17 +130,20 @@ const StationConsole = View.extend({
   onClickReset() {
     this.triggerMethod('reset:station');
   },
-  showControls() {
-    this.showChildView(
-      'controls',
-      new StationControls({
-        model: {
-          phase: this.phase,
-          exploring: this.exploring,
-          preparationStep: this.preparationStep,
-        },
-      }),
-    );
+  updateControls() {
+    const model = {
+      phase: this.phase,
+      exploring: this.exploring,
+      preparationStep: this.preparationStep,
+    };
+    const controls = this.getChildView('controls');
+    if (controls) {
+      // Patch the same template so focus stays on the hangar button between steps.
+      Object.assign(controls.model, model);
+      controls.render();
+    } else {
+      this.showChildView('controls', new StationControls({ model }));
+    }
   },
   present(phase, message) {
     this.phase = phase;
@@ -154,7 +157,7 @@ const StationConsole = View.extend({
         },
       }),
     );
-    this.showControls();
+    this.updateControls();
     this.showChapter(1);
     this.triggerMethod('change:phase', phase);
   },

@@ -1,4 +1,5 @@
 import { importProject } from './project-runtime.js';
+import { vendorModules } from './demo-vendor-modules.js';
 import { starter, runtime } from './workshop-starter.js';
 
 export const version = runtime.version;
@@ -44,7 +45,7 @@ const scriptJSON = value => JSON.stringify(value).replaceAll('<', '\\u003c').rep
 const html = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 function boot(config, loadProject, provideBindings) {
-  const { app, vendor, token, standalone, version, revision, project } = config;
+  const { app, vendor, token, standalone, version, revision, project, vendorModules } = config;
   const postToParent = parent.postMessage.bind(parent);
   const errors = [];
   let port, appModule, library, ready = false, snapshotTimer;
@@ -54,13 +55,16 @@ function boot(config, loadProject, provideBindings) {
     try {
     const value = appModule.inspectRecipe();
     const list = key => Array.isArray(value?.[key]) ? value[key].slice(0, 40) : [];
+    const live = list('views').filter(item => item?.view instanceof library.View || item?.view instanceof library.CollectionView);
+    const views = live.map(({ name, view }) => ({ name: clip(name, 80), rendered: view.isRendered(), attached: view.isAttached(), destroyed: view.isDestroyed() }));
+    const retired = list('retiredViews');
     return {
       sourceSelection: value?.sourceSelection && Number.isSafeInteger(value.sourceSelection.requestId) ? { file: clip(value.sourceSelection.file, 80), symbol: clip(value.sourceSelection.symbol, 120), requestId: value.sourceSelection.requestId } : null,
-      truncated: ['checks', 'lifecycle', 'views', 'regions'].some(key => Array.isArray(value?.[key]) && value[key].length > 40) || value?.lifecycleDropped > 0,
+      truncated: ['checks', 'lifecycle', 'views', 'regions'].some(key => Array.isArray(value?.[key]) && value[key].length > 40) || views.length + retired.length > 40 || value?.lifecycleDropped > 0,
       checks: list('checks').map(item => ({ id: clip(item?.id, 80), expected: item?.expected === true, observed: typeof item?.observed === 'boolean' ? item.observed : null })),
       lifecycle: list('lifecycle').map(item => clip(item, 120)),
-      views: list('views').filter(item => item?.view instanceof library.View || item?.view instanceof library.CollectionView).map(({ name, view }) => ({ name: clip(name, 80), rendered: view.isRendered(), attached: view.isAttached(), destroyed: view.isDestroyed() })),
-      regions: list('regions').filter(item => item?.region instanceof library.Region).map(({ name, region }) => ({ name: clip(name, 80), hasView: region.hasView(), currentView: region.currentView ? clip(list('views').find(item => item?.view === region.currentView)?.name ?? '(unlisted)', 80) : null }))
+      views: views.concat(retired.slice().reverse().map(item => ({ name: clip(item?.name, 80), rendered: false, attached: false, destroyed: true }))).slice(0, 40),
+      regions: list('regions').filter(item => item?.region instanceof library.Region).map(({ name, region }) => ({ name: clip(name, 80), hasView: region.hasView(), currentView: region.currentView ? clip(live.find(item => item.view === region.currentView)?.name ?? '(unlisted)', 80) : null }))
     };
     } catch (error) { return { inspectionError: clip(error?.message || error) }; }
   }
@@ -103,7 +107,7 @@ function boot(config, loadProject, provideBindings) {
     document.head.append(css);
     if (project) {
       try {
-        ({ library, appModule } = await loadProject(project, vendor, token));
+        ({ library, appModule } = await loadProject(project, vendor, token, vendorModules));
         ready = true;
       } catch (error) { record(error); }
       send();
@@ -166,7 +170,7 @@ export function runnerDocument({ app, vendor, token, standalone = false, project
   validateApp(app);
   if (!/^[a-f0-9-]+$/.test(token)) throw new Error('Invalid runner token.');
   const csp = `default-src 'none'; script-src 'nonce-${token}' blob:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${html(app.title)}</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif}button,input,select,textarea{font:inherit;max-width:100%}:focus-visible{outline:3px solid #2869e8;outline-offset:3px}#runner-errors{white-space:pre-wrap;overflow-wrap:anywhere;background:#2e1518;color:#ffd1cb;padding:20px;font:12px/1.6 monospace}</style></head><body><main id="app"></main><pre id="runner-errors" hidden role="alert"></pre><script nonce="${token}" type="module">(${boot.toString()})(${scriptJSON({ app, vendor, token, standalone, version, revision, project })}, ${importProject.toString()}, ${provideWorkshopBindings.toString()});</script></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${html(app.title)}</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif}button,input,select,textarea{font:inherit;max-width:100%}:focus-visible{outline:3px solid #2869e8;outline-offset:3px}#runner-errors{white-space:pre-wrap;overflow-wrap:anywhere;background:#2e1518;color:#ffd1cb;padding:20px;font:12px/1.6 monospace}</style></head><body><main id="app"></main><pre id="runner-errors" hidden role="alert"></pre><script nonce="${token}" type="module">(${boot.toString()})(${scriptJSON({ app, vendor, token, standalone, version, revision, project, vendorModules })}, ${importProject.toString()}, ${provideWorkshopBindings.toString()});</script></body></html>`;
 }
 
 export function standaloneDocument(app, vendor, license, token) {

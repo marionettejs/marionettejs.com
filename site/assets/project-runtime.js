@@ -1,8 +1,9 @@
-export async function importProject(project, vendor, nonce) {
+export async function importProject(project, vendor, nonce, vendorModules) {
   const urls = [];
   const makeURL = source => { const url = URL.createObjectURL(new Blob([source], {type:'text/javascript'})); urls.push(url); return url; };
   const vendorURL = makeURL(vendor);
-  const imports = { marionette: vendorURL, '@mnjs/data': vendorURL, '@mnjs/html': vendorURL, '@mnjs/html/marionette': vendorURL };
+  const imports = Object.fromEntries(Object.entries(vendorModules).map(([specifier, { declaration }]) =>
+    [specifier, makeURL(`${declaration} from ${JSON.stringify(vendorURL)};`)]));
   for (const [file, source] of Object.entries(project.modules)) imports['demo:' + file] = makeURL(source);
   const map = document.createElement('script');
   map.type = 'importmap';

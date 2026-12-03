@@ -118,7 +118,8 @@ const Lesson = View.extend({
 });
 const lifecycle = [];
 const checks = new Map();
-const views = [];
+const views = new Map();
+const retiredViews = [];
 const receiptViews = new Map();
 let lifecycleDropped = 0;
 export let lesson;
@@ -130,10 +131,8 @@ const observedRegions = new Map();
 const objectGroups = new Map();
 const demoInspector = {
   observeView(name, view) {
-    views.push({
-      name,
-      view,
-    });
+    if (views.has(view)) return view;
+    views.set(view, name);
     for (const event of ['render', 'attach', 'detach', 'before:destroy', 'destroy']) {
       view.on(event, () => {
         lifecycle.push(name + ':' + event);
@@ -143,6 +142,11 @@ const demoInspector = {
         }
       });
     }
+    view.once('destroy', () => {
+      if (!views.delete(view)) return;
+      retiredViews.push({ name, rendered: false, attached: false, destroyed: true });
+      if (retiredViews.length > 40) retiredViews.shift();
+    });
 
     return view;
   },
@@ -181,7 +185,8 @@ const demoInspector = {
     objectGroups.clear();
     lesson.getRegion('board').empty();
     checks.clear();
-    views.length = lifecycle.length = 0;
+    views.clear();
+    retiredViews.length = lifecycle.length = 0;
     lifecycleDropped = 0;
     observedRegions.clear();
     this.observeRegion('root', lesson.getRegion('experiment'));
@@ -196,7 +201,8 @@ const demoInspector = {
       checks: [...checks.values()],
       lifecycle,
       lifecycleDropped,
-      views,
+      views: [...views].map(([view, name]) => ({ name, view })),
+      retiredViews,
       regions: [...observedRegions].map(([name, region]) => ({
         name,
         region,
@@ -256,9 +262,9 @@ const LessonController = MnObject.extend({
     this.region = lesson.getRegion('experiment');
     this.ViewClass = ViewClass;
     this.viewOptions = viewOptions;
-    this.showApp();
+    this.showExperiment();
   },
-  showApp() {
+  showExperiment() {
     const options = typeof this.viewOptions === 'function' ? this.viewOptions() : this.viewOptions;
     this.view = new this.ViewClass(options);
     demoInspector.observeRegion('root', this.region);
@@ -271,7 +277,7 @@ const LessonController = MnObject.extend({
     this.region.empty();
     this.stopListening();
     demoInspector.reset();
-    this.showApp();
+    this.showExperiment();
   },
   onBeforeDestroy() {
     this.rootRegion.destroy();

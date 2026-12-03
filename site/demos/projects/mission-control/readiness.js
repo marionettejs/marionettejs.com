@@ -92,27 +92,29 @@ const MissionControl = Application.extend({
     return {
       readinessWrites: 0,
       starts: 0,
-      signal: null,
     };
   },
-  async prepareStart({ loader }, { signal }) {
-    this.getState().signal = signal;
-    try {
-      await loader.prepare(signal);
-      if (signal.aborted) {
-        return;
-      }
-      this.getState().readinessWrites++;
-    } catch (error) {
-      if (signal.aborted) {
-        return;
-      }
-      throw new Error('The antenna fell into the cheese');
-    }
+  prepareStart({ loader }, { signal }) {
+    // Keep this attempt's settling Promise for the lesson inspector.
+    // start() itself can resolve false before this work has finished unwinding.
+    const preparation = { signal, committed: false };
+    preparation.finished = loader.prepare(signal).then(
+      () => preparation,
+      error => {
+        if (!signal.aborted) {
+          throw new Error('The antenna fell into the cheese', { cause: error });
+        }
+      },
+    );
+    this.preparation = preparation;
+    return preparation.finished;
   },
-  onStart() {
-    this.getState().starts++;
+  onStart(_application, _options, preparation) {
     this.showView(new FlightDeck());
+    preparation.committed = true;
+    const state = this.getState();
+    state.readinessWrites++;
+    state.starts++;
   },
 });
 const StationControls = View.extend({

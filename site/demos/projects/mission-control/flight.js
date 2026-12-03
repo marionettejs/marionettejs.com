@@ -261,14 +261,10 @@ const FlightDeck = View.extend({
         ? 'The ship will pause at 50%. Its Promise will still be pending.'
         : 'Aim for the marked lane: 40–60% of the flight.',
     );
-    this.current = new Mission();
-    this.showChildView('worker', this.current);
-    this.triggerMethod('launch:flight', this.current);
-    this.current
-      .fly({
-        guided,
-      })
-      .catch(error => this.triggerMethod('fail:flight', error));
+    const mission = new Mission();
+    this.showChildView('worker', mission);
+    this.triggerMethod('launch:flight', mission);
+    mission.fly({ guided }).catch(error => this.triggerMethod('fail:flight', error));
     this.updateControls({ flying: true });
   },
   onPauseFlight() {
@@ -323,16 +319,16 @@ const FlightDeck = View.extend({
     );
   },
   onClickBreakEngine() {
-    this.current.fail();
+    this.getChildView('worker').fail();
   },
   updateControls({ flying, paused = false }) {
     const controls = this.getChildView('controls');
     Object.assign(controls.model, { flying, paused });
     controls.render();
   },
-  onSettleFlight() {
+  onSettleFlight(mission) {
     this.updateControls({ flying: false });
-    this.feedback(this.current.getState().status === 'failed'
+    this.feedback(mission.getState().status === 'failed'
       ? 'Engine failed. No delivery was committed. Launch a fresh flight to retry.'
       : 'Delivery finished. This flight committed once; launch a fresh flight to deliver again.');
   },

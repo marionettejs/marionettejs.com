@@ -3,7 +3,20 @@ import { html } from '@mnjs/html';
 import { TodoCollection, TodoList, TodoFooter } from './todo-views.js';
 import { PlanningNotes } from './planning-notes.js';
 
-// Start here: Todos composes the app with three named Regions.
+const filters = {
+  active: ({ model }) => !model.get('completed'),
+  completed: ({ model }) => model.get('completed'),
+};
+
+function filterFromHash() {
+  switch (location.hash) {
+    case '#/active': return 'active';
+    case '#/completed': return 'completed';
+    default: return 'all';
+  }
+}
+
+// Start here: Todos is the root View, which composes three named Regions.
 // todo-views.js owns Models and rows; planning-notes.js owns the draft.
 const Todos = View.extend({
   initialize() {
@@ -24,7 +37,7 @@ const Todos = View.extend({
     <p class="todo-instructions">Double-click to edit a todo · Enter saves · Escape cancels</p>
     <p class="todo-instructions">Made with Marionette. Stored in memory for this run.</p>
     <details class="notes-experiment"><summary>Side experiment: keep a draft while the list changes</summary>
-    <p class="fine">Two Regions, two independent Views. This exercise adds or removes a test task while you stay in the notes input.</p>
+    <p class="fine">Two Regions, two independent Views. Use the button to change the list, or press Enter in the notes input to also check that focus stays there.</p>
     <div class="detail"></div>
     <button id="change-list">Add / remove a test task</button></details>
   `,
@@ -47,28 +60,32 @@ const Todos = View.extend({
     'click @ui.change': 'click:neighbor',
   },
   childViewEvents: {
-    'press:enter': 'changeNeighbor',
+    'press:enter': 'onPressEnterInNotes',
     'select:filter': 'onSelectFilter',
     'click:clearCompleted': 'onClickClearCompleted',
   },
   collectionEvents: {
-    update: 'refresh',
-    reset: 'refresh',
-    'change:completed': 'refresh',
+    update: 'refreshSummary',
+    reset: 'refreshSummary',
+    'change:completed': 'onTodoCompletionChanged',
   },
   onClickNeighbor() {
     this.changeNeighbor();
   },
+  onPressEnterInNotes() {
+    this.changeNeighbor('notes');
+  },
   onRender() {
-    this.filter = 'all';
+    this.filter = filterFromHash();
     this.list = new TodoList({
       collection: this.collection,
+      viewFilter: filters[this.filter],
     });
     this.notes = new PlanningNotes();
     this.showChildView('list', this.list);
     this.showChildView('notes', this.notes);
     this.showChildView('footer', new TodoFooter());
-    this.refresh();
+    this.refreshSummary();
   },
   onAttach() {
     this.getUI('input')[0].focus();
@@ -77,13 +94,12 @@ const Todos = View.extend({
     this.onChangeRoute();
   },
   onChangeRoute() {
-    this.filter =
-      location.hash === '#/active'
-        ? 'active'
-        : location.hash === '#/completed'
-          ? 'completed'
-          : 'all';
-    this.refresh();
+    const filter = filterFromHash();
+    if (this.filter === filter) return;
+    this.filter = filter;
+    this.list.setFilter(filters[filter]);
+    this.refreshSummary();
+    this.triggerMethod('change:filter', filter);
   },
   onBeforeDetach() {
     window.removeEventListener('hashchange', this.routeListener);
@@ -110,19 +126,32 @@ const Todos = View.extend({
     });
   },
   onSelectFilter(filter) {
-    this.filter = filter;
     location.hash = filter === 'all' ? '#/' : '#/' + filter;
-    this.refresh();
-    this.triggerMethod('change:filter', filter);
   },
   onChangeToggleAll() {
     const completed = this.collection.remaining() > 0;
-    this.collection.forEach(todo => todo.set('completed', completed));
+    // Each row still observes its Model. Refresh the shared summary and filter once.
+    this.togglingAll = true;
+    try {
+      this.collection.forEach(todo => todo.set('completed', completed));
+    } finally {
+      this.togglingAll = false;
+    }
+    this.refreshAfterCompletion();
+  },
+  onTodoCompletionChanged() {
+    if (!this.togglingAll) this.refreshAfterCompletion();
+  },
+  refreshAfterCompletion() {
+    this.refreshSummary();
+    // The CollectionView handles membership changes itself. A Model change can
+    // affect the current filter without changing the Collection's membership.
+    if (this.filter !== 'all') this.list.filter();
   },
   onClickClearCompleted() {
     this.collection.remove(this.collection.completed());
   },
-  refresh() {
+  refreshSummary() {
     const count = this.collection.length;
     const remaining = this.collection.remaining();
     this.getUI('toggleAll')[0].checked = count > 0 && remaining === 0;
@@ -133,23 +162,15 @@ const Todos = View.extend({
       remaining,
       filter: this.filter,
     });
-    // CollectionView owns which children are attached. The notes Region stays put.
-    this.list.setFilter(item =>
-      this.filter === 'active'
-        ? !item.model.get('completed')
-        : this.filter === 'completed'
-          ? item.model.get('completed')
-          : true,
-    );
   },
-  changeNeighbor() {
+  changeNeighbor(source) {
     if (this.neighbor && this.collection.get(this.neighbor)) {
       this.collection.remove(this.neighbor);
       this.neighbor = null;
     } else {
       this.neighbor = this.addTodo('Take a highly strategic biscuit break');
     }
-    this.triggerMethod('change:neighbor');
+    this.triggerMethod('change:neighbor', source);
   },
 });
 

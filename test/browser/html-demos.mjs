@@ -64,19 +64,28 @@ try {
     assert.equal(await checkbox.isChecked(), true);
     assert.equal(await originalCheckbox.evaluate(el => el === document.activeElement), true);
     await frame().locator('[data-filter="active"]').click();
+    await frame().locator('[data-filter="active"][aria-current="page"]').waitFor();
     assert.equal(await frame().locator('.todo-item').count(), 1);
     await frame().locator('[data-filter="completed"]').click();
+    await frame().locator('[data-filter="completed"][aria-current="page"]').waitFor();
     assert.equal(await frame().locator('.todo-item').count(), 1);
     await frame().locator('#clear-completed').click();
     assert.equal(await frame().locator('.todo-item').count(), 0);
     await frame().locator('[data-filter="all"]').click();
+    await frame().locator('[data-filter="all"][aria-current="page"]').waitFor();
     await frame().locator('.notes-experiment > summary').click();
     const notes = frame().locator('#draft');
     await notes.fill('My <unfinished> plan');
+    await frame().locator('#change-list').click();
+    assert.notEqual((await api('inspect')).preview.recipe.checks.find(check => check.id === 'focus-preserved')?.observed, false);
+    await notes.focus();
     await notes.evaluate(el => el.setSelectionRange(3, 9));
     await notes.press('Enter');
     assert.deepEqual(await notes.evaluate(el => [el.value, el.selectionStart, el.selectionEnd, el === document.activeElement]), ['My <unfinished> plan', 3, 9, true]);
-    assert.ok((await api('inspect')).preview.recipe.checks.every(check => check.observed));
+    const todoChecks = (await api('inspect')).preview.recipe.checks;
+    for (const { id } of recipes.find(recipe => recipe.id === 'list-detail').checks) {
+      assert.equal(todoChecks.find(check => check.id === id)?.observed, true, id);
+    }
     assert.ok(await frame().locator('.source-excerpt .syntax-name').count());
     assert.match(await frame().locator('.source-lines code').first().textContent(), /changeNeighbor/);
     await page.locator('.example-preview').screenshot({ path: 'output/playwright/html-todos-desktop.png' });
@@ -100,7 +109,10 @@ try {
       await frame().locator('#broadcast-radio').click();
     }
     await frame().locator('#destroy-owner').click();
-    assert.ok((await api('inspect')).preview.recipe.checks.every(check => check.observed));
+    const radioChecks = (await api('inspect')).preview.recipe.checks;
+    for (const { id } of recipes.find(recipe => recipe.id === 'owned-widget').checks) {
+      assert.equal(radioChecks.find(check => check.id === id)?.observed, true, id);
+    }
     console.log('PASS Radio: tuner identity and keyboard focus, repeated swaps, broadcast isolation and cleanup');
 
     await api('select', { id: 'mission-control' });
@@ -112,7 +124,14 @@ try {
     await frame().locator('#fail-preparation').click();
     await frame().locator('.station-status').filter({ hasText: 'FAILED.' }).waitFor();
     assert.equal(await frame().locator('.flight-deck').count(), 0);
-    for (let step = 0; step < 4; step++) await frame().locator('#open-station').click();
+    const openStation = frame().locator('#open-station');
+    await openStation.focus();
+    const startButton = await openStation.elementHandle();
+    for (let step = 0; step < 4; step++) {
+      await page.keyboard.press('Enter');
+      if (step < 3) assert.equal(await startButton.evaluate(el => el.isConnected && el === document.activeElement), true);
+    }
+    await frame().locator('.flight-deck').waitFor();
     await frame().locator('.flight-chapter').click();
     await frame().locator('#guided-flight').click();
     await frame().locator('.beam-feedback').filter({ hasText: 'Paused at 50%' }).waitFor();
@@ -172,6 +191,31 @@ try {
         assert.ok(await exportPage.locator('.source-lines .syntax-comment').count());
         assert.equal(await exportPage.locator('.source-lines img, .todo-item img').count(), 0);
       } else if (recipe.id === 'owned-widget') {
+        if (target === 'ZIP') {
+          const settings = await exportPage.evaluate(async () => {
+            const { region } = await import(new URL('./main.js', document.baseURI).href);
+            const slot = region.currentView.getRegion('widget');
+            const radio = slot.currentView;
+            radio.getState().set({ frequency: 5, playing: false });
+            const old = radio.widget;
+            slot.detachView();
+            document.dispatchEvent(new Event('broadcast:radio'));
+            slot.show(radio);
+            const reattached = radio.widget;
+            radio.render();
+            document.dispatchEvent(new Event('broadcast:radio'));
+            return {
+              sameView: slot.currentView === radio,
+              freshWidget: radio.widget !== reattached,
+              oldDeliveries: old.getState().deliveries,
+              disposals: old.getState().disposals,
+              frequency: radio.widget.getState().frequency,
+              playing: radio.widget.getState().playing,
+              deliveries: radio.widget.getState().deliveries,
+            };
+          });
+          assert.deepEqual(settings, { sameView: true, freshWidget: true, oldDeliveries: 0, disposals: 1, frequency: 5, playing: false, deliveries: 1 });
+        }
         await exportPage.locator('#replace-widget').click();
         await exportPage.locator('#broadcast-radio').click();
         assert.equal(await exportPage.locator('.retired-radio .equalizer i').count(), 9);

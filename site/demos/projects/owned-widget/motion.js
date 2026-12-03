@@ -50,10 +50,11 @@ const RadioWidget = MnObject.extend({
   tune(frequency) {
     this.getState().frequency = frequency;
   },
-  toggle() {
+  setPlaying(playing) {
     const state = this.getState();
-    state.playing = !state.playing;
-    if (state.playing) {
+    if (state.playing === playing) return;
+    state.playing = playing;
+    if (playing) {
       this.start();
     } else {
       cancelAnimationFrame(this.frame);
@@ -64,6 +65,7 @@ const RadioWidget = MnObject.extend({
     this.getState().playing = false;
     cancelAnimationFrame(this.frame);
     document.removeEventListener('broadcast:radio', this.receive);
+    this.bars = null;
   },
 });
 

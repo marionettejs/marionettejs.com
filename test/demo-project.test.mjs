@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import AdmZip from 'adm-zip';
 import { compileProject, projectArchive, inspectSource } from '../tools/demo-project.js';
 import { recipes, recipeRuntime } from '../site/assets/playground-recipes.js';
+import { vendorModules } from '../site/assets/demo-vendor-modules.js';
 
 test('the demo bundle matches the pinned core and data provenance', async () => {
   const read = path => readFile(new URL('../' + path, import.meta.url));
@@ -25,6 +26,27 @@ test('the demo bundle matches the pinned core and data provenance', async () => 
   assert.ok(licenses.includes('@mnjs/html@' + html.version));
   assert.ok(licenses.includes('BSD 3-Clause License'));
   assert.equal(metadata.bundleSha256, createHash('sha256').update(await read('site/vendor/demos.js')).digest('hex'));
+});
+
+test('demo package facades expose their own exports and share the vendored runtime', async t => {
+  // The HTML renderer initializes a tree walker on import. Nothing renders in this test.
+  globalThis.document = { createTreeWalker: () => ({}) };
+  t.after(() => { delete globalThis.document; });
+  const vendorURL = new URL('../site/vendor/demos.js', import.meta.url).href;
+  const toURL = source => 'data:text/javascript;base64,' + Buffer.from(source).toString('base64');
+  const facade = name => toURL(`${vendorModules[name].declaration} from ${JSON.stringify(vendorURL)};`);
+  const [core, data, html, adapter, live, repeat, vendor] = await Promise.all([
+    ...Object.keys(vendorModules).map(name => import(facade(name))), import(vendorURL),
+  ]);
+  assert.equal(core.View, vendor.View);
+  assert.equal(core.Region, vendor.Region);
+  assert.equal(data.Model, vendor.Model);
+  assert.equal(html.html, vendor.html);
+  assert.equal(typeof live.live, 'function');
+  assert.equal(typeof repeat.repeat, 'function');
+  assert.equal(adapter.default, vendor.HtmlDomApi);
+  await assert.rejects(() => import(toURL(`import { Model } from ${JSON.stringify(facade('marionette'))}; export { Model };`)),
+    /does not provide an export named 'Model'/);
 });
 
 for (const recipe of recipes) {
@@ -55,7 +77,12 @@ for (const recipe of recipes) {
     assert.equal(zip.readAsText('vendor/LICENSE.txt'), 'MIT');
     assert.deepEqual(JSON.parse(zip.readAsText('vendor/runtime.json')), recipeRuntime);
     const imports = JSON.parse(zip.readAsText('index.html').match(/<script type="importmap">(.*?)<\/script>/)[1]).imports;
-    for (const name of ['marionette', '@mnjs/data', '@mnjs/html', '@mnjs/html/marionette']) assert.equal(imports[name], './vendor/marionette.js');
+    assert.deepEqual(Object.keys(imports), Object.keys(vendorModules));
+    assert.equal(new Set(Object.values(imports)).size, Object.keys(vendorModules).length);
+    for (const [name, { file, declaration }] of Object.entries(vendorModules)) {
+      assert.equal(imports[name], './vendor/' + file);
+      assert.equal(zip.readAsText('vendor/' + file), declaration + ' from "./marionette.js";\n');
+    }
     // The independent reader must reject a changed payload with its original CRC.
     const corrupt = Buffer.from(bytes);
     const nameLength = corrupt.readUInt16LE(26);

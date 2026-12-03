@@ -5210,6 +5210,15 @@ var ut = class {
     ht(this, t);
   }
 };
+var render = (t, i, s) => {
+  const e = s?.renderBefore ?? i;
+  let n = e._$mnHtmlPart$;
+  if (void 0 === n) {
+    const t2 = s?.renderBefore ?? null;
+    e._$mnHtmlPart$ = n = new p(i.insertBefore(l(), t2), t2, void 0, s ?? {});
+  }
+  return n._$9(t), n;
+};
 
 // node_modules/@mnjs/html/dist/template.js
 var X2 = document;
@@ -5232,18 +5241,18 @@ var Pt = class {
     let r;
     this.parts = [];
     let i = 0, n = 0;
-    const o = t.length - 1, a = this.parts, [p2, g] = ((t2, e2) => {
+    const o = t.length - 1, a2 = this.parts, [p2, g] = ((t2, e2) => {
       const s2 = t2.length - 1, r2 = [];
       let i2, n2 = 2 === e2 ? "<svg>" : 3 === e2 ? "<math>" : "", o2 = xt;
       for (let e3 = 0; e3 < s2; e3++) {
         const s3 = t2[e3];
-        let a3, l2, p3 = -1, g2 = 0;
-        for (; g2 < s3.length && (o2.lastIndex = g2, l2 = o2.exec(s3), null !== l2); ) g2 = o2.lastIndex, o2 === xt ? "!--" === l2[1] ? ">" === s3[g2] ? g2++ : "-" === s3[g2] && ">" === s3[g2 + 1] ? g2 += 2 : o2 = Tt : void 0 !== l2[1] ? o2 = Et : void 0 !== l2[2] ? (Nt.test(l2[2]) && (i2 = new RegExp(`</${l2[2]}`, "g")), o2 = Mt) : void 0 !== l2[3] && (o2 = Mt) : o2 === Mt ? ">" === l2[0] ? (o2 = i2 ?? xt, p3 = -1) : void 0 === l2[1] ? p3 = -2 : (p3 = o2.lastIndex - l2[2].length, a3 = l2[1], o2 = void 0 === l2[3] ? Mt : '"' === l2[3] ? At : bt) : o2 === At || o2 === bt ? o2 = Mt : o2 === Tt || o2 === Et ? o2 = xt : (o2 = Mt, i2 = void 0);
+        let a4, l3, p3 = -1, g2 = 0;
+        for (; g2 < s3.length && (o2.lastIndex = g2, l3 = o2.exec(s3), null !== l3); ) g2 = o2.lastIndex, o2 === xt ? "!--" === l3[1] ? ">" === s3[g2] ? g2++ : "-" === s3[g2] && ">" === s3[g2 + 1] ? g2 += 2 : o2 = Tt : void 0 !== l3[1] ? o2 = Et : void 0 !== l3[2] ? (Nt.test(l3[2]) && (i2 = new RegExp(`</${l3[2]}`, "g")), o2 = Mt) : void 0 !== l3[3] && (o2 = Mt) : o2 === Mt ? ">" === l3[0] ? (o2 = i2 ?? xt, p3 = -1) : void 0 === l3[1] ? p3 = -2 : (p3 = o2.lastIndex - l3[2].length, a4 = l3[1], o2 = void 0 === l3[3] ? Mt : '"' === l3[3] ? At : bt) : o2 === At || o2 === bt ? o2 = Mt : o2 === Tt || o2 === Et ? o2 = xt : (o2 = Mt, i2 = void 0);
         const c = o2 === Mt && t2[e3 + 1].startsWith("/>") ? " " : "";
-        n2 += o2 === xt ? s3 + vt : p3 >= 0 ? (r2.push(a3), s3.slice(0, p3) + dt + s3.slice(p3) + $t + c) : s3 + $t + (-2 === p3 ? e3 : c);
+        n2 += o2 === xt ? s3 + vt : p3 >= 0 ? (r2.push(a4), s3.slice(0, p3) + dt + s3.slice(p3) + $t + c) : s3 + $t + (-2 === p3 ? e3 : c);
       }
-      const a2 = n2 + (t2[s2] || "<?>") + (2 === e2 ? "</svg>" : 3 === e2 ? "</math>" : "");
-      return [st(t2, a2), r2];
+      const a3 = n2 + (t2[s2] || "<?>") + (2 === e2 ? "</svg>" : 3 === e2 ? "</math>" : "");
+      return [st(t2, a3), r2];
     })(t, e);
     this.el = nt(p2, s), it2.currentNode = this.el.content;
     try {
@@ -5251,25 +5260,25 @@ var Pt = class {
         const t2 = this.el.content.firstChild;
         t2.replaceWith(...t2.childNodes);
       }
-      for (; null !== (r = it2.nextNode()) && a.length < o; ) {
+      for (; null !== (r = it2.nextNode()) && a2.length < o; ) {
         if (1 === r.nodeType) {
           if (r.hasAttributes()) for (const t2 of r.getAttributeNames()) if (t2.endsWith(dt)) {
             const e2 = g[n++], s2 = r.getAttribute(t2).split($t), o2 = /([.?@])?(.*)/.exec(e2);
             if (et(o2[1], o2[2], r)) throw new Error(`MN_HTML_EVENT_BINDING: ${e2} is not supported; use Marionette events or triggers.`);
-            a.push({ type: 1, index: i, name: o2[2], strings: s2, ctor: "." === o2[1] ? ct : "?" === o2[1] ? lt : at }), r.removeAttribute(t2);
-          } else t2.startsWith($t) && (a.push({ type: 6, index: i }), r.removeAttribute(t2));
+            a2.push({ type: 1, index: i, name: o2[2], strings: s2, ctor: "." === o2[1] ? ct : "?" === o2[1] ? lt : at }), r.removeAttribute(t2);
+          } else t2.startsWith($t) && (a2.push({ type: 6, index: i }), r.removeAttribute(t2));
           if (Nt.test(r.tagName)) {
             const t2 = r.textContent.split($t), e2 = t2.length - 1;
             if (e2 > 0) {
               r.textContent = J ? J.emptyScript : "";
-              for (let s2 = 0; s2 < e2; s2++) r.append(t2[s2], l()), it2.nextNode(), a.push({ type: 2, index: ++i });
+              for (let s2 = 0; s2 < e2; s2++) r.append(t2[s2], l()), it2.nextNode(), a2.push({ type: 2, index: ++i });
               r.append(t2[e2], l());
             }
           }
-        } else if (8 === r.nodeType) if (r.data === _t) a.push({ type: 2, index: i });
+        } else if (8 === r.nodeType) if (r.data === _t) a2.push({ type: 2, index: i });
         else {
           let t2 = -1;
-          for (; -1 !== (t2 = r.data.indexOf($t, t2 + 1)); ) a.push({ type: 7, index: i }), t2 += $t.length - 1;
+          for (; -1 !== (t2 = r.data.indexOf($t, t2 + 1)); ) a2.push({ type: 7, index: i }), t2 += $t.length - 1;
         }
         i++;
       }
@@ -5311,6 +5320,7 @@ function notifyDetach(t) {
 var HtmlDomApi = { setContents, notifyAttach, notifyDetach, detachContents: function(t) {
   H.get(t)?.setConnected(false), H.delete(t), t.replaceChildren();
 } };
+var marionette_core_default = HtmlDomApi;
 
 // node_modules/@mnjs/html/dist/marionette.js
 /**
@@ -5319,6 +5329,154 @@ var HtmlDomApi = { setContents, notifyAttach, notifyDetach, detachContents: func
  * Copyright (c) 2020 Paul Falgout
  * See THIRD_PARTY_NOTICES.md for its complete license and provenance.
  */
+
+// node_modules/@mnjs/html/dist/directive.js
+/**
+ * @license
+ * Copyright 2017 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+var PartType = { ATTRIBUTE: 1, CHILD: 2, PROPERTY: 3, BOOLEAN_ATTRIBUTE: 4, ELEMENT: 6 };
+var directive = (t) => (...e) => ({ _$mnHtmlDirective$: t, values: e });
+var Directive = class {
+  constructor(t) {
+  }
+  get _$7() {
+    return this._$1._$7;
+  }
+  _$6(t, e, i) {
+    this._$8 = t, this._$1 = e, this._$a = i;
+  }
+  _$5(t, e) {
+    return this.update(t, e);
+  }
+  update(t, e) {
+    return this.render(...e);
+  }
+};
+
+// node_modules/@mnjs/html/dist/directive-helpers.js
+/**
+ * @license
+ * Copyright 2020 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+var isSingleExpression = (t) => void 0 === t.strings;
+var l2 = () => document.createComment("");
+var insertPart = (t, e, o) => {
+  const s = t._$b.parentNode, n = void 0 === e ? t._$c : e._$b;
+  if (void 0 === o) {
+    const e2 = s.insertBefore(l2(), n), r = s.insertBefore(l2(), n);
+    o = new p(e2, r, t, t.options);
+  } else {
+    const e2 = o._$c.nextSibling, r = o._$1, i = r !== t;
+    if (i) {
+      let e3;
+      o._$4?.(t), o._$1 = t, void 0 !== o._$3 && (e3 = t._$7) !== r._$7 && o._$3(e3);
+    }
+    if (e2 !== n || i) {
+      const t2 = o._$b, r2 = o._$c;
+      let i2 = t2;
+      const c = s, p2 = i2.parentNode === s && "function" == typeof c.moveBefore;
+      for (; i2 !== e2; ) {
+        const e3 = i2.nextSibling;
+        p2 && i2 !== t2 && i2 !== r2 ? c.moveBefore(i2, n) : s.insertBefore(i2, n), i2 = e3;
+      }
+    }
+  }
+  return o;
+};
+var setChildPartValue = (t, e, o = t) => (t._$9(e, o), t);
+var a = {};
+var setCommittedValue = (t, e = a) => t._$2 = e;
+var getCommittedValue = (t) => t._$2;
+var removePart = (t) => {
+  t._$d(), t._$b.remove();
+};
+
+// node_modules/@mnjs/html/dist/directives/live.js
+/**
+ * @license
+ * Copyright 2020 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+var live = directive(class extends Directive {
+  constructor(r) {
+    if (super(r), r.type !== PartType.PROPERTY && r.type !== PartType.ATTRIBUTE && r.type !== PartType.BOOLEAN_ATTRIBUTE) throw new Error("The `live` directive is not allowed on child or event bindings");
+    if (!isSingleExpression(r)) throw new Error("`live` bindings can only contain a single expression");
+  }
+  render(r) {
+    return r;
+  }
+  update(r, [e]) {
+    if (e === noChange2 || e === nothing) return e;
+    const i = r.element, n = r.name;
+    if (r.type === PartType.PROPERTY) {
+      if (e === i[n]) return noChange2;
+    } else if (r.type === PartType.BOOLEAN_ATTRIBUTE) {
+      if (!!e === i.hasAttribute(n)) return noChange2;
+    } else if (r.type === PartType.ATTRIBUTE && i.getAttribute(n) === String(e)) return noChange2;
+    return setCommittedValue(r), e;
+  }
+});
+
+// node_modules/@mnjs/html/dist/directives/repeat.js
+/**
+ * @license
+ * Copyright 2017 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+var V = (e, s, r) => {
+  const t = /* @__PURE__ */ new Map();
+  for (let o = s; o <= r; o++) t.set(e[o], o);
+  return t;
+};
+var repeat = directive(class extends Directive {
+  constructor(e) {
+    if (super(e), e.type !== PartType.CHILD) throw new Error("repeat() can only be used in text expressions");
+  }
+  _$v(e, s, r) {
+    let t;
+    void 0 === r ? r = s : void 0 !== s && (t = s);
+    const o = [], n = [];
+    let l3 = 0;
+    for (const s2 of e) o[l3] = t ? t(s2, l3) : l3, n[l3] = r(s2, l3), l3++;
+    return { values: n, keys: o };
+  }
+  render(e, s, r) {
+    return this._$v(e, s, r).values;
+  }
+  update(e, [s, r, t]) {
+    const o = getCommittedValue(e), { values: n, keys: l3 } = this._$v(s, r, t);
+    if (!Array.isArray(o)) return this._$w = l3, n;
+    const i = this._$w ??= [], f = [];
+    let u, c, d = 0, p2 = o.length - 1, a2 = 0, h = n.length - 1;
+    for (; d <= p2 && a2 <= h; ) if (null === o[d]) d++;
+    else if (null === o[p2]) p2--;
+    else if (i[d] === l3[a2]) f[a2] = setChildPartValue(o[d], n[a2]), d++, a2++;
+    else if (i[p2] === l3[h]) f[h] = setChildPartValue(o[p2], n[h]), p2--, h--;
+    else if (i[d] === l3[h]) f[h] = setChildPartValue(o[d], n[h]), insertPart(e, f[h + 1], o[d]), d++, h--;
+    else if (i[p2] === l3[a2]) f[a2] = setChildPartValue(o[p2], n[a2]), insertPart(e, o[d], o[p2]), p2--, a2++;
+    else if (void 0 === u && (u = V(l3, a2, h), c = V(i, d, p2)), u.has(i[d])) if (u.has(i[p2])) {
+      const s2 = c.get(l3[a2]), r2 = void 0 !== s2 ? o[s2] : null;
+      if (null === r2) {
+        const s3 = insertPart(e, o[d]);
+        setChildPartValue(s3, n[a2]), f[a2] = s3;
+      } else f[a2] = setChildPartValue(r2, n[a2]), insertPart(e, o[d], r2), o[s2] = null;
+      a2++;
+    } else removePart(o[p2]), p2--;
+    else removePart(o[d]), d++;
+    for (; a2 <= h; ) {
+      const s2 = insertPart(e, f[h + 1]);
+      setChildPartValue(s2, n[a2]), f[a2++] = s2;
+    }
+    for (; d <= p2; ) {
+      const e2 = o[d++];
+      null !== e2 && removePart(e2);
+    }
+    return this._$w = l3, setCommittedValue(e, f), noChange2;
+  }
+});
 export {
   Application,
   Behavior,
@@ -5337,6 +5495,45 @@ export {
   version as VERSION,
   View,
   createMarionette,
+  Application as demoPackage0_0,
+  Behavior as demoPackage0_1,
+  StateApi as demoPackage0_10,
+  version as demoPackage0_11,
+  View as demoPackage0_12,
+  createMarionette as demoPackage0_13,
+  extend2 as demoPackage0_14,
+  monitorViewEvents as demoPackage0_15,
+  setDataApi as demoPackage0_16,
+  setDomApi as demoPackage0_17,
+  setEventDelegator as demoPackage0_18,
+  setRenderer as demoPackage0_19,
+  CollectionView as demoPackage0_2,
+  setStateApi as demoPackage0_20,
+  DataApi as demoPackage0_3,
+  DomApi as demoPackage0_4,
+  Events as demoPackage0_5,
+  MarionetteError as demoPackage0_6,
+  MnObject as demoPackage0_7,
+  Radio as demoPackage0_8,
+  Region as demoPackage0_9,
+  Collection as demoPackage1_0,
+  DataApi2 as demoPackage1_1,
+  Model as demoPackage1_2,
+  StateApi2 as demoPackage1_3,
+  triggerMethod2 as demoPackage1_4,
+  html as demoPackage2_0,
+  mathml as demoPackage2_1,
+  noChange2 as demoPackage2_2,
+  nothing as demoPackage2_3,
+  render as demoPackage2_4,
+  svg as demoPackage2_5,
+  HtmlDomApi as demoPackage3_0,
+  marionette_core_default as demoPackage3_1,
+  notifyAttach as demoPackage3_2,
+  notifyDetach as demoPackage3_3,
+  setContents as demoPackage3_4,
+  live as demoPackage4_0,
+  repeat as demoPackage5_0,
   extend2 as extend,
   html,
   monitorViewEvents,
