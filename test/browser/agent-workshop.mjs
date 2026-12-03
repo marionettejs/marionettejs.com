@@ -566,21 +566,21 @@ const VictoryList =`);
         const view = window.todoShell;
         const region = window.demoModule.region;
         const onChangeRoute = view.onChangeRoute;
-        let routeCalls = 0;
+        window.routeCalls = 0;
         view.onChangeRoute = function () {
-          routeCalls++;
+          window.routeCalls++;
           return onChangeRoute.apply(this, arguments);
         };
         const cycles = [];
         for (let cycle = 0; cycle < 3; cycle++) {
           region.detachView();
-          routeCalls = 0;
+          window.routeCalls = 0;
           window.dispatchEvent(new HashChangeEvent('hashchange'));
-          const detached = routeCalls;
+          const detached = window.routeCalls;
           region.show(view);
-          const attached = routeCalls;
+          const attached = window.routeCalls;
           window.dispatchEvent(new HashChangeEvent('hashchange'));
-          cycles.push({ detached, attached, afterHash: routeCalls });
+          cycles.push({ detached, attached, afterHash: window.routeCalls });
         }
         return cycles;
       });
@@ -637,14 +637,16 @@ const VictoryList =`);
         const region = station.getRegion('widget');
         const radio = region.detachView();
         region.show(radio);
+        window.preReplacementWidget = radio.widget;
         return { frequency: radio.widget.getState().frequency, playing: radio.widget.getState().playing };
       });
       assert.deepEqual(playingReattachment, { frequency: 9, playing: true });
       await penPage.waitForFunction(() => window.demoInspection().views.find(item => item.name === 'first-widget').view.widget.getState().frames > 0);
       await penPage.locator('#replace-widget').click();
-      const stoppedFrames = await penPage.evaluate(() => window.demoInspection().views.find(item => item.name === 'first-widget').view.widget.getState().frames);
+      const stoppedFrames = await penPage.evaluate(() => window.preReplacementWidget.getState().frames);
+      assert.equal(await penPage.evaluate(() => window.preReplacementWidget.isDestroyed()), true);
       await penPage.waitForFunction(() => window.demoInspection().views.find(item => item.name === 'replacement-widget').view.widget.getState().frames > 10);
-      assert.equal(await penPage.evaluate(() => window.demoInspection().views.find(item => item.name === 'first-widget').view.widget.getState().frames), stoppedFrames);
+      assert.equal(await penPage.evaluate(() => window.preReplacementWidget.getState().frames), stoppedFrames);
     }
 
     if (recipe.id === 'list-detail') {
@@ -723,9 +725,9 @@ const VictoryList =`);
       window.demoModule.controller.destroy();
       if (!root.isDestroyed() || !lesson.isDestroyed()) throw new Error('Lesson root survived controller teardown');
       if (id === 'list-detail') {
-        routeCalls = 0;
+        window.routeCalls = 0;
         window.dispatchEvent(new HashChangeEvent('hashchange'));
-        if (routeCalls !== 0) throw new Error('Destroyed Todos still observes hash changes');
+        if (window.routeCalls !== 0) throw new Error('Destroyed Todos still observes hash changes');
         if (!window.todoFooter.isDestroyed()) throw new Error('Footer survived its owner');
       }
       const imports = JSON.parse(document.querySelector('script[type="importmap"]').textContent).imports;
