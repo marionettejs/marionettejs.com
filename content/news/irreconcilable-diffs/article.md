@@ -30,9 +30,7 @@ Gentoo keeps AI out, citing copyright, quality and ethics. Codeberg’s members 
 
 ## Two tales
 
-**Backbone’s tale is about protecting a commons.** Backbone is mature. A lot of software depends on it staying the way it is, and the scarcest thing in the project is its maintainers’ attention. From there, the biggest AI risk is obvious: a flood of plausible, machine-generated issues and pull requests that cost a few people a lot of time.
-
-The policy grew out of [an AI-generated pull request](https://github.com/jashkenas/backbone/pull/4307) from @abouchard11 that Backbone had merged. [Julian Gonggrijp](https://github.com/jashkenas/backbone/pull/4311#issuecomment-7353482825) drafted the policy in the open and deliberately asked two people from opposite sides of the debate to critique the policy itself: @jdittrich, an AI skeptic, and @abouchard11, an AI adopter.
+**Backbone’s tale is about protecting a commons.** Backbone is mature. A lot of software depends on it staying the way it is, and the scarcest thing in the project is its maintainers’ attention. From there, the biggest AI risk is obvious: a flood of plausible, machine-generated issues and pull requests that cost a few people a lot of time. Even the way Backbone decided fits: after merging [an AI-assisted pull request](https://github.com/jashkenas/backbone/pull/4307), Julian Gonggrijp asked an AI skeptic and an AI adopter to critique the draft policy.
 
 <!-- element:private-workflow -->
 
@@ -80,4 +78,4 @@ Backbone and Marionette answered differently, and we think both answers are seri
 
 Backbone, save us a seat for the holidays. We’ll bring a pie. The agent baked it, but we tasted it first.
 
-*Correction (December 2, 2026): An earlier version implied that both reviewers of Backbone’s AI policy were AI skeptics. One was an AI skeptic and the other was an AI adopter. Both were asked to critique the policy itself. We also clarified that a merged AI-generated pull request prompted the policy.*
+*Correction (December 2, 2026): An earlier version implied that both reviewers of Backbone’s AI policy were skeptics.*
