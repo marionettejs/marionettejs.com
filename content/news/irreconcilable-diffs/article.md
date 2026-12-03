@@ -30,7 +30,7 @@ Gentoo keeps AI out, citing copyright, quality and ethics. Codeberg’s members 
 
 ## Two tales
 
-**Backbone’s tale is about protecting a commons.** Backbone is mature. A lot of software depends on it staying the way it is, and the scarcest thing in the project is its maintainers’ attention. From there, the biggest AI risk is obvious: a flood of plausible, machine-generated issues and pull requests that cost a few people a lot of time. Even the way Backbone decided fits: after merging [an AI-assisted pull request](https://github.com/jashkenas/backbone/pull/4307), Julian Gonggrijp asked an AI skeptic and an AI adopter to critique the draft policy.
+**Backbone’s tale is about protecting a commons.** Backbone is mature. A lot of software depends on it staying the way it is, and the scarcest thing in the project is its maintainers’ attention. From there, the biggest AI risk is obvious: a flood of plausible, machine-generated issues and pull requests that cost a few people a lot of time. Even the way Backbone decided fits: after Backbone merged [an AI-assisted pull request](https://github.com/jashkenas/backbone/pull/4307), Julian Gonggrijp asked an AI skeptic and an AI adopter to critique the draft policy.
 
 <!-- element:private-workflow -->
 
