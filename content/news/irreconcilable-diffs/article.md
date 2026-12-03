@@ -30,7 +30,7 @@ Gentoo keeps AI out, citing copyright, quality and ethics. Codeberg’s members 
 
 ## Two tales
 
-**Backbone’s tale is about protecting a commons.** Backbone is mature. A lot of software depends on it staying the way it is, and the scarcest thing in the project is its maintainers’ attention. From there, the biggest AI risk is obvious: a flood of plausible, machine-generated issues and pull requests that cost a few people a lot of time. Even the way Backbone decided fits: the policy was drafted in the open, and its reviewers were asked to be as critical as they could.
+**Backbone’s tale is about protecting a commons.** Backbone is mature. A lot of software depends on it staying the way it is, and the scarcest thing in the project is its maintainers’ attention. From there, the biggest AI risk is obvious: a flood of plausible, machine-generated issues and pull requests that cost a few people a lot of time. Even the way Backbone decided fits: after Backbone merged [an AI-assisted pull request](https://github.com/jashkenas/backbone/pull/4307), the maintainer asked an AI skeptic and an AI adopter to critique the draft policy.
 
 <!-- element:private-workflow -->
 
@@ -40,7 +40,7 @@ Gentoo keeps AI out, citing copyright, quality and ethics. Codeberg’s members 
 
 The answer was encouraging enough to keep going, and to go further. The agent became a contributor, and we say so. It also became a user we design for: we write [a guide for it](/docs/agent-start/), run an [MCP server](/docs/mcp/) for it, and ask of every API whether an agent can use it correctly and whether you can follow what it did.
 
-One project decided about AI by asking skeptical people. The other decided with AI, and then had to work out how much to trust the answer.
+One project asked people on both sides of the AI debate to critique its policy. The other asked AI what it wanted from a framework, then had to work out how much to trust the answer.
 
 ## What counts as evidence?
 
@@ -77,3 +77,5 @@ Not really. We share the floor and disagree about the rest of the house. If you 
 Backbone and Marionette answered differently, and we think both answers are serious ones. We’d like to hear yours, especially if you think we’re wrong. [Join the conversation on GitHub](https://github.com/marionettejs/marionette/discussions).
 
 Backbone, save us a seat for the holidays. We’ll bring a pie. The agent baked it, but we tasted it first.
+
+*Correction (December 2, 2026): An earlier version implied that both reviewers of Backbone’s AI policy were skeptics.*
