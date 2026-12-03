@@ -127,6 +127,7 @@ const Todos = View.extend({
   },
   onSelectFilter(filter) {
     location.hash = filter === 'all' ? '#/' : '#/' + filter;
+    this.onChangeRoute();
   },
   onChangeToggleAll() {
     const completed = this.collection.remaining() > 0;

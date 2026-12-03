@@ -63,16 +63,24 @@ try {
     await checkbox.press('Space');
     assert.equal(await checkbox.isChecked(), true);
     assert.equal(await originalCheckbox.evaluate(el => el === document.activeElement), true);
-    await frame().locator('[data-filter="active"]').click();
-    await frame().locator('[data-filter="active"][aria-current="page"]').waitFor();
-    assert.equal(await frame().locator('.todo-item').count(), 1);
-    await frame().locator('[data-filter="completed"]').click();
+    // Sample in the click's own task, before the browser can deliver hashchange.
+    const active = await frame().locator('[data-filter="active"]').evaluate(link => {
+      link.click();
+      return {
+        hash: location.hash,
+        current: link.getAttribute('aria-current'),
+        titles: Array.from(document.querySelectorAll('.todo-title'), title => title.textContent),
+      };
+    });
+    assert.deepEqual(active, { hash: '#/active', current: 'page', titles: ['Finish one small thing'] });
+    // External hash changes still go through the same handler.
+    await frame().locator('body').evaluate(() => { location.hash = '#/completed'; });
     await frame().locator('[data-filter="completed"][aria-current="page"]').waitFor();
     assert.equal(await frame().locator('.todo-item').count(), 1);
     await frame().locator('#clear-completed').click();
     assert.equal(await frame().locator('.todo-item').count(), 0);
     await frame().locator('[data-filter="all"]').click();
-    await frame().locator('[data-filter="all"][aria-current="page"]').waitFor();
+    assert.equal(await frame().locator('[data-filter="all"]').getAttribute('aria-current'), 'page');
     await frame().locator('.notes-experiment > summary').click();
     const notes = frame().locator('#draft');
     await notes.fill('My <unfinished> plan');
