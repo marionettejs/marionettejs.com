@@ -131,8 +131,9 @@ try {
       await page.keyboard.press('Enter');
       if (step < 3) assert.equal(await startButton.evaluate(el => el.isConnected && el === document.activeElement), true);
     }
-    await frame().locator('.flight-deck').waitFor();
+    await frame().locator('.flight-deck').waitFor({ state: 'attached' });
     await frame().locator('.flight-chapter').click();
+    await frame().locator('.flight-deck').waitFor();
     await frame().locator('#guided-flight').click();
     await frame().locator('.beam-feedback').filter({ hasText: 'Paused at 50%' }).waitFor();
     await frame().locator('#cancel-flight').click();
