@@ -180,6 +180,8 @@ test('vendor bundles are requested by content, so a rebuild is always a new URL'
     }
   }
   assert.equal(checked, 4);
-  // The downloadable project writes its own copy beside the page that imports it.
-  assert.ok((await readFile(resolve(out, 'assets/demo-project-tools.js'), 'utf8')).includes('"./vendor/marionette.js"'));
+  // The downloadable project's package facades share the local bundle.
+  const archive = await readFile(resolve(out, 'assets/demo-project-tools.js'), 'utf8');
+  assert.ok(archive.includes('vendor/marionette.js'));
+  assert.ok(archive.includes('from "./marionette.js"'));
 });

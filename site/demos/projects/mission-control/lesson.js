@@ -7,7 +7,7 @@ const shell = symbol => ({ file: 'app.js', symbol });
 
 export const MissionLesson = LessonController.extend({
   observe(view) {
-    this.phase = this.retired = this.current = this.root = this.applicationRegion = null;
+    this.phase = this.retired = this.current = this.closingFlight = this.root = this.applicationRegion = null;
     this.listenTo(view, 'change:phase', this.onChangePhase);
     this.listenTo(view, 'change:chapter', this.onChangeChapter);
     this.listenTo(view, 'settle:start', this.onSettleStart);
@@ -50,16 +50,17 @@ export const MissionLesson = LessonController.extend({
     const app = view.application;
     if (this.application !== app) {
       if (this.root) this.stopListening(this.root);
-      this.phase = this.root = this.current = this.retired = null;
+      if (this.application) this.stopListening(this.application);
+      this.phase = this.root = this.current = this.retired = this.closingFlight = null;
       this.application = app;
       this.applicationRegion = app.getRegion();
+      this.listenTo(app, 'before:stop', this.onBeforeStop);
     }
     const region = this.applicationRegion;
     const previous = this.phase;
     this.phase = phase;
     demoInspector.observeRegion('application.root', region);
     if (phase === 'opening') {
-      this.writes = app.getState().readinessWrites;
       explain(
         'Readiness is pending. No root View exists.',
         readiness('MissionControl.prepareStart'),
@@ -97,18 +98,19 @@ export const MissionLesson = LessonController.extend({
     }
     if (phase === 'closed' || phase === 'destroyed') {
       if (previous === 'opening') {
-        demoInspector.check('readiness-aborted', app.getState().signal.aborted);
-        demoInspector.check('no-stale-write', app.getState().readinessWrites === this.writes);
+        this.verifyCancelledPreparation(app);
       }
       if (this.root) {
         demoInspector.check('stopped-root-destroyed', this.root.isDestroyed() && !region.hasView());
       }
-      if (this.current?.getState().status === 'flying') {
+      const flight = this.closingFlight;
+      this.closingFlight = null;
+      if (flight) {
         demoInspector.check(
           'close-cancels-flight',
-          this.current.isDestroyed() &&
-            this.current.getState().controller.signal.aborted &&
-            this.current.getState().commits === 0,
+          flight.isDestroyed() &&
+            flight.getState().controller.signal.aborted &&
+            flight.getState().commits === 0,
         );
       }
       if (previous) {
@@ -139,6 +141,20 @@ export const MissionLesson = LessonController.extend({
         app.getState().starts + ' successful starts',
       ],
     ]);
+  },
+  onBeforeStop(app) {
+    const flight = app.getView()?.getChildView('worker');
+    this.closingFlight = flight?.getState().status === 'flying' ? flight : null;
+  },
+  verifyCancelledPreparation(app) {
+    const preparation = app.preparation;
+    demoInspector.check('readiness-aborted', preparation.signal.aborted);
+    const check = () => {
+      if (this.application === app && !this.isDestroyed()) {
+        demoInspector.check('no-stale-write', !preparation.committed);
+      }
+    };
+    preparation.finished.then(check, check);
   },
   onRetireFlight(old) {
     this.retired = old;

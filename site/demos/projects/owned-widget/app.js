@@ -25,14 +25,13 @@ const RadioStation = View.extend({
     'click @ui.close': 'click:closeStation',
   },
   onRender() {
-    this.current = new Radio();
-    this.showChildView('widget', this.current);
+    this.showChildView('widget', new Radio());
   },
   onClickReplaceRadio() {
-    const old = this.current;
-    this.current = new Radio();
-    this.showChildView('widget', this.current);
-    this.triggerMethod('replace:radio', old, this.current);
+    const old = this.getChildView('widget');
+    const current = new Radio();
+    this.showChildView('widget', current);
+    this.triggerMethod('replace:radio', old, current);
   },
   onClickBroadcast() {
     document.dispatchEvent(new Event('broadcast:radio'));

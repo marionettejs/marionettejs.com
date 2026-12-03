@@ -56,7 +56,7 @@ export const TodoLesson = LessonController.extend({
     this.listenTo(view, 'change:filter', () =>
       explain(
         'Filtering changes which rows are attached.',
-        at('Todos.refresh'),
+        at('Todos.onChangeRoute'),
         'CollectionView applies the filter while the notes Region stays intact.',
       ),
     );
@@ -93,11 +93,15 @@ export const TodoLesson = LessonController.extend({
       demoInspector.check('removed-child-destroyed', child.isDestroyed()),
     );
   },
-  onChangeNeighbor() {
+  onChangeNeighbor(source) {
     const view = this.view;
+    const fromNotes = source === 'notes';
     demoInspector.check('input-identity', view.notes.getUI('draft')[0] === this.input);
     demoInspector.check('draft-preserved', this.input.value === view.notes.getState().draft);
-    demoInspector.check('focus-preserved', document.activeElement === this.input);
+    // Clicking the separate button can move focus before the list changes.
+    if (fromNotes) {
+      demoInspector.check('focus-preserved', document.activeElement === this.input);
+    }
     if (this.retained) {
       demoInspector.check(
         'child-identity',
@@ -106,13 +110,15 @@ export const TodoLesson = LessonController.extend({
       );
     }
     explain(
-      'The neighboring row changed. Your input stayed put.',
+      'Changing the list does not replace the notes input.',
       at('Todos.changeNeighbor'),
-      'The list and notes have separate Regions. The inspector compares the input and row objects, checks the draft, and checks keyboard focus.',
+      fromNotes
+        ? 'The inspector checks the input, draft, row and keyboard focus.'
+        : 'The inspector checks the input, draft and row. Press Enter in the notes input to also test keyboard focus.',
       [
         'The Collection changed.',
         'CollectionView updated its child.',
-        'The notes input and cursor stayed alive.',
+        fromNotes ? 'The Enter shortcut checks that focus stays in the input.' : 'The draft survives in its own Region.',
       ],
     );
     story('Same draft. Same input. Your master plan has survived a biscuit-related interruption.');

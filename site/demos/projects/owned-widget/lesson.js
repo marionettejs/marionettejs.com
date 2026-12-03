@@ -3,16 +3,20 @@ import { RetiredRadio } from './radio-view.js';
 
 export const RadioLesson = LessonController.extend({
   observe(view) {
-    this.listenTo(view, 'render', () => demoInspector.observeView('first-widget', view.current));
+    this.listenTo(view, 'render', () => demoInspector.observeView('first-widget', view.getChildView('widget')));
     this.listenTo(view, 'replace:radio', this.onReplaceRadio);
     this.listenTo(view, 'send:broadcast', this.onSendBroadcast);
-    this.listenTo(view, 'before:destroy', () => this.snapshot(view.current));
+    let closingRadio;
+    this.listenTo(view, 'before:destroy', () => {
+      closingRadio = view.getChildView('widget');
+      if (closingRadio?.widget) this.snapshot(closingRadio);
+    });
     this.listenTo(this.region, 'empty', () => {
       demoInspector.check(
         'parent-cleanup',
         view.isDestroyed() &&
-          view.current.isDestroyed() &&
-          view.current.widget.getState().disposals === 1 &&
+          closingRadio?.isDestroyed() &&
+          closingRadio.widget?.getState().disposals === 1 &&
           !this.region.hasView(),
       );
       explain(
@@ -24,11 +28,13 @@ export const RadioLesson = LessonController.extend({
     });
   },
   ready() {
-    this.lastDeliveries = this.view.current.widget.getState().deliveries;
+    this.retired = null;
+    lesson.getRegion('retired').empty();
+    this.lastDeliveries = this.view.getChildView('widget').widget.getState().deliveries;
     explain(
       'A View owns an external widget.',
-      { file: 'radio-view.js', symbol: 'Radio.onAttach' },
-      'Attach starts the widget; detach releases it. Reattaching creates a fresh widget with the tuner’s saved settings. Swap the radio, then broadcast again to challenge cleanup.',
+      { file: 'radio-view.js', symbol: 'Radio.onDomRefresh' },
+      'The widget starts when its DOM is ready and stops before that DOM is rendered again or detached. A fresh widget uses the same tuning and playback settings. Swap the radio, then broadcast again to challenge cleanup.',
     );
   },
   snapshot(view) {
@@ -49,7 +55,7 @@ export const RadioLesson = LessonController.extend({
       'The Region replaced its child. Our hook unplugged it.',
       [
         { file: 'app.js', symbol: 'RadioStation.onClickReplaceRadio' },
-        { file: 'radio-view.js', symbol: 'Radio.releaseWidget' },
+        { file: 'radio-view.js', symbol: 'Radio.onDomRemove' },
       ],
       'The frozen radio preserves its final frame. Broadcast again and compare the live and retired receivers’ counters.',
       [
@@ -61,7 +67,11 @@ export const RadioLesson = LessonController.extend({
     story('Send another broadcast. The live receiver should hear it; the retired receiver should stay quiet.');
   },
   onSendBroadcast() {
-    const current = this.view.current;
+    const current = this.view.getChildView('widget');
+    if (!current) {
+      story('No radio is attached. No receiver heard this broadcast.');
+      return;
+    }
     const live = current.widget.getState().deliveries;
     if (!this.retired) {
       story('The live radio heard broadcast ' + live + '. Swap it, then broadcast again.');

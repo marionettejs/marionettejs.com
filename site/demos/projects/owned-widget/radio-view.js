@@ -10,13 +10,8 @@ const RadioReadout = View.extend({
     html`<small class="radio-frames">${frames} animation frames</small><p class="widget">📡 Broadcasts heard: ${deliveries}</p>`,
 });
 const RadioTuner = View.extend({
-  createState() {
-    return new Model({
-      playing: true,
-      frequency: 4,
-    });
-  },
   stateEvents: {
+    'change:frequency': 'render',
     'change:playing': 'render',
   },
   templateContext() {
@@ -40,12 +35,10 @@ const RadioTuner = View.extend({
   onInputFrequency({ delegateTarget }) {
     const frequency = Number(delegateTarget.value);
     this.getState().set('frequency', frequency);
-    this.triggerMethod('change:frequency', frequency);
   },
   onClickPlayback() {
     const state = this.getState();
     state.set('playing', !state.get('playing'));
-    this.triggerMethod('change:playback');
   },
 });
 // The same template call site retains the button and slider across playback
@@ -61,9 +54,15 @@ const Radio = View.extend({
     readout: '.readout',
     tuner: '.tuner',
   },
-  childViewEvents: {
-    'change:frequency': 'onChangeFrequency',
-    'change:playback': 'onChangePlayback',
+  createState() {
+    return new Model({
+      playing: true,
+      frequency: 4,
+    });
+  },
+  stateEvents: {
+    'change:frequency': 'syncWidgetSettings',
+    'change:playing': 'syncWidgetSettings',
   },
   onRender() {
     this.showChildView(
@@ -75,12 +74,12 @@ const Radio = View.extend({
         },
       }),
     );
-    this.showChildView('tuner', new RadioTuner());
+    this.showChildView('tuner', new RadioTuner({ state: this.getState() }));
   },
-  onAttach() {
-    // The tuner belongs to the View and survives detach/reattach.
-    // The external widget runs only while the View is attached.
-    const settings = this.getChildView('tuner').getState().toObject();
+  onDomRefresh() {
+    // The Radio owns the settings; the tuner borrows them, even after a render.
+    // Each attachment or attached render mounts a widget on the current DOM.
+    const settings = this.getState().toObject();
     this.widget = new RadioWidget({
       bars: this.getUI('bars'),
       ...settings,
@@ -101,11 +100,12 @@ const Radio = View.extend({
     readout.model = this.widget.getState();
     readout.render();
   },
-  onChangeFrequency(frequency) {
-    this.widget.tune(frequency);
-  },
-  onChangePlayback() {
-    this.widget.toggle();
+  syncWidgetSettings() {
+    const { widget } = this;
+    if (!widget || widget.isDestroyed()) return;
+    const { frequency, playing } = this.getState().toObject();
+    widget.tune(frequency);
+    widget.setPlaying(playing);
   },
   snapshot() {
     return {
@@ -113,14 +113,9 @@ const Radio = View.extend({
       levels: [...this.widget.getState().levels],
     };
   },
-  releaseWidget() {
+  onDomRemove() {
+    // Marionette calls this before an attached render or detach (including destroy).
     this.widget?.destroy();
-  },
-  onBeforeDetach() {
-    this.releaseWidget();
-  },
-  onBeforeDestroy() {
-    this.releaseWidget();
   },
 });
 const RetiredRadio = View.extend({

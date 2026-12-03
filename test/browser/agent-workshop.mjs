@@ -562,22 +562,22 @@ const VictoryList =`);
       const routeCalls = await penPage.evaluate(() => {
         const view = window.todoShell;
         const region = window.demoModule.region;
-        const refresh = view.refresh;
-        window.routeRefreshes = 0;
-        view.refresh = function () {
-          window.routeRefreshes++;
-          return refresh.apply(this, arguments);
+        const onChangeRoute = view.onChangeRoute;
+        window.routeCalls = 0;
+        view.onChangeRoute = function () {
+          window.routeCalls++;
+          return onChangeRoute.apply(this, arguments);
         };
         const cycles = [];
         for (let cycle = 0; cycle < 3; cycle++) {
           region.detachView();
-          window.routeRefreshes = 0;
+          window.routeCalls = 0;
           window.dispatchEvent(new HashChangeEvent('hashchange'));
-          const detached = window.routeRefreshes;
+          const detached = window.routeCalls;
           region.show(view);
-          const attached = window.routeRefreshes;
+          const attached = window.routeCalls;
           window.dispatchEvent(new HashChangeEvent('hashchange'));
-          cycles.push({ detached, attached, afterHash: window.routeRefreshes });
+          cycles.push({ detached, attached, afterHash: window.routeCalls });
         }
         return cycles;
       });
@@ -634,14 +634,16 @@ const VictoryList =`);
         const region = station.getRegion('widget');
         const radio = region.detachView();
         region.show(radio);
+        window.preReplacementWidget = radio.widget;
         return { frequency: radio.widget.getState().frequency, playing: radio.widget.getState().playing };
       });
       assert.deepEqual(playingReattachment, { frequency: 9, playing: true });
       await penPage.waitForFunction(() => window.demoInspection().views.find(item => item.name === 'first-widget').view.widget.getState().frames > 0);
       await penPage.locator('#replace-widget').click();
-      const stoppedFrames = await penPage.evaluate(() => window.demoInspection().views.find(item => item.name === 'first-widget').view.widget.getState().frames);
+      const stoppedFrames = await penPage.evaluate(() => window.preReplacementWidget.getState().frames);
+      assert.equal(await penPage.evaluate(() => window.preReplacementWidget.isDestroyed()), true);
       await penPage.waitForFunction(() => window.demoInspection().views.find(item => item.name === 'replacement-widget').view.widget.getState().frames > 10);
-      assert.equal(await penPage.evaluate(() => window.demoInspection().views.find(item => item.name === 'first-widget').view.widget.getState().frames), stoppedFrames);
+      assert.equal(await penPage.evaluate(() => window.preReplacementWidget.getState().frames), stoppedFrames);
     }
 
     if (recipe.id === 'list-detail') {
@@ -663,12 +665,16 @@ const VictoryList =`);
         const view = window.demoModule.controller.view;
         const oldApplication = view.application;
         const opening = view.onClickOpen();
-        const signal = oldApplication.getState().signal;
+        const preparation = oldApplication.preparation;
         view.render();
         await opening;
+        await preparation.finished;
         oldApplication.destroy();
-        return { aborted: signal.aborted, destroyed: oldApplication.isDestroyed(), phase: view.phase, fresh: view.application !== oldApplication };
-      }), { aborted: true, destroyed: true, phase: 'closed', fresh: true }, 'Rerender retires pending Application readiness');
+        return {
+          aborted: preparation.signal.aborted, committed: preparation.committed,
+          destroyed: oldApplication.isDestroyed(), phase: view.phase, fresh: view.application !== oldApplication,
+        };
+      }), { aborted: true, committed: false, destroyed: true, phase: 'closed', fresh: true }, 'Rerender retires pending Application readiness');
       assert.equal(await penPage.evaluate(async () => {
         const controller = window.demoModule.controller;
         const view = controller.view;
@@ -720,9 +726,9 @@ const VictoryList =`);
       window.demoModule.controller.destroy();
       if (!root.isDestroyed() || !lesson.isDestroyed()) throw new Error('Lesson root survived controller teardown');
       if (id === 'list-detail') {
-        window.routeRefreshes = 0;
+        window.routeCalls = 0;
         window.dispatchEvent(new HashChangeEvent('hashchange'));
-        if (window.routeRefreshes !== 0) throw new Error('Destroyed Todos still observes hash changes');
+        if (window.routeCalls !== 0) throw new Error('Destroyed Todos still observes hash changes');
         if (!window.todoFooter.isDestroyed()) throw new Error('Footer survived its owner');
       }
       const imports = JSON.parse(document.querySelector('script[type="importmap"]').textContent).imports;
