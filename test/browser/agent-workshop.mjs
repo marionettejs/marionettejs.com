@@ -565,22 +565,22 @@ const VictoryList =`);
       const routeCalls = await penPage.evaluate(() => {
         const view = window.todoShell;
         const region = window.demoModule.region;
-        const refresh = view.refresh;
-        window.routeRefreshes = 0;
-        view.refresh = function () {
-          window.routeRefreshes++;
-          return refresh.apply(this, arguments);
+        const onChangeRoute = view.onChangeRoute;
+        let routeCalls = 0;
+        view.onChangeRoute = function () {
+          routeCalls++;
+          return onChangeRoute.apply(this, arguments);
         };
         const cycles = [];
         for (let cycle = 0; cycle < 3; cycle++) {
           region.detachView();
-          window.routeRefreshes = 0;
+          routeCalls = 0;
           window.dispatchEvent(new HashChangeEvent('hashchange'));
-          const detached = window.routeRefreshes;
+          const detached = routeCalls;
           region.show(view);
-          const attached = window.routeRefreshes;
+          const attached = routeCalls;
           window.dispatchEvent(new HashChangeEvent('hashchange'));
-          cycles.push({ detached, attached, afterHash: window.routeRefreshes });
+          cycles.push({ detached, attached, afterHash: routeCalls });
         }
         return cycles;
       });
@@ -723,9 +723,9 @@ const VictoryList =`);
       window.demoModule.controller.destroy();
       if (!root.isDestroyed() || !lesson.isDestroyed()) throw new Error('Lesson root survived controller teardown');
       if (id === 'list-detail') {
-        window.routeRefreshes = 0;
+        routeCalls = 0;
         window.dispatchEvent(new HashChangeEvent('hashchange'));
-        if (window.routeRefreshes !== 0) throw new Error('Destroyed Todos still observes hash changes');
+        if (routeCalls !== 0) throw new Error('Destroyed Todos still observes hash changes');
         if (!window.todoFooter.isDestroyed()) throw new Error('Footer survived its owner');
       }
       const imports = JSON.parse(document.querySelector('script[type="importmap"]').textContent).imports;
