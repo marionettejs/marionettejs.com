@@ -668,12 +668,16 @@ const VictoryList =`);
         const view = window.demoModule.controller.view;
         const oldApplication = view.application;
         const opening = view.onClickOpen();
-        const signal = oldApplication.getState().signal;
+        const preparation = oldApplication.preparation;
         view.render();
         await opening;
+        await preparation.finished;
         oldApplication.destroy();
-        return { aborted: signal.aborted, destroyed: oldApplication.isDestroyed(), phase: view.phase, fresh: view.application !== oldApplication };
-      }), { aborted: true, destroyed: true, phase: 'closed', fresh: true }, 'Rerender retires pending Application readiness');
+        return {
+          aborted: preparation.signal.aborted, committed: preparation.committed,
+          destroyed: oldApplication.isDestroyed(), phase: view.phase, fresh: view.application !== oldApplication,
+        };
+      }), { aborted: true, committed: false, destroyed: true, phase: 'closed', fresh: true }, 'Rerender retires pending Application readiness');
       assert.equal(await penPage.evaluate(async () => {
         const controller = window.demoModule.controller;
         const view = controller.view;
