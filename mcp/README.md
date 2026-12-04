@@ -218,7 +218,11 @@ application works. Verify actual behavior in the application's own tests.
 The local checkout and installed dependencies are executable developer tools.
 Neither transport reads application source or credentials. Hosted queries go to
 Cloudflare; do not include private application data in a documentation query.
-The Worker does not log request bodies or persist queries.
+The Worker does not log request bodies or persist queries. When the optional
+hosted analytics pilot is enabled, it sends anonymous tool names, request time,
+duration, outcomes and documented public IDs for successful document reads to
+PostHog EU. The local stdio server does not send analytics. See [privacy
+information](https://marionettejs.com/privacy/).
 
 ## Verification and maintenance
 
