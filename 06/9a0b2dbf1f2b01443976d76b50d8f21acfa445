@@ -1,0 +1,16 @@
+content/news/introducing-formkit/article.md
+  h_0f06c286dda36f 3,54,56,61,64
+test/news.test.mjs
+  h_0f06c286dda36f 128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "069a0b2dbf1f2b01443976d76b50d8f21acfa445",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
