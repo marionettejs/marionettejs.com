@@ -1,0 +1,30 @@
+content/news/introducing-formkit/index.mjs
+  h_0f06c286dda36f 1-59
+content/news/introducing-formkit/article.md
+  h_0f06c286dda36f 1-18,20-49,52-67
+  h_0f06c286dda36f 19,50-51
+site/assets/news/introducing-formkit/benchmark-notes.md
+  h_0f06c286dda36f 1-18
+site/assets/news.css
+  h_0f06c286dda36f 206-211
+site/assets/news/introducing-formkit/hero.svg
+  h_0f06c286dda36f 1-44
+content/news.mjs
+  h_0f06c286dda36f 1,34
+test/news.test.mjs
+  h_0f06c286dda36f 121-130,134-137
+  h_0f06c286dda36f 131-133
+scripts/build.mjs
+  h_0f06c286dda36f 1,98
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f43a0c40d5292c47885d662bd7b3dfdbc2d9958f",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
