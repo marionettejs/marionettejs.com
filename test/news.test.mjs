@@ -118,3 +118,20 @@ test('the Backbone AI story is a registered, dated Story article', async () => {
   const feed = await readFile(new URL('../dist/news/index.html', import.meta.url), 'utf8');
   assert.match(feed, /data-news-path="\/news\/irreconcilable-diffs\/"/);
 });
+
+test('the FormKit launch is discoverable and links to the published package, guide, and benchmark notes', async () => {
+  const article = await readFile(new URL('../dist/news/introducing-formkit/index.html', import.meta.url), 'utf8');
+  const feed = await readFile(new URL('../dist/news/index.html', import.meta.url), 'utf8');
+  const notes = await readFile(new URL('../dist/assets/news/introducing-formkit/benchmark-notes.md', import.meta.url), 'utf8');
+  assert.match(feed, /data-news-path="\/news\/introducing-formkit\/" data-categories="Release"/);
+  assert.match(article, /<h1>Introducing @mnjs\/formkit<\/h1>/);
+  assert.match(article, /href="https:\/\/www\.npmjs\.com\/package\/@mnjs\/formkit\/v\/0\.2\.0"/);
+  assert.match(article, /href="https:\/\/github\.com\/marionettejs\/marionette\/blob\/[0-9a-f]{40}\/packages\/formkit\/guide\.md"/);
+  assert.match(article, /href="\/assets\/news\/introducing-formkit\/benchmark-notes\.md"/);
+  assert.match(article, /attributes: \{ novalidate:/);
+  assert.match(article, /alt="FormKit for Marionette, now on npm\./);
+  assert.match(article, /<code>@mnjs\/formkit 0\.1\.0<\/code>/);
+  assert.match(article, /<th scope="row">Kitchen Sink<\/th><td>572\.6 → 486\.6<\/td><td>32\.81 → 20\.43<\/td>/);
+  assert.match(article, /property="og:image" content="https:\/\/marionettejs\.com\/assets\/news\/introducing-formkit\/hero\.png"/);
+  assert.match(notes, /40 paired latency runs and 40 separate paired heap runs/);
+});
