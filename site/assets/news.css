@@ -203,3 +203,9 @@
   .news-stats dl { grid-template-columns:1fr; gap:22px; }
   .news-questions { padding:22px 20px; }
 }
+
+.formkit-announcement .news-comparison-table table { min-width:0; font-size:clamp(.8rem,2.4vw,.95rem); }
+.formkit-announcement .news-comparison-table td { white-space:nowrap; }
+@media (max-width:480px) {
+  .formkit-announcement .news-comparison-table :is(th,td) { padding:10px 6px; }
+}

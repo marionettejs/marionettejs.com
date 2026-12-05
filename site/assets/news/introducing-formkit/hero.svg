@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810">
+  <defs>
+    <radialGradient id="room" cx="75%" cy="20%" r="90%"><stop stop-color="#322026"/><stop offset="1" stop-color="#19191e"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.25" fill="#d6a0a7" opacity=".18"/></pattern>
+    <linearGradient id="card" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#34303b"/><stop offset="1" stop-color="#24232b"/></linearGradient>
+    <linearGradient id="formkit-mark-gradient" x1="777.43" y1="165.39" x2="778.08" y2="164.39" gradientTransform="matrix(300, 0, 0, -300, -233220, 49661.73)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff9357"/><stop offset="1" stop-color="#f7ce68"/></linearGradient>
+  </defs>
+  <path fill="url(#room)" d="M0 0h1440v810H0z"/>
+  <path fill="url(#grid)" d="M0 0h1440v810H0z"/>
+  <path d="M80 108h1280M80 702h1280" stroke="#69525c" fill="none"/>
+  <g transform="translate(107 155) scale(.48)">
+    <path d="M38 250 58 58l47-10 35 55 35-55 47 10 20 192h-47l-15-112-40 55-40-55-15 112Z" fill="#f35c69"/>
+    <path d="m105 48 35 55 35-55 5 90-40 55-40-55Z" fill="#bf333f"/>
+  </g>
+  <path d="M250 226h28m-14-14v28" stroke="#b6919a" stroke-width="4" stroke-linecap="round"/>
+  <!-- FormKit mark from https://cdn.formk.it/brand-assets/formkit-logo-white.svg -->
+  <path d="M300,262.73v50H150v-50Zm-250-50v50H0v-50Zm50-50v50H50v-50Zm50-50v50H100v-50Zm-50-50v50H50v-50Zm-50-50v50H0v-50Z" transform="translate(307 180) scale(.29)" fill="url(#formkit-mark-gradient)" fill-rule="evenodd"/>
+  <g fill="#f5ebef" font-family="Helvetica, sans-serif">
+    <text x="116" y="382" font-size="87" font-weight="bold" letter-spacing="-5">FormKit</text>
+    <text x="116" y="460" font-size="65" letter-spacing="-3">for Marionette</text>
+  </g>
+  <text x="119" y="541" fill="#f18490" font-family="Menlo, monospace" font-size="28" letter-spacing="2">NOW ON NPM</text>
+  <g transform="translate(770 154)">
+    <rect x="0" y="0" width="533" height="494" rx="17" fill="#1c1b22" stroke="#7c5a66" stroke-width="2"/>
+    <path d="M0 62h533" stroke="#68515d" stroke-width="2"/>
+    <g fill="#9e6877"><circle cx="28" cy="31" r="5"/><circle cx="48" cy="31" r="5"/><circle cx="68" cy="31" r="5"/></g>
+    <rect x="30" y="91" width="98" height="373" rx="9" fill="#2b2630" stroke="#534551" stroke-width="2"/>
+    <path d="M50 124h56m-56 29h39m-39 29h43" stroke="#976675" stroke-width="5" stroke-linecap="round"/>
+    <rect x="150" y="91" width="353" height="75" rx="9" fill="#2b2630" stroke="#534551" stroke-width="2"/>
+    <path d="M172 128h137" stroke="#9e6877" stroke-width="7" stroke-linecap="round"/>
+    <rect x="150" y="187" width="353" height="277" rx="10" fill="url(#card)" stroke="#f18490" stroke-width="3"/>
+    <g fill="#d2aab4">
+      <rect x="178" y="215" width="102" height="8" rx="4"/>
+      <rect x="178" y="298" width="74" height="8" rx="4"/>
+    </g>
+    <g fill="#201e27" stroke="#8a6777" stroke-width="2">
+      <rect x="178" y="234" width="297" height="43" rx="5"/>
+      <rect x="178" y="317" width="297" height="43" rx="5"/>
+    </g>
+    <path d="m437 255 7 7 12-15m-19 91 7 7 12-15" fill="none" stroke="#a8e0bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="178" y="389" width="110" height="45" rx="5" fill="#f18490"/>
+    <path d="M203 411h59" stroke="#341d26" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>
