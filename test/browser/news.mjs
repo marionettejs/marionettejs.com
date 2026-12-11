@@ -188,18 +188,24 @@ try {
   await smoke.waitFor({ state: 'attached' });
   assert.equal(await smoke.evaluate(el => getComputedStyle(el).animationIterationCount), '1');
   await smoke.waitFor({ state: 'detached' });
+  const keyboardButton = await candle(2).elementHandle();
   await candle(2).focus();
   await candle(2).press('Enter');
   assert.equal(await flames.count(), 13);
-  assert.equal(await candle(2).evaluate(el => el === document.activeElement), true);
+  assert.equal(await candle(2).getAttribute('aria-pressed'), 'true');
+  // The HTML renderer updates the existing button rather than replacing it.
+  assert.equal(await keyboardButton.evaluate(el => el === document.activeElement), true);
   const source = page.locator('.cake-preview-code details');
   assert.equal(await source.evaluate(el => el.open), false);
   await source.getByText('Show code', { exact: true }).click();
   assert.match(await source.locator('code').innerText(), /getRegion\('flame'\)\.empty\(\)/);
-  await page.getByRole('checkbox', { name: 'Pause flicker' }).check();
+  assert.match(await source.locator('code').innerText(), /const Candles = CollectionView\.extend/);
+  const pauseFlicker = page.getByRole('checkbox', { name: 'Pause flicker' });
+  await pauseFlicker.check();
   assert.equal(await flames.first().evaluate(el => getComputedStyle(el).animationPlayState), 'paused');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal(await flames.first().evaluate(el => getComputedStyle(el).animationName), 'none');
+  assert.equal(await pauseFlicker.isVisible(), false);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
 
   await page.goto(`${base}/news/wear-your-very-specific-opinions/`);

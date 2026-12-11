@@ -1,8 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { escapeHtml } from '../../scripts/html.mjs';
 
-const candleSource = readFileSync(new URL('../../site/assets/news/anniversary/fifteen-candles.js', import.meta.url), 'utf8');
-const candleCode = candleSource.slice(candleSource.indexOf('const Flame'), candleSource.indexOf('const Candles')).trim();
+const candleCode = readFileSync(new URL('../../site/assets/news/anniversary/fifteen-candles.js', import.meta.url), 'utf8').trim();
 
 export const anniversary = {
   title: 'Marionette at 15: Who cleans up?',
@@ -57,10 +56,10 @@ export const anniversaryPage = {
         <pre><code>${escapeHtml(candleCode)}</code></pre>
       </details>
     </figcaption>
-    <link rel="stylesheet" href="/assets/news/anniversary/letter-candles.css">
-    <link rel="stylesheet" href="/assets/news/anniversary/anniversary-comic.css">
-    <script type="module" src="/assets/news/anniversary/fifteen-candles.js"></script>
   </figure>
+  <link rel="stylesheet" href="/assets/news/anniversary/letter-candles.css">
+  <link rel="stylesheet" href="/assets/news/anniversary/anniversary-comic.css">
+  <script type="module" src="/assets/news/anniversary/fifteen-candles.js"></script>
   <div class="news-reading news-story-reading"><div class="news-prose">
     <section aria-labelledby="the-ghost">
       <h2 id="the-ghost">The view that wouldn’t leave</h2>
@@ -70,7 +69,7 @@ export const anniversaryPage = {
       <h2 id="the-bet-title">Why we’re betting on Marionette for agents</h2>
       <img class="anniversary-comic" src="/assets/news/anniversary/zombie-spot.webp" width="620" height="497" loading="lazy" decoding="async" alt="A Marionette robot fires a pea at a startled cartoon zombie.">
       <p>Marionette makes it easy to see what owns a piece of the app. A Region shows a view and destroys it when another takes its place. When an agent inherits the code, it can see where the change goes and who cleans up. We think that gives Marionette an edge over other frameworks for agent-led development. It’s why we <a href="/news/introducing-marionette-5/">came back to v5</a>.</p>
-      <p>We’ve already seen it work: <a href="/news/realworld-agent-maintenance/">a fresh agent inherited a Marionette app</a>, added a feature, and passed all 44 browser checks without rewriting the tests it inherited.</p>
+      <p>We’ve already seen it work: <a href="/news/realworld-agent-maintenance/">a fresh agent inherited a Marionette app</a>, added a feature, and passed all 44 browser checks. Three inherited tests had been failing. The agent fixed the accessible names in the app, not the tests.</p>
     </section>
     <section class="anniversary-stack" aria-labelledby="year-sixteen-title" id="year-sixteen">
       <h2 id="year-sixteen-title">Year 16: A complete Marionette stack</h2>

@@ -32,7 +32,6 @@
   32%, 85% { transform: rotate(-18deg) scale(1.08, .82); opacity: .87; }
   46% { transform: rotate(2deg) scale(.9, 1.06); }
 }
-@media (prefers-reduced-motion: reduce) { .candle-flame { animation: none; } .cake-motion { display: none; } }
 .cake-preview-code { color: var(--muted); margin-top: 10px; }
 .cake-preview-code summary { cursor: pointer; font: .75rem/1.6 var(--mono); width: fit-content; }
 .cake-preview-code pre {
@@ -41,6 +40,7 @@
 }
 .cake-instructions { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0 0 .35rem; }
 .cake-motion { font-size: .72rem; display: inline-flex; align-items: center; gap: .25rem; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .candle-flame { animation: none; } .cake-motion { display: none; } }
 .cake-stage:not(:has(.cake-candles)) + figcaption .cake-instructions { display: none; }
 
 .candle-smoke {
