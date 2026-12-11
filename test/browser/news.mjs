@@ -4,6 +4,7 @@ import { chromium } from 'playwright';
 import { staticServer } from './static-server.mjs';
 import { resolve } from 'node:path';
 import { newsItems, newsPosts, featuredNewsPath } from '../../content/news.mjs';
+import { anniversary } from '../../content/news/anniversary.mjs';
 import { reactShowYourWork } from '../../content/news/react-show-your-work/index.mjs';
 import { aiCost } from '../../content/news/ai-cost/index.mjs';
 
@@ -175,6 +176,60 @@ try {
       await page.screenshot({ path: `output/playwright/news/${route === '/news/' ? 'feed' : route.split('/').filter(Boolean).at(-1)}-${width}.png`, fullPage: true });
     }
   }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`${base}${anniversary.path}`);
+  const flames = page.locator('.candle-flame');
+  assert.equal(await flames.count(), 15);
+  const candle = number => page.getByRole('button', { name: `Blow out candle ${number}`, exact: true });
+  await candle(1).hover();
+  assert.equal(await candle(1).getAttribute('aria-pressed'), 'true');
+  assert.equal(await flames.count(), 14);
+  const smoke = page.locator('.candle-smoke');
+  await smoke.waitFor({ state: 'attached' });
+  assert.equal(await smoke.evaluate(el => getComputedStyle(el).animationIterationCount), '1');
+  await smoke.waitFor({ state: 'detached' });
+  const keyboardButton = await candle(2).elementHandle();
+  await candle(2).focus();
+  await candle(2).press('Enter');
+  assert.equal(await flames.count(), 13);
+  assert.equal(await candle(2).getAttribute('aria-pressed'), 'true');
+  // The HTML renderer updates the existing button rather than replacing it.
+  assert.equal(await keyboardButton.evaluate(el => el === document.activeElement), true);
+  const source = page.locator('.cake-preview-code details');
+  assert.equal(await source.evaluate(el => el.open), false);
+  await source.getByText('Show code', { exact: true }).click();
+  assert.match(await source.locator('code').innerText(), /getRegion\('flame'\)\.empty\(\)/);
+  assert.match(await source.locator('code').innerText(), /const Candles = CollectionView\.extend/);
+  const pauseFlicker = page.getByRole('checkbox', { name: 'Pause flicker' });
+  await pauseFlicker.check();
+  assert.equal(await flames.first().evaluate(el => getComputedStyle(el).animationPlayState), 'paused');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal(await flames.first().evaluate(el => getComputedStyle(el).animationName), 'none');
+  assert.equal(await pauseFlicker.isVisible(), false);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+
+  const confetti = page.locator('.birthday-confetti');
+  for (let number = 3; number < 15; number++) await candle(number).press('Enter');
+  assert.equal(await flames.count(), 1);
+  assert.equal(await confetti.count(), 0);
+  await candle(15).press('Enter');
+  await confetti.waitFor();
+  assert.deepEqual(await confetti.boundingBox(), { x: 0, y: 0, width: 1280, height: 900 });
+  assert.equal(await confetti.evaluate(el => getComputedStyle(el).pointerEvents), 'none');
+  assert.equal(await page.locator('#cake-result').innerText(), 'Happy 15th, Marionette!');
+  await confetti.waitFor({ state: 'detached' });
+  await candle(15).press('Enter');
+  assert.equal(await confetti.count(), 0);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await candle(1).waitFor();
+  for (let number = 1; number <= 15; number++) await candle(number).press('Enter');
+  assert.equal(await flames.count(), 0);
+  assert.equal(await confetti.count(), 0);
+  assert.equal(await page.locator('#cake-result').innerText(), 'Happy 15th, Marionette!');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+
   await page.goto(`${base}/news/wear-your-very-specific-opinions/`);
   assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'index, follow');
   assert.equal(await page.locator('meta[property="article:published_time"]').getAttribute('content'), '2026-09-08');

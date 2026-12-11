@@ -17,7 +17,7 @@ test('an older editorial feature stays selected while the remaining feed stays c
   assert.deepEqual(sortNewsItems(entries).map(entry => entry.path), ['/new/', '/middle/', '/old-feature/', '/undated/']);
   assert.deepEqual(entries, original);
   assert.equal(selectNewsLayout(entries, '/missing/').featured, undefined);
-  assert.equal(featuredNewsPath, '/news/react-show-your-work/');
+  assert.equal(featuredNewsPath, '/news/marionette-at-15/');
 });
 
 test('the requested taxonomy supports research case studies and a dated Story article', () => {
@@ -77,9 +77,25 @@ test('story titles, image descriptions and metadata are escaped in visible HTML'
   assert.ok(!page.body.includes('alt="alt" data-injected="yes"'));
 });
 
-test('the browser benchmark is featured with both images while the agent benchmark stays published', async () => {
+test('the anniversary shares a static image of the lit cake', async () => {
+  const articleUrl = new URL('../dist/news/marionette-at-15/index.html', import.meta.url);
+  const article = await readFile(articleUrl, 'utf8');
+  const imagePath = '/assets/news/anniversary/cake-social.jpg';
+  const imageUrl = 'https://marionettejs.com' + imagePath;
+  assert.ok(article.includes(`property="og:image" content="${imageUrl}"`));
+  assert.ok(article.includes(`name="twitter:image" content="${imageUrl}"`));
+  assert.ok(article.includes('property="og:image:width" content="1200"'));
+  assert.ok(article.includes('property="og:image:height" content="630"'));
+  const image = await readFile(new URL('../..' + imagePath, articleUrl));
+  assert.equal(image.readUInt16BE(0), 0xffd8);
+});
+
+test('the anniversary leads the feed while both benchmark articles stay published', async () => {
   const feed = await readFile(new URL('../dist/news/index.html', import.meta.url), 'utf8');
-  assert.match(feed, /class="news-card news-feature"[^>]*data-news-path="\/news\/react-show-your-work\//);
+  assert.match(feed, /class="news-card news-feature"[^>]*data-news-path="\/news\/marionette-at-15\//);
+  const featured = feed.match(/<article class="news-card news-feature"[\s\S]*?<\/article>/)?.[0] ?? '';
+  assert.ok(featured.includes('src="/assets/news/anniversary/cake-social.jpg" width="1200" height="630"'));
+  assert.match(feed, /class="news-card"[^>]*data-news-path="\/news\/react-show-your-work\//);
   assert.match(feed, /class="news-card"[^>]*data-news-path="\/news\/ai-cost-of-marionette\//);
   const article = await readFile(new URL('../dist/news/react-show-your-work/index.html', import.meta.url), 'utf8');
   assert.match(article, /<h1>React Should Have to Compete<\/h1>/);
