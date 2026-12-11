@@ -1,0 +1,16 @@
+content/news/anniversary.mjs
+  h_0f06c286dda36f 20-25
+test/news.test.mjs
+  h_0f06c286dda36f 80-92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "66ceee389077063ea5443bbb2faeca4fda6b0df7",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
