@@ -208,6 +208,28 @@ try {
   assert.equal(await pauseFlicker.isVisible(), false);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
 
+  const confetti = page.locator('.birthday-confetti');
+  for (let number = 3; number < 15; number++) await candle(number).press('Enter');
+  assert.equal(await flames.count(), 1);
+  assert.equal(await confetti.count(), 0);
+  await candle(15).press('Enter');
+  await confetti.waitFor();
+  assert.deepEqual(await confetti.boundingBox(), { x: 0, y: 0, width: 1280, height: 900 });
+  assert.equal(await confetti.evaluate(el => getComputedStyle(el).pointerEvents), 'none');
+  assert.equal(await page.locator('#cake-result').innerText(), 'Happy 15th, Marionette!');
+  await confetti.waitFor({ state: 'detached' });
+  await candle(15).press('Enter');
+  assert.equal(await confetti.count(), 0);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await candle(1).waitFor();
+  for (let number = 1; number <= 15; number++) await candle(number).press('Enter');
+  assert.equal(await flames.count(), 0);
+  assert.equal(await confetti.count(), 0);
+  assert.equal(await page.locator('#cake-result').innerText(), 'Happy 15th, Marionette!');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+
   await page.goto(`${base}/news/wear-your-very-specific-opinions/`);
   assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'index, follow');
   assert.equal(await page.locator('meta[property="article:published_time"]').getAttribute('content'), '2026-09-08');

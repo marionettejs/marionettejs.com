@@ -26,7 +26,7 @@ export const anniversaryPage = {
   active: 'news',
   article: true,
   author: { '@type': 'Person', name: 'Paul Falgout', url: 'https://github.com/paulfalgout' },
-  body: `<article class="news-article news-stances">
+  body: `<article class="news-article news-stances" id="anniversary-story">
   <header class="news-article-heading">
     <a class="study-back" href="/news/">← News</a>
     <div class="news-meta"><ul class="news-tags" aria-label="Categories"><li>Story</li></ul></div>
@@ -44,6 +44,7 @@ export const anniversaryPage = {
         <span>Hover or tap to blow out the candles.</span>
         <label class="cake-motion"><input id="pause-candle-flicker" type="checkbox"> Pause flicker</label>
       </div>
+      <div id="cake-result" role="status"></div>
       <details>
         <summary>Show code</summary>
         <p>Each flame is a View. Blowing it out empties its Region. The smoke gets its own View and destroys itself when the wisp fades.</p>
@@ -51,6 +52,7 @@ export const anniversaryPage = {
       </details>
     </figcaption>
   </figure>
+  <div id="cake-celebration" aria-hidden="true"></div>
   <link rel="stylesheet" href="/assets/news/anniversary/letter-candles.css">
   <link rel="stylesheet" href="/assets/news/anniversary/anniversary-comic.css">
   <script type="module" src="/assets/news/anniversary/fifteen-candles.js"></script>

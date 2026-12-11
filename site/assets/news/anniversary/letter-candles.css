@@ -69,3 +69,36 @@
   background: linear-gradient(90deg, #592a16, #170e0a 60%, #24120b);
   pointer-events: none;
 }
+
+.birthday-message { margin: .3rem 0; font-weight: 700; }
+.birthday-confetti {
+  position: fixed; inset: 0; z-index: 20;
+  overflow: hidden; pointer-events: none;
+  animation: birthday-end 2.25s linear both;
+}
+.birthday-confetti > i {
+  position: absolute; left: var(--start-x); top: var(--start-y);
+  width: var(--size); height: var(--size);
+  box-sizing: border-box;
+  background: var(--color); border: 1.5px solid #282139;
+  box-shadow: 1px 1px #282139;
+  animation: birthday-flight var(--duration) var(--delay) both;
+}
+.birthday-confetti > .birthday-paper { border-radius: 2px; height: calc(var(--size) * .63); }
+.birthday-confetti > .birthday-dot { border-radius: 50%; }
+.birthday-confetti > .birthday-ribbon {
+  height: calc(var(--size) * 1.6);
+  background: none; border: .22rem solid var(--color);
+  border-left-color: transparent; border-bottom-color: transparent;
+  border-radius: 60% 40% 50% 25%;
+  box-shadow: 1px -1px #282139;
+}
+@keyframes birthday-flight {
+  0% { opacity: 0; transform: rotate(-35deg) scale(.35); }
+  12% { opacity: 1; }
+  38% { transform: translate(var(--mid-x), var(--mid-y)) rotate(calc(var(--spin) * .4)); animation-timing-function: ease-in; }
+  88% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--end-x), 70vh) rotate(var(--spin)); }
+}
+@keyframes birthday-end { from { opacity: 1; } to { opacity: .99; } }
+@media (prefers-reduced-motion: reduce) { .birthday-confetti { visibility: hidden; } }
