@@ -17,6 +17,12 @@ export const anniversary = {
     width: 1672,
     height: 941,
     alt: 'A red velvet cake shaped like the Marionette logo on a cobalt platter, topped with colorful wax candles that spell Happy 15 Birthday.'
+  },
+  socialImage: {
+    src: '/assets/news/anniversary/cake-social.jpg',
+    width: 1200,
+    height: 630,
+    alt: 'A Marionette logo-shaped red velvet cake on a blue platter with 15 lit candles spelling Happy 15 Birthday.'
   }
 };
 
