@@ -12,12 +12,6 @@ export const anniversary = {
   dateLabel: 'December 12, 2026',
   linkLabel: 'Read the story',
   image: {
-    src: '/assets/news/anniversary/bakery-fifteen-wicks.webp',
-    width: 1672,
-    height: 941,
-    alt: 'A red velvet cake shaped like the Marionette logo on a cobalt platter, topped with colorful wax candles that spell Happy 15 Birthday.'
-  },
-  socialImage: {
     src: '/assets/news/anniversary/cake-social.jpg',
     width: 1200,
     height: 630,

@@ -93,6 +93,8 @@ test('the anniversary shares a static image of the lit cake', async () => {
 test('the anniversary leads the feed while both benchmark articles stay published', async () => {
   const feed = await readFile(new URL('../dist/news/index.html', import.meta.url), 'utf8');
   assert.match(feed, /class="news-card news-feature"[^>]*data-news-path="\/news\/marionette-at-15\//);
+  const featured = feed.match(/<article class="news-card news-feature"[\s\S]*?<\/article>/)?.[0] ?? '';
+  assert.ok(featured.includes('src="/assets/news/anniversary/cake-social.jpg" width="1200" height="630"'));
   assert.match(feed, /class="news-card"[^>]*data-news-path="\/news\/react-show-your-work\//);
   assert.match(feed, /class="news-card"[^>]*data-news-path="\/news\/ai-cost-of-marionette\//);
   const article = await readFile(new URL('../dist/news/react-show-your-work/index.html', import.meta.url), 'utf8');
