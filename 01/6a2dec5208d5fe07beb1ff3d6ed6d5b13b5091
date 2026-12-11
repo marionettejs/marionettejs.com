@@ -1,0 +1,28 @@
+content/news.mjs
+  h_0f06c286dda36f 1,35,37
+content/news/anniversary.mjs
+  h_0f06c286dda36f 1-89
+scripts/build.mjs
+  h_0f06c286dda36f 1,99
+site/assets/news/anniversary/anniversary-comic.css
+  h_0f06c286dda36f 1-25
+site/assets/news/anniversary/fifteen-candles.js
+  h_0f06c286dda36f 1-78
+site/assets/news/anniversary/letter-candles.css
+  h_0f06c286dda36f 1-71
+test/browser/news.mjs
+  h_0f06c286dda36f 7,179-204
+test/news.test.mjs
+  h_0f06c286dda36f 20,80,82-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "016a2dec5208d5fe07beb1ff3d6ed6d5b13b5091",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
