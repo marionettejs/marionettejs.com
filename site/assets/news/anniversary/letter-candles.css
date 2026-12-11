@@ -1,0 +1,71 @@
+.cake-stage { position: relative; container-type: inline-size; }
+.cake-stage > img { display: block; }
+.cake-candles { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.cake-wick {
+  position: absolute; left: var(--x); top: var(--y);
+  width: 3cqw; height: 3.7cqw;
+  transform: translate(-50%, -74%);
+}
+.cake-wick button {
+  position: relative; width: 100%; height: 100%;
+  border: 0; padding: 0; background: none; cursor: pointer; pointer-events: auto;
+  border-radius: 25%; -webkit-tap-highlight-color: transparent;
+}
+.cake-wick button:focus-visible { outline: 2px solid white; outline-offset: 1px; }
+/* The candles are in the photograph. Only the flames are rendered here. */
+.candle-flame-slot {
+  position: absolute; top: 74%; left: 50%; width: 0; height: 0; pointer-events: none;
+}
+.candle-flame {
+  position: absolute; bottom: 0; left: -.52cqw; width: 1.04cqw; height: 2.2cqw;
+  border-radius: 80% 18% 65% 55%;
+  background: radial-gradient(ellipse at 47% 74%, #ffffef 8%, #fff2ac 32%, #ffae40 70%, #ff873980);
+  box-shadow: 0 0 .6cqw #ffc164ab, 0 0 1.1cqw #ff854470;
+  transform-origin: center bottom; transform: rotate(-10deg);
+  animation: candle-flicker var(--flicker-speed, 1.3s) var(--phase) ease-in-out infinite;
+}
+.cake-wick:nth-child(3n+1) { --flicker-speed: 1.06s; }
+.cake-wick:nth-child(3n+2) { --flicker-speed: 1.51s; }
+.news-hero:has(#pause-candle-flicker:checked) .candle-flame { animation-play-state: paused; }
+@keyframes candle-flicker {
+  14%, 62% { transform: rotate(7deg) skewX(5deg) scale(.81, 1.17); opacity: .96; }
+  32%, 85% { transform: rotate(-18deg) scale(1.08, .82); opacity: .87; }
+  46% { transform: rotate(2deg) scale(.9, 1.06); }
+}
+@media (prefers-reduced-motion: reduce) { .candle-flame { animation: none; } .cake-motion { display: none; } }
+.cake-preview-code { color: var(--muted); margin-top: 10px; }
+.cake-preview-code summary { cursor: pointer; font: .75rem/1.6 var(--mono); width: fit-content; }
+.cake-preview-code pre {
+  font: .77rem/1.65 var(--mono); overflow: auto; max-height: 24rem;
+  border: 1px solid currentColor; border-radius: .5rem; padding: 1rem;
+}
+.cake-instructions { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0 0 .35rem; }
+.cake-motion { font-size: .72rem; display: inline-flex; align-items: center; gap: .25rem; cursor: pointer; }
+.cake-stage:not(:has(.cake-candles)) + figcaption .cake-instructions { display: none; }
+
+.candle-smoke {
+  position: absolute; bottom: -.1cqw; left: -1.45cqw;
+  width: 3.25cqw; height: 5.2cqw; pointer-events: none;
+  background: url('./smoke-wisp.webp') center bottom / 100% 100% no-repeat;
+  transform-origin: 45% 98%;
+  scale: var(--smoke-curl) 1;
+  animation: candle-wisp var(--smoke-duration) ease-out both;
+}
+@keyframes candle-wisp {
+  0% { transform: scale(.35, .18); opacity: .1; }
+  20% { transform: translate(.03cqw, -.12cqw) scale(.62, .52); opacity: .73; }
+  64% { transform: translate(calc(var(--smoke-drift) * .4), calc(var(--smoke-rise) * -.48)) rotate(calc(var(--smoke-turn) * .4)) scale(.95, .85); opacity: .49; }
+  100% { transform: translate(var(--smoke-drift), calc(-1 * var(--smoke-rise))) rotate(var(--smoke-turn)) scale(1.2, 1.08); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .candle-smoke { visibility: hidden; animation-duration: 1ms; }
+}
+
+/* The H's single wick is rendered separately from the retouched photo. */
+.cake-wick:nth-child(12) button::after {
+  content: ''; position: absolute; top: 74%; left: calc(50% - .19cqw);
+  width: .41cqw; height: 1.68cqw; border-radius: 35% 40% 15% 25%;
+  transform: rotate(12deg); transform-origin: center top;
+  background: linear-gradient(90deg, #592a16, #170e0a 60%, #24120b);
+  pointer-events: none;
+}
