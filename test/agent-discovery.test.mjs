@@ -7,7 +7,8 @@ import { tmpdir } from 'node:os';
 import { Marked } from 'marked';
 import { sha256, validateDiscoveryRoutes, bundleGroups } from '../scripts/agent-discovery.mjs';
 import { readSnapshot, readSupplementalPages } from '../scripts/library-docs.mjs';
-import { publishedMarkdown, validatePublication } from '../scripts/published-docs.mjs';
+import { readingNavigation, syncedSupplementalPages } from '../scripts/reading-navigation.mjs';
+import { publication, publishedMarkdown, validatePublication } from '../scripts/published-docs.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = path => readFile(resolve(root, 'dist', path.replace(/^\//, '')), 'utf8');
@@ -16,7 +17,7 @@ const parse = async path => JSON.parse(await read(path));
 test('corpus retrieval returns exact published Markdown and distinct source identity for every page', async () => {
   const corpus = await parse('docs/corpus.json');
   const { manifest, pages: archivedPages } = await readSnapshot(resolve(root, 'content/library-docs'));
-  const pages = [...archivedPages, ...await readSupplementalPages(resolve(root, 'content/supplemental-docs'), archivedPages)];
+  const pages = readingNavigation([...archivedPages, ...await readSupplementalPages(resolve(root, 'content/supplemental-docs'), archivedPages, syncedSupplementalPages(publication))], publication);
   assert.equal(corpus.schemaVersion, 1);
   assert.equal(corpus.packageVersion, manifest.packageVersion);
   assert.equal(corpus.sourceRevision, manifest.sourceRevision);
@@ -130,7 +131,7 @@ test('llms indexes use level-two sections containing Markdown file lists', async
 
 test('discovery rejects omitted or multiply assigned sections and missing task routes', async () => {
   const { pages: archivedPages } = await readSnapshot(resolve(root, 'content/library-docs'));
-  const pages = [...archivedPages, ...await readSupplementalPages(resolve(root, 'content/supplemental-docs'), archivedPages)];
+  const pages = readingNavigation([...archivedPages, ...await readSupplementalPages(resolve(root, 'content/supplemental-docs'), archivedPages, syncedSupplementalPages(publication))], publication);
   validateDiscoveryRoutes(pages);
   assert.throws(() => validateDiscoveryRoutes([...pages, { route: 'docs/new', section: 'Unassigned' }]), /exactly one bundle/);
   assert.throws(() => validateDiscoveryRoutes(pages, { ...bundleGroups, other: ['Guides'] }), /exactly one bundle/);

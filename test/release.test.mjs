@@ -96,7 +96,7 @@ test('worker retirement finishes when one closing window rejects navigation', as
 test('publication overrides retain complete source identity without rewriting the archive', async () => {
   const publication = JSON.parse(await read('dist/docs/publication.json'));
   const originals = JSON.parse(await read('content/library-docs/manifest.json'));
-  const supplemental = JSON.parse(await read('content/supplemental-docs/manifest.json'));
+  const supplemental = JSON.parse(await read('dist/docs/supplemental-manifest.json'));
   const pages = [...originals.pages, ...supplemental.pages];
   const toolingRevision = 'f4cdda10bdd9a7c6f232f4bfeec4ff109a10de60';
   for (const edit of publication.edits) {
@@ -143,7 +143,7 @@ test('published pages keep a validator and the sitemap only dates recorded page 
   const entries = [...sitemap.matchAll(/<url>(.*?)<\/url>/g)].map(([, entry]) => entry);
   const manifest = JSON.parse(await read('content/library-docs/manifest.json'));
   const catalog = JSON.parse(await read('dist/docs/diagnostics.json'));
-  const supplemental = JSON.parse(await read('content/supplemental-docs/manifest.json'));
+  const supplemental = JSON.parse(await read('dist/docs/supplemental-manifest.json'));
   const standaloneRoutes = ['/news/', '/case-studies/', ...studies.map(study => study.path), '/privacy/', '/', '/why/', '/thanks/', '/demos/', '/errors/', '/docs/agent-start/', '/docs/coverage/', '/docs/mcp/'];
   assert.equal(entries.length, manifest.pages.length + supplemental.pages.length + catalog.diagnostics.length + standaloneRoutes.length + newsPosts.length);
   for (const page of supplemental.pages) assert.ok(sitemap.includes(`<loc>https://marionettejs.com/${page.route}/</loc>`));

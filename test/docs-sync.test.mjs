@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { mkdtemp, writeFile, rm, mkdir, cp, readFile, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { syncPublication, git, hash, checkNavigation, branchReview, mergeBranchPublication } from '../scripts/docs-sync/prepare.mjs';
+import { prepare, syncPublication, syncNavigation, git, hash, checkNavigation, branchReview, mergeBranchPublication } from '../scripts/docs-sync/prepare.mjs';
+import { readingNavigation, syncedSupplementalPages } from '../scripts/reading-navigation.mjs';
 import { publish } from '../scripts/docs-sync/publish.mjs';
 
 async function fixture(t) {
@@ -120,11 +121,130 @@ test('no change, changed refs, or invalid validated hash cannot write to GitHub'
   assert.deepEqual(invalid.requests, []);
 });
 
-test('navigation changes require route review without advancing the archive', () => {
-  const pages = [{ source: 'docs/guide.md', route: 'docs/guide' }];
-  assert.doesNotThrow(() => checkNavigation(pages, structuredClone(pages)));
-  assert.throws(() => checkNavigation(pages, []), /DOCS_SYNC_NAVIGATION/);
-  assert.throws(() => checkNavigation(pages, [...pages, { source: 'docs/new.md' }]), /DOCS_SYNC_NAVIGATION/);
+const guideNavigation = { source: 'docs/guide.md', route: 'docs/guide', title: 'Guide', section: 'Guides' };
+const newNavigation = { source: 'docs/forms.md', route: 'docs/forms', title: 'Forms', section: 'Guides' };
+
+test('safe navigation additions, labels, order and JSON key order survive without changing routes', () => {
+  const pages = [guideNavigation];
+  assert.deepEqual(checkNavigation(pages, [{ section: 'Guides', title: 'Guide', route: 'docs/guide', source: 'docs/guide.md' }]), pages);
+  const incoming = [newNavigation, { ...guideNavigation, title: 'Updated guide', section: 'Development tools' }];
+  assert.deepEqual(checkNavigation(pages, incoming), incoming);
+  assert.deepEqual(readingNavigation([{ ...guideNavigation, markdown: '# Guide' }, { ...newNavigation, markdown: '# Forms' }], { navigation: incoming }).map(page => page.title), ['Forms', 'Updated guide']);
+});
+
+test('navigation rejects removals, moves, malformed metadata, unsafe sources and route collisions', () => {
+  const pages = [guideNavigation];
+  for (const incoming of [[], [{ ...guideNavigation, route: 'docs/moved' }], [newNavigation],
+    [...pages, guideNavigation], [...pages, { ...newNavigation, route: guideNavigation.route }],
+    [...pages, { ...newNavigation, source: 'docs/../secret.md' }], [...pages, { ...newNavigation, source: 'packages/formkit/internal.md' }],
+    [...pages, { ...newNavigation, source: '.github/workflows/run.md' }], [...pages, { ...newNavigation, title: '' }],
+    [...pages, { ...newNavigation, section: 'Guides\nFake' }], [...pages, { ...newNavigation, executable: true }],
+    ...['docs/index', 'docs/agent-start', 'docs/coverage/child', 'docs/mcp', 'docs/markdown/docs/secret', 'docs/source/x', 'docs/bundles/x', 'docs/manifest.json', 'docs/Guide', 'docs/forms/', '../docs/forms'].map(route => [...pages, { ...newNavigation, route }])]) {
+    assert.throws(() => checkNavigation(pages, incoming), /DOCS_SYNC_NAVIGATION/, JSON.stringify(incoming));
+  }
+  assert.throws(() => readingNavigation(pages, { navigation: [...pages, newNavigation] }), /Unmaterialized/);
+  for (const value of [null, false, '', 0, {}]) {
+    assert.throws(() => readingNavigation(pages, { navigation: value }), /DOCS_SYNC_NAVIGATION/);
+    assert.throws(() => syncedSupplementalPages({ supplementalPages: value }), /supplemental/);
+  }
+});
+
+test('added guide is source-pinned supplemental data, then uses the normal repeatable reading merge', async t => {
+  const f = await fixture(t);
+  const markdown = '# Forms\n\nRead [the guide](guide.md).\n';
+  await writeFile(join(f.repository, newNavigation.source), markdown);
+  const revision = await f.commit(f.markdown);
+  const args = { ...f, revision, previous: [guideNavigation], incoming: [newNavigation, guideNavigation], pages: [{ ...guideNavigation, markdown: f.markdown }] };
+  const publication = syncNavigation(args);
+  const [guide] = syncedSupplementalPages(publication);
+  assert.deepEqual(guide, { ...newNavigation, markdown, sourceRevision: revision, sha256: hash(markdown) });
+  assert.equal(publication.packageVersion, f.publication.packageVersion);
+  assert.equal(publication.navigationRevision, revision);
+  assert.equal(f.publication.supplementalPages, undefined);
+  const pages = [...args.pages, guide];
+  assert.deepEqual(syncNavigation({ ...args, previous: args.incoming, pages, publication }), publication);
+  const forged = { ...guide, markdown: '# Forged canonical base\n', sha256: hash('# Forged canonical base\n') };
+  await assert.rejects(syncPublication({ ...f, pages: [...args.pages, forged], publication: { ...publication, supplementalPages: [forged] }, revision }), /DOCS_SYNC_PROVENANCE: Supplemental base differs/);
+  const updated = markdown + '\nMore form guidance.\n';
+  await writeFile(join(f.repository, newNavigation.source), updated);
+  const nextRevision = await f.commit(f.markdown);
+  const synced = await syncPublication({ ...f, pages, publication, revision: nextRevision });
+  assert.deepEqual(synced.changed, [newNavigation.source]);
+  assert.equal(synced.publication.edits.find(edit => edit.source === newNavigation.source).after, updated);
+  assert.equal(synced.publication.supplementalPages[0].markdown, markdown, 'base source remains immutable');
+  assert.deepEqual((await syncPublication({ ...f, pages, publication: synced.publication, revision: nextRevision })).changed, []);
+  assert.throws(() => syncedSupplementalPages({ supplementalPages: [{ ...guide, markdown: 'tampered' }] }), /provenance/);
+});
+
+test('Git object modes, missing added sources and unselected route collisions stop preparation', async t => {
+  const f = await fixture(t);
+  const args = { ...f, previous: [guideNavigation], incoming: [guideNavigation, newNavigation], pages: [guideNavigation] };
+  assert.throws(() => syncNavigation({ ...args, revision: f.manifest.sourceRevision }), /DOCS_SYNC_SOURCE/);
+  await symlink('guide.md', join(f.repository, 'docs/forms.md'));
+  let revision = await f.commit(f.markdown);
+  assert.throws(() => syncNavigation({ ...args, revision }), /DOCS_SYNC_MODE/);
+  await rm(join(f.repository, 'docs/forms.md'));
+  await writeFile(join(f.repository, 'docs/forms.md'), '# Forms\n');
+  revision = await f.commit(f.markdown);
+  git(f.repository, 'update-index', '--chmod=+x', 'docs/forms.md');
+  git(f.repository, 'commit', '-qm', 'invalid executable guide');
+  revision = git(f.repository, 'rev-parse', 'HEAD');
+  assert.throws(() => syncNavigation({ ...args, revision }), /DOCS_SYNC_MODE/);
+  assert.throws(() => syncNavigation({ ...args, revision, pages: [...args.pages, { source: 'docs/other.md', route: newNavigation.route }] }), /collides/);
+  await writeFile(join(f.repository, 'docs/forms.md'), Buffer.from([0xff]));
+  git(f.repository, 'add', 'docs/forms.md'); git(f.repository, 'update-index', '--chmod=-x', 'docs/forms.md');
+  git(f.repository, 'commit', '-qm', 'invalid UTF-8 guide');
+  assert.throws(() => syncNavigation({ ...args, revision: git(f.repository, 'rev-parse', 'HEAD') }), /DOCS_SYNC_SOURCE: Expected UTF-8/);
+});
+
+test('prepare coalesces a pending guide addition before comparing navigation and rejects nonexact baselines', async t => {
+  const f = await fixture(t);
+  const root = await mkdtemp(join(tmpdir(), 'docs-prepare-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await cp(new URL('../content', import.meta.url), join(root, 'content'), { recursive: true });
+  const archivePath = join(root, 'content/library-docs/manifest.json');
+  const archive = JSON.parse(await readFile(archivePath));
+  const previous = archive.pages.map(({ source, route, title, section }) => ({ source, route, title, section }));
+  for (const page of archive.pages) {
+    await mkdir(join(f.repository, page.source, '..'), { recursive: true });
+    await cp(join(root, 'content/library-docs', page.source), join(f.repository, page.source));
+  }
+  await mkdir(join(f.repository, 'docs-site'));
+  await writeFile(join(f.repository, 'docs-site/navigation.json'), JSON.stringify(previous));
+  archive.sourceRevision = await f.commit(f.markdown);
+  await writeFile(archivePath, JSON.stringify(archive));
+  const path = join(root, 'content/docs-publication-edits.json');
+  const publication = { packageVersion: archive.packageVersion, edits: [], navigationRevision: archive.sourceRevision };
+  await writeFile(path, JSON.stringify(publication));
+  git(root, 'init', '-q'); git(root, 'config', 'user.name', 'Documentation test'); git(root, 'config', 'user.email', 'test@example.invalid');
+  git(root, 'add', 'content'); git(root, 'commit', '-qm', 'archive');
+  const main = git(root, 'rev-parse', 'HEAD');
+  const added = { ...newNavigation, title: 'Forms' };
+  await writeFile(join(f.repository, added.source), '# Forms\n');
+  await writeFile(join(f.repository, 'docs-site/navigation.json'), JSON.stringify([...previous, added]));
+  await f.commit(f.markdown);
+  await prepare({ root, repository: f.repository, api: () => assert.fail('No remote branch needs API reads') });
+  const first = await readFile(path, 'utf8');
+  git(root, 'add', 'content'); git(root, 'commit', '-qm', 'pending guide');
+  const head = git(root, 'rev-parse', 'HEAD');
+  git(root, 'update-ref', 'refs/remotes/origin/automation/library-docs-sync', head);
+  git(root, 'checkout', '--detach', main);
+  const api = async path => path.includes('/events?') ? [] : [{ number: 7, state: 'open', head: { sha: head } }];
+  await prepare({ root, repository: f.repository, api });
+  assert.equal(await readFile(path, 'utf8'), first, 'pending additions are reused without duplication or navigation rollback');
+  await prepare({ root, repository: f.repository, api });
+  assert.equal(JSON.parse(await readFile(join(root, 'output/docs-sync/state.json'))).changedFromMain, true, 'an unchanged local retry still contains the pending diff against main');
+  await writeFile(join(f.repository, added.source), '# Forms updated\n');
+  await writeFile(join(f.repository, 'docs-site/navigation.json'), JSON.stringify([...previous, { ...added, title: 'Forms updated' }]));
+  await f.commit(f.markdown);
+  await prepare({ root, repository: f.repository, api });
+  const second = JSON.parse(await readFile(path));
+  assert.equal(second.supplementalPages.length, 1);
+  assert.equal(second.navigation.at(-1).title, 'Forms updated');
+  assert.equal(second.edits.find(edit => edit.source === added.source).after, '# Forms updated\n');
+  git(root, 'update-ref', '-d', 'refs/remotes/origin/automation/library-docs-sync');
+  await writeFile(path, JSON.stringify({ ...publication, navigationRevision: 'master' }));
+  await assert.rejects(prepare({ root, repository: f.repository }), /DOCS_SYNC_HISTORY/);
 });
 
 test('routing sync builds and validates independently, rejecting corrupted delivery artifacts', async t => {
@@ -142,6 +262,8 @@ test('routing sync builds and validates independently, rejecting corrupted deliv
   // This isolated repository contains only the routing source under test.
   publication.edits = [];
   publication.titles = [];
+  delete publication.navigation;
+  delete publication.supplementalPages;
   const archive = JSON.parse(await readFile(join(root, 'content/library-docs/manifest.json'), 'utf8'));
   const routing = archive.pages.find(page => page.source === 'docs/guides/routing.md');
   const original = await readFile(join(root, 'content/library-docs', routing.source), 'utf8');
@@ -158,21 +280,46 @@ test('routing sync builds and validates independently, rejecting corrupted deliv
   const update = await syncPublication({ repository: f.repository, revision, manifest: { ...archive, sourceRevision: previousRevision },
     pages: [{ ...routing, markdown: original }], publication });
   publication.edits = update.publication.edits;
+  const added = { source: 'docs/guides/sync-addition.md', route: 'docs/guides/sync-addition', title: 'Added consumer guide', section: 'Guides' };
+  await writeFile(join(f.repository, added.source), '# Added consumer guide\n\nRead the [agent workflow](../agents.md).\n');
+  git(f.repository, 'add', '.'); git(f.repository, 'commit', '-qm', 'docs: add consumer guide');
+  const previous = archive.pages.map(({ source, route, title, section }) => ({ source, route, title, section }));
+  Object.assign(publication, syncNavigation({ repository: f.repository, revision: git(f.repository, 'rev-parse', 'HEAD'), previous,
+    incoming: [{ ...added, title: 'Consumer guide navigation label' }, ...previous], pages: archive.pages, publication }));
   const content = JSON.stringify(publication, null, 2) + '\n';
   await writeFile(publicationPath, content);
   git(root, 'init', '-q'); git(root, 'config', 'user.name', 'Documentation test');
   git(root, 'config', 'user.email', 'test@example.invalid');
   git(root, 'add', 'content'); git(root, 'commit', '-qm', 'docs: archive fixture');
-  const run = promisify(execFile);
+  // Node skips nested --test runs when this internal runner marker is inherited.
+  // These are independent website checks, so require them to actually execute.
+  const { NODE_TEST_CONTEXT, ...environment } = process.env;
+  const run = (command, args, options) => promisify(execFile)(command, args, { env: environment, ...options });
   for (const script of ['scripts/build-workshop-starter.mjs', 'scripts/build-demo-projects.mjs', 'scripts/build.mjs', 'scripts/build-mcp.mjs']) {
     await run(process.execPath, [script], { cwd: root });
   }
-  await run(process.execPath, ['--test', 'test/docs.test.mjs', 'test/site.test.mjs', 'test/agent-discovery.test.mjs', 'test/release.test.mjs'], { cwd: root });
+  await run(process.execPath, ['--test', 'test/docs.test.mjs', 'test/agent-discovery.test.mjs', 'test/release.test.mjs'], { cwd: root });
+  // The linked dependencies in this fixture change esbuild's source-path comments;
+  // runtime bundle identity is checked in the real checkout, outside this fixture.
+  const linkChecks = ['--test', '--test-name-pattern=documentation embeds|every built page', 'test/site.test.mjs'];
+  await run(process.execPath, linkChecks, { cwd: root });
   assert.ok((await readFile(join(root, 'dist/docs/guides/routing.md'), 'utf8')).includes(`reading source revision ${revision}`));
+  const addedHtml = await readFile(join(root, 'dist', added.route, 'index.html'), 'utf8');
+  assert.match(addedHtml, /Supplemental guide/);
+  assert.match(addedHtml, /<title>Consumer guide navigation label/);
+  assert.match(addedHtml, /data-pagefind-meta="title">Consumer guide navigation label/);
+  assert.match(addedHtml, /href="\/docs\/agents\/"/);
+  assert.ok((await readFile(join(root, 'dist/sitemap.xml'), 'utf8')).includes(`/${added.route}/`));
+  assert.ok((await readFile(join(root, 'dist/docs/bundles/guides.txt'), 'utf8')).includes('Added consumer guide'));
+  assert.ok(!JSON.parse(await readFile(join(root, 'output/mcp/snapshot.json'))).documents.some(document => document.id === added.source));
+  const addedHtmlPath = join(root, 'dist', added.route, 'index.html');
+  await writeFile(addedHtmlPath, addedHtml.replace('href="/docs/agents/"', 'href="/docs/agents/#nonexistent-sync-section"'));
+  await assert.rejects(run(process.execPath, linkChecks, { cwd: root }), 'broken supplemental fragments must fail the normal site check');
+  await writeFile(addedHtmlPath, addedHtml);
   await mkdir(join(root, 'output/docs-sync'));
   await writeFile(join(root, 'output/docs-sync/state.json'), JSON.stringify({ main: git(root, 'rev-parse', 'HEAD'), sha256: hash(content) }));
   await validateSync(root);
-  for (const path of ['dist/docs/markdown/docs/agents.md', 'dist/docs/publication.json', 'dist/docs/agents.md', 'dist/docs/markdown/docs/guides/framework-migration.md', 'dist/docs/supplemental-manifest.json', 'output/mcp/snapshot.json']) {
+  for (const path of ['dist/docs/markdown/docs/agents.md', 'dist/docs/publication.json', 'dist/docs/agents.md', 'dist/docs/markdown/docs/guides/framework-migration.md', `dist/docs/markdown/${added.source}`, 'dist/docs/supplemental-manifest.json', 'output/mcp/snapshot.json']) {
     const original = await readFile(join(root, path));
     await writeFile(join(root, path), '{}');
     await assert.rejects(validateSync(root), { code: 'ERR_ASSERTION' }, path);
