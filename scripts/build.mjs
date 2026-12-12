@@ -24,7 +24,9 @@ import { examples } from '../content/examples.mjs';
 import { thanks } from '../content/thanks.mjs';
 import { workshop } from '../content/playground.mjs';
 import { adoptionQuestions, adoptionPrompt } from '../content/adoption.mjs';
-import { buildLibraryDocs } from './library-docs.mjs';
+import { buildLibraryDocs, readSnapshot, readSupplementalPages } from './library-docs.mjs';
+import { publication } from './published-docs.mjs';
+import { syncedSupplementalPages } from './reading-navigation.mjs';
 import { runtime } from '../site/assets/workshop-starter.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -43,7 +45,8 @@ const vendorVersions = Object.fromEntries(await Promise.all(['marionette', 'demo
 const versionVendor = module => module.replace(/(['"])((?:\.\.)?\/vendor\/(marionette|demos)\.js)(?:\?v=[^'"]*)?\1/g,
   (whole, quote, path, name) => `${quote}${path}?v=${vendorVersions[name]}${quote}`);
 const analyticsManifest = JSON.parse(await readFile(resolve(root, 'content/library-docs/manifest.json'), 'utf8'));
-const supplementalManifest = JSON.parse(await readFile(resolve(root, 'content/supplemental-docs/manifest.json'), 'utf8'));
+const { pages: archivedPages } = await readSnapshot(resolve(root, 'content/library-docs'));
+const supplementalManifest = { pages: await readSupplementalPages(resolve(root, 'content/supplemental-docs'), archivedPages, syncedSupplementalPages(publication)) };
 const analyticsDiagnostics = JSON.parse(await readFile(resolve(root, 'content/library-docs/config/diagnostics/catalog.json'), 'utf8'));
 const caseStudyRoutes = ['/case-studies/', ...studies.map(study => study.path)];
 const newsRoutes = ['/news/', ...newsPosts.map(post => post.path)];

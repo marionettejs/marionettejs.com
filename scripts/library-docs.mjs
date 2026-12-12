@@ -2,7 +2,8 @@ import { escapeHtml } from './html.mjs';
 import Ajv from 'ajv';
 import { headingId } from './heading-ids.mjs';
 import { buildAgentDiscovery } from './agent-discovery.mjs';
-import { publishedMarkdown, publishedTitles, publishedChannel, publicationStatus, readingRevision } from './published-docs.mjs';
+import { publication, publishedMarkdown, publishedTitles, publishedChannel, publicationStatus, readingRevision } from './published-docs.mjs';
+import { readingNavigation, syncedSupplementalPages } from './reading-navigation.mjs';
 import { readFile, mkdir, writeFile, realpath } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve, dirname, posix, relative, isAbsolute, sep } from 'node:path';
@@ -57,22 +58,26 @@ export async function readSnapshot(directory, { manifestName = 'manifest.json' }
 }
 
 // Additional reviewed guides are independent of the immutable npm archive.
-export async function readSupplementalPages(directory, archivedPages) {
+export async function readSupplementalPages(directory, archivedPages, synced = []) {
   const manifest = JSON.parse(await readFile(resolve(directory, 'manifest.json'), 'utf8'));
   if (manifest.schemaVersion !== 1 || !Array.isArray(manifest.pages)) throw new Error('Unsupported supplemental documentation manifest.');
   const routes = new Set(archivedPages.map(page => page.route));
   const sources = new Set(archivedPages.map(page => page.source));
   const base = await realpath(directory);
   const pages = [];
-  for (const page of manifest.pages) {
+  for (const page of [...manifest.pages, ...synced]) {
     const consumerSource = typeof page.source === 'string' && (page.source.startsWith('docs/') || ['packages/test/readme.md', 'packages/test/guide.md', 'packages/html/guide.md'].includes(page.source));
     if (!safePath(page.source) || !consumerSource || !page.source.endsWith('.md') ||
         !safePath(page.route) || !page.route.startsWith('docs/') || sources.has(page.source) || routes.has(page.route) ||
         typeof page.title !== 'string' || typeof page.section !== 'string' || !/^[a-f0-9]{40}$/.test(page.sourceRevision)) throw new Error('Invalid supplemental documentation page.');
-    const path = await realpath(resolve(base, page.source));
-    const local = relative(base, path);
-    if (local.startsWith(`..${sep}`) || local === '..' || isAbsolute(local)) throw new Error('Supplemental source escapes snapshot.');
-    const markdown = await readFile(path, 'utf8');
+    let markdown;
+    if (synced.includes(page)) markdown = page.markdown;
+    else {
+      const path = await realpath(resolve(base, page.source));
+      const local = relative(base, path);
+      if (local.startsWith(`..${sep}`) || local === '..' || isAbsolute(local)) throw new Error('Supplemental source escapes snapshot.');
+      markdown = await readFile(path, 'utf8');
+    }
     if (hash(markdown) !== page.sha256) throw new Error(`Supplemental documentation hash mismatch: ${page.source}`);
     pages.push({ ...page, markdown });
     routes.add(page.route); sources.add(page.source);
@@ -170,8 +175,8 @@ export function documentationDescription(page, version) {
 
 export async function buildLibraryDocs({ directory, out, shell }) {
   const { manifest, pages: archivedPages, assets } = await readSnapshot(directory);
-  const supplementalPages = await readSupplementalPages(fileURLToPath(new URL('../content/supplemental-docs/', import.meta.url)), archivedPages);
-  const pages = publishedTitles([...archivedPages, ...supplementalPages]);
+  const supplementalPages = await readSupplementalPages(fileURLToPath(new URL('../content/supplemental-docs/', import.meta.url)), archivedPages, syncedSupplementalPages(publication));
+  const pages = publishedTitles(readingNavigation([...archivedPages, ...supplementalPages], publication));
   for (const page of pages) {
     const { html, headings } = renderMarkdown(page, pages, manifest);
     const release = page.sourceRevision ? 'Supplemental guide' : `v${manifest.packageVersion}`;
@@ -179,7 +184,7 @@ export async function buildLibraryDocs({ directory, out, shell }) {
       ? `Supplemental guide. Source snapshot: ${page.sourceRevision}. Reading source: ${readingRevision(page, manifest)}. Check the guide's compatibility requirements against your installed packages.`
       : `${manifest.packageVersion} · ${publicationStatus(manifest)} · ${manifest.sourceRevision.slice(0, 8)}${manifest.sourceDirty ? ' + local changes' : ''} snapshot. Reading source: ${readingRevision(page, manifest)}. Match APIs to your installed version.`;
     const sectionLinks = headings.filter(item => item.depth === 2).map(item => `<a href="#${escapeHtml(item.id)}">${item.text.replace(/<[^>]*>/g, '')}</a>`).join('');
-    const body = `<div class="docs-layout canonical-docs">${sidebar(page, pages)}<article class="prose docs-prose" data-pagefind-body><header class="docs-page-meta" data-pagefind-ignore><span class="docs-breadcrumb">${escapeHtml(page.section)}</span><span class="docs-release">${escapeHtml(release)}</span></header><details class="docs-source" data-pagefind-ignore><summary>Markdown &amp; source details</summary><div class="docs-tools"><a href="${markdownUrl(page)}">Read Markdown</a><button type="button" data-copy-markdown="${markdownUrl(page)}">Copy Markdown</button><a href="${canonicalSourceUrl(page)}">Canonical source</a><a href="${pageManifestUrl(page)}">Snapshot manifest</a><span class="copy-status" role="status"></span></div><p class="docs-version">${escapeHtml(provenance)}</p></details>${sectionLinks ? `<details class="docs-page-index" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page">${sectionLinks}</nav></details>` : ''}<span hidden data-pagefind-filter="Audience">Consumer</span>${html}${adjacentPages(page, pages)}</article><aside class="docs-margin"><nav aria-label="On this page"><p class="eyebrow">ON THIS PAGE</p>${sectionLinks}</nav><div class="docs-note"><p>The homepage demo and workshops identify their runtime in the source notes.</p><a href="/reference/provenance.json">Demo source notes ↗</a></div></aside></div>`;
+    const body = `<div class="docs-layout canonical-docs">${sidebar(page, pages)}<article class="prose docs-prose" data-pagefind-body><header class="docs-page-meta" data-pagefind-ignore><span class="docs-breadcrumb">${escapeHtml(page.section)}</span><span class="docs-release">${escapeHtml(release)}</span></header><details class="docs-source" data-pagefind-ignore><summary>Markdown &amp; source details</summary><div class="docs-tools"><a href="${markdownUrl(page)}">Read Markdown</a><button type="button" data-copy-markdown="${markdownUrl(page)}">Copy Markdown</button><a href="${canonicalSourceUrl(page)}">Canonical source</a><a href="${pageManifestUrl(page)}">Snapshot manifest</a><span class="copy-status" role="status"></span></div><p class="docs-version">${escapeHtml(provenance)}</p></details>${sectionLinks ? `<details class="docs-page-index" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page">${sectionLinks}</nav></details>` : ''}<span hidden data-pagefind-filter="Audience">Consumer</span><span hidden data-pagefind-meta="title">${escapeHtml(page.title)}</span>${html}${adjacentPages(page, pages)}</article><aside class="docs-margin"><nav aria-label="On this page"><p class="eyebrow">ON THIS PAGE</p>${sectionLinks}</nav><div class="docs-note"><p>The homepage demo and workshops identify their runtime in the source notes.</p><a href="/reference/provenance.json">Demo source notes ↗</a></div></aside></div>`;
     const rendered = shell({ title: page.title.includes('Marionette') ? page.title : `${page.title} — Marionette${page.sourceRevision ? '' : ` ${manifest.packageVersion}`} docs`, description: documentationDescription(page, page.sourceRevision ? undefined : manifest.packageVersion), active: 'docs', body, route: `/${page.route}/`, markdown: markdownUrl(page) });
     await mkdir(resolve(out, page.route), { recursive: true });
     await writeFile(resolve(out, page.route, 'index.html'), rendered);
@@ -217,6 +222,8 @@ export async function buildLibraryDocs({ directory, out, shell }) {
       const added = await index.addHTMLFile({ url, content: await readFile(resolve(out, '.' + url, 'index.html'), 'utf8') });
       if (added.errors?.length) throw new Error(added.errors.join('\n'));
       if (added.file?.url !== url || !added.file.uniqueWords) throw new Error(`Documentation page was not indexed: ${url}`);
+      const page = pages.find(page => `/${page.route}/` === url);
+      if (page && added.file.meta?.title !== page.title) throw new Error(`Documentation search title differs: ${url}`);
     }
     await writeSearchFiles(index, resolve(out, 'pagefind'));
   } finally { await pagefind.close(); }

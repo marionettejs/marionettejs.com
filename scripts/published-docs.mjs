@@ -2,7 +2,7 @@ import { Lexer } from 'marked';
 import { isCandidatePublication } from './publication-status.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-const publication = JSON.parse(readFileSync(new URL('../content/docs-publication-edits.json', import.meta.url), 'utf8'));
+export const publication = JSON.parse(readFileSync(new URL('../content/docs-publication-edits.json', import.meta.url), 'utf8'));
 
 // Correct publication prose and editorial issues without rewriting the archived package source or code.
 export function publishedMarkdown(page) {
