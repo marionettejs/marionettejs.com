@@ -28,6 +28,9 @@ test('title-only publication rejects an unchanged heading, including a matching 
 
 test('matching text and title overlays publish one consistent label without changing the source', async t => {
   const { publishedTitles, publishedMarkdown } = await publication(t, [{ source: page.source, before: '# Original title', after: '# Published title' }]);
+  const navigation = { ...page, title: 'Navigation label', section: 'Guides' };
+  assert.deepEqual(publishedTitles([navigation], [page])[0], { ...navigation, title: 'Published title' });
+  assert.throws(() => publishedTitles([navigation], [{ ...page, title: 'Changed source title' }]), /Review publication title/);
   assert.equal(publishedTitles([page])[0].title, 'Published title');
   assert.equal(publishedMarkdown(page), '# Published title\n\nBody stays intact.\n');
   assert.equal(page.title, 'Original title');

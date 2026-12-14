@@ -49,16 +49,34 @@ previous source, website reading copy, and incoming source. Successful updates
 replace that page's sequential edits with one complete archive-to-reading edit,
 including the exact incoming commit, source SHA-256 and reading SHA-256. Existing
 wording and manual edits are retained when non-conflicting. Overlapping edits,
-missing sources, ambiguous replacement text, divergent source history, or changed
-navigation stop the run. They are not silently overwritten or imported as a release.
+missing sources, ambiguous replacement text, divergent source history, or unsafe
+navigation changes stop the run. They are not silently overwritten or imported as a release.
 
-Navigation additions, removals, titles and routes require an explicit website
-presentation change before automation can proceed. This workflow synchronizes the
-existing public reading copies, not route topology or diagnostic assets. Review
-navigation changes together with the website's page selection; do not advance the
-npm archive merely to clear this guard. Record the adopted exact library commit in `navigationRevision` in the publication
-file after implementing and validating the corresponding website route changes.
-Until that review lands, sync is blocked.
+Navigation accepts additions of ordinary Markdown guides selected by the producer's
+navigation, plus title, section and ordering changes. The schema is exactly
+`source`, `route`, `title`, `section`; sources stay within consumer docs and the
+existing selected package guides. Source and route identities are unique. Routes
+must stay under `/docs/`, avoid website-owned retrieval/setup paths, and existing
+routes cannot move or disappear. New or changed sections still need to belong to
+an existing discovery bundle; an unknown section fails the normal build.
+
+New guide base text, exact source commit and SHA-256 are recorded under
+`supplementalPages` in the publication file. A `navigation` overlay applies the
+producer's labels and ordering to the website without changing archive metadata.
+`navigationRevision` advances only for an actual adopted navigation change.
+Subsequent guide edits use the same three-way merge as archived reading copies.
+The build delivers every accepted addition in HTML, Markdown, sidebar, search,
+sitemap and discovery bundles. Supplemental badges and provenance identify the
+separate source; they never claim to belong to the installed npm archive or MCP.
+
+Removals, source/route moves, malformed schemas, duplicate/reserved routes,
+unselected package files, non-regular Git files (including symlinks and executable
+files), conflicts and divergent history stop before publication. These require a
+reviewed website change, not a version-label change or relaxed validation. The
+receiver logs the website and library revisions after reading the archive
+snapshot and before reconciling publication edits. An archive-read failure can
+occur before that line. The source revision is read from Git, never the dispatch
+body.
 
 Local preparation now reads PR state and close/reopen events from GitHub. Set
 `GH_TOKEN` through your normal credential environment before `npm run docs:sync -- /path/to/library`
@@ -148,20 +166,25 @@ this candidate or update the hosted catalog outside that release process.
 ## Separately tracked guides
 
 `content/library-docs` remains the exact npm archive. New reviewed guides live in
-`content/supplemental-docs`, with route, title, section, exact framework source
+`content/supplemental-docs` for manually selected guides, or in the publication
+file for navigation additions accepted by sync, with route, title, section, exact framework source
 revision and SHA-256 in its manifest. Copy sources from Git objects at that revision;
 validate the resulting HTML, Markdown, navigation, search and discovery bundles
-before adopting the framework navigation revision in publication metadata.
+before publication. Sync adopts the framework navigation revision only after
+materializing every selected addition; the validated artifact is required before
+the separate publish job can write the PR branch.
 These guides join the same reading-copy sync; future source updates use each
 guide’s recorded revision and publication overlays, without rewriting its base.
-The served `/docs/supplemental-manifest.json` and per-document website corpus
-metadata retain this identity separately from the package archive and runtime
-revision. MCP serves the immutable package artifact, so supplemental guides and
+The served `/docs/supplemental-manifest.json` records the source-pinned
+metadata, not later navigation labels. HTML, navigation and search use the
+current reading labels. MCP serves the immutable package artifact, so supplemental guides and
 website reading-copy edits are not part of its corpus. Validate HTTP/stdio MCP
 parity against that archive; a later published-package import can extend it.
 
 Website-only title edits live in `content/docs-publication-edits.json` under
 `titles`, with source, original title, and published title. They are applied to
-HTML/navigation/discovery metadata without changing the archive manifest. Source
-text synchronization preserves this separate field; an upstream heading conflict
+HTML/navigation/discovery metadata without changing the archive manifest. The
+website title takes precedence over the navigation label for that page; its
+original title is checked against the source-pinned metadata. Source text
+synchronization preserves this separate field; an upstream heading conflict
 stops the text merge for review instead of silently restoring the old heading.

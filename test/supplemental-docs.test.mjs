@@ -8,7 +8,8 @@ import { readSnapshot, readSupplementalPages, deriveMarkdown } from '../scripts/
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 import { loadSnapshot } from '../mcp/load.mjs';
-import { readingRevision } from '../scripts/published-docs.mjs';
+import { publication, readingRevision } from '../scripts/published-docs.mjs';
+import { syncedSupplementalPages } from '../scripts/reading-navigation.mjs';
 const source = 'docs/guides/framework-migration.md';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
@@ -17,7 +18,7 @@ test('stable migration guide comes from the package and is available through web
   const { manifest, pages } = await readSnapshot('content/library-docs');
   const guide = pages.find(page => page.source === source);
   assert.ok(guide);
-  assert.ok(!(await readSupplementalPages('content/supplemental-docs', pages)).some(page => page.source === source));
+  assert.ok(!(await readSupplementalPages('content/supplemental-docs', pages, syncedSupplementalPages(publication))).some(page => page.source === source));
   assert.equal(await read('dist/docs/markdown/' + source), guide.markdown);
   const html = await read('dist/docs/guides/framework-migration/index.html');
   assert.ok(html.includes('Migrate from another UI framework'));
@@ -80,7 +81,7 @@ test('supplemental sources allow an empty manifest but reject corrupt bytes and 
 test('previous supplemental guides remain immutable archive and MCP documents', async () => {
   const { manifest, pages } = await readSnapshot('content/library-docs');
   assert.equal(manifest.packageVersion, '5.2.0');
-  assert.deepEqual(await readSupplementalPages('content/supplemental-docs', pages), []);
+  assert.ok((await readSupplementalPages('content/supplemental-docs', pages, syncedSupplementalPages(publication))).every(guide => !pages.some(page => page.source === guide.source)));
   const mcp = await loadSnapshot();
   const worker = JSON.parse(await read('output/mcp/snapshot.json'));
   const corpus = JSON.parse(await read('dist/docs/corpus.json'));

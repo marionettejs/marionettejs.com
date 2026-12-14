@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { checkNavigation, readingNavigation, syncedSupplementalPages } from '../reading-navigation.mjs';
+export { checkNavigation } from '../reading-navigation.mjs';
 
 export const repositoryName = 'marionettejs/marionettejs.com';
 export const prefix = `/repos/${repositoryName}`;
@@ -13,9 +15,16 @@ export const branch = 'automation/library-docs-sync';
 export const hash = value => createHash('sha256').update(value).digest('hex');
 export const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }).trimEnd();
 function sourceAt(repository, revision, source) {
-  const result = spawnSync('git', ['show', `${revision}:${source}`], { cwd: repository, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+  // Reject symlinks, executable files, submodules and trees even when git show
+  // could return their bytes. This importer only accepts ordinary text blobs.
+  const object = git(repository, 'ls-tree', revision, '--', source);
+  if (!object) throw new Error(`DOCS_SYNC_SOURCE: Cannot read ${source} at ${revision}.`);
+  if (!/^100644 blob [a-f0-9]{40}\t/.test(object)) throw new Error(`DOCS_SYNC_MODE: Expected a regular non-executable file: ${source}.`);
+  const result = spawnSync('git', ['show', `${revision}:${source}`], { cwd: repository, maxBuffer: 16 * 1024 * 1024 });
   if (result.status !== 0) throw new Error(`DOCS_SYNC_SOURCE: Cannot read ${source} at ${revision}.`, { cause: result.error });
-  return result.stdout;
+  const text = result.stdout.toString('utf8');
+  if (!Buffer.from(text, 'utf8').equals(result.stdout)) throw new Error(`DOCS_SYNC_SOURCE: Expected UTF-8 text: ${source}.`);
+  return text;
 }
 
 export async function mergeText(current, base, incoming, label) {
@@ -41,6 +50,14 @@ export async function syncPublication({ repository, revision, manifest, pages, p
   const result = structuredClone(publication);
   const changed = [];
   for (const page of pages) {
+    // A pending branch is data, not an authority for new canonical source bytes.
+    // Check the immutable supplemental base even when the latest source did not
+    // change, or a later reading edit records a different revision.
+    if (page.sourceRevision) {
+      if (!/^[a-f0-9]{40}$/.test(page.sourceRevision) || hash(page.markdown) !== page.sha256 ||
+          hash(sourceAt(repository, page.sourceRevision, page.source)) !== page.sha256) throw new Error(`DOCS_SYNC_PROVENANCE: Supplemental base differs for ${page.source}.`);
+      if (spawnSync('git', ['merge-base', '--is-ancestor', page.sourceRevision, revision], { cwd: repository }).status !== 0) throw new Error(`DOCS_SYNC_HISTORY: Supplemental base is not an ancestor for ${page.source}.`);
+    }
     const edits = result.edits.filter(edit => edit.source === page.source);
     const revisions = [...new Set(edits.map(edit => edit.sourceRevision).filter(Boolean))];
     if (revisions.length > 1) throw new Error(`DOCS_SYNC_PROVENANCE: Multiple revisions for ${page.source}.`);
@@ -63,10 +80,28 @@ export async function syncPublication({ repository, revision, manifest, pages, p
   return { publication: result, changed };
 }
 
-export function checkNavigation(previous, incoming) {
-  if (JSON.stringify(previous) !== JSON.stringify(incoming)) {
-    throw new Error('DOCS_SYNC_NAVIGATION: Navigation changed; review routes and archive boundaries in a website PR before retrying.');
+export function syncNavigation({ repository, revision, previous, incoming, pages, publication }) {
+  const entries = checkNavigation(previous, incoming);
+  const result = structuredClone(publication);
+  const sources = new Map(pages.map(page => [page.source, page]));
+  for (const entry of entries) {
+    const page = sources.get(entry.source);
+    if (page) {
+      if (page.route !== entry.route) throw new Error(`DOCS_SYNC_NAVIGATION: Route collision for ${entry.source}.`);
+      continue;
+    }
+    if (pages.some(page => page.route === entry.route) || entry.route === 'docs') throw new Error('DOCS_SYNC_NAVIGATION: New route collides with an existing page.');
+    const markdown = sourceAt(repository, revision, entry.source);
+    (result.supplementalPages ||= []).push({ ...entry, sourceRevision: revision, sha256: hash(markdown), markdown });
   }
+  // Ignore serialization/key-order differences, but retain real label/order edits.
+  const normalize = entries => entries.map(({ source, route, title, section }) => ({ source, route, title, section }));
+  if (JSON.stringify(normalize(previous)) !== JSON.stringify(entries)) {
+    result.navigation = entries;
+    result.navigationRevision = revision;
+  }
+  syncedSupplementalPages(result);
+  return result;
 }
 
 export async function branchReview(api, head) {
@@ -115,13 +150,8 @@ async function githubRead(path) {
 export async function prepare({ root, repository, api = githubRead }) {
   const { readSnapshot, readSupplementalPages } = await import('../library-docs.mjs');
   const { manifest, pages: archivedPages } = await readSnapshot(resolve(root, 'content/library-docs'));
-  const pages = [...archivedPages, ...await readSupplementalPages(resolve(root, 'content/supplemental-docs'), archivedPages)];
   const revision = git(repository, 'rev-parse', 'HEAD');
-  // Route additions/removals need website presentation review, never an implicit npm import.
-  const initialPublication = JSON.parse(await readFile(resolve(root, publicationPath), 'utf8'));
-  const baselineNavigation = JSON.parse(sourceAt(repository, initialPublication.navigationRevision || manifest.sourceRevision, 'docs-site/navigation.json'));
-  const incomingNavigation = JSON.parse(sourceAt(repository, revision, 'docs-site/navigation.json'));
-  checkNavigation(baselineNavigation, incomingNavigation);
+  console.log(`Documentation sync website ${git(root, 'rev-parse', 'HEAD')}; library ${revision}.`);
   const main = git(root, 'rev-parse', 'HEAD');
   const remoteBranch = `refs/remotes/origin/${branch}`;
   const old = spawnSync('git', ['rev-parse', '--verify', remoteBranch], { cwd: root, encoding: 'utf8' });
@@ -129,9 +159,17 @@ export async function prepare({ root, repository, api = githubRead }) {
   const review = await branchReview(api, head);
   let bytes = await readFile(resolve(root, publicationPath), 'utf8');
   bytes = await mergeBranchPublication({ root, main, head, review, bytes });
-  const { publication, changed } = await syncPublication({ repository, revision, manifest, pages, publication: JSON.parse(bytes) });
+  const current = JSON.parse(bytes);
+  const navigationRevision = current.navigationRevision || manifest.sourceRevision;
+  if (!/^[a-f0-9]{40}$/.test(navigationRevision) || spawnSync('git', ['merge-base', '--is-ancestor', navigationRevision, revision], { cwd: repository }).status !== 0) throw new Error('DOCS_SYNC_HISTORY: Navigation requires an exact ancestor commit.');
+  const baselineNavigation = JSON.parse(sourceAt(repository, navigationRevision, 'docs-site/navigation.json'));
+  const incomingNavigation = JSON.parse(sourceAt(repository, revision, 'docs-site/navigation.json'));
+  const selected = [...archivedPages, ...await readSupplementalPages(resolve(root, 'content/supplemental-docs'), archivedPages, syncedSupplementalPages(current))];
+  const navigated = syncNavigation({ repository, revision, previous: baselineNavigation, incoming: incomingNavigation, pages: selected, publication: current });
+  const pages = readingNavigation([...archivedPages, ...await readSupplementalPages(resolve(root, 'content/supplemental-docs'), archivedPages, syncedSupplementalPages(navigated))], navigated);
+  const { publication, changed } = await syncPublication({ repository, revision, manifest, pages, publication: navigated });
   const next = `${JSON.stringify(publication, null, 2)}\n`;
-  const original = await readFile(resolve(root, publicationPath), 'utf8');
+  const original = sourceAt(root, main, publicationPath);
   await mkdir(resolve(root, 'output/docs-sync'), { recursive: true });
   await writeFile(resolve(root, 'output/docs-sync/state.json'), JSON.stringify({ main, head, review, revision, changed, sha256: hash(next), changedFromMain: next !== original }));
   await writeFile(resolve(root, publicationPath), next);

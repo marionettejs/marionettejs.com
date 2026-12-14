@@ -443,9 +443,10 @@ those references migrate and access logs establish they are unused.
 
 [`scripts/docs-sync/README.md`](scripts/docs-sync/README.md) describes the bounded
 reading-copy sync and reviewed PR path. It preserves the imported archive and
-rejects navigation changes. Changes to the canonical corpus require an explicit
-complete snapshot import and website review. Neither import nor build authorizes
-publication.
+accepts safe website guide additions and navigation label, section, or order
+changes. Removing or moving a route needs separate review. Changes to the
+canonical corpus require an explicit complete snapshot import and website
+review. Neither import nor build authorizes publication.
 
 ## Case studies
 

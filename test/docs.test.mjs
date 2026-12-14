@@ -1,4 +1,4 @@
-import { publishedMarkdown, readingRevision } from '../scripts/published-docs.mjs';
+import { publication, publishedMarkdown, readingRevision } from '../scripts/published-docs.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdtemp, rm, cp } from 'node:fs/promises';
@@ -6,7 +6,9 @@ import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
-import { readSnapshot, renderMarkdown, markdownUrl, canonicalSourceUrl, deriveMarkdown, verifySearchIndex } from '../scripts/library-docs.mjs';
+import { readSnapshot, readSupplementalPages, renderMarkdown, markdownUrl, canonicalSourceUrl, deriveMarkdown, verifySearchIndex } from '../scripts/library-docs.mjs';
+
+import { syncedSupplementalPages } from '../scripts/reading-navigation.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = resolve(root, 'content/library-docs');
@@ -102,7 +104,8 @@ test('diagnostics retain active and retired identities with machine-readable rem
 });
 
 test('agent Markdown keeps code intact and resolves page links within this snapshot', async () => {
-  const { manifest, pages } = await readSnapshot(source);
+  const { manifest, pages: archivedPages } = await readSnapshot(source);
+  const pages = [...archivedPages, ...await readSupplementalPages(resolve(root, 'content/supplemental-docs'), archivedPages, syncedSupplementalPages(publication))];
   const parser = new Marked();
   for (const page of pages) {
     const derived = await readFile(resolve(root, 'dist', markdownUrl(page).slice(1)), 'utf8');

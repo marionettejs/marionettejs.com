@@ -27,12 +27,14 @@ function moduleImports(source) {
 const root=fileURLToPath(new URL('../',import.meta.url));
 const out=resolve(root,'dist');
 const manifest=JSON.parse(await readFile(resolve(out,'docs/manifest.json'),'utf8'));
+const supplemental=JSON.parse(await readFile(resolve(out,'docs/supplemental-manifest.json'),'utf8'));
+const documentationPages=[...manifest.pages,...supplemental.pages];
 const installedPackage=JSON.parse(await readFile(resolve(root,'node_modules/marionette/package.json'),'utf8'));
 const catalog=JSON.parse(await readFile(resolve(out,'docs/diagnostics.json'),'utf8'));
-const routes=['news/index.html',...newsPosts.map(post => `${post.path.slice(1)}index.html`),'case-studies/index.html','case-studies/realworld/index.html','case-studies/roundingwell/index.html','case-studies/vikunja/index.html','demos/index.html','errors/index.html',...catalog.diagnostics.map(entry=>`errors/${entry.code}/index.html`),'thanks/index.html','index.html','why/index.html','404.html',...manifest.pages.map(page=>`${page.route}/index.html`)];
+const routes=['news/index.html',...newsPosts.map(post => `${post.path.slice(1)}index.html`),'case-studies/index.html','case-studies/realworld/index.html','case-studies/roundingwell/index.html','case-studies/vikunja/index.html','demos/index.html','errors/index.html',...catalog.diagnostics.map(entry=>`errors/${entry.code}/index.html`),'thanks/index.html','index.html','why/index.html','404.html',...documentationPages.map(page=>`${page.route}/index.html`)];
 
 test('documentation embeds the branded Context7 widget without changing Markdown', async () => {
-  for (const page of manifest.pages) {
+  for (const page of documentationPages) {
     const html = await readFile(resolve(out, `${page.route}/index.html`), 'utf8');
     assert.equal((html.match(/src="https:\/\/context7.com\/widget.js"/g) || []).length, 1, page.route);
     assert.match(html, /<script async src="https:\/\/context7.com\/widget.js"/);
