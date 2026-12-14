@@ -176,7 +176,8 @@ export function documentationDescription(page, version) {
 export async function buildLibraryDocs({ directory, out, shell }) {
   const { manifest, pages: archivedPages, assets } = await readSnapshot(directory);
   const supplementalPages = await readSupplementalPages(fileURLToPath(new URL('../content/supplemental-docs/', import.meta.url)), archivedPages, syncedSupplementalPages(publication));
-  const pages = publishedTitles(readingNavigation([...archivedPages, ...supplementalPages], publication));
+  const sourcePages = [...archivedPages, ...supplementalPages];
+  const pages = publishedTitles(readingNavigation(sourcePages, publication), sourcePages);
   for (const page of pages) {
     const { html, headings } = renderMarkdown(page, pages, manifest);
     const release = page.sourceRevision ? 'Supplemental guide' : `v${manifest.packageVersion}`;

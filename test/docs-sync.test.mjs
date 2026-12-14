@@ -259,9 +259,13 @@ test('routing sync builds and validates independently, rejecting corrupted deliv
   const publicationPath = join(root, 'content/docs-publication-edits.json');
   const publication = JSON.parse(await readFile(publicationPath, 'utf8'));
   publication.status = 'development candidate (local source)';
-  // This isolated repository contains only the routing source under test.
+  // Keep one actual editorial title and its matching heading edit so the build
+  // also tests a navigation rename on a page with an existing website title.
+  const architecture = 'docs/architecture.md';
+  const editorial = publication.titles.find(edit => edit.source === architecture);
+  const headingEdits = publication.edits.filter(edit => edit.source === architecture);
   publication.edits = [];
-  publication.titles = [];
+  publication.titles = [editorial];
   delete publication.navigation;
   delete publication.supplementalPages;
   const archive = JSON.parse(await readFile(join(root, 'content/library-docs/manifest.json'), 'utf8'));
@@ -279,13 +283,14 @@ test('routing sync builds and validates independently, rejecting corrupted deliv
   await writeFile(join(root, 'content/library-docs/manifest.json'), JSON.stringify(archive, null, 2) + '\n');
   const update = await syncPublication({ repository: f.repository, revision, manifest: { ...archive, sourceRevision: previousRevision },
     pages: [{ ...routing, markdown: original }], publication });
-  publication.edits = update.publication.edits;
+  publication.edits = [...update.publication.edits, ...headingEdits];
   const added = { source: 'docs/guides/sync-addition.md', route: 'docs/guides/sync-addition', title: 'Added consumer guide', section: 'Guides' };
   await writeFile(join(f.repository, added.source), '# Added consumer guide\n\nRead the [agent workflow](../agents.md).\n');
   git(f.repository, 'add', '.'); git(f.repository, 'commit', '-qm', 'docs: add consumer guide');
   const previous = archive.pages.map(({ source, route, title, section }) => ({ source, route, title, section }));
   Object.assign(publication, syncNavigation({ repository: f.repository, revision: git(f.repository, 'rev-parse', 'HEAD'), previous,
-    incoming: [{ ...added, title: 'Consumer guide navigation label' }, ...previous], pages: archive.pages, publication }));
+    incoming: [{ ...added, title: 'Consumer guide navigation label' }, ...previous.map(page =>
+      page.source === architecture ? { ...page, title: 'Upstream architecture label' } : page)], pages: archive.pages, publication }));
   const content = JSON.stringify(publication, null, 2) + '\n';
   await writeFile(publicationPath, content);
   git(root, 'init', '-q'); git(root, 'config', 'user.name', 'Documentation test');
@@ -304,6 +309,10 @@ test('routing sync builds and validates independently, rejecting corrupted deliv
   const linkChecks = ['--test', '--test-name-pattern=documentation embeds|every built page', 'test/site.test.mjs'];
   await run(process.execPath, linkChecks, { cwd: root });
   assert.ok((await readFile(join(root, 'dist/docs/guides/routing.md'), 'utf8')).includes(`reading source revision ${revision}`));
+  const architecturePage = archive.pages.find(page => page.source === architecture);
+  const architectureHtml = await readFile(join(root, 'dist', architecturePage.route, 'index.html'), 'utf8');
+  assert.ok(architectureHtml.includes(`data-pagefind-meta="title">${editorial.after}</span>`));
+  assert.ok(!architectureHtml.includes('Upstream architecture label'));
   const addedHtml = await readFile(join(root, 'dist', added.route, 'index.html'), 'utf8');
   assert.match(addedHtml, /Supplemental guide/);
   assert.match(addedHtml, /<title>Consumer guide navigation label/);

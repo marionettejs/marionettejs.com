@@ -73,8 +73,10 @@ Removals, source/route moves, malformed schemas, duplicate/reserved routes,
 unselected package files, non-regular Git files (including symlinks and executable
 files), conflicts and divergent history stop before publication. These require a
 reviewed website change, not a version-label change or relaxed validation. The
-receiver logs the website and library revisions before reconciliation, including
-when a guard fails. The source revision is read from Git, never the dispatch body.
+receiver logs the website and library revisions after reading the archive
+snapshot and before reconciling publication edits. An archive-read failure can
+occur before that line. The source revision is read from Git, never the dispatch
+body.
 
 Local preparation now reads PR state and close/reopen events from GitHub. Set
 `GH_TOKEN` through your normal credential environment before `npm run docs:sync -- /path/to/library`
@@ -173,14 +175,16 @@ materializing every selected addition; the validated artifact is required before
 the separate publish job can write the PR branch.
 These guides join the same reading-copy sync; future source updates use each
 guide’s recorded revision and publication overlays, without rewriting its base.
-The served `/docs/supplemental-manifest.json` and per-document website corpus
-metadata retain this identity separately from the package archive and runtime
-revision. MCP serves the immutable package artifact, so supplemental guides and
+The served `/docs/supplemental-manifest.json` records the source-pinned
+metadata, not later navigation labels. HTML, navigation and search use the
+current reading labels. MCP serves the immutable package artifact, so supplemental guides and
 website reading-copy edits are not part of its corpus. Validate HTTP/stdio MCP
 parity against that archive; a later published-package import can extend it.
 
 Website-only title edits live in `content/docs-publication-edits.json` under
 `titles`, with source, original title, and published title. They are applied to
-HTML/navigation/discovery metadata without changing the archive manifest. Source
-text synchronization preserves this separate field; an upstream heading conflict
+HTML/navigation/discovery metadata without changing the archive manifest. The
+website title takes precedence over the navigation label for that page; its
+original title is checked against the source-pinned metadata. Source text
+synchronization preserves this separate field; an upstream heading conflict
 stops the text merge for review instead of silently restoring the old heading.
