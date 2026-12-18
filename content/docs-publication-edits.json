@@ -77,15 +77,23 @@
       "after": "# Connect navigation to feature ownership\n\nMarionette v5 supplies UI and Application lifecycles. Choose browser navigation or a separate router for URL matching and history. Connect route decisions to the owner that shows or starts the destination feature.\n\n## Use the optional Router for routed applications\n\nFor a new application needing named URLs, nested feature routes or coordinated\nroute transitions, use optional `@mnjs/router` with compatible Marionette peers.\nThe HTML-first example uses `@mnjs/html`; Router works with other renderers too.\nRouter is independently versioned and optional, with its own release cadence.\nThe [published example verification](../packages/router.md#published-example-verification)\nrecords the exact packages used to check this example. Keep an existing host router rather than adding a\nsecond global URL owner. The [native fragment-navigation alternative](fragment-navigation.md) remains\nvalid when you do not need a routing package.\n\nStart with the copyable HTML feature below.\nRead the installed `node_modules/@mnjs/router/readme.md` and `DESIGN.md` for\nversion-matched contracts; [companion discovery](../packages/router.md#read-the-installed-contract-first)\nidentifies the renderer and larger example paths. No framework checkout is needed.\n\nUse one browser `Router` and let each `RouteApplication` declare the routes and\nchildren it owns. Choose the entry that matches the work:\n\n- **`select`** starts a registered child Application for a named destination. Use\n  it for a page that owns its startup and View but does not need its own routes.\n- **`mount`** starts a registered child RouteApplication and delegates the\n  remaining route to that child's table. Use it for nested feature routes.\n- **`handler`** accepts a callback or the name of a method on the current owner.\n  Use it when the owner shows a View itself or coordinates route-specific work.\n\nKeep required data loading in `prepareStart`, apply the prepared result in\n`onStart`, and let Views and Regions own displayed content. A nested URL alone\ndoes not establish Application ownership.\n\nBy default, a `select` entry reuses its running child on the same named route\nwith the same parameters from that entry's own path. Query-only dispatch and\n`router.refresh()` reuse it rather than applying new startup options. A different\nown path parameter or a different select route restarts the child. Set\n`restart: true` on the select entry if it should stop and start on every\ndispatch. Ordinary native fragment changes do not dispatch a route.\n\n`mountRoutes(router)` registers routes but does not activate the root owner.\nStart independently registered roots before starting the Router; mounted children\nstart through selection. Await `router.getInitialDispatch()` and handle a failed\ninitial dispatch. For later named navigation, await the returned handle's\n`.finished` promise: `true` means completed, `false` means cancelled, and\nfailure rejects. Handle rejection at its owner. Changing a mount's own\nparameters stops and starts the same registered child instance; changing a leaf\nunder the same mount can retain that child. Stop retains registrations; destroy\nunmounts them. After stop/start, explicitly restart required roots and Router.\n\nBrowser verification is separate from the copyable example check. See the\n[recorded browser coverage](../packages/router.md#browser-coverage) for the\nrelease and engines tested. Router requires\n`URLPattern`, `AbortSignal.any`, `Promise.withResolvers` and `URL.canParse`; the\ndefault driver also requires the Navigation API. `historyDriver()` is an explicit\nalternative, not an automatic fallback, and additionally needs `structuredClone`.\nTranspilation does not supply these APIs. Follow the\n[installed capability and driver contracts](../packages/router.md#read-the-installed-contract-first)\nbefore eagerly constructing a Router. Router's Node minimum is 24.15, independent\nof core's Node 22 consumer floor. A missing capability is not a reason to silently\nreplace a host's navigation policy.\n\n## A minimal HTML feature\n\nUse this as `app.js` after the [quick start](../quick-start.md), add `@mnjs/router` 0.3.0 or later,\nand keep `<div id=\"app\"></div>` in the page. Install compatible peers according to\nthe installed Router manifest. This example uses no data provider: plain object\nsnapshots supply each View's template data.\n\n```js\nimport { Application, View } from 'marionette';\nimport { Router, RouteApplication } from '@mnjs/router';\nimport { html } from '@mnjs/html';\nimport HtmlDomApi from '@mnjs/html/marionette';\n\nconst Page = View.extend({\n  template: ({ title }) => html`<h1>${title}</h1>`,\n}).setDomApi(HtmlDomApi);\n\nconst Item = RouteApplication.extend({\n  routes: {\n    '': { name: 'item', handler: 'showItem' },\n    'reviews': { name: 'reviews', handler: 'showReviews' },\n  },\n  async prepareStart({ id, loadItem }, { signal }) {\n    return loadItem(id, { signal });\n  },\n  onStart(_app, _options, title) { this.title = title; },\n  showItem() { this.showView(new Page({ model: { title: this.title } })); },\n  showReviews() { this.showView(new Page({ model: { title: `Reviews: ${this.title}` } })); },\n});\nconst FeaturedItem = Application.extend({\n  onStart(_app, { id }) {\n    this.showView(new Page({ model: { title: `Featured item ${id}` } }));\n  },\n});\nconst Catalog = RouteApplication.extend({\n  childApps: { item: Item, featured: FeaturedItem },\n  routes: {\n    '/catalog': { name: 'catalog', handler: 'showCatalog' },\n    '/catalog/featured/:id': { name: 'catalog:featured', select: 'featured' },\n    '/catalog/:id': { mount: 'item', namespace: 'catalog' },\n  },\n  childRouteOptions() { return { loadItem: this.getOption('loadItem') }; },\n  showCatalog() { this.showView(new Page({ model: { title: 'Catalog' } })); },\n});\n\nexport function createApp({ driver, loadItem = async id => `Item ${id}` } = {}) {\n  const frame = new Application();\n  const router = frame.addChildApp('navigation', new Router({ driver }));\n  const catalog = frame.addChildApp('catalog', new Catalog({\n    region: { el: '#app' }, loadItem,\n  }));\n  catalog.mountRoutes(router);\n  return {\n    frame, router, catalog,\n    async start() {\n      try {\n        if (!await frame.start() || !await catalog.start() || !await router.start()) {\n          frame.destroy();\n          return { status: 'cancelled' };\n        }\n        const result = await router.getInitialDispatch();\n        if (result.status === 'failed') throw result.error;\n        return result;\n      } catch (error) {\n        frame.destroy();\n        throw error;\n      }\n    },\n  };\n}\n```\n\nIn the browser entry module, import `createApp`, create it without a driver to use\nthe native Navigation API, and await `app.start()` inside the host's error boundary.\nServe `/catalog`, `/catalog/42`, and `/catalog/featured/42` through the same\napplication entry. The initial URL is dispatched by startup. Unmatched URLs have no fallback in this minimal\nexample; choose the host's missing-page policy explicitly.\n\nFor an interaction, return or await\n`app.router.navigate('catalog:item', { id: '42' }).finished` and handle its rejection.\nThe promise resolves `false` for cancellation, not success. Keep event handlers\nin View `events`/`triggers`, not template event bindings. Required loading runs in\nItem preparation once per selected ID; moving to its reviews leaf retains that\nprepared child. Changing ID reloads it. The featured destination uses `select`:\n`FeaturedItem` shows its View from `onStart` without a route handler or child route\ntable. `app.frame.destroy()` tears down Router, feature Applications and displayed\nViews.\n\nThe factory's `driver` argument is an explicit testing/integration seam. For a\nmemory test, import `memoryDriver` from `@mnjs/router` and pass\n`memoryDriver({ url: 'https://example.test/catalog/42' })`. Await `app.start()`,\nnavigate to the reviews leaf and a different ID, assert rendered content/loading,\nthen destroy the frame. Memory/History drivers additionally require\n`structuredClone`; memory does not remove the package's other capabilities.\n\nThe executable companion check runs this exact fence against public npm packages,\nwith the memory driver and a DOM environment, and separately compiles a TypeScript\nconsumer. It is distinct from core's Node 22 checks because Router has a higher\nNode floor. It does not establish real-browser behavior or benchmark performance.\n\n## Alternatives and browser verification\n\nKeep an existing host router and follow the [existing UI boundary](existing-ui.md). For a small standalone application without a routing package, use the [native fragment examples](fragment-navigation.md). Do not combine those global listeners with Router. Test direct links, Back/Forward, focus and scroll in a real browser; memory-driver checks do not certify them.\n"
     },
     {
+      "source": "docs/readme.md",
+      "sourceRevision": "ab5ad3d9329c8d469ad489b14bd8d61182cf0235",
+      "sourceSha256": "580d73a365bbc403acbf30271a9dc520e9a952d0f6ad647bd0629976d3c16ffc",
+      "readingSha256": "580d73a365bbc403acbf30271a9dc520e9a952d0f6ad647bd0629976d3c16ffc",
+      "before": "# Marionette v5 documentation\n\nThese guides ship with **`marionette` v5**, whose core is independent of\nBackbone and jQuery. Choose the bundled guides for your installed package and\nversion; applications using legacy **`backbone.marionette`** need their own\ncontracts. When upgrading from v4, start with the [migration guide](guides/migration.md).\n\n## Choose a starting point\n\n- Whole application, page, or composed feature: start with the [composition guide](guides/composition.md).\n- New project with no stack chosen: use the [Vite quick start](quick-start.md) with `@mnjs/html`. Add [@mnjs/data](integrations/setup.md) for observable records or shared state; plain snapshots also work.\n- Existing application: choose a task or class reference below; follow additional contracts when needed.\n- Agent work: [task routing and lookup](agents.md), with optional [skill/plugin setup](tooling.md#agent-installation).\n\n### Learn as the feature grows\n\n1. [Render a View in a Region](quick-start.md).\n2. [Handle DOM events](api/shared/view-bindings.md#dom-events), then [edit local data](guides/local-editing.md). A View can save its own model when its data or API layer provides persistence.\n3. [Add observable data](integrations/setup.md) and [compose Views with Regions](architecture.md#choose-a-responsibility), or [display a list](guides/lists.md). Optional `@mnjs/data` supplies observation; fetching and persistence require a separate API layer or another data solution.\n4. When the feature needs readiness or an independent lifetime, [prepare and activate an Application](architecture.md#prepare-a-feature-then-activate-its-ui). [Retained restart](guides/retained-restart.md) repeats readiness while preserving the shell and local input. Child Applications are started or restarted explicitly. [Records](records.md) brings these pieces together.\n\n## Common tasks\n\n- [Migrate from another framework](guides/framework-migration.md): preserve journeys and design native ownership.\n- [Migrate from v4](guides/migration.md): update configuration and lifecycle boundaries.\n- [Test an application](guides/testing.md): run interaction, replacement, readiness and teardown checks.\n- [Use TypeScript](guides/typescript.md): typed options, DOM handlers, state and lifecycle results.\n- [Edit a View’s own model](guides/local-editing.md): live edits, local drafts, and API saves.\n- [Restart readiness while retaining UI](guides/retained-restart.md): repeat preparation without rebuilding the shell or draft.\n- [Add behavior to existing HTML](guides/existing-html.md): enhance existing markup and manage its lifetime.\n- [Integrate with existing UI](guides/existing-ui.md): mount, communicate, and clean up under another UI owner.\n- [Connect navigation](guides/routing.md): synchronous or asynchronous destinations, a retained shell, and browser subscriptions.\n- [Work with lists](guides/lists.md): row identity, sorting, filtering, and empty presentation.\n- [Integrate a control](guides/widgets.md): connect an imperative DOM API to View lifetime.\n- [Accessibility and rendering](guides/accessibility-rendering.md): keyboard interaction, focus, and text/HTML boundaries.\n- [Build and deploy](guides/production.md): installed packages, startup ownership, and production delivery checks.\n\n## Core reference\n\n- [API index](api.md): classes, shared contracts, and current coverage.\n- [Application](api/application.md): feature readiness, child Applications, root ownership, and restart.\n- [View](api/view.md): rendering, bindings, child Regions, and lifecycle.\n- [CollectionView](api/collection-view.md): repeated children, sorting, filtering, and empty presentation.\n- [Region](api/region.md): showing, replacing, retaining, and destroying Views.\n- [Behavior](api/behavior.md): reusable host interactions and lifecycle.\n- [MnObject](api/mnobject.md): nonvisual state, communication, and cleanup.\n\n### Shared contracts and configuration\n\n- [Events](api/shared/events.md), [state](api/shared/state.md), [common methods](api/shared/common.md), and [rendering/View bindings](api/shared/view-bindings.md) apply across classes.\n- [Runtime configuration](api/runtime.md) explains setters and configuration scope.\n- [Rendering/DOM providers](api/providers/dom.md) and [data/state providers](api/providers/data.md) define interfaces for supplying integrations.\n\n## Companion packages and integration\n\n- [@mnjs/data: Model and Collection](packages/data.md): an optional observable data layer with its own operations, events, identity, and disposal. Fetching and persistence require an API layer or another data solution.\n- [@mnjs/radio: channels and requests](packages/radio.md): scoped communication, request/reply handlers, and cleanup.\n- [@mnjs/utils](packages/utils.md): standalone component and object utilities.\n- [@mnjs/adapters](packages/adapters.md): optional Backbone, XState, Lit, Morphdom, and jQuery contracts.\n- [@mnjs/html](../packages/html/guide.md): optional browser templates, directive lifetimes and Marionette DOM integration; version 1.0.0 is published independently of core.\n- [@mnjs/router](packages/router.md): optional feature-owned routing, installed contracts and a runnable HTML feature.\n- [Renderer and data setup](integrations/setup.md): configure `@mnjs/html` and `@mnjs/data`.\n\nThe [records source](../examples/records/src/main.js) is included for reading alongside the lesson. Its [README](../examples/records/README.md) explains the repository development commands.\n\n## Check and debug\n\n[Application tooling](tooling.md) sets up lint and TypeScript checks and shows diagnostic lookup. Use [errors and diagnostics](api/errors.md) for the error contract.\n\n## Find these docs from an installed package\n\nFrom your application's directory:\n\n```sh\nnode -p \"require.resolve('marionette/package.json')\"\n```\n\nOpen `docs/readme.md` beside that package.json. Follow the relative Markdown links to the reference or lesson you need. This works without a documentation server or framework-specific retrieval tool.\n",
+      "after": "# Marionette v5 documentation\n\nThese guides ship with **`marionette` v5**, whose core is independent of\nBackbone and jQuery. Choose the bundled guides for your installed package and\nversion; applications using legacy **`backbone.marionette`** need their own\ncontracts. When upgrading from v4, start with the [migration guide](guides/migration.md).\n\n## Choose a starting point\n\n- Whole application, page, or composed feature: start with the [composition guide](guides/composition.md).\n- New project with no stack chosen: use the [Vite quick start](quick-start.md) with `@mnjs/html`. Add [@mnjs/data](integrations/setup.md) for observable records or shared state; plain snapshots also work.\n- Existing application: choose a task or class reference below; follow additional contracts when needed.\n- Agent work: [task routing and lookup](agents.md), with optional [skill/plugin setup](tooling.md#agent-installation).\n\n### Learn as the feature grows\n\n1. [Render a View in a Region](quick-start.md).\n2. [Handle DOM events](api/shared/view-bindings.md#dom-events), then [edit local data](guides/local-editing.md). A View can save its own model when its data or API layer provides persistence.\n3. [Add observable data](integrations/setup.md) and [compose Views with Regions](architecture.md#choose-a-responsibility), or [display a list](guides/lists.md). Optional `@mnjs/data` supplies observation; fetching and persistence require a separate API layer or another data solution.\n4. When the feature needs readiness or an independent lifetime, [prepare and activate an Application](architecture.md#prepare-a-feature-then-activate-its-ui). [Retained restart](guides/retained-restart.md) repeats readiness while preserving the shell and local input. Child Applications are started or restarted explicitly. [Records](records.md) brings these pieces together.\n\n## Common tasks\n\n- [Migrate from another framework](guides/framework-migration.md): preserve journeys and design native ownership.\n- [Migrate from v4](guides/migration.md): update configuration and lifecycle boundaries.\n- [Test an application](guides/testing.md): run interaction, replacement, readiness and teardown checks.\n- [Use TypeScript](guides/typescript.md): typed options, DOM handlers, state and lifecycle results.\n- [Edit a View’s own model](guides/local-editing.md): live edits, local drafts, and API saves.\n- [Restart readiness while retaining UI](guides/retained-restart.md): repeat preparation without rebuilding the shell or draft.\n- [Add behavior to existing HTML](guides/existing-html.md): enhance existing markup and manage its lifetime.\n- [Integrate with existing UI](guides/existing-ui.md): mount, communicate, and clean up under another UI owner.\n- [Connect navigation](guides/routing.md): synchronous or asynchronous destinations, a retained shell, and browser subscriptions.\n- [Work with lists](guides/lists.md): row identity, sorting, filtering, and empty presentation.\n- [Integrate a control](guides/widgets.md): connect an imperative DOM API to View lifetime.\n- [Accessibility and rendering](guides/accessibility-rendering.md): keyboard interaction, focus, and text/HTML boundaries.\n- [Build and deploy](guides/production.md): installed packages, startup ownership, and production delivery checks.\n\n## Core reference\n\n- [API index](api.md): classes, shared contracts, and current coverage.\n- [Application](api/application.md): feature readiness, child Applications, root ownership, and restart.\n- [View](api/view.md): rendering, bindings, child Regions, and lifecycle.\n- [CollectionView](api/collection-view.md): repeated children, sorting, filtering, and empty presentation.\n- [Region](api/region.md): showing, replacing, retaining, and destroying Views.\n- [Behavior](api/behavior.md): reusable host interactions and lifecycle.\n- [MnObject](api/mnobject.md): nonvisual state, communication, and cleanup.\n\n### Shared contracts and configuration\n\n- [Events](api/shared/events.md), [state](api/shared/state.md), [common methods](api/shared/common.md), and [rendering/View bindings](api/shared/view-bindings.md) apply across classes.\n- [Runtime configuration](api/runtime.md) explains setters and configuration scope.\n- [Rendering/DOM providers](api/providers/dom.md) and [data/state providers](api/providers/data.md) define interfaces for supplying integrations.\n\n## Companion packages and integration\n\n- [@mnjs/data: Model and Collection](packages/data.md): an optional observable data layer with its own operations, events, identity, and disposal. Fetching and persistence require an API layer or another data solution.\n- [@mnjs/radio: channels and requests](packages/radio.md): scoped communication, request/reply handlers, and cleanup.\n- [@mnjs/utils](packages/utils.md): standalone component and object utilities.\n- [@mnjs/adapters](packages/adapters.md): optional Backbone, XState, Lit, Morphdom, and jQuery contracts.\n- [@mnjs/html](../packages/html/guide.md): optional browser templates, directive lifetimes and Marionette DOM integration; version 1.0.0 is published independently of core.\n- [@mnjs/router](packages/router.md): optional feature-owned routing, installed contracts and a runnable HTML feature.\n- [Forms with @mnjs/formkit](packages/formkit.md) covers field Views, schema fragments and validation.\n- [Renderer and data setup](integrations/setup.md): configure `@mnjs/html` and `@mnjs/data`.\n\nThe [records source](../examples/records/src/main.js) is included for reading alongside the lesson. Its [README](../examples/records/README.md) explains the repository development commands.\n\n## Check and debug\n\n[Application tooling](tooling.md) sets up lint and TypeScript checks and shows diagnostic lookup. Use [errors and diagnostics](api/errors.md) for the error contract.\n\n## Find these docs from an installed package\n\nFrom your application's directory:\n\n```sh\nnode -p \"require.resolve('marionette/package.json')\"\n```\n\nOpen `docs/readme.md` beside that package.json. Follow the relative Markdown links to the reference or lesson you need. This works without a documentation server or framework-specific retrieval tool.\n"
+    },
+    {
       "source": "docs/agents.md",
-      "sourceRevision": "9d63c45345a36085d0a6ff31600ecad5ff691c5e",
-      "sourceSha256": "11b7278bde5a7c8fb9357c5a6be3a015a24367bee17ba624e83798a7b026c6e9",
-      "readingSha256": "11b7278bde5a7c8fb9357c5a6be3a015a24367bee17ba624e83798a7b026c6e9",
+      "sourceRevision": "ab5ad3d9329c8d469ad489b14bd8d61182cf0235",
+      "sourceSha256": "6af5df2ba2ccc85885cf131d4b57321a778640f718fb13abf46fc4cd44fb40c9",
+      "readingSha256": "6af5df2ba2ccc85885cf131d4b57321a778640f718fb13abf46fc4cd44fb40c9",
       "before": "# Work with an agent\n\nUse the docs bundled with the application's installed Marionette package. For framework changes, follow the repository's contributor guidance.\n\n## Find the installed contract\n\nCheck the installed package name and version first: **`marionette`** is the v5\npackage; **`backbone.marionette`** is the legacy package. V5 core requires neither\nBackbone nor jQuery; Backbone Models and Collections integrate through optional\nadapters. For installed `backbone.marionette` 4.x, preserve v4 contracts unless\nupgrading; older releases need their own version-specific guidance. If both\npackages are installed, check which entrypoint the feature imports.\n\nFrom the application directory, resolve the package the feature imports. For v5:\n\n```sh\nnode -p \"require.resolve('marionette/package.json')\"\n```\n\nFor the legacy package instead:\n\n```sh\nnode -p \"require.resolve('backbone.marionette/package.json')\"\n```\n\nRead the selected package's version and use its matching documentation. The paths\nbelow apply only to v5 and are relative to the installed `marionette` package's\n`docs/` directory. For rendering, observation or persistence changes, check the\nconfigured renderer or data provider. Inspect the existing project before choosing\nits renderer, data runtime, router, build setup, or architecture; follow compatible\nexisting choices. With no stack chosen, use the [Vite quick start](quick-start.md)\nwith `@mnjs/html` for rendering. Add [@mnjs/data](integrations/setup.md)\nfor observable records or shared state; plain object snapshots are sufficient when\nobservation is unnecessary. After the first render, continue with the whole-application\nroute below for managed composition and feature coordination.\n\nShared API names such as `View.extend`, regions, triggers, `modelEvents`, and\n`CollectionView` remain valid in v5, but do not guarantee shared behavior: verify\nthe v5 contract. For v4 upgrades, read the [migration guide](guides/migration.md).\n\nIf installed docs are absent, obtain the exact release or known source revision. Current website docs may describe a different version.\n\nFor named URLs and feature-owned route transitions in a new application, use optional `@mnjs/router`; first check its browser and Node requirements in [routing](guides/routing.md). Preserve an existing host router.\n\n<!-- task-routes:start -->\n| Task | Start with |\n| --- | --- |\n| Build an application, page, or composed feature | [Composition starter](guides/composition.md) |\n| Install and render a first View | [Quick start](quick-start.md) |\n| Migrate from another UI framework | [Framework migration](guides/framework-migration.md) |\n| Migrate an existing v4 application | [Migration guide](guides/migration.md) |\n| Test interaction, readiness, or teardown | [Consumer testing](guides/testing.md) |\n| Choose ownership and lifetimes | [Architecture](architecture.md) |\n| Bind a DOM event or trigger | [DOM events](api/shared/view-bindings.md#dom-events) |\n| Read or rebind named DOM elements | [UI bindings](api/shared/view-bindings.md#ui-bindings) |\n| Load local data, suppress stale results, or retry | [Local requests](guides/async-requests.md) |\n| Edit a model or retain a draft | [Local editing](guides/local-editing.md) |\n| Prepare, start, restart, or stop a feature | [Application](api/application.md) |\n| Restart while retaining a draft or shell | [Retained restart](guides/retained-restart.md) |\n| Enhance existing markup | [Existing HTML](guides/existing-html.md) |\n| Embed a feature in another UI | [Existing UI](guides/existing-ui.md) |\n| Build a feature with @mnjs/router | [Routed HTML feature](packages/router.md) |\n| Use @mnjs/html templates and directives | [HTML guide](packages/html.md) |\n| Connect URLs and destination lifetimes | [Navigation](guides/routing.md) |\n| Show, replace, or retain child UI | [Region](api/region.md) |\n| Render, filter, or sort repeated children | [Lists](guides/lists.md) |\n| Share observable data and state | [state](api/shared/state.md) |\n| Connect events and clean up subscriptions | [Events](api/shared/events.md) |\n| Connect channels and request/reply handlers | [Radio](packages/radio.md) |\n| Configure a renderer or another data layer | [Configuration scope](api/runtime.md#choose-a-configuration-scope) |\n| Write typed options, handlers, or lifecycle hooks | [TypeScript guide](guides/typescript.md) |\n| Check types, lint, or diagnose a failure | [Application tooling](tooling.md) |\n| Integrate an imperative control | [Widgets](guides/widgets.md) |\n| Check keyboard, focus, or rendering safety | [Accessibility and rendering](guides/accessibility-rendering.md) |\n| Build and deploy an application | [Production](guides/production.md) |\n<!-- task-routes:end -->\n\n## Apply the contract\n\nDefault to Views/Regions and CollectionView child Views for data-driven lists; this is a design default, not a core API requirement. Simple/static owning templates remain valid. Native delegation can handle inserted descendants but insertion does not create managed child Views. See [architecture](architecture.md#let-views-and-regions-manage-presentation) for renderer ownership, supported integrations and cleanup.\n\nUse Application for coordinated readiness/lifetime, not merely because a request or URL exists. [Architecture](architecture.md#choose-what-survives-an-operation) distinguishes stop, restart, destruction and later work; [local requests](guides/async-requests.md) covers ongoing races/retry. Keep local editing in its View when appropriate. Verify the changed interaction and teardown, distinguishing executed checks from source inspection.\n\n## Local contract lookup\n\nDirect Markdown reading is supported. If using the installed skill's helper, choose one lookup from the application directory:\n\n```sh\nnode <skill>/scripts/docs.mjs --section docs/api/view.md#local-interaction-and-feature-coordination\n```\n\nReplace `<skill>` with the installed or copied skill directory. A section link reads that contract directly. You can also select a named section with `--page docs/api/shared/view-bindings.md --section 'UI bindings'`. Use `--symbol Export.member` for signatures and primary section IDs in `primarySections`, `--search 'query'` when the location is unknown, or `--page SOURCE` for a full page. `--list` lists pages; it is optional. An external package store needs `--package-root <physical-directory>`.\n\nA symbol result lists primary contract section IDs in `primarySections` and incidental code mentions in `sections`. Primary routes can span several sections. An empty primary list means no member route has been assigned. `contracts` retains all applicable section IDs and diagnostic codes, including general guidance. Pass a section ID to `--section` to read it.\n\nThe helper checks the bundled manifest and hashes and reports the installed version and source revision. These identify the docs read; they do not verify the implementation.\n\nFor [skill/plugin installation](tooling.md#agent-installation) or [hosted MCP identity checks](tooling.md#hosted-documentation-mcp), follow application tooling.\n",
-      "after": "# Work with an agent\n\nUse the docs bundled with the application's installed Marionette package. For framework changes, follow the repository's contributor guidance.\n\n## Find the installed contract\n\nCheck the installed package name and version first: **`marionette`** is the v5\npackage; **`backbone.marionette`** is the legacy package. V5 core requires neither\nBackbone nor jQuery; Backbone Models and Collections integrate through optional\nadapters. For installed `backbone.marionette` 4.x, preserve v4 contracts unless\nupgrading; older releases need their own version-specific guidance. If both\npackages are installed, check which entrypoint the feature imports.\n\nFrom the application directory, resolve the package the feature imports. For v5:\n\n```sh\nnode -p \"require.resolve('marionette/package.json')\"\n```\n\nFor the legacy package instead:\n\n```sh\nnode -p \"require.resolve('backbone.marionette/package.json')\"\n```\n\nRead the selected package's version and use its matching documentation. The paths\nbelow apply only to v5 and are relative to the installed `marionette` package's\n`docs/` directory. For rendering, observation or persistence changes, check the\nconfigured renderer or data provider. Inspect the existing project before choosing\nits renderer, data runtime, router, build setup, or architecture; follow compatible\nexisting choices. With no stack chosen, use the [Vite quick start](quick-start.md)\nwith `@mnjs/html` for rendering. Add [@mnjs/data](integrations/setup.md)\nfor observable records or shared state; plain object snapshots are sufficient when\nobservation is unnecessary. After the first render, continue with the whole-application\nroute below for managed composition and feature coordination.\n\nShared API names such as `View.extend`, regions, triggers, `modelEvents`, and\n`CollectionView` remain valid in v5, but do not guarantee shared behavior: verify\nthe v5 contract. For v4 upgrades, read the [migration guide](guides/migration.md).\n\nIf installed docs are absent, obtain the exact release or known source revision. Current website docs may describe a different version.\n\nFor named URLs and feature-owned route transitions in a new application, use optional `@mnjs/router`; first check its browser and Node requirements in [routing](guides/routing.md). Preserve an existing host router.\n\n<!-- task-routes:start -->\n| Task | Start with |\n| --- | --- |\n| Build an application, page, or composed feature | [Composition starter](guides/composition.md) |\n| Install and render a first View | [Quick start](quick-start.md) |\n| Migrate from another UI framework | [Framework migration](guides/framework-migration.md) |\n| Migrate an existing v4 application | [Migration guide](guides/migration.md) |\n| Test interaction, readiness, or teardown | [Consumer testing](guides/testing.md) |\n| Choose ownership and lifetimes | [Architecture](architecture.md) |\n| Bind a DOM event or trigger | [DOM events](api/shared/view-bindings.md#dom-events) |\n| Read or rebind named DOM elements | [UI bindings](api/shared/view-bindings.md#ui-bindings) |\n| Load local data, suppress stale results, or retry | [Local requests](guides/async-requests.md) |\n| Edit a model or retain a draft | [Local editing](guides/local-editing.md) |\n| Prepare, start, restart, or stop a feature | [Application](api/application.md) |\n| Restart while retaining a draft or shell | [Retained restart](guides/retained-restart.md) |\n| Enhance existing markup | [Existing HTML](guides/existing-html.md) |\n| Embed a feature in another UI | [Existing UI](guides/existing-ui.md) |\n| Build a feature with @mnjs/router | [Routed HTML feature](packages/router.md) |\n| Use @mnjs/html templates and directives | [HTML guide](packages/html.md) |\n| Connect URLs and destination lifetimes | [Navigation](guides/routing.md) |\n| Show, replace, or retain child UI | [Region](api/region.md) |\n| Render, filter, or sort repeated children | [Lists](guides/lists.md) |\n| Share observable data and state | [state](api/shared/state.md) |\n| Connect events and clean up subscriptions | [Events](api/shared/events.md) |\n| Connect channels and request/reply handlers | [Radio](packages/radio.md) |\n| Configure a renderer or another data layer | [Configuration scope](api/runtime.md#choose-a-configuration-scope) |\n| Write typed options, handlers, or lifecycle hooks | [TypeScript guide](guides/typescript.md) |\n| Check types, lint, or diagnose a failure | [Application tooling](tooling.md) |\n| Integrate an imperative control | [Widgets](guides/widgets.md) |\n| Check keyboard, focus, or rendering safety | [Accessibility and rendering](guides/accessibility-rendering.md) |\n| Build and deploy an application | [Production](guides/production.md) |\n<!-- task-routes:end -->\n\n## Build a form with @mnjs/formkit\n\nIf your project uses the optional `@mnjs/formkit` companion, check its installed version separately from Marionette. For 0.2.0, start with the [FormKit authoring guide](https://github.com/marionettejs/marionette/blob/2e98b7f1f6d69139dc067494e9abc00bf4a472b8/packages/formkit/guide.md#build-a-contact-preferences-form). Use the guide from the corresponding source revision for other companion versions.\n\nUse a View to own a real form with `novalidate`; attach one FormKit session in `initialize` and forward the native submit event. Let the View and its Regions own placement and lifecycle. Use field Views for controls placed by the View, and schema fragments for sections clearer as data. Let FormKit validate before your application saves. Use the session’s `setValues()` to change form values and the field View’s `updateField()` to change its options without rerendering the form. If incoming values can race with edits, follow the companion’s [pending-edit guidance](https://github.com/marionettejs/marionette/blob/2e98b7f1f6d69139dc067494e9abc00bf4a472b8/packages/formkit/readme.md#observe-captured-commits-and-wait-for-pending-edits). The application decides which value to keep when both sides change the same field. Handle application queues separately and skip the write if the View is destroyed.\n\nTest through the UI: invalid submit writes nothing, a corrected submit saves once, an in-place update to another field preserves pending input and focus, and replacing the Region cleans up its children.\n\n## Apply the contract\n\nDefault to Views/Regions and CollectionView child Views for data-driven lists; this is a design default, not a core API requirement. Simple/static owning templates remain valid. Native delegation can handle inserted descendants but insertion does not create managed child Views. See [architecture](architecture.md#let-views-and-regions-manage-presentation) for renderer ownership, supported integrations and cleanup.\n\nUse Application for coordinated readiness/lifetime, not merely because a request or URL exists. [Architecture](architecture.md#choose-what-survives-an-operation) distinguishes stop, restart, destruction and later work; [local requests](guides/async-requests.md) covers ongoing races/retry. Keep local editing in its View when appropriate. Verify the changed interaction and teardown, distinguishing executed checks from source inspection.\n\n## Local contract lookup\n\nDirect Markdown reading is supported. If using the installed skill's helper, choose one lookup from the application directory:\n\n```sh\nnode <skill>/scripts/docs.mjs --section docs/api/view.md#local-interaction-and-feature-coordination\n```\n\nReplace `<skill>` with the installed or copied skill directory. A section link reads that contract directly. You can also select a named section with `--page docs/api/shared/view-bindings.md --section 'UI bindings'`. Use `--symbol Export.member` for signatures and primary section IDs in `primarySections`, `--search 'query'` when the location is unknown, or `--page SOURCE` for a full page. `--list` lists pages; it is optional. An external package store needs `--package-root <physical-directory>`.\n\nA symbol result lists primary contract section IDs in `primarySections` and incidental code mentions in `sections`. Primary routes can span several sections. An empty primary list means no member route has been assigned. `contracts` retains all applicable section IDs and diagnostic codes, including general guidance. Pass a section ID to `--section` to read it.\n\nThe helper checks the bundled manifest and hashes and reports the installed version and source revision. These identify the docs read; they do not verify the implementation.\n\nFor [skill/plugin installation](tooling.md#agent-installation) or [hosted MCP identity checks](tooling.md#hosted-documentation-mcp), follow application tooling.\n"
+      "after": "# Work with an agent\n\nUse the docs bundled with the application's installed Marionette package. For framework changes, follow the repository's contributor guidance.\n\n## Find the installed contract\n\nCheck the installed package name and version first: **`marionette`** is the v5\npackage; **`backbone.marionette`** is the legacy package. V5 core requires neither\nBackbone nor jQuery; Backbone Models and Collections integrate through optional\nadapters. For installed `backbone.marionette` 4.x, preserve v4 contracts unless\nupgrading; older releases need their own version-specific guidance. If both\npackages are installed, check which entrypoint the feature imports.\n\nFrom the application directory, resolve the package the feature imports. For v5:\n\n```sh\nnode -p \"require.resolve('marionette/package.json')\"\n```\n\nFor the legacy package instead:\n\n```sh\nnode -p \"require.resolve('backbone.marionette/package.json')\"\n```\n\nRead the selected package's version and use its matching documentation. The paths\nbelow apply only to v5 and are relative to the installed `marionette` package's\n`docs/` directory. For rendering, observation or persistence changes, check the\nconfigured renderer or data provider. Inspect the existing project before choosing\nits renderer, data runtime, router, build setup, or architecture; follow compatible\nexisting choices. With no stack chosen, use the [Vite quick start](quick-start.md)\nwith `@mnjs/html` for rendering. Add [@mnjs/data](integrations/setup.md)\nfor observable records or shared state; plain object snapshots are sufficient when\nobservation is unnecessary. After the first render, continue with the whole-application\nroute below for managed composition and feature coordination.\n\nShared API names such as `View.extend`, regions, triggers, `modelEvents`, and\n`CollectionView` remain valid in v5, but do not guarantee shared behavior: verify\nthe v5 contract. For v4 upgrades, read the [migration guide](guides/migration.md).\n\nIf installed docs are absent, obtain the exact release or known source revision. Current website docs may describe a different version.\n\nFor named URLs and feature-owned route transitions in a new application, use optional `@mnjs/router`; first check its browser and Node requirements in [routing](guides/routing.md). Preserve an existing host router.\n\n<!-- task-routes:start -->\n| Task | Start with |\n| --- | --- |\n| Build an application, page, or composed feature | [Composition starter](guides/composition.md) |\n| Install and render a first View | [Quick start](quick-start.md) |\n| Migrate from another UI framework | [Framework migration](guides/framework-migration.md) |\n| Migrate an existing v4 application | [Migration guide](guides/migration.md) |\n| Test interaction, readiness, or teardown | [Consumer testing](guides/testing.md) |\n| Choose ownership and lifetimes | [Architecture](architecture.md) |\n| Bind a DOM event or trigger | [DOM events](api/shared/view-bindings.md#dom-events) |\n| Read or rebind named DOM elements | [UI bindings](api/shared/view-bindings.md#ui-bindings) |\n| Load local data, suppress stale results, or retry | [Local requests](guides/async-requests.md) |\n| Edit a model or retain a draft | [Local editing](guides/local-editing.md) |\n| Prepare, start, restart, or stop a feature | [Application](api/application.md) |\n| Restart while retaining a draft or shell | [Retained restart](guides/retained-restart.md) |\n| Enhance existing markup | [Existing HTML](guides/existing-html.md) |\n| Embed a feature in another UI | [Existing UI](guides/existing-ui.md) |\n| Build a feature with @mnjs/router | [Routed HTML feature](packages/router.md) |\n| Use @mnjs/html templates and directives | [HTML guide](packages/html.md) |\n| Build a form with @mnjs/formkit | [FormKit authoring](packages/formkit.md) |\n| Connect URLs and destination lifetimes | [Navigation](guides/routing.md) |\n| Show, replace, or retain child UI | [Region](api/region.md) |\n| Render, filter, or sort repeated children | [Lists](guides/lists.md) |\n| Share observable data and state | [state](api/shared/state.md) |\n| Connect events and clean up subscriptions | [Events](api/shared/events.md) |\n| Connect channels and request/reply handlers | [Radio](packages/radio.md) |\n| Configure a renderer or another data layer | [Configuration scope](api/runtime.md#choose-a-configuration-scope) |\n| Write typed options, handlers, or lifecycle hooks | [TypeScript guide](guides/typescript.md) |\n| Check types, lint, or diagnose a failure | [Application tooling](tooling.md) |\n| Integrate an imperative control | [Widgets](guides/widgets.md) |\n| Check keyboard, focus, or rendering safety | [Accessibility and rendering](guides/accessibility-rendering.md) |\n| Build and deploy an application | [Production](guides/production.md) |\n<!-- task-routes:end -->\n\n## Build a form with @mnjs/formkit\n\nCheck the optional `@mnjs/formkit` package’s version separately from Marionette. Start with `node_modules/@mnjs/formkit/guide.md` in the application. See the [FormKit reference](packages/formkit.md) for installed paths and version-matched source links.\n\nUse a View to own a real form with `novalidate`; attach one FormKit session in `initialize` and forward the native submit event. Let the View and its Regions own placement and lifecycle. Use field Views for controls placed by the View, and schema fragments for sections clearer as data. Let FormKit validate before your application saves. Use the session’s `setValues()` to change form values and the field View’s `updateField()` to change its options without rerendering the form.\n\nIf incoming values can race with edits, read “Observe captured commits and wait for pending edits” in `node_modules/@mnjs/formkit/readme.md`. The application decides which value to keep when both sides change the same field. Handle application queues separately and skip the write if the View is destroyed.\n\nTest through the UI: invalid submit writes nothing, a corrected submit saves once, an in-place update to another field preserves pending input and focus, and replacing the Region cleans up its children.\n\n## Apply the contract\n\nDefault to Views/Regions and CollectionView child Views for data-driven lists; this is a design default, not a core API requirement. Simple/static owning templates remain valid. Native delegation can handle inserted descendants but insertion does not create managed child Views. See [architecture](architecture.md#let-views-and-regions-manage-presentation) for renderer ownership, supported integrations and cleanup.\n\nUse Application for coordinated readiness/lifetime, not merely because a request or URL exists. [Architecture](architecture.md#choose-what-survives-an-operation) distinguishes stop, restart, destruction and later work; [local requests](guides/async-requests.md) covers ongoing races/retry. Keep local editing in its View when appropriate. Verify the changed interaction and teardown, distinguishing executed checks from source inspection.\n\n## Local contract lookup\n\nDirect Markdown reading is supported. If using the installed skill's helper, choose one lookup from the application directory:\n\n```sh\nnode <skill>/scripts/docs.mjs --section docs/api/view.md#local-interaction-and-feature-coordination\n```\n\nReplace `<skill>` with the installed or copied skill directory. A section link reads that contract directly. You can also select a named section with `--page docs/api/shared/view-bindings.md --section 'UI bindings'`. Use `--symbol Export.member` for signatures and primary section IDs in `primarySections`, `--search 'query'` when the location is unknown, or `--page SOURCE` for a full page. `--list` lists pages; it is optional. An external package store needs `--package-root <physical-directory>`.\n\nA symbol result lists primary contract section IDs in `primarySections` and incidental code mentions in `sections`. Primary routes can span several sections. An empty primary list means no member route has been assigned. `contracts` retains all applicable section IDs and diagnostic codes, including general guidance. Pass a section ID to `--section` to read it.\n\nThe helper checks the bundled manifest and hashes and reports the installed version and source revision. These identify the docs read; they do not verify the implementation.\n\nFor [skill/plugin installation](tooling.md#agent-installation) or [hosted MCP identity checks](tooling.md#hosted-documentation-mcp), follow application tooling.\n"
     }
   ],
-  "navigationRevision": "1b694b5420391f4800f00cb032981262d0b3b2a0",
+  "navigationRevision": "ab5ad3d9329c8d469ad489b14bd8d61182cf0235",
   "titles": [
     {
       "source": "docs/architecture.md",
@@ -111,5 +119,306 @@
     },
     "release": "https://github.com/marionettejs/marionette/releases/tag/v5.2.0",
     "publishedAt": "2026-11-22T11:56:00Z"
-  }
+  },
+  "supplementalPages": [
+    {
+      "source": "docs/packages/formkit.md",
+      "route": "docs/packages/formkit",
+      "title": "Forms with @mnjs/formkit",
+      "section": "Companion packages",
+      "sourceRevision": "ab5ad3d9329c8d469ad489b14bd8d61182cf0235",
+      "sha256": "71ebda7b42e4d893fa19bfe5cac7cf56cdeb72d5ef3c1f36729a8073ae7846ad",
+      "markdown": "# Forms with @mnjs/formkit\n\nUse the optional `@mnjs/formkit` companion for field Views, schema fragments and\nvalidation in a Marionette View. The View owns the form and places its controls\nin Regions. One FormKit session manages values and validation for the form.\n\nCheck `node_modules/@mnjs/formkit/package.json` in the application.\n`@mnjs/formkit` and Marionette are released separately. For a hoisted installation, use the package\ndirectory resolved from the application. The plugin locator reports these paths.\n\n- Start with `node_modules/@mnjs/formkit/guide.md` for a contact preferences form and schema examples.\n- Read `node_modules/@mnjs/formkit/readme.md` for the API and how to wait for pending edits.\n- Follow the [form workflow and UI checks](../agents.md#build-a-form-with-mnjsformkit) for submission, in-place updates and teardown.\n\nIf the installed files are unavailable, use the matching source revision. For `@mnjs/formkit` 0.2.0, see the [FormKit authoring guide](https://github.com/marionettejs/marionette/blob/2e98b7f1f6d69139dc067494e9abc00bf4a472b8/packages/formkit/guide.md#build-a-contact-preferences-form) and [pending-edit guidance](https://github.com/marionettejs/marionette/blob/2e98b7f1f6d69139dc067494e9abc00bf4a472b8/packages/formkit/readme.md#observe-captured-commits-and-wait-for-pending-edits).\n"
+    }
+  ],
+  "navigation": [
+    {
+      "source": "docs/readme.md",
+      "route": "docs",
+      "title": "Marionette v5 documentation",
+      "section": "Start here"
+    },
+    {
+      "source": "docs/quick-start.md",
+      "route": "docs/quick-start",
+      "title": "Install and render a View",
+      "section": "Start here"
+    },
+    {
+      "source": "docs/architecture.md",
+      "route": "docs/architecture",
+      "title": "Building features with Marionette v5",
+      "section": "Start here"
+    },
+    {
+      "source": "docs/agents.md",
+      "route": "docs/agents",
+      "title": "Agent workflow",
+      "section": "Start here"
+    },
+    {
+      "source": "docs/api.md",
+      "route": "docs/api",
+      "title": "API reference",
+      "section": "Start here"
+    },
+    {
+      "source": "docs/api/application.md",
+      "route": "docs/api/application",
+      "title": "Application",
+      "section": "Core classes"
+    },
+    {
+      "source": "docs/api/view.md",
+      "route": "docs/api/view",
+      "title": "View",
+      "section": "Core classes"
+    },
+    {
+      "source": "docs/api/collection-view.md",
+      "route": "docs/api/collection-view",
+      "title": "CollectionView",
+      "section": "Core classes"
+    },
+    {
+      "source": "docs/api/region.md",
+      "route": "docs/api/region",
+      "title": "Region",
+      "section": "Core classes"
+    },
+    {
+      "source": "docs/api/behavior.md",
+      "route": "docs/api/behavior",
+      "title": "Behavior",
+      "section": "Core classes"
+    },
+    {
+      "source": "docs/api/mnobject.md",
+      "route": "docs/api/mnobject",
+      "title": "MnObject",
+      "section": "Core classes"
+    },
+    {
+      "source": "docs/api/shared/common.md",
+      "route": "docs/api/shared/common",
+      "title": "Shared class utilities",
+      "section": "Shared class contracts"
+    },
+    {
+      "source": "docs/api/shared/events.md",
+      "route": "docs/api/shared/events",
+      "title": "Events",
+      "section": "Shared class contracts"
+    },
+    {
+      "source": "docs/api/shared/state.md",
+      "route": "docs/api/shared/state",
+      "title": "State",
+      "section": "Shared class contracts"
+    },
+    {
+      "source": "docs/api/shared/view-bindings.md",
+      "route": "docs/api/shared/view-bindings",
+      "title": "Rendering and View bindings",
+      "section": "Shared class contracts"
+    },
+    {
+      "source": "docs/api/errors.md",
+      "route": "docs/api/errors",
+      "title": "Errors and diagnostics",
+      "section": "Shared class contracts"
+    },
+    {
+      "source": "docs/api/runtime.md",
+      "route": "docs/api/runtime",
+      "title": "Runtime configuration",
+      "section": "Runtime configuration"
+    },
+    {
+      "source": "docs/api/providers/dom.md",
+      "route": "docs/api/providers/dom",
+      "title": "Rendering and DOM providers",
+      "section": "Provider interfaces"
+    },
+    {
+      "source": "docs/api/providers/data.md",
+      "route": "docs/api/providers/data",
+      "title": "Data and state providers",
+      "section": "Provider interfaces"
+    },
+    {
+      "source": "docs/packages/data.md",
+      "route": "docs/packages/data",
+      "title": "@mnjs/data: Model and Collection",
+      "section": "Companion packages"
+    },
+    {
+      "source": "docs/packages/radio.md",
+      "route": "docs/packages/radio",
+      "title": "@mnjs/radio: channels and requests",
+      "section": "Companion packages"
+    },
+    {
+      "source": "docs/packages/utils.md",
+      "route": "docs/packages/utils",
+      "title": "@mnjs/utils: shared utilities",
+      "section": "Companion packages"
+    },
+    {
+      "source": "docs/packages/adapters.md",
+      "route": "docs/packages/adapters",
+      "title": "@mnjs/adapters: optional integrations",
+      "section": "Companion packages"
+    },
+    {
+      "source": "packages/html/guide.md",
+      "route": "docs/packages/html",
+      "title": "@mnjs/html: tagged-template renderer",
+      "section": "Companion packages"
+    },
+    {
+      "source": "docs/packages/html.md",
+      "route": "docs/packages/html-reference",
+      "title": "Installed HTML reference",
+      "section": "Companion packages"
+    },
+    {
+      "source": "docs/packages/router.md",
+      "route": "docs/packages/router",
+      "title": "@mnjs/router: feature-owned routing",
+      "section": "Companion packages"
+    },
+    {
+      "source": "docs/packages/formkit.md",
+      "route": "docs/packages/formkit",
+      "title": "Forms with @mnjs/formkit",
+      "section": "Companion packages"
+    },
+    {
+      "source": "docs/integrations/setup.md",
+      "route": "docs/integrations/setup",
+      "title": "Setup and data",
+      "section": "Integration guides"
+    },
+    {
+      "source": "docs/guides/framework-migration.md",
+      "route": "docs/guides/framework-migration",
+      "title": "Migrate from another UI framework",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/guides/migration.md",
+      "route": "docs/guides/migration",
+      "title": "Migrate from Marionette v4",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/guides/testing.md",
+      "route": "docs/guides/testing",
+      "title": "Test an application",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/guides/typescript.md",
+      "route": "docs/guides/typescript",
+      "title": "Use TypeScript in an application",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/guides/local-editing.md",
+      "route": "docs/guides/local-editing",
+      "title": "Edit a View’s own model",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/guides/retained-restart.md",
+      "route": "docs/guides/retained-restart",
+      "title": "Restart readiness while retaining UI",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/guides/existing-html.md",
+      "route": "docs/guides/existing-html",
+      "title": "Add behavior to existing HTML",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/guides/existing-ui.md",
+      "route": "docs/guides/existing-ui",
+      "title": "Integrate with existing UI",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/guides/routing.md",
+      "route": "docs/guides/routing",
+      "title": "Connect navigation to feature ownership",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/guides/fragment-navigation.md",
+      "route": "docs/guides/fragment-navigation",
+      "title": "Optional native fragment navigation",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/guides/composition.md",
+      "route": "docs/guides/composition",
+      "title": "Compose an application feature",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/guides/async-requests.md",
+      "route": "docs/guides/async-requests",
+      "title": "Local requests, stale results and retries",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/guides/lists.md",
+      "route": "docs/guides/lists",
+      "title": "Show, sort, and filter a list",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/guides/widgets.md",
+      "route": "docs/guides/widgets",
+      "title": "Integrate an imperative control",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/guides/accessibility-rendering.md",
+      "route": "docs/guides/accessibility-rendering",
+      "title": "Accessibility and rendering",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/guides/production.md",
+      "route": "docs/guides/production",
+      "title": "Build and deploy an application",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/records.md",
+      "route": "docs/records",
+      "title": "Build a records feature",
+      "section": "Guides"
+    },
+    {
+      "source": "docs/tooling.md",
+      "route": "docs/tooling",
+      "title": "Check and debug an application",
+      "section": "Development tools"
+    },
+    {
+      "source": "packages/test/readme.md",
+      "route": "docs/packages/test",
+      "title": "Testing helpers",
+      "section": "Development packages"
+    },
+    {
+      "source": "packages/test/guide.md",
+      "route": "docs/packages/test/guide",
+      "title": "Testing helper reference",
+      "section": "Development packages"
+    }
+  ]
 }
