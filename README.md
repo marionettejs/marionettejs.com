@@ -92,10 +92,11 @@ the cause and use the Context7 workflow's manual refresh rather than redeploying
 Set `CONTEXT7_API_KEY` in the `production` environment from the Context7 teamspace
 that owns the library. The key is used only by trusted `main` workflows. The library
 repository's `context7.json` owns indexing configuration; its `previousVersions`
-list declares supported immutable tags. Add the new release tag there as part of
-release preparation. Website CI refreshes the library's configured branch, and
-Context7 processes the declared versions. Refresh acceptance means queued work;
-verify the tag's completed indexing in the owner dashboard.
+list declares supported historical tags. Follow the library's
+[release procedure](https://github.com/marionettejs/marionette/blob/master/test/README.md)
+and add an existing release tag when preparing its successor. Website CI requests
+a refresh of the configured branch. Check completed indexing and version-specific
+retrieval separately before recommending a particular version.
 
 The same workflow collects measurements weekly and on manual dispatch. It saves
 `context7-evidence` artifacts for 90 days: expected docs identity, reported index
