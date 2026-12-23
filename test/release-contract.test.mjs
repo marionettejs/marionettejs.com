@@ -21,7 +21,7 @@ function fixture(version = '5.0.0') {
 }
 
 test('runtime contract supports the published RC archive and stable archive shape', () => {
-  for (const version of ['5.0.0-rc.2', '5.0.0', '5.1.0', '5.1.1', '5.2.0']) assert.equal(validateRuntimeRelease(fixture(version)).packageVersion, version);
+  for (const version of ['5.0.0-rc.2', '5.0.0', '5.1.0', '5.1.1', '5.2.0', '5.2.1']) assert.equal(validateRuntimeRelease(fixture(version)).packageVersion, version);
 });
 
 test('runtime contract rejects local archives, loose pins, mismatched companions and dirty docs', () => {
@@ -55,11 +55,12 @@ test('agent installation follows locally validated package metadata without regi
   try {
     const { version, manifest, lock } = await readRuntimeMetadata(fileURLToPath(new URL('../', import.meta.url)));
     assert.equal(version, runtimeRelease, 'The current website must use the published stable runtime');
-    assert.equal(release, version);
-    assert.equal(revision, manifest.sourceRevision);
-    assert.equal(release, provenance.packageVersion);
+    assert.equal(version, provenance.packageVersion);
+    assert.equal(manifest.sourceRevision, provenance.libraryRevision);
     const publication = JSON.parse(await readFile(new URL('../content/docs-publication-edits.json', import.meta.url)));
     const archived = JSON.parse(await readFile(new URL('../content/library-docs/manifest.json', import.meta.url)));
+    assert.equal(release, archived.packageVersion);
+    assert.equal(revision, archived.sourceRevision);
     assert.equal(publication.releaseEvidence.packageVersion, archived.packageVersion);
     assert.equal(publication.releaseEvidence.sourceRevision, archived.sourceRevision);
     assert.equal(publication.releaseEvidence.contentSha256, archived.contentSha256);
@@ -89,7 +90,7 @@ test('runtime metadata failures identify the violated invariant', () => {
 });
 
 test('prepared minor release does not admit arbitrary versions or prereleases', () => {
-  for (const version of ['5.2.0-rc.1', '5.3.0', '5.1.2', 'v5.1.0', '^5.1.0']) {
+  for (const version of ['5.2.0-rc.1', '5.2.2', '5.3.0', '5.1.2', 'v5.1.0', '^5.1.0']) {
     assert.throws(() => validateRuntimeRelease(fixture(version)), /version format/);
   }
 });
