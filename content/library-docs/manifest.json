@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
   "packageName": "marionette",
-  "packageVersion": "5.2.0",
+  "packageVersion": "5.2.1",
   "channel": "latest",
   "sourceRepository": "https://github.com/marionettejs/marionette",
-  "sourceRevision": "1b694b5420391f4800f00cb032981262d0b3b2a0",
+  "sourceRevision": "5dfdf955d0a05d09dd70413bfed118bc08f9e15e",
   "sourceDirty": false,
-  "contentSha256": "04653e8449f3c3f36afc582c12411fdd77175dbc0e2f14633c415d12f5302dc6",
+  "contentSha256": "87723cf23f863fb0d0ccd904cca2d001d20f7d0a72337ebc3625092ec46ee0cb",
   "pages": [
     {
       "source": "docs/readme.md",
       "route": "docs",
       "title": "Marionette v5 documentation",
       "section": "Start here",
-      "sha256": "2743f502dc9fbe6706cff830a66df57453269ea0f37bb4d388274b44324d914a"
+      "sha256": "580d73a365bbc403acbf30271a9dc520e9a952d0f6ad647bd0629976d3c16ffc"
     },
     {
       "source": "docs/quick-start.md",
       "route": "docs/quick-start",
       "title": "Install and render a View",
       "section": "Start here",
-      "sha256": "01a286ad6064295a618aee486631cd93c8c33392af2146a1d4bdf637b824b91e"
+      "sha256": "5a67c86029427f6b7bbbea02406a88ce48538871d900d3b7cb4658c8bc2cb310"
     },
     {
       "source": "docs/architecture.md",
@@ -34,7 +34,7 @@
       "route": "docs/agents",
       "title": "Agent workflow",
       "section": "Start here",
-      "sha256": "c1009c3ba98e6b5e98f16b28ed7ee2b4399f85e3a41b6e9f98cacd92686e2134"
+      "sha256": "3aafa6f477313e54bb14f0ce2abfe4da0f3180c6960aca6b9f3c14480f3ebb29"
     },
     {
       "source": "docs/api.md",
@@ -48,7 +48,7 @@
       "route": "docs/api/application",
       "title": "Application",
       "section": "Core classes",
-      "sha256": "4279a2d15bab25612463382ac0edfe046c3580c3b8741c1f09bb5a14deaade67"
+      "sha256": "c1703784a98336c8e0ab50ee2b7dde4a38a4efece2c9b1502cf5c715677c0e32"
     },
     {
       "source": "docs/api/view.md",
@@ -62,14 +62,14 @@
       "route": "docs/api/collection-view",
       "title": "CollectionView",
       "section": "Core classes",
-      "sha256": "1966452087de8675dd76f0d97e218b14aa941dd83f0d1d572b9e6e10e1fc264a"
+      "sha256": "93f9df13e8ae3c0d0e27aea87b351bbc43a862fc24301402bf9b3ab25140bac8"
     },
     {
       "source": "docs/api/region.md",
       "route": "docs/api/region",
       "title": "Region",
       "section": "Core classes",
-      "sha256": "c71a7a5800d32a647e359df08a8f7df5bd133549a04d3baca6648f5dccf157ff"
+      "sha256": "23dd095c79de0994259d6d7cd923a3fa2930d6e77107da5729912bb301f997b7"
     },
     {
       "source": "docs/api/behavior.md",
@@ -97,7 +97,7 @@
       "route": "docs/api/shared/events",
       "title": "Events",
       "section": "Shared class contracts",
-      "sha256": "d32469eb9dab26b77b94615c8bc337fc360536dd3e0489e12ad1ebb086f685f0"
+      "sha256": "1e13a8191999f7abeee248deb0c21a01d6f70340606406af5075cb0a6c1321e1"
     },
     {
       "source": "docs/api/shared/state.md",
@@ -111,14 +111,14 @@
       "route": "docs/api/shared/view-bindings",
       "title": "Rendering and View bindings",
       "section": "Shared class contracts",
-      "sha256": "fe051a3191e6d87c748c37a7c4294c3fc19e55c42170a0a11a7ab576c25830e2"
+      "sha256": "e3ea66652fbd80e3c3da249cf3a5d5363d430d4ce21ac94462e2fab3c171f037"
     },
     {
       "source": "docs/api/errors.md",
       "route": "docs/api/errors",
       "title": "Errors and diagnostics",
       "section": "Shared class contracts",
-      "sha256": "f4efcdd5da9dcf053b936fab32d6e200f8223f799e2517dee7753823b89946b2"
+      "sha256": "ba066f04ed774d2c8b2b162d2c2fdc646218204df5dcd04213d184b29ab0aa11"
     },
     {
       "source": "docs/api/runtime.md",
@@ -146,7 +146,7 @@
       "route": "docs/packages/data",
       "title": "@mnjs/data: Model and Collection",
       "section": "Companion packages",
-      "sha256": "7b398e8c2ee1a38ea7fad8babfb97f45d5d873e1dacf97af9a8c8f57f83e870f"
+      "sha256": "ab26a72f5e4e0fb802608a11c9eb68cc515c6fa26ddf5d574968ae697f53ad4c"
     },
     {
       "source": "docs/packages/radio.md",
@@ -167,14 +167,14 @@
       "route": "docs/packages/adapters",
       "title": "@mnjs/adapters: optional integrations",
       "section": "Companion packages",
-      "sha256": "2b302b7c5a00d60bb5dc423525124a8c8bc0dd74a96403c863558bbe764158a8"
+      "sha256": "ea2f29bbba421d6e413a97d5128d1b1554be3927dc66cd81691ab1c76d6ef9e2"
     },
     {
       "source": "packages/html/guide.md",
       "route": "docs/packages/html",
       "title": "@mnjs/html: tagged-template renderer",
       "section": "Companion packages",
-      "sha256": "4e7a1876133e9087e2cf0dc5dd396cd42bdc7c37d64f71e1119189fd789b18c9"
+      "sha256": "308d8de4ae8cfd4eb5ff66d349c6f7b19deabf3b173f4cb10c41731d7f4626b4"
     },
     {
       "source": "docs/packages/html.md",
@@ -188,14 +188,21 @@
       "route": "docs/packages/router",
       "title": "@mnjs/router: feature-owned routing",
       "section": "Companion packages",
-      "sha256": "a5cabbeda5e7d72799c6e6a24b04afd6996d074a8b994c1cdbde412112aa2627"
+      "sha256": "cd5c8f7196736cd6affed073fbc2bfd73d697661bfff3d95445d11ff336d4d21"
+    },
+    {
+      "source": "docs/packages/formkit.md",
+      "route": "docs/packages/formkit",
+      "title": "Forms with @mnjs/formkit",
+      "section": "Companion packages",
+      "sha256": "71ebda7b42e4d893fa19bfe5cac7cf56cdeb72d5ef3c1f36729a8073ae7846ad"
     },
     {
       "source": "docs/integrations/setup.md",
       "route": "docs/integrations/setup",
       "title": "Setup and data",
       "section": "Integration guides",
-      "sha256": "070bf5dd7323383d66cbd1fee4c9171dff1153fd40125419bd12ae6035508563"
+      "sha256": "f51fe59a91ccfa218b64dc0d266b34a3f2e350f9d20db312767a39daa360a491"
     },
     {
       "source": "docs/guides/framework-migration.md",
@@ -209,7 +216,7 @@
       "route": "docs/guides/migration",
       "title": "Migrate from Marionette v4",
       "section": "Guides",
-      "sha256": "ed81b0e33cafd9f6f3bdaf97dc1cc09ad567c0a155cc56e88daa86fef50ef40f"
+      "sha256": "c107e7ae27c66bfb94c23f446c190d422b1488224a9312236eb6fd87a5fbaca6"
     },
     {
       "source": "docs/guides/testing.md",
@@ -258,7 +265,7 @@
       "route": "docs/guides/routing",
       "title": "Connect navigation to feature ownership",
       "section": "Guides",
-      "sha256": "0691b9231282343599eef32bce74d245de8fb1f4b88958db87937fe97ea47fd6"
+      "sha256": "e73f01ddb940b6ac64a4a75128670ba73c512145ef59a87df2c4cc49d7a67ee4"
     },
     {
       "source": "docs/guides/fragment-navigation.md",
@@ -328,7 +335,7 @@
       "route": "docs/packages/test",
       "title": "Testing helpers",
       "section": "Development packages",
-      "sha256": "e98a832091b7f9e552e0e7367986409bcf99782eacdec5b7477ea2c461cc5ec9"
+      "sha256": "4374ab958776ed8b17c2a90a5343726671f2d5171e0e719c0b6fbd0c2d1b5e9d"
     },
     {
       "source": "packages/test/guide.md",
@@ -341,7 +348,7 @@
   "assets": [
     {
       "source": "config/diagnostics/catalog.json",
-      "sha256": "89ca537fe5cacaef35d30f25aeb4d1ed4e1e8802c80c540f3672533c7b0145c4"
+      "sha256": "036568d04bc9ceed5f77d592644f59ca1b0cddfe773f5992a3575e0a8f543608"
     },
     {
       "source": "config/diagnostics/catalog.schema.json",
@@ -349,11 +356,11 @@
     },
     {
       "source": "config/release-profile.json",
-      "sha256": "49380b9e31d7549db8cf8041e02bebcb12b583dd72f794f89ab7a740fe4e80c4"
+      "sha256": "7acf674856292ee7633e5fa786e8b84d245c747fe6cd414ba374bc4639b5d503"
     },
     {
       "source": "skills/marionette/SKILL.md",
-      "sha256": "591e2c338e732da101109c730dcf0e1b5602dfa95cb431aad1da52bba4f32d4e"
+      "sha256": "eea5d9a7e10e020d4533b84234317f6a1cdd9149813fdaef4d9ad0de5d2884e7"
     },
     {
       "source": "skills/marionette/agents/openai.yaml",
@@ -381,7 +388,7 @@
     },
     {
       "source": "examples/records/package-lock.json",
-      "sha256": "c6d49c7ee884c13b0b8e93984ac9128561b1581796d99da253a8ecc6026104f7"
+      "sha256": "7fad46d852024709f08291e449652e790d87da4a704755c53293f7ef06e243c7"
     },
     {
       "source": "examples/records/package.json",
@@ -441,11 +448,11 @@
     },
     {
       "source": "docs-sections.json",
-      "sha256": "9ae27bada6c7ea013109b175ba20bf239a75a6280b3426294ca1371415f0de83"
+      "sha256": "7d080eaf4d8f9077b8e94aa315622c4642482259dce5126ba7377868f63f92e3"
     },
     {
       "source": "docs-symbols.json",
-      "sha256": "8648b71f86272271d6fddd2662b342938723baf67197551c038f9608c01696b4"
+      "sha256": "9f40fb5761342a1f5ffc868e3cfb17b783a92c3b16819c7dfd5d207ab1764ee8"
     }
   ]
 }

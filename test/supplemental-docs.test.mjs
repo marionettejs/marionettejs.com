@@ -80,12 +80,12 @@ test('supplemental sources allow an empty manifest but reject corrupt bytes and 
 
 test('previous supplemental guides remain immutable archive and MCP documents', async () => {
   const { manifest, pages } = await readSnapshot('content/library-docs');
-  assert.equal(manifest.packageVersion, '5.2.0');
+  assert.equal(manifest.packageVersion, '5.2.1');
   assert.ok((await readSupplementalPages('content/supplemental-docs', pages, syncedSupplementalPages(publication))).every(guide => !pages.some(page => page.source === guide.source)));
   const mcp = await loadSnapshot();
   const worker = JSON.parse(await read('output/mcp/snapshot.json'));
   const corpus = JSON.parse(await read('dist/docs/corpus.json'));
-  for (const source of ['packages/test/readme.md', 'packages/test/guide.md', 'packages/html/guide.md']) {
+  for (const source of ['packages/test/readme.md', 'packages/test/guide.md', 'packages/html/guide.md', 'docs/packages/formkit.md']) {
     const page = pages.find(page => page.source === source);
     assert.ok(page, source);
     assert.equal(pages.filter(page => page.source === source).length, 1);
@@ -100,8 +100,12 @@ test('previous supplemental guides remain immutable archive and MCP documents', 
     assert.doesNotMatch(html, /docs-release">Supplemental guide/);
     assert.ok(html.includes(manifest.packageVersion));
   }
+  const formkit = await read('dist/docs/packages/formkit.md');
+  assert.match(formkit, /attachFormKit/);
+  assert.match(formkit, /updateField/);
+  assert.match(formkit, /@mnjs\/formkit` 0\.2\.1/);
   const html = await read('dist/docs/packages/html.md');
-  assert.match(html, /npm install --save-exact @mnjs\/html@1\.0\.0/);
+  assert.match(html, /npm install --save-exact @mnjs\/html@1\.0\.1/);
   assert.doesNotMatch(html, /unpublished package candidate|before packing a local archive/);
   const reference = await read('dist/docs/packages/test/guide.md');
   for (const markdown of [await read('dist/docs/packages/test.md'), reference]) {

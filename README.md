@@ -31,15 +31,15 @@ The browser demos and Backstage use Marionette and `@mnjs/data` **5.2.0**, with
 `@mnjs/html` **1.0.0**. Package pins, installed archive identities, bundle hashes
 and licenses travel together through the preview and exports.
 
-The immutable documentation archive is **5.2.0**, from source
-`1b694b5420391f4800f00cb032981262d0b3b2a0`. `marionette-docs` installs that exact
+The immutable documentation archive is **5.2.1**, from source
+`5dfdf955d0a05d09dd70413bfed118bc08f9e15e`. `marionette-docs` installs that exact
 npm alias for the publication gate. Reviewed reading copies track their source
 updates separately. `/reference/provenance.json`, `/docs/manifest.json` and
 `/docs/publication.json` expose these identities.
 
-The [5.2.0 release](https://github.com/marionettejs/marionette/releases/tag/v5.2.0)
-and [5.2.0 archive receipt](release/5.2.0-readiness.md) identify the imported package.
-The [5.1.0 receipt](release/5.1.0-readiness.md) and its original archive remain
+The [5.2.1 release](https://github.com/marionettejs/marionette/releases/tag/v5.2.1)
+and [5.2.1 archive receipt](release/5.2.1-readiness.md) identify the imported package.
+The [5.2.0 receipt](release/5.2.0-readiness.md) and its original archive remain
 recoverable from the recorded repository revision and published npm package.
 Keep historical results and archive bytes intact.
 
@@ -92,10 +92,11 @@ the cause and use the Context7 workflow's manual refresh rather than redeploying
 Set `CONTEXT7_API_KEY` in the `production` environment from the Context7 teamspace
 that owns the library. The key is used only by trusted `main` workflows. The library
 repository's `context7.json` owns indexing configuration; its `previousVersions`
-list declares supported immutable tags. Add the new release tag there as part of
-release preparation. Website CI refreshes the library's configured branch, and
-Context7 processes the declared versions. Refresh acceptance means queued work;
-verify the tag's completed indexing in the owner dashboard.
+list declares supported historical tags. Follow the library's
+[release procedure](https://github.com/marionettejs/marionette/blob/master/test/README.md)
+and add an existing release tag when preparing its successor. Website CI requests
+a refresh of the configured branch. Check completed indexing and version-specific
+retrieval separately before recommending a particular version.
 
 The same workflow collects measurements weekly and on manual dispatch. It saves
 `context7-evidence` artifacts for 90 days: expected docs identity, reported index
@@ -403,7 +404,7 @@ npm ls marionette @mnjs/data @mnjs/radio @mnjs/utils
 
 Require all four core/data/radio/utils versions to match; HTML is versioned separately.
 The browser demos and Backstage currently use core/data 5.2.0 and HTML 1.0.0.
-The immutable documentation archive and its release evidence are at 5.2.0;
+The immutable documentation archive and its release evidence are at 5.2.1.
 `marionette-docs` installs that exact npm alias for the build publication gate.
 Downloaded demos include `vendor/runtime.json` with runtime source, versions,
 archive integrities and the bundled runtime hash. The vendor builder reads the package's
@@ -491,7 +492,7 @@ preserved for source and social previews, with unchanged artwork and dimensions.
 
 ## Documentation releases
 
-See [the 5.2.0 archive receipt](release/5.2.0-readiness.md) for the current docs
+See [the 5.2.1 archive receipt](release/5.2.1-readiness.md) for the current docs
 import and publication sequence. The historical
 [5.1 website and MCP handoff](release/5.1.0-readiness.md) retains its registry-backed
 import, companion-package checks, announcement and deployment gates. The homepage
