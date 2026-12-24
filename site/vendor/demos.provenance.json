@@ -1,8 +1,8 @@
 {
-  "coreSha256": "8917e8562fb827dcc612c48f64a340a63c0cc5b2f32e01916bbcf1337eb4a0a0",
-  "dataVersion": "5.2.0",
-  "dataIntegrity": "sha512-TYrkI3Ja34jKYEsDBT4HDbwv4UsB49AtQtiG+bTG0MGdbKKwUW0DjJegQdd7eXmeGxoGgifs4L4AckwiRbCF1A==",
-  "htmlVersion": "1.0.0",
-  "htmlIntegrity": "sha512-bx1iwgog6I9ePIZXxd+W5Z7CRf6MRkYxFuwgPogWWKv6n1d2s7m0KEav4emTVwVjC3dFt0Ep4igB851cMUrG/w==",
-  "bundleSha256": "cd939d0a989418aab9c8c1082b34451d4c280d2dcbe633bdab43407f77cc054a"
+  "coreSha256": "cbcd0696d131ef8f4793711f975accb5923c61daf7ac2fac3fbb63d86f14a8e6",
+  "dataVersion": "5.2.1",
+  "dataIntegrity": "sha512-VENNyvX90O4k1FCejDewQ2qH0BzamFw16zerV4lrV1E/uEzb7Yx+HEaWHP2bqXbte2UYCdCo/etYFf7G0wNZ2Q==",
+  "htmlVersion": "1.0.1",
+  "htmlIntegrity": "sha512-sHGjMesUPCBHy7WQHFc5KmcUVRNwr9xnbvw6DgUNLebkCYrCJdGIfedi7EEaB7ealOZjDXraao3y7+wjZCzmmA==",
+  "bundleSha256": "6be694622dbd97e5e5d3ff49891c0b46048be186718a2247f8449f352cc1962f"
 }

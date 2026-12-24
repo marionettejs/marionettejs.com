@@ -11,7 +11,7 @@ Bundled runtime: `marionette@{{runtimeVersion}}`.
 Supplied bindings: `View`, `Region`, `CollectionView`, `Behavior`, `Application`,
 `MnObject`, `Events`, `setDomApi`, `setDataApi`, `setStateApi`;
 `@mnjs/data` `Model`, `Collection`, `DataApi`, `StateApi`;
-`@mnjs/html` 1.0.0 `html`, `HtmlDomApi`. These are available directly in the preview;
+`@mnjs/html` 1.0.1 `html`, `HtmlDomApi`. These are available directly in the preview;
 module-local declarations take precedence. Mount in `<main id="app"></main>` and
 export its Region as `export const region = ...`.
 
