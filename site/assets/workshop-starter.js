@@ -6,17 +6,17 @@ export const starter = {
 };
 export const runtime = {
   "package": "marionette",
-  "version": "5.2.0",
-  "revision": "1b694b5420391f4800f00cb032981262d0b3b2a0",
-  "bundleSha256": "cd939d0a989418aab9c8c1082b34451d4c280d2dcbe633bdab43407f77cc054a",
+  "version": "5.2.1",
+  "revision": "5dfdf955d0a05d09dd70413bfed118bc08f9e15e",
+  "bundleSha256": "6be694622dbd97e5e5d3ff49891c0b46048be186718a2247f8449f352cc1962f",
   "data": {
     "package": "@mnjs/data",
-    "version": "5.2.0",
-    "integrity": "sha512-TYrkI3Ja34jKYEsDBT4HDbwv4UsB49AtQtiG+bTG0MGdbKKwUW0DjJegQdd7eXmeGxoGgifs4L4AckwiRbCF1A=="
+    "version": "5.2.1",
+    "integrity": "sha512-VENNyvX90O4k1FCejDewQ2qH0BzamFw16zerV4lrV1E/uEzb7Yx+HEaWHP2bqXbte2UYCdCo/etYFf7G0wNZ2Q=="
   },
   "html": {
     "package": "@mnjs/html",
-    "version": "1.0.0",
-    "integrity": "sha512-bx1iwgog6I9ePIZXxd+W5Z7CRf6MRkYxFuwgPogWWKv6n1d2s7m0KEav4emTVwVjC3dFt0Ep4igB851cMUrG/w=="
+    "version": "1.0.1",
+    "integrity": "sha512-sHGjMesUPCBHy7WQHFc5KmcUVRNwr9xnbvw6DgUNLebkCYrCJdGIfedi7EEaB7ealOZjDXraao3y7+wjZCzmmA=="
   }
 };

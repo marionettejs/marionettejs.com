@@ -1,7 +1,7 @@
 // Website-authored setup. The skill itself stays in the installed release package.
-import provenance from '../content/provenance.json' with { type: 'json' };
-export const release = provenance.packageVersion;
-export const revision = provenance.libraryRevision;
+import manifest from '../content/library-docs/manifest.json' with { type: 'json' };
+export const release = manifest.packageVersion;
+export const revision = manifest.sourceRevision;
 const fence = (code, language = 'sh') => `\`\`\`${language}\n${code}\n\`\`\``;
 const copySkill = directory => fence(`node -e "
 const fs = require('node:fs');
@@ -26,7 +26,7 @@ export const setupPrerequisites = `For a new application, start with Marionette 
 (Node.js 24 or newer). Run this in the project directory, then follow the
 [quick start](https://marionettejs.com/docs/quick-start/) to put a View on screen:
 
-${fence(`npm install --save-exact marionette@${release} @mnjs/html@1.0.0`)}
+${fence(`npm install --save-exact marionette@${release} @mnjs/html@1.0.1`)}
 
 Already using Marionette v5? Keep your installed version and copy its complete skill folder, including the lookup scripts. The copy commands use Node.js on macOS, Linux, or PowerShell. Plugin commands use Bash, zsh, or PowerShell 7+ and stop on failure. Copying stops if the skill folder already exists; review an existing installation before replacing it.
 `;

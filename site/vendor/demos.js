@@ -336,7 +336,7 @@ var offReducer = function(events, {
   name,
   callback,
   context
-}) {
+}, relationship) {
   const names = name == null ? getKeys(events) : [name];
   for (let nameIndex = 0, namesLength = names.length; nameIndex < namesLength; nameIndex++) {
     const key = names[nameIndex];
@@ -347,7 +347,7 @@ var offReducer = function(events, {
     const remaining = [];
     for (let index = 0, length = handlers.length; index < length; index++) {
       const handler = handlers[index];
-      if (callback && callback !== handler.callback && callback !== handler.callback._callback || context && context !== handler.context) {
+      if (callback && callback !== handler.callback && callback !== handler.callback._callback || context && context !== handler.context || relationship && relationship !== handler.listener) {
         remaining.push(handler);
         continue;
       }
@@ -385,15 +385,7 @@ var getListener = function(obj, listenerObj) {
   }
   return listener;
 };
-var listenToApi = function({
-  name,
-  callback,
-  context,
-  listener
-}) {
-  if (!callback) {
-    return;
-  }
+var listenToApi = function(name, callback, context, listener) {
   const previousListening = listening;
   listening = listener;
   try {
@@ -494,10 +486,15 @@ var Events = {
     if (!obj) {
       return this;
     }
-    const listener = getListener(obj, this);
-    const eventArgs = buildEventArgs(name, callback, this, listener);
+    const eventArgs = buildEventArgs(name, callback, this);
+    let listener;
     for (let index = 0, length = eventArgs.length; index < length; index++) {
-      listenToApi(eventArgs[index]);
+      const args = eventArgs[index];
+      if (!args.callback) {
+        continue;
+      }
+      listener ??= getListener(obj, this);
+      listenToApi(args.name, args.callback, this, listener);
     }
     return this;
   },
@@ -518,13 +515,19 @@ var Events = {
       if (!listener) {
         break;
       }
+      const source = listener.obj;
+      const ownsRelationship = source.off === Events.off && source._rdListeners?.[listener.listenerId] === listener;
       for (let index = 0, length = eventArgs.length; index < length; index++) {
         const args = eventArgs[index];
-        listener.obj.off(args.name, args.callback, this);
-        if (listener.interop) {
-          listener._rdEvents = offReducer(listener._rdEvents, args);
-          if (!getKeys(listener._rdEvents).length) {
-            cleanupListener(listener);
+        if (ownsRelationship) {
+          offReducer(source._rdEvents, args, listener);
+        } else {
+          source.off(args.name, args.callback, this);
+          if (listener.interop) {
+            listener._rdEvents = offReducer(listener._rdEvents, args);
+            if (!getKeys(listener._rdEvents).length) {
+              cleanupListener(listener);
+            }
           }
         }
       }
@@ -662,7 +665,7 @@ var Requests = {
       return this;
     }
     if (name == null && !callback && !context) {
-      delete this._rdRequests;
+      this._rdRequests = void 0;
       return this;
     }
     this._rdRequests = stopReducer.call(this, this._rdRequests, {
@@ -1000,11 +1003,9 @@ var StateApi = {
   }
 };
 function subscribeBindings(context, Api, source, bindings, shouldDeliver) {
-  const eventArgs = buildEventArgs(normalizeBindings(context, bindings), context);
-  const cleanups = eventArgs.map(({
-    name,
-    callback
-  }) => {
+  const handlers = normalizeBindings(context, bindings);
+  const cleanups = Object.keys(handlers).map((name) => {
+    const callback = handlers[name];
     const handler = shouldDeliver ? (...args) => {
       if (shouldDeliver(context)) {
         return callback.apply(context, args);
@@ -1046,7 +1047,9 @@ var StateMixin = {
     }
     const options = this._stateOptions;
     const state = this.createState(options);
-    delete this._stateOptions;
+    if (options !== void 0) {
+      this._stateOptions = void 0;
+    }
     this._state = state;
     this._ownsState = true;
     if (this._isDestroyed) {
@@ -1063,8 +1066,12 @@ var StateMixin = {
     const ownsState = this._ownsState;
     const disposeOwned = this.State.disposeOwned;
     this._stateReleased = true;
-    delete this._stateEventCleanup;
-    delete this._ownsState;
+    if (cleanup) {
+      this._stateEventCleanup = void 0;
+    }
+    if (ownsState) {
+      this._ownsState = void 0;
+    }
     cleanup?.();
     if (ownsState && disposeOwned) {
       disposeOwned.call(this.State, state);
@@ -1404,7 +1411,7 @@ Object.assign(Region$1.prototype, CommonMixin, {
     view.off("destroy", this._empty, this);
     this.triggerMethod("before:empty", this, view);
     this._restoreEl();
-    delete this.currentView;
+    this.currentView = void 0;
     if (!view._isDestroyed) {
       if (shouldDestroy) {
         this.removeView(view);
@@ -1414,7 +1421,7 @@ Object.assign(Region$1.prototype, CommonMixin, {
     }
     view._isShown = false;
     this._stopChildViewEvents(view);
-    delete view._parent;
+    view._parent = void 0;
     this.triggerMethod("empty", this, view);
   },
   _stopChildViewEvents(view) {
@@ -1626,25 +1633,32 @@ var DelegateEntityEventsMixin = {
       this._undelegateEntityEvents();
     }
     if (model != null) {
-      this._modelEvents = getValue(this, "modelEvents");
-      if (this._modelEvents) {
-        this._modelEventCleanup = subscribeBindings(this, Data, model, this._modelEvents);
+      const modelEvents = getValue(this, "modelEvents");
+      if (modelEvents) {
+        this._modelEventCleanup = subscribeBindings(this, Data, model, modelEvents);
       }
     }
     if (collection != null) {
-      this._collectionEvents = getValue(this, "collectionEvents");
-      if (this._collectionEvents) {
-        this._collectionEventCleanup = subscribeBindings(this, Data, collection, this._collectionEvents);
+      const collectionEvents = getValue(this, "collectionEvents");
+      if (collectionEvents) {
+        this._collectionEventCleanup = subscribeBindings(this, Data, collection, collectionEvents);
       }
     }
   },
   _undelegateEntityEvents() {
-    const subscriptions = [this._modelEventCleanup, this._collectionEventCleanup];
-    delete this._modelEventCleanup;
-    delete this._collectionEventCleanup;
-    delete this._modelEvents;
-    delete this._collectionEvents;
-    subscriptions.forEach((cleanup) => cleanup?.());
+    const modelCleanup = this._modelEventCleanup;
+    const collectionCleanup = this._collectionEventCleanup;
+    if (!modelCleanup && !collectionCleanup) {
+      return;
+    }
+    if (modelCleanup) {
+      this._modelEventCleanup = void 0;
+    }
+    if (collectionCleanup) {
+      this._collectionEventCleanup = void 0;
+    }
+    modelCleanup?.();
+    collectionCleanup?.();
   }
 };
 function getUIBindings() {
@@ -1731,8 +1745,8 @@ var UIMixin = {
       delete this.ui[name];
     }
     this.ui = this._uiBindings;
-    delete this._uiBindings;
-    delete this._ui;
+    this._uiBindings = void 0;
+    this._ui = void 0;
   },
   _getUI(name) {
     if (!this.ui) {
@@ -2007,8 +2021,8 @@ var ViewMixin = {
       return this;
     }
     this._isDestroying = true;
-    const shouldTriggerDetach2 = this._isAttached && !this._disableDetachEvents;
     this.triggerMethod("before:destroy", this, options);
+    const shouldTriggerDetach2 = this._isAttached && !this._disableDetachEvents;
     if (shouldTriggerDetach2) {
       this.triggerMethod("before:detach", this);
     }
@@ -2023,8 +2037,10 @@ var ViewMixin = {
     this._isDestroyed = true;
     this._isRendered = false;
     const dataObserverCleanup = this._dataObserverCleanup;
-    delete this._dataObserverCleanup;
-    dataObserverCleanup?.();
+    if (dataObserverCleanup) {
+      this._dataObserverCleanup = void 0;
+      dataObserverCleanup();
+    }
     this._undelegateEntityEvents();
     this._destroyBehaviors(options);
     this._destroyState();
@@ -2727,20 +2743,6 @@ function canDetachContents(container, children) {
   }
   return container.childNodes.length === children.length || Array.from(container.childNodes).every((node) => node.nodeType === 1 || node.nodeType === 3 && !/[^\t\n\f\r ]/.test(node.textContent));
 }
-function getDeferredChildren(view, children) {
-  const shouldTriggerAttach2 = view._isAttached && view.monitorViewEvents !== false;
-  view._hasDeferredChildren = false;
-  for (const child of children) {
-    if (!child._isShown) {
-      view._hasDeferredChildren = true;
-      return children.filter((candidate) => candidate._isShown);
-    }
-    if (shouldTriggerAttach2 && !child._isAttached) {
-      view._hasDeferredChildren = true;
-    }
-  }
-  return children;
-}
 function modelAttributesMatcher(Data, predicate) {
   const keys = Object.keys(predicate);
   const length = keys.length;
@@ -2861,8 +2863,8 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
         queue.shift();
       }
     } finally {
-      delete this._collectionChangeQueue;
-      delete this._collectionObservedSnapshot;
+      this._collectionChangeQueue = void 0;
+      this._collectionObservedSnapshot = void 0;
     }
   },
   _onCollectionReorder() {
@@ -2879,7 +2881,7 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
       return;
     }
     this._destroyChildren();
-    this._addChildModels(snapshot.entries.map((entry) => entry.model));
+    this._addChildModels(snapshot.entries);
     this.sort();
   },
   _onCollectionUpdate(changes) {
@@ -2919,8 +2921,12 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
       removedViews.push(view);
     }
     for (const {
-      model
+      model,
+      key
     } of changes.added) {
+      if (this._children.findByKey(key)?.model === model) {
+        continue;
+      }
       const view = this._createChildView(model);
       this._addChild(view);
     }
@@ -2952,18 +2958,12 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     this._children._remove(view);
     this.triggerMethod("remove:child", this, view);
   },
-  _addChildModels(models) {
-    const length = models.length;
-    const views = Array(length);
-    for (let index = 0; index < length; index++) {
-      views[index] = this._addChildModel(models[index]);
+  _addChildModels(entries) {
+    for (const {
+      model
+    } of entries) {
+      this._addChild(this._createChildView(model));
     }
-    return views;
-  },
-  _addChildModel(model) {
-    const view = this._createChildView(model);
-    this._addChild(view);
-    return view;
   },
   _createChildView(model) {
     const ChildView = this._getChildView(model);
@@ -2977,8 +2977,7 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     this._children._add(view, index);
     this.children._add(view, index);
     if (deferred) {
-      view._isShown = isElAttached(view.el, this.Dom, this.el);
-      this._hasDeferredChildren = true;
+      view._isShown = isElAttached(view.el, this.Dom, this.el) && (!this._isAttached || this.monitorViewEvents === false || view._isAttached);
     }
     this.triggerMethod("add:child", this, view);
   },
@@ -3020,7 +3019,7 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     this._proxyChildViewEvents(view);
   },
   _getImmediateChildren() {
-    const children = this._hasDeferredChildren ? getDeferredChildren(this, this.children._views) : this.children._views;
+    const children = this.children._views.filter((view) => view._isShown);
     const emptyView2 = this._emptyRegion?.currentView;
     return emptyView2 ? [...children, emptyView2] : children;
   },
@@ -3032,7 +3031,7 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     this._destroyChildren();
     if (this.collection != null) {
       this._collectionSnapshot = buildCollectionSnapshot(this.Data, this.collection);
-      this._addChildModels(this._collectionSnapshot.entries.map((entry) => entry.model));
+      this._addChildModels(this._collectionSnapshot.entries);
       this._initialEvents();
     }
     const template = this.getTemplate();
@@ -3200,9 +3199,6 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     const views = this.children._views;
     this.triggerMethod("before:render:children", this, views);
     if (this.isEmpty()) {
-      if (views.length || this._hasDeferredChildren) {
-        this._hasDeferredChildren = views.length > 0;
-      }
       this._showEmptyView();
     } else {
       this._destroyEmptyView();
@@ -3216,10 +3212,7 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
       for (const view of views) {
         renderView(view);
       }
-      const attaching = this._hasDeferredChildren && this._isAttached && this.monitorViewEvents !== false ? views.filter((view) => !view._isShown || !view._isAttached || view.el.parentNode !== this.container) : views.filter((view) => !view._isShown || view.el.parentNode !== this.container);
-      if (this._hasDeferredChildren) {
-        this._hasDeferredChildren = false;
-      }
+      const attaching = views.filter((view) => !view._isShown || view.el.parentNode !== this.container);
       if (attaching.length) {
         this._attachChildren(this._getBuffer(attaching), attaching);
       }
@@ -3313,6 +3306,11 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     return !this.children.length;
   },
   _showEmptyView() {
+    for (const view of this.children._views) {
+      if (view._isShown) {
+        this._detachChildView(view);
+      }
+    }
     const EmptyView = this._getEmptyView();
     if (!EmptyView) {
       this._destroyEmptyView();
@@ -3402,10 +3400,13 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     const childIndex = typeof index === "number" ? index : void 0;
     this._addChild(view, childIndex, options.preventRender);
     if (options.preventRender) {
-      if (view._parent === this && view._isShown && this._isAttached && this.monitorViewEvents !== false && !view._isAttached) {
-        view.triggerMethod("before:attach", view);
-        view._isAttached = true;
-        view.triggerMethod("attach", view);
+      if (view._parent === this && this.children.hasView(view) && (view._isShown || isElAttached(view.el, this.Dom, this.el))) {
+        view._isShown = true;
+        if (this._isAttached && this.monitorViewEvents !== false && !view._isAttached) {
+          view.triggerMethod("before:attach", view);
+          view._isAttached = true;
+          view.triggerMethod("attach", view);
+        }
       }
       return view;
     }
@@ -3444,7 +3445,7 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     view.off("destroy", this.removeChildView, this);
     shouldDetach2 ? this._detachChildView(view) : this._destroyChildView(view);
     this.stopListening(view);
-    delete view._parent;
+    view._parent = void 0;
   },
   _destroyChildView(view) {
     if (view._isDestroyed) {
@@ -3460,9 +3461,6 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
   },
   _destroyChildren() {
     if (!this._children.length) {
-      if (this._hasDeferredChildren) {
-        this._hasDeferredChildren = false;
-      }
       return;
     }
     this.triggerMethod("before:destroy:children", this);
@@ -3474,9 +3472,6 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     this._removeChildViews(children);
     this._children._init();
     this.children._init();
-    if (this._hasDeferredChildren) {
-      this._hasDeferredChildren = false;
-    }
     this.triggerMethod("destroy:children", this);
   }
 });
@@ -3620,10 +3615,10 @@ function assertChildAppCanRegister(owner, name, application) {
 }
 function removeChildAppReference(owner, name, application) {
   owner._childApps.delete(name);
-  delete application._parentApp;
-  delete application._name;
+  application._parentApp = void 0;
+  application._name = void 0;
   if (owner._childApps.size === 0) {
-    delete owner._childApps;
+    owner._childApps = void 0;
   }
 }
 function destroyChildApps(application, options) {
@@ -3636,10 +3631,10 @@ function releasePreparedView(application) {
   if (!view) {
     return;
   }
-  delete application._preparedView;
+  application._preparedView = void 0;
   view.off("destroy", onPreparedViewDestroyed, application);
   if (view._parent === application) {
-    delete view._parent;
+    view._parent = void 0;
   }
   return view;
 }
@@ -3650,7 +3645,7 @@ function releaseDisplayedView(application, view = application._displayedView, re
   if (!view || application._displayedView !== view) {
     return;
   }
-  delete application._displayedView;
+  application._displayedView = void 0;
   region?.off("empty", onDisplayedRegionEmpty, application);
   return view;
 }
@@ -3667,9 +3662,12 @@ function emptyView(application, options) {
 }
 function cancelStart(application) {
   const pending = application._pendingStart;
-  delete application._pendingStart;
-  pending?.resolve(false);
-  pending?.controller.abort();
+  if (!pending) {
+    return;
+  }
+  application._pendingStart = void 0;
+  pending.resolve(false);
+  pending.controller.abort();
 }
 function replaceStartRegion(application, region) {
   if (region === application._region) {
@@ -3717,7 +3715,7 @@ async function prepareApplication(application, pending, options, region) {
   if (application._pendingStart !== pending) {
     return false;
   }
-  delete application._pendingStart;
+  application._pendingStart = void 0;
   application._isRunning = true;
   application.triggerMethod("start", application, options, result);
   return true;
@@ -3739,7 +3737,7 @@ function beginStart(application, options, region) {
   previous?.controller.abort();
   prepareApplication(application, pending, options, region).then(resolve, (error) => {
     if (application._pendingStart === pending) {
-      delete application._pendingStart;
+      application._pendingStart = void 0;
     }
     reject(error);
   });
@@ -3947,10 +3945,17 @@ var ApplicationBase = /* @__PURE__ */ ((methods) => {
       return;
     }
     const region = this.getRegion();
+    if (!region) {
+      throw new MarionetteError({
+        code: "MN0041",
+        name: "ApplicationError",
+        message: "Configure the Application region before calling showView() with a root View."
+      });
+    }
     if (root === region.currentView) {
       return root;
     }
-    delete root._parent;
+    root._parent = void 0;
     region.show(root, ...args);
     if (region.currentView === root) {
       releasePreparedView(this);
@@ -3965,7 +3970,7 @@ var ApplicationBase = /* @__PURE__ */ ((methods) => {
     return this._preparedView || this._displayedView;
   }
 });
-var version = "5.2.0";
+var version = "5.2.1";
 function copyApi(api) {
   return {
     ...api
@@ -4337,7 +4342,7 @@ var offReducer2 = function(events, {
   name,
   callback,
   context
-}) {
+}, relationship) {
   const names = name == null ? getKeys3(events) : [name];
   for (let nameIndex = 0, namesLength = names.length; nameIndex < namesLength; nameIndex++) {
     const key = names[nameIndex];
@@ -4348,7 +4353,7 @@ var offReducer2 = function(events, {
     const remaining = [];
     for (let index = 0, length = handlers.length; index < length; index++) {
       const handler = handlers[index];
-      if (callback && callback !== handler.callback && callback !== handler.callback._callback || context && context !== handler.context) {
+      if (callback && callback !== handler.callback && callback !== handler.callback._callback || context && context !== handler.context || relationship && relationship !== handler.listener) {
         remaining.push(handler);
         continue;
       }
@@ -4386,15 +4391,7 @@ var getListener2 = function(obj, listenerObj) {
   }
   return listener;
 };
-var listenToApi2 = function({
-  name,
-  callback,
-  context,
-  listener
-}) {
-  if (!callback) {
-    return;
-  }
+var listenToApi2 = function(name, callback, context, listener) {
   const previousListening = listening2;
   listening2 = listener;
   try {
@@ -4495,10 +4492,15 @@ var Events2 = {
     if (!obj) {
       return this;
     }
-    const listener = getListener2(obj, this);
-    const eventArgs = buildEventArgs2(name, callback, this, listener);
+    const eventArgs = buildEventArgs2(name, callback, this);
+    let listener;
     for (let index = 0, length = eventArgs.length; index < length; index++) {
-      listenToApi2(eventArgs[index]);
+      const args = eventArgs[index];
+      if (!args.callback) {
+        continue;
+      }
+      listener ??= getListener2(obj, this);
+      listenToApi2(args.name, args.callback, this, listener);
     }
     return this;
   },
@@ -4519,13 +4521,19 @@ var Events2 = {
       if (!listener) {
         break;
       }
+      const source = listener.obj;
+      const ownsRelationship = source.off === Events2.off && source._rdListeners?.[listener.listenerId] === listener;
       for (let index = 0, length = eventArgs.length; index < length; index++) {
         const args = eventArgs[index];
-        listener.obj.off(args.name, args.callback, this);
-        if (listener.interop) {
-          listener._rdEvents = offReducer2(listener._rdEvents, args);
-          if (!getKeys3(listener._rdEvents).length) {
-            cleanupListener2(listener);
+        if (ownsRelationship) {
+          offReducer2(source._rdEvents, args, listener);
+        } else {
+          source.off(args.name, args.callback, this);
+          if (listener.interop) {
+            listener._rdEvents = offReducer2(listener._rdEvents, args);
+            if (!getKeys3(listener._rdEvents).length) {
+              cleanupListener2(listener);
+            }
           }
         }
       }
@@ -4610,11 +4618,12 @@ var Model = function(attributes = {}, options = {}) {
   this.cid = `mnd${++modelId}`;
   this.attributes = {};
   const defaults = getDefaults(this);
-  for (const [key, value] of Object.entries({
+  const merged = {
     ...defaults,
     ...attributes
-  })) {
-    setProperty2(this.attributes, key, value);
+  };
+  for (const key of Object.keys(merged)) {
+    setProperty2(this.attributes, key, merged[key]);
   }
   this.id = this.get(this.idAttribute);
   this.changed = {};
@@ -4804,7 +4813,12 @@ Object.assign(Collection.prototype, Events2, {
     }
     const added = [];
     const knownModels = new Set(this.models);
-    const knownIds = new Set(this.models.filter((model) => model.id != null).map((model) => model.id));
+    const knownIds = /* @__PURE__ */ new Set();
+    for (const model of this.models) {
+      if (model.id != null) {
+        knownIds.add(model.id);
+      }
+    }
     for (const candidate of asArray(models)) {
       if (!(candidate instanceof Model) && candidate != null && typeof candidate === "object") {
         const idAttribute = this.model.prototype.idAttribute;
@@ -5027,43 +5041,43 @@ var DataApi2 = {
  * SPDX-License-Identifier: BSD-3-Clause
  */
 var N = globalThis;
-var I = void 0;
-var J = N.trustedTypes;
-var Q = J ? J.createPolicy("mnjs-html", { createHTML: (t) => t }) : void 0;
-var X = document;
-var l = () => X.createComment("");
-var D = (t) => null === t || "object" != typeof t && "function" != typeof t;
-var Y = Array.isArray;
-var Z = (t) => (i, ...s) => ({ _$mnHtmlType$: t, strings: i, values: s });
-var html = Z(1);
-var svg = Z(2);
-var mathml = Z(3);
+var J = void 0;
+var X = N.trustedTypes;
+var Y = X ? X.createPolicy("mnjs-html", { createHTML: (t) => t }) : void 0;
+var Z = document;
+var l = () => Z.createComment("");
+var U = (t) => null === t || "object" != typeof t && "function" != typeof t;
+var tt = Array.isArray;
+var it = (t) => (i, ...s) => ({ _$mnHtmlType$: t, strings: i, values: s });
+var html = it(1);
+var svg = it(2);
+var mathml = it(3);
 var noChange2 = /* @__PURE__ */ Symbol.for("mn-html-noChange");
 var nothing = /* @__PURE__ */ Symbol.for("mn-html-nothing");
-var tt = /* @__PURE__ */ new WeakMap();
-var it = X.createTreeWalker(X, 129);
-function st(t, i) {
-  if (!Y(t) || !t.hasOwnProperty("raw")) {
+var st = /* @__PURE__ */ new WeakMap();
+var et = Z.createTreeWalker(Z, 129);
+function nt(t, i) {
+  if (!tt(t) || !t.hasOwnProperty("raw")) {
     throw new Error("invalid template strings array");
   }
-  return void 0 !== Q ? Q.createHTML(i) : i;
+  return void 0 !== Y ? Y.createHTML(i) : i;
 }
-var et = (t, i, s) => "@" === t || /^on/i.test(i) && (void 0 === t || ("." === t ? i === i.toLowerCase() && i in s : i.toLowerCase() in s));
-var nt = (t, i) => {
-  const s = X.createElement("template");
+var ot = (t, i, s) => "@" === t || /^on/i.test(i) && (void 0 === t || ("." === t ? i === i.toLowerCase() && i in s : i.toLowerCase() in s));
+var ht = (t, i) => {
+  const s = Z.createElement("template");
   return s.innerHTML = t, s;
 };
-var ot;
+var rt;
 var _installTemplatePreparation = (t) => {
-  ot ??= t;
+  rt ??= t;
 };
-function ht(t, i, s = t, e) {
+function at(t, i, s = t, e) {
   if (i === noChange2) return i;
-  let n = void 0 !== e ? s._$12?.[e] : s._$13;
-  const o = D(i) ? void 0 : i._$mnHtmlDirective$;
-  return n?.constructor !== o && (n?._$notifyDirectiveConnectionChanged?.(false), void 0 === o ? n = void 0 : (n = new o(t), n._$6(t, s, e)), void 0 !== e ? (s._$12 ??= [])[e] = n : s._$13 = n), void 0 !== n && (i = ht(t, n._$5(t, i.values), n, e)), i;
+  let n = void 0 !== e ? s._$13?.[e] : s._$v;
+  const o = U(i) ? void 0 : i._$mnHtmlDirective$;
+  return n?.constructor !== o && (n?._$notifyDirectiveConnectionChanged?.(false), void 0 === o ? n = void 0 : (n = new o(t), n._$6(t, s, e)), void 0 !== e ? (s._$13 ??= [])[e] = n : s._$v = n), void 0 !== n && (i = at(t, n._$5(t, i.values), n, e)), i;
 }
-var rt = class {
+var ct = class {
   constructor(t, i) {
     this._$14 = [], this._$0 = void 0, this._$15 = t, this._$1 = i;
   }
@@ -5074,17 +5088,17 @@ var rt = class {
     return this._$1._$7;
   }
   _$16(t) {
-    const { el: { content: i }, parts: s } = this._$15, e = (t?.creationScope ?? X).importNode(i, true);
-    it.currentNode = e;
-    let n = it.nextNode(), o = 0, h = 0, r = s[0];
+    const { el: { content: i }, parts: s } = this._$15, e = (t?.creationScope ?? Z).importNode(i, true);
+    et.currentNode = e;
+    let n = et.nextNode(), o = 0, h = 0, r = s[0];
     for (; void 0 !== r; ) {
       if (o === r.index) {
         let i2;
-        2 === r.type ? i2 = new p(n, n.nextSibling, this, t) : 1 === r.type ? i2 = new r.ctor(n, r.name, r.strings, this, t) : 6 === r.type && (i2 = new ut(n, this, t)), this._$14.push(i2), r = s[++h];
+        2 === r.type ? i2 = new p(n, n.nextSibling, this, t) : 1 === r.type ? i2 = new r.ctor(n, r.name, r.strings, this, t) : 6 === r.type && (i2 = new gt(n, this, t)), this._$14.push(i2), r = s[++h];
       }
-      o !== r?.index && (n = it.nextNode(), o++);
+      o !== r?.index && (n = et.nextNode(), o++);
     }
-    return it.currentNode = X, e;
+    return et.currentNode = Z, e;
   }
   _$17(t) {
     let i = 0;
@@ -5110,7 +5124,7 @@ var p = class _p {
     return this._$c;
   }
   _$9(t, i = this) {
-    t = ht(this, t, i), D(t) ? t === nothing || null == t || "" === t ? (this._$2 !== nothing && this._$d(), this._$2 = nothing) : t !== this._$2 && t !== noChange2 && this._$19(t) : void 0 !== t._$mnHtmlType$ ? this._$1a(t) : void 0 !== t.nodeType ? this._$1b(t) : ((t2) => Y(t2) || "function" == typeof t2?.[Symbol.iterator])(t) ? this._$1c(t) : this._$19(t);
+    t = at(this, t, i), U(t) ? t === nothing || null == t || "" === t ? (this._$2 !== nothing && this._$d(), this._$2 = nothing) : t !== this._$2 && t !== noChange2 && this._$19(t) : void 0 !== t._$mnHtmlType$ ? this._$1a(t) : void 0 !== t.nodeType ? this._$1b(t) : ((t2) => tt(t2) || "function" == typeof t2?.[Symbol.iterator])(t) ? this._$1c(t) : this._$19(t);
   }
   _$1d(t) {
     return this._$b.parentNode.insertBefore(t, this._$c);
@@ -5119,30 +5133,30 @@ var p = class _p {
     this._$2 !== t && (this._$d(), this._$2 = this._$1d(t));
   }
   _$19(t) {
-    if (this._$2 !== nothing && D(this._$2)) {
+    if (this._$2 !== nothing && U(this._$2)) {
       const i = this._$b.nextSibling;
       i.data = t;
-    } else this._$1b(X.createTextNode(t));
+    } else this._$1b(Z.createTextNode(t));
     this._$2 = t;
   }
   _$1a(t) {
     const { values: i } = t, s = this._$1e(t);
     if (this._$2?._$15 === s) this._$2._$17(i);
     else {
-      const t2 = new rt(s, this), e = t2._$16(this.options);
+      const t2 = new ct(s, this), e = t2._$16(this.options);
       t2._$17(i), this._$1b(e), this._$2 = t2;
     }
   }
   _$1e(t) {
-    let i = tt.get(t.strings);
+    let i = st.get(t.strings);
     if (void 0 === i) {
-      if (void 0 === ot) throw new Error("MN_HTML_TEMPLATE_PREPARATION: import the public renderer entrypoint.");
-      tt.set(t.strings, i = ot(t, this.options));
+      if (void 0 === rt) throw new Error("MN_HTML_TEMPLATE_PREPARATION: import the public renderer entrypoint.");
+      st.set(t.strings, i = rt(t, this.options));
     }
     return i;
   }
   _$1c(t) {
-    Y(this._$2) || (this._$d(), this._$2 = []);
+    tt(this._$2) || (this._$d(), this._$2 = []);
     const i = this._$2;
     let s, e = 0;
     for (const n of t) e === i.length ? i.push(s = new _p(this._$1d(l()), this._$1d(l()), this, this.options)) : s = i[e], s._$9(n), e++;
@@ -5158,7 +5172,7 @@ var p = class _p {
     void 0 === this._$1 && (this._$18 = t, this._$3?.(t));
   }
 };
-var at = class {
+var lt = class {
   get tagName() {
     return this.element.tagName;
   }
@@ -5171,11 +5185,14 @@ var at = class {
   _$9(t, i = this, s, e) {
     const n = this.strings;
     let o = false;
-    if (void 0 === n) t = ht(this, t, i, 0), o = !D(t) || t !== this._$2 && t !== noChange2, o && (this._$2 = t);
+    if (void 0 === n) t = at(this, t, i, 0), o = !U(t) || t !== this._$2 && t !== noChange2, o && (this._$2 = t);
     else {
       const e2 = t;
       let h, r;
-      for (t = n[0], h = 0; h < n.length - 1; h++) r = ht(this, e2[s + h], i, h), r === noChange2 && (r = this._$2[h]), o ||= !D(r) || r !== this._$2[h], r === nothing ? t = nothing : t !== nothing && (t += (r ?? "") + n[h + 1]), this._$2[h] = r;
+      for (t = n[0], h = 0; h < n.length - 1; h++) {
+        if (r = at(this, e2[s + h], i, h), r === noChange2 && (r = this._$2[h], r === noChange2)) return;
+        o ||= !U(r) || r !== this._$2[h], r === nothing ? t = nothing : t !== nothing && (t += (r ?? "") + n[h + 1]), this._$2[h] = r;
+      }
     }
     o && !e && this._$1f(t);
   }
@@ -5183,7 +5200,7 @@ var at = class {
     t === nothing ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
   }
 };
-var ct = class extends at {
+var ut = class extends lt {
   constructor() {
     super(...arguments), this.type = 3;
   }
@@ -5191,7 +5208,7 @@ var ct = class extends at {
     this.element[this.name] = t === nothing ? void 0 : t;
   }
 };
-var lt = class extends at {
+var dt = class extends lt {
   constructor() {
     super(...arguments), this.type = 4;
   }
@@ -5199,7 +5216,7 @@ var lt = class extends at {
     this.element.toggleAttribute(this.name, !!t && t !== nothing);
   }
 };
-var ut = class {
+var gt = class {
   constructor(t, i, s) {
     this.element = t, this.type = 6, this._$0 = void 0, this._$1 = i, this.options = s;
   }
@@ -5207,7 +5224,7 @@ var ut = class {
     return this._$1._$7;
   }
   _$9(t) {
-    ht(this, t);
+    at(this, t);
   }
 };
 var render = (t, i, s) => {
@@ -5221,74 +5238,74 @@ var render = (t, i, s) => {
 };
 
 // node_modules/@mnjs/html/dist/template.js
-var X2 = document;
-var it2 = X2.createTreeWalker(X2, 129);
-var dt = "$lit$";
-var $t = `lit$${Math.random().toFixed(9).slice(2)}$`;
-var _t = "?" + $t;
-var vt = `<${_t}>`;
-var yt = "[ 	\n\f\r]";
-var xt = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g;
-var Tt = /--!?>/g;
-var Et = />/g;
-var Mt = new RegExp(`>|${yt}(?:([^\\s"'>=/]+)(${yt}*=${yt}*(?:[^ 	
+var Z2 = document;
+var et2 = Z2.createTreeWalker(Z2, 129);
+var _t = "$lit$";
+var vt = `lit$${Math.random().toFixed(9).slice(2)}$`;
+var yt = "?" + vt;
+var xt = `<${yt}>`;
+var Tt = "[ 	\n\f\r]";
+var Et = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g;
+var Mt = /--!?>/g;
+var bt = />/g;
+var At = new RegExp(`>|${Tt}(?:([^\\s"'>=/]+)(${Tt}*=${Tt}*(?:[^ 	
 \f\r"'\`<>=]|("|')|))|$)`, "g");
-var bt = /'/g;
-var At = /"/g;
-var Nt = /^(?:script|style|textarea|title)$/i;
-var Pt = class {
+var Nt = /'/g;
+var Pt = /"/g;
+var Bt = /^(?:script|style|textarea|title)$/i;
+var kt = class {
   constructor({ strings: t, _$mnHtmlType$: e }, s) {
     let r;
     this.parts = [];
     let i = 0, n = 0;
     const o = t.length - 1, a2 = this.parts, [p2, g] = ((t2, e2) => {
       const s2 = t2.length - 1, r2 = [];
-      let i2, n2 = 2 === e2 ? "<svg>" : 3 === e2 ? "<math>" : "", o2 = xt;
+      let i2, n2 = 2 === e2 ? "<svg>" : 3 === e2 ? "<math>" : "", o2 = Et;
       for (let e3 = 0; e3 < s2; e3++) {
         const s3 = t2[e3];
         let a4, l3, p3 = -1, g2 = 0;
-        for (; g2 < s3.length && (o2.lastIndex = g2, l3 = o2.exec(s3), null !== l3); ) g2 = o2.lastIndex, o2 === xt ? "!--" === l3[1] ? ">" === s3[g2] ? g2++ : "-" === s3[g2] && ">" === s3[g2 + 1] ? g2 += 2 : o2 = Tt : void 0 !== l3[1] ? o2 = Et : void 0 !== l3[2] ? (Nt.test(l3[2]) && (i2 = new RegExp(`</${l3[2]}`, "g")), o2 = Mt) : void 0 !== l3[3] && (o2 = Mt) : o2 === Mt ? ">" === l3[0] ? (o2 = i2 ?? xt, p3 = -1) : void 0 === l3[1] ? p3 = -2 : (p3 = o2.lastIndex - l3[2].length, a4 = l3[1], o2 = void 0 === l3[3] ? Mt : '"' === l3[3] ? At : bt) : o2 === At || o2 === bt ? o2 = Mt : o2 === Tt || o2 === Et ? o2 = xt : (o2 = Mt, i2 = void 0);
-        const c = o2 === Mt && t2[e3 + 1].startsWith("/>") ? " " : "";
-        n2 += o2 === xt ? s3 + vt : p3 >= 0 ? (r2.push(a4), s3.slice(0, p3) + dt + s3.slice(p3) + $t + c) : s3 + $t + (-2 === p3 ? e3 : c);
+        for (; g2 < s3.length && (o2.lastIndex = g2, l3 = o2.exec(s3), null !== l3); ) g2 = o2.lastIndex, o2 === Et ? "!--" === l3[1] ? ">" === s3[g2] ? g2++ : "-" === s3[g2] && ">" === s3[g2 + 1] ? g2 += 2 : o2 = Mt : void 0 !== l3[1] ? o2 = bt : void 0 !== l3[2] ? (Bt.test(l3[2]) && (i2 = new RegExp(`</${l3[2]}`, "g")), o2 = At) : void 0 !== l3[3] && (o2 = At) : o2 === At ? ">" === l3[0] ? (o2 = i2 ?? Et, p3 = -1) : void 0 === l3[1] ? p3 = -2 : (p3 = o2.lastIndex - l3[2].length, a4 = l3[1], o2 = void 0 === l3[3] ? At : '"' === l3[3] ? Pt : Nt) : o2 === Pt || o2 === Nt ? o2 = At : o2 === Mt || o2 === bt ? o2 = Et : (o2 = At, i2 = void 0);
+        const c = o2 === At && t2[e3 + 1].startsWith("/>") ? " " : "";
+        n2 += o2 === Et ? s3 + xt : p3 >= 0 ? (r2.push(a4), s3.slice(0, p3) + _t + s3.slice(p3) + vt + c) : s3 + vt + (-2 === p3 ? e3 : c);
       }
       const a3 = n2 + (t2[s2] || "<?>") + (2 === e2 ? "</svg>" : 3 === e2 ? "</math>" : "");
-      return [st(t2, a3), r2];
+      return [nt(t2, a3), r2];
     })(t, e);
-    this.el = nt(p2, s), it2.currentNode = this.el.content;
+    this.el = ht(p2, s), et2.currentNode = this.el.content;
     try {
       if (2 === e || 3 === e) {
         const t2 = this.el.content.firstChild;
         t2.replaceWith(...t2.childNodes);
       }
-      for (; null !== (r = it2.nextNode()) && a2.length < o; ) {
+      for (; null !== (r = et2.nextNode()) && a2.length < o; ) {
         if (1 === r.nodeType) {
-          if (r.hasAttributes()) for (const t2 of r.getAttributeNames()) if (t2.endsWith(dt)) {
-            const e2 = g[n++], s2 = r.getAttribute(t2).split($t), o2 = /([.?@])?(.*)/.exec(e2);
-            if (et(o2[1], o2[2], r)) throw new Error(`MN_HTML_EVENT_BINDING: ${e2} is not supported; use Marionette events or triggers.`);
-            a2.push({ type: 1, index: i, name: o2[2], strings: s2, ctor: "." === o2[1] ? ct : "?" === o2[1] ? lt : at }), r.removeAttribute(t2);
-          } else t2.startsWith($t) && (a2.push({ type: 6, index: i }), r.removeAttribute(t2));
-          if (Nt.test(r.tagName)) {
-            const t2 = r.textContent.split($t), e2 = t2.length - 1;
+          if (r.hasAttributes()) for (const t2 of r.getAttributeNames()) if (t2.endsWith(_t)) {
+            const e2 = g[n++], s2 = r.getAttribute(t2).split(vt), o2 = /([.?@])?(.*)/.exec(e2);
+            if (ot(o2[1], o2[2], r)) throw new Error(`MN_HTML_EVENT_BINDING: ${e2} is not supported; use Marionette events or triggers.`);
+            a2.push({ type: 1, index: i, name: o2[2], strings: s2, ctor: "." === o2[1] ? ut : "?" === o2[1] ? dt : lt }), r.removeAttribute(t2);
+          } else t2.startsWith(vt) && (a2.push({ type: 6, index: i }), r.removeAttribute(t2));
+          if (Bt.test(r.tagName)) {
+            const t2 = r.textContent.split(vt), e2 = t2.length - 1;
             if (e2 > 0) {
-              r.textContent = J ? J.emptyScript : "";
-              for (let s2 = 0; s2 < e2; s2++) r.append(t2[s2], l()), it2.nextNode(), a2.push({ type: 2, index: ++i });
+              r.textContent = X ? X.emptyScript : "";
+              for (let s2 = 0; s2 < e2; s2++) r.append(t2[s2], l()), et2.nextNode(), a2.push({ type: 2, index: ++i });
               r.append(t2[e2], l());
             }
           }
-        } else if (8 === r.nodeType) if (r.data === _t) a2.push({ type: 2, index: i });
+        } else if (8 === r.nodeType) if (r.data === yt) a2.push({ type: 2, index: i });
         else {
           let t2 = -1;
-          for (; -1 !== (t2 = r.data.indexOf($t, t2 + 1)); ) a2.push({ type: 7, index: i }), t2 += $t.length - 1;
+          for (; -1 !== (t2 = r.data.indexOf(vt, t2 + 1)); ) a2.push({ type: 7, index: i }), t2 += vt.length - 1;
         }
         i++;
       }
-      I && I({ kind: "template prep", template: this, clonableTemplate: this.el, parts: this.parts, strings: t });
+      J && J({ kind: "template prep", template: this, clonableTemplate: this.el, parts: this.parts, strings: t });
     } finally {
-      it2.currentNode = X2;
+      et2.currentNode = Z2;
     }
   }
 };
-var prepareTemplate = (t, e) => new Pt(t, e);
+var prepareTemplate = (t, e) => new kt(t, e);
 _installTemplatePreparation(prepareTemplate);
 
 // node_modules/@mnjs/html/dist/index.js
@@ -5301,24 +5318,24 @@ _installTemplatePreparation(prepareTemplate);
  * Copyright (c) 2020 Paul Falgout
  * See THIRD_PARTY_NOTICES.md for its complete license and provenance.
  */
-var H = /* @__PURE__ */ new WeakMap();
-var B = /* @__PURE__ */ new WeakSet();
+var F = /* @__PURE__ */ new WeakMap();
+var I = /* @__PURE__ */ new WeakSet();
 function setContents(t, e) {
-  let n = H.get(t);
+  let n = F.get(t);
   if (!n) {
     const e2 = t.ownerDocument.createComment(""), o = t.ownerDocument.createComment("");
-    t.replaceChildren(e2, o), n = new p(e2, o, void 0, { isConnected: B.has(t), renderBefore: o }), H.set(t, n);
+    t.replaceChildren(e2, o), n = new p(e2, o, void 0, { isConnected: I.has(t), renderBefore: o }), F.set(t, n);
   }
   n._$9(e);
 }
 function notifyAttach(t) {
-  B.add(t), H.get(t)?.setConnected(true);
+  I.add(t), F.get(t)?.setConnected(true);
 }
 function notifyDetach(t) {
-  B.delete(t), H.get(t)?.setConnected(false);
+  I.delete(t), F.get(t)?.setConnected(false);
 }
 var HtmlDomApi = { setContents, notifyAttach, notifyDetach, detachContents: function(t) {
-  H.get(t)?.setConnected(false), H.delete(t), t.replaceChildren();
+  F.get(t)?.setConnected(false), F.delete(t), t.replaceChildren();
 } };
 var marionette_core_default = HtmlDomApi;
 
@@ -5431,50 +5448,54 @@ var V = (e, s, r) => {
   for (let o = s; o <= r; o++) t.set(e[o], o);
   return t;
 };
+var q = (e) => {
+  const s = e._$v;
+  void 0 !== s && (s._$notifyDirectiveConnectionChanged?.(false), e._$v = void 0), removePart(e), e._$c?.remove();
+};
 var repeat = directive(class extends Directive {
   constructor(e) {
     if (super(e), e.type !== PartType.CHILD) throw new Error("repeat() can only be used in text expressions");
   }
-  _$v(e, s, r) {
+  _$w(e, s, r) {
     let t;
     void 0 === r ? r = s : void 0 !== s && (t = s);
     const o = [], n = [];
-    let l3 = 0;
-    for (const s2 of e) o[l3] = t ? t(s2, l3) : l3, n[l3] = r(s2, l3), l3++;
+    let i = 0;
+    for (const s2 of e) o[i] = t ? t(s2, i) : i, n[i] = r(s2, i), i++;
     return { values: n, keys: o };
   }
   render(e, s, r) {
-    return this._$v(e, s, r).values;
+    return this._$w(e, s, r).values;
   }
   update(e, [s, r, t]) {
-    const o = getCommittedValue(e), { values: n, keys: l3 } = this._$v(s, r, t);
-    if (!Array.isArray(o)) return this._$w = l3, n;
-    const i = this._$w ??= [], f = [];
-    let u, c, d = 0, p2 = o.length - 1, a2 = 0, h = n.length - 1;
+    const o = getCommittedValue(e), { values: n, keys: i } = this._$w(s, r, t);
+    if (!Array.isArray(o)) return this._$x = i, n;
+    const l3 = this._$x ??= [], f = [];
+    let c, u, d = 0, p2 = o.length - 1, a2 = 0, h = n.length - 1;
     for (; d <= p2 && a2 <= h; ) if (null === o[d]) d++;
     else if (null === o[p2]) p2--;
-    else if (i[d] === l3[a2]) f[a2] = setChildPartValue(o[d], n[a2]), d++, a2++;
-    else if (i[p2] === l3[h]) f[h] = setChildPartValue(o[p2], n[h]), p2--, h--;
-    else if (i[d] === l3[h]) f[h] = setChildPartValue(o[d], n[h]), insertPart(e, f[h + 1], o[d]), d++, h--;
-    else if (i[p2] === l3[a2]) f[a2] = setChildPartValue(o[p2], n[a2]), insertPart(e, o[d], o[p2]), p2--, a2++;
-    else if (void 0 === u && (u = V(l3, a2, h), c = V(i, d, p2)), u.has(i[d])) if (u.has(i[p2])) {
-      const s2 = c.get(l3[a2]), r2 = void 0 !== s2 ? o[s2] : null;
+    else if (l3[d] === i[a2]) f[a2] = setChildPartValue(o[d], n[a2]), d++, a2++;
+    else if (l3[p2] === i[h]) f[h] = setChildPartValue(o[p2], n[h]), p2--, h--;
+    else if (l3[d] === i[h]) f[h] = setChildPartValue(o[d], n[h]), insertPart(e, f[h + 1], o[d]), d++, h--;
+    else if (l3[p2] === i[a2]) f[a2] = setChildPartValue(o[p2], n[a2]), insertPart(e, o[d], o[p2]), p2--, a2++;
+    else if (void 0 === c && (c = V(i, a2, h), u = V(l3, d, p2)), c.has(l3[d])) if (c.has(l3[p2])) {
+      const s2 = u.get(i[a2]), r2 = void 0 !== s2 ? o[s2] : null;
       if (null === r2) {
         const s3 = insertPart(e, o[d]);
         setChildPartValue(s3, n[a2]), f[a2] = s3;
       } else f[a2] = setChildPartValue(r2, n[a2]), insertPart(e, o[d], r2), o[s2] = null;
       a2++;
-    } else removePart(o[p2]), p2--;
-    else removePart(o[d]), d++;
+    } else q(o[p2]), p2--;
+    else q(o[d]), d++;
     for (; a2 <= h; ) {
       const s2 = insertPart(e, f[h + 1]);
       setChildPartValue(s2, n[a2]), f[a2++] = s2;
     }
     for (; d <= p2; ) {
       const e2 = o[d++];
-      null !== e2 && removePart(e2);
+      null !== e2 && q(e2);
     }
-    return this._$w = l3, setCommittedValue(e, f), noChange2;
+    return this._$x = i, setCommittedValue(e, f), noChange2;
   }
 });
 export {

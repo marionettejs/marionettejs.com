@@ -336,7 +336,7 @@ var offReducer = function(events, {
   name,
   callback,
   context
-}) {
+}, relationship) {
   const names = name == null ? getKeys(events) : [name];
   for (let nameIndex = 0, namesLength = names.length; nameIndex < namesLength; nameIndex++) {
     const key = names[nameIndex];
@@ -347,7 +347,7 @@ var offReducer = function(events, {
     const remaining = [];
     for (let index = 0, length = handlers.length; index < length; index++) {
       const handler = handlers[index];
-      if (callback && callback !== handler.callback && callback !== handler.callback._callback || context && context !== handler.context) {
+      if (callback && callback !== handler.callback && callback !== handler.callback._callback || context && context !== handler.context || relationship && relationship !== handler.listener) {
         remaining.push(handler);
         continue;
       }
@@ -385,15 +385,7 @@ var getListener = function(obj, listenerObj) {
   }
   return listener;
 };
-var listenToApi = function({
-  name,
-  callback,
-  context,
-  listener
-}) {
-  if (!callback) {
-    return;
-  }
+var listenToApi = function(name, callback, context, listener) {
   const previousListening = listening;
   listening = listener;
   try {
@@ -494,10 +486,15 @@ var Events = {
     if (!obj) {
       return this;
     }
-    const listener = getListener(obj, this);
-    const eventArgs = buildEventArgs(name, callback, this, listener);
+    const eventArgs = buildEventArgs(name, callback, this);
+    let listener;
     for (let index = 0, length = eventArgs.length; index < length; index++) {
-      listenToApi(eventArgs[index]);
+      const args = eventArgs[index];
+      if (!args.callback) {
+        continue;
+      }
+      listener ??= getListener(obj, this);
+      listenToApi(args.name, args.callback, this, listener);
     }
     return this;
   },
@@ -518,13 +515,19 @@ var Events = {
       if (!listener) {
         break;
       }
+      const source = listener.obj;
+      const ownsRelationship = source.off === Events.off && source._rdListeners?.[listener.listenerId] === listener;
       for (let index = 0, length = eventArgs.length; index < length; index++) {
         const args = eventArgs[index];
-        listener.obj.off(args.name, args.callback, this);
-        if (listener.interop) {
-          listener._rdEvents = offReducer(listener._rdEvents, args);
-          if (!getKeys(listener._rdEvents).length) {
-            cleanupListener(listener);
+        if (ownsRelationship) {
+          offReducer(source._rdEvents, args, listener);
+        } else {
+          source.off(args.name, args.callback, this);
+          if (listener.interop) {
+            listener._rdEvents = offReducer(listener._rdEvents, args);
+            if (!getKeys(listener._rdEvents).length) {
+              cleanupListener(listener);
+            }
           }
         }
       }
@@ -664,7 +667,7 @@ var Requests = {
       return this;
     }
     if (name == null && !callback && !context) {
-      delete this._rdRequests;
+      this._rdRequests = void 0;
       return this;
     }
     this._rdRequests = stopReducer.call(this, this._rdRequests, {
@@ -1004,11 +1007,9 @@ var StateApi = {
   }
 };
 function subscribeBindings(context, Api, source, bindings, shouldDeliver) {
-  const eventArgs = buildEventArgs(normalizeBindings(context, bindings), context);
-  const cleanups = eventArgs.map(({
-    name,
-    callback
-  }) => {
+  const handlers = normalizeBindings(context, bindings);
+  const cleanups = Object.keys(handlers).map((name) => {
+    const callback = handlers[name];
     const handler = shouldDeliver ? (...args) => {
       if (shouldDeliver(context)) {
         return callback.apply(context, args);
@@ -1050,7 +1051,9 @@ var StateMixin = {
     }
     const options = this._stateOptions;
     const state = this.createState(options);
-    delete this._stateOptions;
+    if (options !== void 0) {
+      this._stateOptions = void 0;
+    }
     this._state = state;
     this._ownsState = true;
     if (this._isDestroyed) {
@@ -1067,8 +1070,12 @@ var StateMixin = {
     const ownsState = this._ownsState;
     const disposeOwned = this.State.disposeOwned;
     this._stateReleased = true;
-    delete this._stateEventCleanup;
-    delete this._ownsState;
+    if (cleanup) {
+      this._stateEventCleanup = void 0;
+    }
+    if (ownsState) {
+      this._ownsState = void 0;
+    }
     cleanup?.();
     if (ownsState && disposeOwned) {
       disposeOwned.call(this.State, state);
@@ -1408,7 +1415,7 @@ Object.assign(Region$1.prototype, CommonMixin, {
     view.off("destroy", this._empty, this);
     this.triggerMethod("before:empty", this, view);
     this._restoreEl();
-    delete this.currentView;
+    this.currentView = void 0;
     if (!view._isDestroyed) {
       if (shouldDestroy) {
         this.removeView(view);
@@ -1418,7 +1425,7 @@ Object.assign(Region$1.prototype, CommonMixin, {
     }
     view._isShown = false;
     this._stopChildViewEvents(view);
-    delete view._parent;
+    view._parent = void 0;
     this.triggerMethod("empty", this, view);
   },
   _stopChildViewEvents(view) {
@@ -1630,25 +1637,32 @@ var DelegateEntityEventsMixin = {
       this._undelegateEntityEvents();
     }
     if (model != null) {
-      this._modelEvents = getValue(this, "modelEvents");
-      if (this._modelEvents) {
-        this._modelEventCleanup = subscribeBindings(this, Data, model, this._modelEvents);
+      const modelEvents = getValue(this, "modelEvents");
+      if (modelEvents) {
+        this._modelEventCleanup = subscribeBindings(this, Data, model, modelEvents);
       }
     }
     if (collection != null) {
-      this._collectionEvents = getValue(this, "collectionEvents");
-      if (this._collectionEvents) {
-        this._collectionEventCleanup = subscribeBindings(this, Data, collection, this._collectionEvents);
+      const collectionEvents = getValue(this, "collectionEvents");
+      if (collectionEvents) {
+        this._collectionEventCleanup = subscribeBindings(this, Data, collection, collectionEvents);
       }
     }
   },
   _undelegateEntityEvents() {
-    const subscriptions = [this._modelEventCleanup, this._collectionEventCleanup];
-    delete this._modelEventCleanup;
-    delete this._collectionEventCleanup;
-    delete this._modelEvents;
-    delete this._collectionEvents;
-    subscriptions.forEach((cleanup) => cleanup?.());
+    const modelCleanup = this._modelEventCleanup;
+    const collectionCleanup = this._collectionEventCleanup;
+    if (!modelCleanup && !collectionCleanup) {
+      return;
+    }
+    if (modelCleanup) {
+      this._modelEventCleanup = void 0;
+    }
+    if (collectionCleanup) {
+      this._collectionEventCleanup = void 0;
+    }
+    modelCleanup?.();
+    collectionCleanup?.();
   }
 };
 function getUIBindings() {
@@ -1735,8 +1749,8 @@ var UIMixin = {
       delete this.ui[name];
     }
     this.ui = this._uiBindings;
-    delete this._uiBindings;
-    delete this._ui;
+    this._uiBindings = void 0;
+    this._ui = void 0;
   },
   _getUI(name) {
     if (!this.ui) {
@@ -2011,8 +2025,8 @@ var ViewMixin = {
       return this;
     }
     this._isDestroying = true;
-    const shouldTriggerDetach2 = this._isAttached && !this._disableDetachEvents;
     this.triggerMethod("before:destroy", this, options);
+    const shouldTriggerDetach2 = this._isAttached && !this._disableDetachEvents;
     if (shouldTriggerDetach2) {
       this.triggerMethod("before:detach", this);
     }
@@ -2027,8 +2041,10 @@ var ViewMixin = {
     this._isDestroyed = true;
     this._isRendered = false;
     const dataObserverCleanup = this._dataObserverCleanup;
-    delete this._dataObserverCleanup;
-    dataObserverCleanup?.();
+    if (dataObserverCleanup) {
+      this._dataObserverCleanup = void 0;
+      dataObserverCleanup();
+    }
     this._undelegateEntityEvents();
     this._destroyBehaviors(options);
     this._destroyState();
@@ -2731,20 +2747,6 @@ function canDetachContents(container, children) {
   }
   return container.childNodes.length === children.length || Array.from(container.childNodes).every((node) => node.nodeType === 1 || node.nodeType === 3 && !/[^\t\n\f\r ]/.test(node.textContent));
 }
-function getDeferredChildren(view, children) {
-  const shouldTriggerAttach2 = view._isAttached && view.monitorViewEvents !== false;
-  view._hasDeferredChildren = false;
-  for (const child of children) {
-    if (!child._isShown) {
-      view._hasDeferredChildren = true;
-      return children.filter((candidate) => candidate._isShown);
-    }
-    if (shouldTriggerAttach2 && !child._isAttached) {
-      view._hasDeferredChildren = true;
-    }
-  }
-  return children;
-}
 function modelAttributesMatcher(Data, predicate) {
   const keys = Object.keys(predicate);
   const length = keys.length;
@@ -2865,8 +2867,8 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
         queue.shift();
       }
     } finally {
-      delete this._collectionChangeQueue;
-      delete this._collectionObservedSnapshot;
+      this._collectionChangeQueue = void 0;
+      this._collectionObservedSnapshot = void 0;
     }
   },
   _onCollectionReorder() {
@@ -2883,7 +2885,7 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
       return;
     }
     this._destroyChildren();
-    this._addChildModels(snapshot.entries.map((entry) => entry.model));
+    this._addChildModels(snapshot.entries);
     this.sort();
   },
   _onCollectionUpdate(changes) {
@@ -2923,8 +2925,12 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
       removedViews.push(view);
     }
     for (const {
-      model
+      model,
+      key
     } of changes.added) {
+      if (this._children.findByKey(key)?.model === model) {
+        continue;
+      }
       const view = this._createChildView(model);
       this._addChild(view);
     }
@@ -2956,18 +2962,12 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     this._children._remove(view);
     this.triggerMethod("remove:child", this, view);
   },
-  _addChildModels(models) {
-    const length = models.length;
-    const views = Array(length);
-    for (let index = 0; index < length; index++) {
-      views[index] = this._addChildModel(models[index]);
+  _addChildModels(entries) {
+    for (const {
+      model
+    } of entries) {
+      this._addChild(this._createChildView(model));
     }
-    return views;
-  },
-  _addChildModel(model) {
-    const view = this._createChildView(model);
-    this._addChild(view);
-    return view;
   },
   _createChildView(model) {
     const ChildView = this._getChildView(model);
@@ -2981,8 +2981,7 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     this._children._add(view, index);
     this.children._add(view, index);
     if (deferred) {
-      view._isShown = isElAttached(view.el, this.Dom, this.el);
-      this._hasDeferredChildren = true;
+      view._isShown = isElAttached(view.el, this.Dom, this.el) && (!this._isAttached || this.monitorViewEvents === false || view._isAttached);
     }
     this.triggerMethod("add:child", this, view);
   },
@@ -3024,7 +3023,7 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     this._proxyChildViewEvents(view);
   },
   _getImmediateChildren() {
-    const children = this._hasDeferredChildren ? getDeferredChildren(this, this.children._views) : this.children._views;
+    const children = this.children._views.filter((view) => view._isShown);
     const emptyView2 = this._emptyRegion?.currentView;
     return emptyView2 ? [...children, emptyView2] : children;
   },
@@ -3036,7 +3035,7 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     this._destroyChildren();
     if (this.collection != null) {
       this._collectionSnapshot = buildCollectionSnapshot(this.Data, this.collection);
-      this._addChildModels(this._collectionSnapshot.entries.map((entry) => entry.model));
+      this._addChildModels(this._collectionSnapshot.entries);
       this._initialEvents();
     }
     const template = this.getTemplate();
@@ -3204,9 +3203,6 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     const views = this.children._views;
     this.triggerMethod("before:render:children", this, views);
     if (this.isEmpty()) {
-      if (views.length || this._hasDeferredChildren) {
-        this._hasDeferredChildren = views.length > 0;
-      }
       this._showEmptyView();
     } else {
       this._destroyEmptyView();
@@ -3220,10 +3216,7 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
       for (const view of views) {
         renderView(view);
       }
-      const attaching = this._hasDeferredChildren && this._isAttached && this.monitorViewEvents !== false ? views.filter((view) => !view._isShown || !view._isAttached || view.el.parentNode !== this.container) : views.filter((view) => !view._isShown || view.el.parentNode !== this.container);
-      if (this._hasDeferredChildren) {
-        this._hasDeferredChildren = false;
-      }
+      const attaching = views.filter((view) => !view._isShown || view.el.parentNode !== this.container);
       if (attaching.length) {
         this._attachChildren(this._getBuffer(attaching), attaching);
       }
@@ -3317,6 +3310,11 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     return !this.children.length;
   },
   _showEmptyView() {
+    for (const view of this.children._views) {
+      if (view._isShown) {
+        this._detachChildView(view);
+      }
+    }
     const EmptyView = this._getEmptyView();
     if (!EmptyView) {
       this._destroyEmptyView();
@@ -3406,10 +3404,13 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     const childIndex = typeof index === "number" ? index : void 0;
     this._addChild(view, childIndex, options.preventRender);
     if (options.preventRender) {
-      if (view._parent === this && view._isShown && this._isAttached && this.monitorViewEvents !== false && !view._isAttached) {
-        view.triggerMethod("before:attach", view);
-        view._isAttached = true;
-        view.triggerMethod("attach", view);
+      if (view._parent === this && this.children.hasView(view) && (view._isShown || isElAttached(view.el, this.Dom, this.el))) {
+        view._isShown = true;
+        if (this._isAttached && this.monitorViewEvents !== false && !view._isAttached) {
+          view.triggerMethod("before:attach", view);
+          view._isAttached = true;
+          view.triggerMethod("attach", view);
+        }
       }
       return view;
     }
@@ -3448,7 +3449,7 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     view.off("destroy", this.removeChildView, this);
     shouldDetach2 ? this._detachChildView(view) : this._destroyChildView(view);
     this.stopListening(view);
-    delete view._parent;
+    view._parent = void 0;
   },
   _destroyChildView(view) {
     if (view._isDestroyed) {
@@ -3464,9 +3465,6 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
   },
   _destroyChildren() {
     if (!this._children.length) {
-      if (this._hasDeferredChildren) {
-        this._hasDeferredChildren = false;
-      }
       return;
     }
     this.triggerMethod("before:destroy:children", this);
@@ -3478,9 +3476,6 @@ Object.assign(CollectionView$1.prototype, ViewMixin, {
     this._removeChildViews(children);
     this._children._init();
     this.children._init();
-    if (this._hasDeferredChildren) {
-      this._hasDeferredChildren = false;
-    }
     this.triggerMethod("destroy:children", this);
   }
 });
@@ -3624,10 +3619,10 @@ function assertChildAppCanRegister(owner, name, application) {
 }
 function removeChildAppReference(owner, name, application) {
   owner._childApps.delete(name);
-  delete application._parentApp;
-  delete application._name;
+  application._parentApp = void 0;
+  application._name = void 0;
   if (owner._childApps.size === 0) {
-    delete owner._childApps;
+    owner._childApps = void 0;
   }
 }
 function destroyChildApps(application, options) {
@@ -3640,10 +3635,10 @@ function releasePreparedView(application) {
   if (!view) {
     return;
   }
-  delete application._preparedView;
+  application._preparedView = void 0;
   view.off("destroy", onPreparedViewDestroyed, application);
   if (view._parent === application) {
-    delete view._parent;
+    view._parent = void 0;
   }
   return view;
 }
@@ -3654,7 +3649,7 @@ function releaseDisplayedView(application, view = application._displayedView, re
   if (!view || application._displayedView !== view) {
     return;
   }
-  delete application._displayedView;
+  application._displayedView = void 0;
   region?.off("empty", onDisplayedRegionEmpty, application);
   return view;
 }
@@ -3671,9 +3666,12 @@ function emptyView(application, options) {
 }
 function cancelStart(application) {
   const pending = application._pendingStart;
-  delete application._pendingStart;
-  pending?.resolve(false);
-  pending?.controller.abort();
+  if (!pending) {
+    return;
+  }
+  application._pendingStart = void 0;
+  pending.resolve(false);
+  pending.controller.abort();
 }
 function replaceStartRegion(application, region) {
   if (region === application._region) {
@@ -3721,7 +3719,7 @@ async function prepareApplication(application, pending, options, region) {
   if (application._pendingStart !== pending) {
     return false;
   }
-  delete application._pendingStart;
+  application._pendingStart = void 0;
   application._isRunning = true;
   application.triggerMethod("start", application, options, result);
   return true;
@@ -3743,7 +3741,7 @@ function beginStart(application, options, region) {
   previous?.controller.abort();
   prepareApplication(application, pending, options, region).then(resolve, (error) => {
     if (application._pendingStart === pending) {
-      delete application._pendingStart;
+      application._pendingStart = void 0;
     }
     reject(error);
   });
@@ -3951,10 +3949,17 @@ var ApplicationBase = /* @__PURE__ */ ((methods) => {
       return;
     }
     const region = this.getRegion();
+    if (!region) {
+      throw new MarionetteError({
+        code: "MN0041",
+        name: "ApplicationError",
+        message: "Configure the Application region before calling showView() with a root View."
+      });
+    }
     if (root === region.currentView) {
       return root;
     }
-    delete root._parent;
+    root._parent = void 0;
     region.show(root, ...args);
     if (region.currentView === root) {
       releasePreparedView(this);
@@ -3969,7 +3974,7 @@ var ApplicationBase = /* @__PURE__ */ ((methods) => {
     return this._preparedView || this._displayedView;
   }
 });
-var version = "5.2.0";
+var version = "5.2.1";
 function copyApi(api) {
   return {
     ...api

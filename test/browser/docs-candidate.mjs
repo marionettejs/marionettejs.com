@@ -28,8 +28,8 @@ try {
       assert.equal((await page.locator('.docs-nav a[aria-current=page]').textContent()).trim(), publishedTitle(item), 'Navigation uses the reviewed label');
       if (item.source === 'packages/html/guide.md') {
         const prose = await page.locator('.docs-prose').textContent();
-        assert.match(prose, /Version 1\.0\.0 is published on npm\./);
-        assert.equal((await page.locator('.docs-prose pre code').first().textContent()).trim(), 'npm install --save-exact @mnjs/html@1.0.0');
+        assert.match(prose, /Version 1\.0\.1 is published on npm\./);
+        assert.equal((await page.locator('.docs-prose pre code').first().textContent()).trim(), 'npm install --save-exact @mnjs/html@1.0.1');
         assert.doesNotMatch(prose, /unpublished package candidate|\/path\/to\/mnjs-html/);
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `${item.source} at ${width}px`);

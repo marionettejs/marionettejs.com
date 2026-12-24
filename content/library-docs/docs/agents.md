@@ -61,6 +61,7 @@ For named URLs and feature-owned route transitions in a new application, use opt
 | Embed a feature in another UI | [Existing UI](guides/existing-ui.md) |
 | Build a feature with @mnjs/router | [Routed HTML feature](packages/router.md) |
 | Use @mnjs/html templates and directives | [HTML guide](packages/html.md) |
+| Build a form with @mnjs/formkit | [FormKit authoring](packages/formkit.md) |
 | Connect URLs and destination lifetimes | [Navigation](guides/routing.md) |
 | Show, replace, or retain child UI | [Region](api/region.md) |
 | Render, filter, or sort repeated children | [Lists](guides/lists.md) |
@@ -75,9 +76,21 @@ For named URLs and feature-owned route transitions in a new application, use opt
 | Build and deploy an application | [Production](guides/production.md) |
 <!-- task-routes:end -->
 
+## Build a form with @mnjs/formkit
+
+Check the optional `@mnjs/formkit` package’s version separately from Marionette. Start with `node_modules/@mnjs/formkit/guide.md` in the application. See the [FormKit reference](packages/formkit.md) for installed paths and version-matched source links.
+
+Use a View to own a real form with `novalidate`; attach one FormKit session in `initialize` and forward the native submit event. Let the View and its Regions own placement and lifecycle. Use field Views for controls placed by the View, and schema fragments for sections clearer as data. Let FormKit validate before your application saves. Use the session’s `setValues()` to change form values and the field View’s `updateField()` to change its options without rerendering the form.
+
+If incoming values can race with edits, read “Observe captured commits and wait for pending edits” in `node_modules/@mnjs/formkit/readme.md`. The application decides which value to keep when both sides change the same field. Handle application queues separately and skip the write if the View is destroyed.
+
+Test through the UI: invalid submit writes nothing, a corrected submit saves once, an in-place update to another field preserves pending input and focus, and replacing the Region cleans up its children.
+
 ## Apply the contract
 
 Default to Views/Regions and CollectionView child Views for data-driven lists; this is a design default, not a core API requirement. Simple/static owning templates remain valid. Native delegation can handle inserted descendants but insertion does not create managed child Views. See [architecture](architecture.md#let-views-and-regions-manage-presentation) for renderer ownership, supported integrations and cleanup.
+
+With [@mnjs/data](packages/data.md#collection-events), reserve `add`, `remove`, `update`, `reset`, `sort`, and `destroy` for data operations. Collections forward member events, so use domain-specific custom names to avoid triggering structural CollectionView updates. Pass the emitting Model as the first argument, for example `model.trigger('task:reset', model)`.
 
 Use Application for coordinated readiness/lifetime, not merely because a request or URL exists. [Architecture](architecture.md#choose-what-survives-an-operation) distinguishes stop, restart, destruction and later work; [local requests](guides/async-requests.md) covers ongoing races/retry. Keep local editing in its View when appropriate. Verify the changed interaction and teardown, distinguishing executed checks from source inspection.
 

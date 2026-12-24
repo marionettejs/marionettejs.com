@@ -16,8 +16,8 @@ if (version !== provenance.packageVersion || manifest.sourceRevision !== provena
 const core = await read('site/vendor/marionette.js');
 const data = lock.packages['node_modules/@mnjs/data'];
 const html = lock.packages['node_modules/@mnjs/html'];
-if (html?.version !== '1.0.0' || html.resolved !== 'https://registry.npmjs.org/@mnjs/html/-/html-1.0.0.tgz' ||
-    lock.packages[''].devDependencies['@mnjs/html'] !== html.version) throw new Error('Expected exact published @mnjs/html@1.0.0.');
+if (html?.version !== '1.0.1' || html.resolved !== 'https://registry.npmjs.org/@mnjs/html/-/html-1.0.1.tgz' ||
+    lock.packages[''].devDependencies['@mnjs/html'] !== html.version) throw new Error('Expected exact published @mnjs/html@1.0.1.');
 if (createHash('sha256').update(core).digest('hex') !== provenance.bundleSha256) {
   throw new Error('Demos require the verified core snapshot and matching @mnjs/data release.');
 }
