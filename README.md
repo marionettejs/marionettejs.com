@@ -27,8 +27,8 @@ in `site/agent-prompt.md`, and runnable demo modules in `site/demos/projects/`.
 
 ## Runtime and documentation
 
-The browser demos and Backstage use Marionette and `@mnjs/data` **5.2.0**, with
-`@mnjs/html` **1.0.0**. Package pins, installed archive identities, bundle hashes
+The browser demos and Backstage use Marionette and `@mnjs/data` **5.2.1**, with
+`@mnjs/html` **1.0.1**. Package pins, installed archive identities, bundle hashes
 and licenses travel together through the preview and exports.
 
 The immutable documentation archive is **5.2.1**, from source
@@ -398,12 +398,12 @@ packages and stay outside the documentation export. Pin core/data together when
 updating the browser runtime:
 
 ```sh
-npm install --save-dev --save-exact marionette@5.2.0 @mnjs/data@5.2.0 @mnjs/html@1.0.0
+npm install --save-dev --save-exact marionette@5.2.1 @mnjs/data@5.2.1 @mnjs/html@1.0.1
 npm ls marionette @mnjs/data @mnjs/radio @mnjs/utils
 ```
 
 Require all four core/data/radio/utils versions to match; HTML is versioned separately.
-The browser demos and Backstage currently use core/data 5.2.0 and HTML 1.0.0.
+The browser demos and Backstage currently use core/data 5.2.1 and HTML 1.0.1.
 The immutable documentation archive and its release evidence are at 5.2.1.
 `marionette-docs` installs that exact npm alias for the build publication gate.
 Downloaded demos include `vendor/runtime.json` with runtime source, versions,

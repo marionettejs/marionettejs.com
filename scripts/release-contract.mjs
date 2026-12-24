@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 export const stableRelease = '5.2.1';
 export const preparedRelease = '5.2.1';
 // Browser examples can take a patch without replacing the documentation archive.
-export const runtimeRelease = '5.2.0';
+export const runtimeRelease = '5.2.1';
 export const runtimePackages = ['marionette', '@mnjs/data', '@mnjs/utils', '@mnjs/radio'];
 
 // Metadata checks are necessary but not sufficient: readRuntimeRelease also
