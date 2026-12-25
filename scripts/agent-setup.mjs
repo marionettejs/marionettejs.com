@@ -1,4 +1,5 @@
 // Website-authored setup. The skill itself stays in the installed release package.
+import lock from '../package-lock.json' with { type: 'json' };
 import manifest from '../content/library-docs/manifest.json' with { type: 'json' };
 export const release = manifest.packageVersion;
 export const revision = manifest.sourceRevision;
@@ -23,10 +24,12 @@ The **skill** guides development using your application's installed, version-mat
 `;
 
 export const setupPrerequisites = `For a new application, start with Marionette and incremental HTML templates
-(Node.js 24 or newer). Run this in the project directory, then follow the
+(Node.js 24.15.0 or newer). Run this in the project directory, then follow the
 [quick start](https://marionettejs.com/docs/quick-start/) to put a View on screen:
 
-${fence(`npm install --save-exact marionette@${release} @mnjs/html@1.0.1`)}
+${fence(`npm install --save-exact marionette@${release} @mnjs/html@${lock.packages['node_modules/@mnjs/html'].version}`)}
+
+For [HTML](https://marionettejs.com/docs/packages/html/) and [Router](https://marionettejs.com/docs/packages/router/), ask your agent to check the companion’s own installed version and guide. They ship independently of core.
 
 Already using Marionette v5? Keep your installed version and copy its complete skill folder, including the lookup scripts. The copy commands use Node.js on macOS, Linux, or PowerShell. Plugin commands use Bash, zsh, or PowerShell 7+ and stop on failure. Copying stops if the skill folder already exists; review an existing installation before replacing it.
 `;

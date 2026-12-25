@@ -1,3 +1,4 @@
+import { loadCompanions } from '../scripts/companion-docs.mjs';
 import { publishedChannel, publicationStatus } from '../scripts/published-docs.mjs';
 import { indexSections } from './sections.mjs';
 import { documentSections } from './index-sections.mjs';
@@ -62,7 +63,7 @@ export async function loadSnapshot() {
   for (const id of recipe.relatedDocs) if (!documents.has(id)) throw new Error(`Example references missing documentation: ${id}`);
   const text = JSON.stringify(recipe, null, 2);
   const skillMarkdown = await readFile(new URL('./skills/marionette/SKILL.md', import.meta.url), 'utf8');
-  return { provenance, skillMarkdown, symbols, diagnostics, lookupSections, documents: [...documents.values()], index,
+  return { provenance, companions: await loadCompanions(), skillMarkdown, symbols, diagnostics, lookupSections, documents: [...documents.values()], index,
     sections, sectionIndex: indexSections(sections, [...documents.values()]),
     examples: [{ id: recipe.id, title: recipe.title, summary: recipe.summary, text, sha256: hash(text) }] };
 }

@@ -19,6 +19,8 @@ test('the demo bundle matches the pinned core and data provenance', async () => 
   assert.equal(metadata.dataVersion, data.version);
   assert.equal(metadata.dataIntegrity, data.integrity);
   const html = lock.packages['node_modules/@mnjs/html'];
+  assert.equal(html.version, '2.0.0');
+  assert.ok((await read('dist/agent-prompt.md')).includes('`@mnjs/html` ' + html.version));
   assert.equal(metadata.htmlVersion, html.version);
   assert.equal(metadata.htmlVersion, recipeRuntime.html.version);
   assert.equal(metadata.htmlIntegrity, html.integrity);
@@ -54,6 +56,9 @@ test('demo package facades expose their own exports and share the vendored runti
   assert.equal(typeof live.live, 'function');
   assert.equal(typeof repeat.repeat, 'function');
   assert.equal(adapter.default, vendor.HtmlDomApi);
+  assert.deepEqual(Object.keys(adapter), ['HtmlDomApi', 'default', 'setContents']);
+  assert.equal(typeof adapter.HtmlDomApi.detachContents, 'function');
+  assert.equal('mathml' in html, false);
   await assert.rejects(() => import(toURL(`import { Model } from ${JSON.stringify(facade('marionette'))}; export { Model };`)),
     /does not provide an export named 'Model'/);
 });

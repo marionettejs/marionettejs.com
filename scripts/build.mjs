@@ -125,7 +125,10 @@ await writeFile(resolve(out, 'assets/site.js'), entryModule);
 for (const [path, source] of Object.entries(modules)) await writeFile(resolve(out, 'assets', path), source);
 await desk.write(out);
 const agentBrief = await readFile(resolve(root, 'site/agent-prompt.md'), 'utf8');
-const compiledBrief = agentBrief.replaceAll('{{runtimeVersion}}', runtime.version).replaceAll('{{runtimeRevision}}', runtime.revision);
+const compiledBrief = agentBrief
+  .replaceAll('{{runtimeVersion}}', runtime.version)
+  .replaceAll('{{htmlVersion}}', runtime.html.version)
+  .replaceAll('{{runtimeRevision}}', runtime.revision);
 if (workshop.split('<!-- workshop-brief -->').length !== 2) throw new Error('Expected exactly one inline workshop brief marker.');
 const renderedWorkshop = workshop.replace('<!-- workshop-brief -->', () => escape(compiledBrief));
 await writeFile(resolve(out, 'agent-prompt.md'), compiledBrief);

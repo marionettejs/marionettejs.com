@@ -28,7 +28,8 @@
   "devDependencies": {
     "@babel/parser": "8.0.4",
     "@mnjs/data": "5.3.0",
-    "@mnjs/html": "1.0.1",
+    "@mnjs/html": "2.0.0",
+    "@mnjs/router": "0.3.2",
     "@modelcontextprotocol/client": "2.4.0",
     "@modelcontextprotocol/server": "2.4.0",
     "adm-zip": "0.6.1",

@@ -36,12 +36,29 @@ test('official MCP client initializes a subprocess, retrieves exact contracts an
   await client.connect(transport);
   const pid = transport.pid;
   assert.equal(client.getServerVersion().name, 'marionette-docs');
+  assert.match(client.getInstructions(), /@mnjs\/html and @mnjs\/router.*installed docs/);
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map(tool => tool.name).sort(), ['get_diagnostic', 'get_doc', 'get_example', 'get_sections', 'get_symbol', 'search_docs', 'search_sections']);
   assert.ok(tools.every(tool => tool.annotations.readOnlyHint && !tool.annotations.openWorldHint));
   const { resources } = await client.listResources();
-  assert.deepEqual(resources.map(resource => resource.uri).sort(), ['marionette://catalog', 'skill://marionette/SKILL.md']);
+  const guides = JSON.parse(await readFile(new URL('../dist/docs/companions.json', import.meta.url)));
+  assert.deepEqual(guides.map(guide => guide.uri), [
+    'marionette://companions/html/2.0.0/guide.md',
+    'marionette://companions/html/2.0.0/MIGRATION.md',
+    'marionette://companions/router/0.3.2/readme.md',
+    'marionette://companions/router/0.3.2/DESIGN.md',
+    'marionette://companions/router/0.3.2/changelog.md',
+  ]);
+  assert.deepEqual(resources.map(resource => resource.uri).sort(),
+    ['marionette://catalog', 'skill://marionette/SKILL.md', ...guides.map(guide => guide.uri)].sort());
+  for (const guide of guides) {
+    const { contents } = await client.readResource({ uri: guide.uri });
+    const installed = await readFile(new URL(`../node_modules/${guide.packageName}/${guide.file}`, import.meta.url), 'utf8');
+    assert.equal(contents[0].text, installed);
+  }
+  await assert.rejects(client.readResource({ uri: 'marionette://companions/html/latest/guide.md' }));
   const catalog = JSON.parse((await client.readResource({ uri: 'marionette://catalog' })).contents[0].text);
+  assert.deepEqual(catalog.companions, guides);
   assert.equal(catalog.provenance.packageVersion, version);
   assert.deepEqual(catalog.examples.map(example => example.id), ['records']);
   assert.equal(catalog.documentCount, corpus.documents.length);
@@ -231,6 +248,26 @@ test('local candidate servers reject source changes that a commit revision canno
     createDocsServerFactory({ ...snapshot, provenance: { ...provenance, sourceDirty } }), /clean source snapshot/);
 });
 
+test('companion resources reject wrong versions and changed Markdown independently of core', async t => {
+  const { loadCompanions } = await import('../scripts/companion-docs.mjs');
+  const fixture = await mkdtemp(join(tmpdir(), 'companion-guides-'));
+  t.after(() => rm(fixture, { recursive: true, force: true }));
+  await cp(new URL('package-lock.json', root), join(fixture, 'package-lock.json'));
+  for (const { metadata: { packageName, packageVersion, file }, markdown } of artifact.companions) {
+    const dir = join(fixture, 'node_modules', packageName);
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, 'package.json'), JSON.stringify({ name: packageName, version: packageVersion }));
+    await writeFile(join(dir, file), markdown);
+  }
+  const dir = join(fixture, 'node_modules/@mnjs/html');
+  assert.deepEqual(await loadCompanions(fixture), artifact.companions);
+  await writeFile(join(dir, 'guide.md'), 'stale guide');
+  await assert.rejects(loadCompanions(fixture), /Unexpected companion document/);
+  await writeFile(join(dir, 'package.json'), JSON.stringify({ name: '@mnjs/html', version: '1.0.1' }));
+  await assert.rejects(loadCompanions(fixture), /Expected published @mnjs\/html/);
+  assert.ok(artifact.documents.find(doc => doc.id === 'packages/html/guide.md').markdown.includes('@mnjs/html@1.0.1'));
+});
+
 test('server refuses stale provenance and tampered Markdown before serving tools', { timeout: 10_000 }, async t => {
   const fixture = await mkdtemp(join(tmpdir(), 'marionette mcp '));
   t.after(() => rm(fixture, { recursive: true, force: true }));
@@ -238,7 +275,7 @@ test('server refuses stale provenance and tampered Markdown before serving tools
   await cp(new URL('content/supplemental-docs', root), join(fixture, 'content/supplemental-docs'), { recursive: true });
   await cp(new URL('dist/docs/supplemental-manifest.json', root), join(fixture, 'dist/docs/supplemental-manifest.json'));
   await cp(new URL('content/library-docs', root), join(fixture, 'content/library-docs'), { recursive: true });
-  for (const path of ['package-lock.json', 'scripts/heading-ids.mjs', 'mcp/index-sections.mjs', 'mcp/sections.mjs', 'mcp/server.mjs', 'mcp/load.mjs', 'mcp/skills/marionette/SKILL.md', 'mcp/tools.mjs', 'mcp/search.mjs', 'content/docs-publication-edits.json', 'content/provenance.json', 'scripts/library-docs.mjs', 'scripts/reading-navigation.mjs', 'scripts/html.mjs', 'scripts/search-index.mjs', 'scripts/published-docs.mjs', 'scripts/publication-status.mjs', 'scripts/agent-discovery.mjs', 'scripts/agent-setup.mjs']) {
+  for (const path of ['package-lock.json', 'scripts/heading-ids.mjs', 'mcp/index-sections.mjs', 'mcp/sections.mjs', 'mcp/server.mjs', 'mcp/load.mjs', 'mcp/skills/marionette/SKILL.md', 'mcp/tools.mjs', 'mcp/search.mjs', 'content/docs-publication-edits.json', 'content/provenance.json', 'scripts/library-docs.mjs', 'scripts/reading-navigation.mjs', 'scripts/html.mjs', 'scripts/search-index.mjs', 'scripts/published-docs.mjs', 'scripts/publication-status.mjs', 'scripts/agent-discovery.mjs', 'scripts/agent-setup.mjs', 'scripts/companion-docs.mjs']) {
     await cp(new URL(path, root), join(fixture, path));
   }
   await writeFile(join(fixture, 'package.json'), '{"type":"module"}');

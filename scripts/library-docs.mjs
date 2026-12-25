@@ -1,6 +1,7 @@
 import { escapeHtml } from './html.mjs';
 import Ajv from 'ajv';
 import { headingId } from './heading-ids.mjs';
+import { companionForPage, loadCompanions } from './companion-docs.mjs';
 import { buildAgentDiscovery } from './agent-discovery.mjs';
 import { publication, publishedMarkdown, publishedTitles, publishedChannel, publicationStatus, readingRevision } from './published-docs.mjs';
 import { readingNavigation, syncedSupplementalPages } from './reading-navigation.mjs';
@@ -175,6 +176,7 @@ export function documentationDescription(page, version) {
 
 export async function buildLibraryDocs({ directory, out, shell }) {
   const { manifest, pages: archivedPages, assets } = await readSnapshot(directory);
+  const companions = (await loadCompanions()).map(guide => guide.metadata);
   const supplementalPages = await readSupplementalPages(fileURLToPath(new URL('../content/supplemental-docs/', import.meta.url)), archivedPages, syncedSupplementalPages(publication));
   const sourcePages = [...archivedPages, ...supplementalPages];
   const pages = publishedTitles(readingNavigation(sourcePages, publication), sourcePages);
@@ -187,12 +189,16 @@ export async function buildLibraryDocs({ directory, out, shell }) {
         ? 'Working with a coding agent? <a href="/docs/agent-start/">Add the project skill</a> after installing Marionette.'
         : '';
     const html = agentLink ? article.replace('</h1>', `</h1><p class="docs-agent-path" data-pagefind-ignore>${agentLink}</p>`) : article;
-    const release = page.sourceRevision ? 'Supplemental guide' : `v${manifest.packageVersion}`;
+    const companion = companionForPage(page.source);
+    const release = page.sourceRevision ? 'Supplemental guide' : `v${companion?.packageVersion ?? manifest.packageVersion}`;
+    const sourceLink = companion
+      ? `<a href="${companion.sourceUrl}">Package source</a><a href="${canonicalSourceUrl(page)}">Core ${manifest.packageVersion} archive</a>`
+      : `<a href="${canonicalSourceUrl(page)}">Canonical source</a>`;
     const provenance = page.sourceRevision
       ? `Supplemental guide. Source snapshot: ${page.sourceRevision}. Reading source: ${readingRevision(page, manifest)}. Check the guide's compatibility requirements against your installed packages.`
       : `${manifest.packageVersion} · ${publicationStatus(manifest)} · ${manifest.sourceRevision.slice(0, 8)}${manifest.sourceDirty ? ' + local changes' : ''} snapshot. Reading source: ${readingRevision(page, manifest)}. Match APIs to your installed version.`;
     const sectionLinks = headings.filter(item => item.depth === 2).map(item => `<a href="#${escapeHtml(item.id)}">${item.text.replace(/<[^>]*>/g, '')}</a>`).join('');
-    const body = `<div class="docs-layout canonical-docs">${sidebar(page, pages)}<article class="prose docs-prose" data-pagefind-body><header class="docs-page-meta" data-pagefind-ignore><span class="docs-breadcrumb">${escapeHtml(page.section)}</span><span class="docs-release">${escapeHtml(release)}</span></header><details class="docs-source" data-pagefind-ignore><summary>Markdown &amp; source details</summary><div class="docs-tools"><a href="${markdownUrl(page)}">Read Markdown</a><button type="button" data-copy-markdown="${markdownUrl(page)}">Copy Markdown</button><a href="${canonicalSourceUrl(page)}">Canonical source</a><a href="${pageManifestUrl(page)}">Snapshot manifest</a><span class="copy-status" role="status"></span></div><p class="docs-version">${escapeHtml(provenance)}</p></details>${sectionLinks ? `<details class="docs-page-index" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page">${sectionLinks}</nav></details>` : ''}<span hidden data-pagefind-filter="Audience">Consumer</span><span hidden data-pagefind-meta="title">${escapeHtml(page.title)}</span>${html}${adjacentPages(page, pages)}</article><aside class="docs-margin"><nav aria-label="On this page"><p class="eyebrow">ON THIS PAGE</p>${sectionLinks}</nav><div class="docs-note"><p>The homepage demo and workshops identify their runtime in the source notes.</p><a href="/reference/provenance.json">Demo source notes ↗</a></div></aside></div>`;
+    const body = `<div class="docs-layout canonical-docs">${sidebar(page, pages)}<article class="prose docs-prose" data-pagefind-body><header class="docs-page-meta" data-pagefind-ignore><span class="docs-breadcrumb">${escapeHtml(page.section)}</span><span class="docs-release">${escapeHtml(release)}</span></header><details class="docs-source" data-pagefind-ignore><summary>Markdown &amp; source details</summary><div class="docs-tools"><a href="${markdownUrl(page)}">Read Markdown</a><button type="button" data-copy-markdown="${markdownUrl(page)}">Copy Markdown</button>${sourceLink}<a href="${pageManifestUrl(page)}">Snapshot manifest</a><span class="copy-status" role="status"></span></div><p class="docs-version">${escapeHtml(provenance)}</p></details>${sectionLinks ? `<details class="docs-page-index" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page">${sectionLinks}</nav></details>` : ''}<span hidden data-pagefind-filter="Audience">Consumer</span><span hidden data-pagefind-meta="title">${escapeHtml(page.title)}</span>${html}${adjacentPages(page, pages)}</article><aside class="docs-margin"><nav aria-label="On this page"><p class="eyebrow">ON THIS PAGE</p>${sectionLinks}</nav><div class="docs-note"><p>The homepage demo and workshops identify their runtime in the source notes.</p><a href="/reference/provenance.json">Demo source notes ↗</a></div></aside></div>`;
     const rendered = shell({ title: page.title.includes('Marionette') ? page.title : `${page.title} — Marionette${page.sourceRevision ? '' : ` ${manifest.packageVersion}`} docs`, description: documentationDescription(page, page.sourceRevision ? undefined : manifest.packageVersion), active: 'docs', body, route: `/${page.route}/`, markdown: markdownUrl(page) });
     await mkdir(resolve(out, page.route), { recursive: true });
     await writeFile(resolve(out, page.route, 'index.html'), rendered);
@@ -220,7 +226,7 @@ export async function buildLibraryDocs({ directory, out, shell }) {
   await buildDiagnostics({ out, shell, manifest, asset: catalog,
     schema: JSON.parse(assets.find(asset => asset.source === 'config/diagnostics/catalog.schema.json').content),
     sectionIds: new Set(JSON.parse(assets.find(asset => asset.source === 'docs-sections.json').content).sections.map(section => section.id)) });
-  await buildAgentDiscovery({ out, manifest, pages, assets, shell, renderMarkdown });
+  await buildAgentDiscovery({ out, manifest, pages, assets, shell, renderMarkdown, companions });
   const searchUrls = [...pages.map(page => `/${page.route}/`),
     ...JSON.parse(catalog.content).diagnostics.map(diagnostic => diagnostic.docsAnchor),
     '/errors/', '/docs/agent-start/', '/docs/coverage/', '/docs/mcp/'];
@@ -355,5 +361,9 @@ export function deriveMarkdown(page, pages, manifest, { sourceUrl = canonicalSou
   const identity = page.sourceRevision
     ? `Supplemental documentation: base revision ${page.sourceRevision}; original source SHA-256 ${page.sha256}; reading source revision ${readingRevision(page, manifest)}`
     : `Documentation snapshot: package ${manifest.packageVersion}; channel ${publishedChannel(manifest)}; archived channel ${manifest.channel}; base revision ${manifest.sourceRevision}; local changes ${manifest.sourceDirty}; original source SHA-256 ${page.sha256}; reading source revision ${readingRevision(page, manifest)}`;
-  return `<!-- ${identity}; publication edits /docs/publication.json. -->\n\n${title}${lines}\n\n[Canonical source](${sourceUrl}) · [Source identity](${manifestUrl})\n`;
+  const companion = companionForPage(page.source);
+  const sources = companion
+    ? `[${companion.packageName}@${companion.packageVersion} source](${companion.markdownUrl}) · [Core ${manifest.packageVersion} archive](${sourceUrl})`
+    : `[Canonical source](${sourceUrl})`;
+  return `<!-- ${identity}; publication edits /docs/publication.json. -->\n\n${title}${lines}\n\n${sources} · [Source identity](${manifestUrl})\n`;
 }

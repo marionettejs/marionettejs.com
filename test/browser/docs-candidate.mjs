@@ -26,10 +26,16 @@ try {
       assert.equal(response.status(), 200, item.source);
       assert.equal(await page.locator('.docs-prose h1').count(), 1, item.source);
       assert.equal((await page.locator('.docs-nav a[aria-current=page]').textContent()).trim(), publishedTitle(item), 'Navigation uses the reviewed label');
+      if (item.source === 'docs/packages/router.md') {
+        assert.equal(await page.locator('.docs-release').textContent(), 'v0.3.2');
+        assert.equal((await page.locator('.docs-prose pre code').first().textContent()).trim(), 'npm install --save-exact @mnjs/router@0.3.2');
+        assert.match(await page.locator('.docs-prose').textContent(), /router\.back\(\).*resolves that operation to false/);
+      }
       if (item.source === 'packages/html/guide.md') {
+        assert.equal(await page.locator('.docs-release').textContent(), 'v2.0.0');
         const prose = await page.locator('.docs-prose').textContent();
-        assert.match(prose, /Version 1\.0\.1 is published on npm\./);
-        assert.equal((await page.locator('.docs-prose pre code').first().textContent()).trim(), 'npm install --save-exact @mnjs/html@1.0.1');
+        assert.match(prose, /HTML 2 renders updates synchronously/);
+        assert.equal((await page.locator('.docs-prose pre code').first().textContent()).trim(), 'npm install --save-exact @mnjs/html@2.0.0');
         assert.doesNotMatch(prose, /unpublished package candidate|\/path\/to\/mnjs-html/);
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `${item.source} at ${width}px`);

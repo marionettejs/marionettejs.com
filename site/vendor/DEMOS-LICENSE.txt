@@ -94,7 +94,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-@mnjs/html@1.0.1
+@mnjs/html@2.0.0
 # Third-party notices
 
 ## Lit HTML 3.3.3

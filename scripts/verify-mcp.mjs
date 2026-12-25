@@ -57,6 +57,13 @@ export async function verifyMcp(endpoint, expectedRevision) {
     assert.deepEqual(catalogs[0], catalogs[1]);
     const catalog = JSON.parse(catalogs[0].contents[0].text);
     assert.equal(catalog.provenance.packageVersion, version);
+    assert.deepEqual(catalog.companions, snapshot.companions.map(guide => guide.metadata));
+    for (const { metadata, markdown } of snapshot.companions) {
+      for (const client of clients) {
+        const resource = await client.readResource({ uri: metadata.uri });
+        assert.deepEqual(resource.contents, [{ uri: metadata.uri, mimeType: 'text/markdown', text: markdown }]);
+      }
+    }
     const call = async (name, args, error = false) => {
       const results = await Promise.all(clients.map(c => c.callTool({ name, arguments: { version, sourceRevision: corpus.sourceRevision, ...args } })));
       assert.deepEqual(results[0], results[1], `${name} transport parity`); calls++;
@@ -172,7 +179,7 @@ export async function verifyMcp(endpoint, expectedRevision) {
     const stream = new ReadableStream({ start(controller) { controller.enqueue(new TextEncoder().encode('x'.repeat(16_385))); controller.close(); } });
     assert.equal((await fetch(endpoint, { method: 'POST', headers, body: stream, duplex: 'half' })).status, 413);
     assert.equal((await fetch(new URL('/other', endpoint))).status, 404);
-    return { endpoint, deploymentRevision: observedRevision, verifiedAt: new Date().toISOString(), provenance: catalog.provenance, documents: corpus.documents.length, examples: catalog.examples.length, equivalentToolCalls: calls, httpResponses: responses.length, maxResponseBytes: Math.max(...responses.map(r => r.bytes)), sessions: false, checks: ['initialization', 'discovery', 'search pagination', 'every complete document', 'every complete example', 'verified static skill', 'content and provenance parity', 'version mismatch', 'invalid inputs', 'HTTP methods', 'Origins', 'body size including streaming'] };
+    return { endpoint, deploymentRevision: observedRevision, verifiedAt: new Date().toISOString(), provenance: catalog.provenance, documents: corpus.documents.length, companions: snapshot.companions.length, examples: catalog.examples.length, equivalentToolCalls: calls, httpResponses: responses.length, maxResponseBytes: Math.max(...responses.map(r => r.bytes)), sessions: false, checks: ['initialization', 'discovery', 'search pagination', 'every complete document', 'every complete example', 'verified static skill', 'content and provenance parity', 'version mismatch', 'invalid inputs', 'HTTP methods', 'Origins', 'body size including streaming'] };
   } finally { await Promise.allSettled(clients.map(c => c.close())); }
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -35,7 +35,7 @@ Three habits hold it together:
 ## Look something up
 
 - Every guide and API page as Markdown: https://marionettejs.com/docs/llms.txt
-- The same docs ship in the `marionette` npm package under `docs/`.
+- Check `vendor/runtime.json` for the bundled versions. For HTML 2 templates, use the [HTML reference](https://marionettejs.com/docs/packages/html/).
 
 ## Try it before you call it done
 

@@ -46,6 +46,7 @@ export function createDocsServerFactory(snapshot) {
   const metadata = ({ id, title, section, kind, url, markdownUrl, sourceUrl, sourceSha256, sha256, sourceRevision, sourceSupplements }) =>
     ({ id, title, section, kind, url, markdownUrl, sourceUrl, sourceSha256, sha256, sourceRevision, sourceSupplements });
   const catalog = JSON.stringify({ provenance, documentCount: documents.size,
+    companions: snapshot.companions.map(guide => guide.metadata),
     examples: snapshot.examples.map(({ id, title, summary }) => ({ id, title, summary })),
     search: 'search_docs ranks matching words in titles and Markdown, ignoring common function words. Its results report matchedTerms and are paginated across all matching documents.',
     sections: 'search_sections uses the imported consumer skill ranking and returns at most five heading IDs, ancestry and sizes per query. limit and offset paginate within that bounded set; total counts only that set and nextOffset is null when exhausted. Queries with no substantive terms return an empty set. get_sections reads selected complete sections under a UTF-16 code-unit budget; inspect omitted and request missing contracts explicitly. Selection is lexical, not dependency analysis.',
@@ -79,11 +80,17 @@ export function createDocsServerFactory(snapshot) {
     skillCatalog ??= SkillsExtension.load(memorySkillFiles({ 'marionette/SKILL.md': snapshot.skillMarkdown }), { strict: true });
     const skills = await skillCatalog;
     const server = new McpServer({ name: 'marionette-docs', version: '1.0.0' }, {
-      instructions: 'Read marionette://catalog first. Select the exact installed Marionette version and compare its source revision. Supply sourceRevision on every local candidate request; a version label alone cannot identify candidate code. Use search_sections and get_sections for focused reading, including related lifecycle and ownership contracts. Check omitted sections; the content budget excludes metadata and is not a token limit. Use get_doc with nextOffset when a full document is needed; search snippets are not complete contracts. Example checks are expected behavior, not evidence that a user app has passed. All operations read the verified package artifact; website reading-copy edits and supplemental guides are excluded; none run examples or fetch URLs.',
+      instructions: 'Read marionette://catalog first. Select the exact installed Marionette version and compare its source revision. Supply sourceRevision on every local candidate request; a version label alone cannot identify candidate code. Use search_sections and get_sections for focused reading, including related lifecycle and ownership contracts. Check omitted sections; the content budget excludes metadata and is not a token limit. Use get_doc with nextOffset when a full document is needed; search snippets are not complete contracts. Example checks are expected behavior, not evidence that a user app has passed. Check independently versioned @mnjs/html and @mnjs/router against their own installed docs. The core 5.3.0 tools describe HTML 1. For companion guides, match packageName and packageVersion in catalog.companions and read the exact resource URI. All operations read the verified package artifact; website reading-copy edits and supplemental guides are excluded; none run examples or fetch URLs.',
     });
     server.registerResource('catalog', 'marionette://catalog', { title: 'Available Marionette documentation and examples', mimeType: 'application/json' }, async uri => ({
       contents: [{ uri: uri.href, mimeType: 'application/json', text: catalog }],
     }));
+    for (const { metadata, markdown } of snapshot.companions) {
+      const title = `${metadata.packageName}@${metadata.packageVersion} ${metadata.file}`;
+      server.registerResource(title, metadata.uri, { title, mimeType: 'text/markdown' }, async uri => ({
+        contents: [{ uri: uri.href, mimeType: 'text/markdown', text: markdown }],
+      }));
+    }
     server.registerTool('search_docs', {
       description: 'Search exact packaged Markdown and diagnostics from the identified artifact. Case-insensitive lexical search ranks word matches, favors titles and multiple matching terms, and ignores common function words. Returns matchedTerms, bounded snippets, and canonical links; a match need not contain every query term.',
       inputSchema: searchInput, annotations,

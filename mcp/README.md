@@ -133,6 +133,18 @@ After updating the checkout or importing a new documentation snapshot, run
 reads the generated corpus once at startup and rejects mismatched snapshot or
 publication provenance.
 
+## Companion packages
+
+Read `marionette://catalog` and find the installed package name and exact
+version in `companions`. Use `resources/read` with the listed URI. For example,
+`marionette://companions/html/2.0.0/MIGRATION.md` explains how to move asynchronous
+work from templates to Views. The [companion index](https://marionettejs.com/docs/companions.json)
+also lists source links, npm archive identities and file hashes.
+
+The core 5.3.0 tools still return the bundled HTML 1 reference. Check HTML and
+Router against their own versions. If no resource matches, use the installed
+package documentation.
+
 ## Retrieval workflow
 
 1. Read `marionette://catalog` for the exact supported package version,

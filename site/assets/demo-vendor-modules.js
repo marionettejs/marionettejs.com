@@ -10,11 +10,11 @@ export const vendorModules = {
   },
   "@mnjs/html": {
     "file": "html.js",
-    "declaration": "export { demoPackage2_0 as html, demoPackage2_1 as mathml, demoPackage2_2 as noChange, demoPackage2_3 as nothing, demoPackage2_4 as render, demoPackage2_5 as svg }"
+    "declaration": "export { demoPackage2_0 as html, demoPackage2_1 as noChange, demoPackage2_2 as nothing, demoPackage2_3 as render, demoPackage2_4 as svg }"
   },
   "@mnjs/html/marionette": {
     "file": "html-marionette.js",
-    "declaration": "export { demoPackage3_0 as HtmlDomApi, demoPackage3_1 as default, demoPackage3_2 as notifyAttach, demoPackage3_3 as notifyDetach, demoPackage3_4 as setContents }"
+    "declaration": "export { demoPackage3_0 as HtmlDomApi, demoPackage3_1 as default, demoPackage3_2 as setContents }"
   },
   "@mnjs/html/directives/live.js": {
     "file": "html-live.js",

@@ -2,7 +2,7 @@
   "coreSha256": "19ca0244f71784d21f5a49d120c173e020a394729db5a1a0dc694004bee4fca3",
   "dataVersion": "5.3.0",
   "dataIntegrity": "sha512-KEObiNKdZ0cpmEQBqJf5R70882sWTFlQIBisuQCbgiONU5RiE4hogxtqVMm4wT9+bf1Q9IBf9eh80LVo+SPGqA==",
-  "htmlVersion": "1.0.1",
-  "htmlIntegrity": "sha512-sHGjMesUPCBHy7WQHFc5KmcUVRNwr9xnbvw6DgUNLebkCYrCJdGIfedi7EEaB7ealOZjDXraao3y7+wjZCzmmA==",
-  "bundleSha256": "3a3d7e100c1907cd56ec0beee7e99901d122a4270b919ed837cbfa6f838fc0c5"
+  "htmlVersion": "2.0.0",
+  "htmlIntegrity": "sha512-A6Gt5lhB0pYDhQKfat8xSAnrbv4aflmLL1Y8HoG0USngFrM9yHH8GX+F91MrR2XYhZsY/cPEh2YB8lAGcbYPVw==",
+  "bundleSha256": "bb8e04205411d1f5972fce02f3fb8503d810023ec3f3bdb1a7d96c55f6d2c958"
 }

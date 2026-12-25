@@ -1,4 +1,5 @@
-import { revision, runnerDocument, version as runtimeVersion } from './playground-runtime.js';
+import { runnerDocument } from './playground-runtime.js';
+import { runtime } from './workshop-starter.js';
 import { compileProject, compactArchive } from './demo-project-tools.js';
 import { createSourceEditor } from './source-editor.js';
 
@@ -154,7 +155,7 @@ async function download() {
   try {
     const [vendor, license] = await runtimeFiles();
     const readme = await fetchText('/demos/prompt-desk/README.md');
-    const archive = await compactArchive({ ...snapshot, readme, includeSource:false }, vendor, license, { version: runtimeVersion, revision });
+    const archive = await compactArchive({ ...snapshot, readme, includeSource:false }, vendor, license, runtime);
     const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(archive), download: `prompt-desk-${version === 'before' ? 'original' : 'handover'}.zip` });
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
