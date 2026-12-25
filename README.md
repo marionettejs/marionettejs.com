@@ -13,7 +13,7 @@ rendering integrations remain supported.
 
 ## Work on the site
 
-Use Node 24, then run:
+Use Node 24.15.0 or newer, then run:
 
 ```sh
 npm ci
@@ -197,7 +197,7 @@ Social services may cache old previews after deployment.
 
 ## View locally
 
-Requires Node.js 24 or newer. With nvm, run `nvm use` before installation. Browser tests also require Chromium (`npx playwright install chromium`). Run `npm ci` before the first build to install the pinned documentation renderer and search tools.
+Requires Node.js 24.15.0 or newer. With nvm, run `nvm use` before installation. Browser tests also require Chromium (`npx playwright install chromium`). Run `npm ci` before the first build to install the pinned documentation renderer and search tools.
 
 ```sh
 npm run dev

@@ -7,7 +7,7 @@ import { compileProject, projectArchive, inspectSource } from '../tools/demo-pro
 import { recipes, recipeRuntime } from '../site/assets/playground-recipes.js';
 import { vendorModules } from '../site/assets/demo-vendor-modules.js';
 
-test('the demo bundle matches the pinned core and data provenance', async () => {
+test('the demo bundle matches the pinned core, data and HTML provenance', async () => {
   const read = path => readFile(new URL('../' + path, import.meta.url));
   const metadata = JSON.parse(await read('site/vendor/demos.provenance.json'));
   const core = JSON.parse(await read('content/provenance.json'));
@@ -20,7 +20,6 @@ test('the demo bundle matches the pinned core and data provenance', async () => 
   assert.equal(metadata.dataIntegrity, data.integrity);
   const html = lock.packages['node_modules/@mnjs/html'];
   assert.equal(html.version, '2.0.0');
-  assert.ok((await read('dist/agent-prompt.md')).includes('`@mnjs/html` ' + html.version));
   assert.equal(metadata.htmlVersion, html.version);
   assert.equal(metadata.htmlVersion, recipeRuntime.html.version);
   assert.equal(metadata.htmlIntegrity, html.integrity);

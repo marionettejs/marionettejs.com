@@ -94,7 +94,7 @@ Report the provenance and explain the contract. Do not modify the application.
 
 ## Optional local stdio server
 
-Use Node.js 24 or newer. Clone and review the website source, then install its
+Use Node.js 24.15.0 or newer. Clone and review the website source, then install its
 locked dependencies and build the package-specific MCP corpus:
 
 ```sh
@@ -109,7 +109,7 @@ The final command waits for an MCP client on stdin; silence is expected. It is
 not an interactive shell. This repository does not publish an npm MCP package.
 
 Configure a client that supports local stdio servers with the following command
-and argument. Replace both absolute paths with your installed Node 24+ binary
+and argument. Replace both absolute paths with your installed Node 24.15.0+ binary
 and cloned repository location. The server works independently of client cwd.
 
 ```json

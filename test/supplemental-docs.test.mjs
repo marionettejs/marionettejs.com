@@ -104,6 +104,12 @@ test('previous supplemental guides remain immutable archive and MCP documents', 
   assert.match(formkit, /attachFormKit/);
   assert.match(formkit, /updateField/);
   assert.match(formkit, /@mnjs\/formkit` 0\.2\.1/);
+  const archivedHtml = await read('dist/docs/markdown/packages/html/guide.md');
+  assert.match(archivedHtml, /AsyncDirective/);
+  assert.equal(mcp.documents.find(doc => doc.id === 'packages/html/guide.md').markdown, archivedHtml);
+  const migration = await read('dist/docs/packages/html-reference.md');
+  assert.match(migration, /Moving from HTML 1 to HTML 2/);
+  assert.match(migration, /It removes `AsyncDirective`/);
   const html = await read('dist/docs/packages/html.md');
   assert.match(html, /npm install --save-exact @mnjs\/html@2\.0\.0/);
   assert.match(html, /packages\/html\/MIGRATION\.md/);

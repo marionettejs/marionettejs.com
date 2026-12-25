@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { starter, version, revision, validateApp, validateAction, runnerDocument, standaloneDocument } from '../site/assets/playground-runtime.js';
 
+import { runtime } from '../site/assets/workshop-starter.js';
 import { codePenData } from '../site/assets/playground-export.js';
 
 test('CodePen export preserves the draft and exact runtime without HTML parser breakouts', async () => {
@@ -29,7 +30,7 @@ test('the brief delivers runtime and ownership first, with the exact starter ava
   assert.ok(!brief.includes(starter.code), 'Reading the brief must not require the full starter source');
   assert.ok(brief.length <= 4000, 'The workshop brief should fit on its opening 4,000-character page');
   const firstPage = brief.slice(0, 4000);
-  for (const contract of [`marionette@${version}`, 'prepareStart(options, { signal })', 'showView', 'setDataApi(DataApi)', 'showChildView']) {
+  for (const contract of [`marionette@${version}`, '`@mnjs/html` ' + runtime.html.version, 'prepareStart(options, { signal })', 'showView', 'setDataApi(DataApi)', 'showChildView']) {
     assert.ok(firstPage.includes(contract), `Runtime and ownership must be on the opening page: ${contract}`);
   }
   assert.equal(starter.code, (await readFile(new URL('../site/workshop/app.js', import.meta.url), 'utf8')).trimEnd());

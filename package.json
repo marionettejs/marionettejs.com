@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Marionette website with versioned consumer documentation and separately pinned browser examples",
   "engines": {
-    "node": ">=24"
+    "node": ">=24.15.0"
   },
   "scripts": {
     "build": "node scripts/build-workshop-starter.mjs && node scripts/build-demo-projects.mjs && node scripts/build.mjs && node scripts/build-mcp.mjs",
