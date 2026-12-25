@@ -32,11 +32,13 @@ With v5, we made a bet: if agents are going to write more of our frontend code, 
 
 ## Give your agent a skill.
 
+Marionette 5.0 introduced skills for coding agents. With 5.3, getting your agent up to speed is a single command.
+
 \`\`\`sh
 npx marionette@latest skill
 \`\`\`
 
-From your repository root, install Marionette's skill for Codex and Claude Code. It gives the agent a starting point and access to documentation that matches your installed version, including API contracts, examples and diagnostics.
+Run it from your repository root to install the skill for Codex and Claude Code. It points your agent to the API contracts, examples and diagnostics for your installed version of Marionette.
 
 ## Give it somewhere to start.
 
