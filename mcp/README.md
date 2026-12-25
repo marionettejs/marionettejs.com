@@ -94,7 +94,7 @@ Report the provenance and explain the contract. Do not modify the application.
 
 ## Optional local stdio server
 
-Use Node.js 24 or newer. Clone and review the website source, then install its
+Use Node.js 24.15.0 or newer. Clone and review the website source, then install its
 locked dependencies and build the package-specific MCP corpus:
 
 ```sh
@@ -109,7 +109,7 @@ The final command waits for an MCP client on stdin; silence is expected. It is
 not an interactive shell. This repository does not publish an npm MCP package.
 
 Configure a client that supports local stdio servers with the following command
-and argument. Replace both absolute paths with your installed Node 24+ binary
+and argument. Replace both absolute paths with your installed Node 24.15.0+ binary
 and cloned repository location. The server works independently of client cwd.
 
 ```json
@@ -132,6 +132,23 @@ After updating the checkout or importing a new documentation snapshot, run
 `npm ci` and `npm run build` again and restart the MCP connection. The server
 reads the generated corpus once at startup and rejects mismatched snapshot or
 publication provenance.
+
+## Companion packages
+
+Read `marionette://catalog` and find the installed package name and exact
+version in `companions`. Use `resources/read` with the listed URI. For example,
+`marionette://companions/html/2.0.0/MIGRATION.md` explains how to move asynchronous
+work from templates to Views. The [companion index](https://marionettejs.com/docs/companions.json)
+also lists source links, npm archive identities and file hashes.
+
+The core 5.3.0 tools still return the bundled HTML 1 reference. Check HTML and
+Router against their own versions. If no resource matches, use the installed
+package documentation.
+
+If a companion fails verification, local stdio omits that package and warns on
+stderr. Core tools and other verified packages remain available. Run `npm ci`
+and restart to restore the missing resources. A publication build requires all
+packages to verify.
 
 ## Retrieval workflow
 

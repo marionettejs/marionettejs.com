@@ -13,7 +13,7 @@ rendering integrations remain supported.
 
 ## Work on the site
 
-Use Node 24, then run:
+Use Node 24.15.0 or newer, then run:
 
 ```sh
 npm ci
@@ -28,7 +28,7 @@ in `site/agent-prompt.md`, and runnable demo modules in `site/demos/projects/`.
 ## Runtime and documentation
 
 The browser demos and Backstage use Marionette and `@mnjs/data` **5.3.0**, with
-`@mnjs/html` **1.0.1**. Package pins, installed archive identities, bundle hashes
+`@mnjs/html` **2.0.0**. Package pins, installed archive identities, bundle hashes
 and licenses travel together through the preview and exports.
 
 The immutable documentation archive is **5.3.0**, from source
@@ -48,13 +48,20 @@ www.marionettejs.com and the noindexed v5.marionettejs.com mirror serve the same
 site. Merging to main deploys the website and MCP through the reviewed workflow;
 merge and deployment require explicit authorization.
 
+The site pins `@mnjs/router` **0.3.2** for documentation only. The browser
+demos do not need Router. MCP lists independent npm guides under `marionette://companions/`.
+The same versioned resource URIs, source revisions and hashes are in
+`/docs/companions.json`. When updating a companion, compare the published
+archive with the release source before refreshing the pins in
+`scripts/companion-docs.mjs`. Keep these files separate from the core corpus.
+
 ## Versioned integration
 
 Browser runtime and documentation archive packages are pinned separately in
 `package-lock.json`. Import a reviewed documentation export with
 `npm run docs:import -- /path/to/export`.
 Website retrieval includes reviewed reading-copy edits and supplemental guides;
-MCP retrieval serves only the immutable imported corpus. Both expose the same
+MCP core tools serve only the immutable imported corpus. Both expose the same
 packaged records assets.
 Runtime version and revision come from the installed package's vendor provenance;
 `/docs/manifest.json` identifies the documentation snapshot. Builds do not publish
@@ -190,7 +197,7 @@ Social services may cache old previews after deployment.
 
 ## View locally
 
-Requires Node.js 24 or newer. With nvm, run `nvm use` before installation. Browser tests also require Chromium (`npx playwright install chromium`). Run `npm ci` before the first build to install the pinned documentation renderer and search tools.
+Requires Node.js 24.15.0 or newer. With nvm, run `nvm install 24` to install and select the latest Node 24 patch. Browser tests also require Chromium (`npx playwright install chromium`). Run `npm ci` before the first build to install the pinned documentation renderer and search tools.
 
 ```sh
 npm run dev
@@ -404,7 +411,7 @@ assets from the same export, rather than an independently maintained supplement.
 
 `content/docs-publication-edits.json` records publication status and any reviewed
 reading-copy changes separately. The website corpus includes these reading copies
-and separately tracked supplemental guides. MCP serves only the immutable imported
+and separately tracked supplemental guides. MCP core tools serve only the immutable imported
 package artifact, with its own corpus hash and source identity. Both use the same
 packaged records source assets. The browser workshop identifies its exact runtime
 independently.
@@ -418,12 +425,12 @@ packages and stay outside the documentation export. Pin core/data together when
 updating the browser runtime:
 
 ```sh
-npm install --save-dev --save-exact marionette@5.3.0 @mnjs/data@5.3.0 @mnjs/html@1.0.1
+npm install --save-dev --save-exact marionette@5.3.0 @mnjs/data@5.3.0 @mnjs/html@2.0.0
 npm ls marionette @mnjs/data @mnjs/radio @mnjs/utils
 ```
 
 Require all four core/data/radio/utils versions to match; HTML is versioned separately.
-The browser demos and Backstage currently use core/data 5.3.0 and HTML 1.0.1.
+The browser demos and Backstage currently use core/data 5.3.0 and HTML 2.0.0.
 The immutable documentation archive and its release evidence are at 5.3.0.
 `marionette-docs` installs that exact npm alias for the build publication gate.
 Downloaded demos include `vendor/runtime.json` with runtime source, versions,

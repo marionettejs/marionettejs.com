@@ -3,7 +3,12 @@ import { loadSnapshot } from './load.mjs';
 import { createDocsServerFactory } from './tools.mjs';
 
 async function main() {
-  const server = await createDocsServerFactory(await loadSnapshot())();
+  const snapshot = await loadSnapshot({
+    onCompanionUnavailable(name) {
+      console.error(`Unable to verify ${name} documentation. Run npm ci and restart to restore these resources.`);
+    },
+  });
+  const server = await createDocsServerFactory(snapshot)();
   const transport = new StdioServerTransport();
   await server.connect(transport);
   process.stdin.once('end', () => { void server.close(); });

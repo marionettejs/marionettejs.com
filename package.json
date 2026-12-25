@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Marionette website with versioned consumer documentation and separately pinned browser examples",
   "engines": {
-    "node": ">=24"
+    "node": ">=24.15.0"
   },
   "scripts": {
     "build": "node scripts/build-workshop-starter.mjs && node scripts/build-demo-projects.mjs && node scripts/build.mjs && node scripts/build-mcp.mjs",
@@ -28,7 +28,8 @@
   "devDependencies": {
     "@babel/parser": "8.0.4",
     "@mnjs/data": "5.3.0",
-    "@mnjs/html": "1.0.1",
+    "@mnjs/html": "2.0.0",
+    "@mnjs/router": "0.3.2",
     "@modelcontextprotocol/client": "2.4.0",
     "@modelcontextprotocol/server": "2.4.0",
     "adm-zip": "0.6.1",

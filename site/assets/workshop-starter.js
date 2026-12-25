@@ -8,7 +8,7 @@ export const runtime = {
   "package": "marionette",
   "version": "5.3.0",
   "revision": "49d1463399088af07495dd2b9ade9616fb008ebf",
-  "bundleSha256": "3a3d7e100c1907cd56ec0beee7e99901d122a4270b919ed837cbfa6f838fc0c5",
+  "bundleSha256": "bb8e04205411d1f5972fce02f3fb8503d810023ec3f3bdb1a7d96c55f6d2c958",
   "data": {
     "package": "@mnjs/data",
     "version": "5.3.0",
@@ -16,7 +16,7 @@ export const runtime = {
   },
   "html": {
     "package": "@mnjs/html",
-    "version": "1.0.1",
-    "integrity": "sha512-sHGjMesUPCBHy7WQHFc5KmcUVRNwr9xnbvw6DgUNLebkCYrCJdGIfedi7EEaB7ealOZjDXraao3y7+wjZCzmmA=="
+    "version": "2.0.0",
+    "integrity": "sha512-A6Gt5lhB0pYDhQKfat8xSAnrbv4aflmLL1Y8HoG0USngFrM9yHH8GX+F91MrR2XYhZsY/cPEh2YB8lAGcbYPVw=="
   }
 };

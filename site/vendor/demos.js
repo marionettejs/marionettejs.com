@@ -4841,8 +4841,8 @@ Object.assign(Collection.prototype, Events2, {
       return Array.isArray(models) ? added : void 0;
     }
     this._bindModels(added);
-    const at2 = Number.isInteger(options.at) ? Math.max(0, Math.min(options.at, this.models.length)) : this.models.length;
-    this.models.splice(at2, 0, ...added);
+    const at = Number.isInteger(options.at) ? Math.max(0, Math.min(options.at, this.models.length)) : this.models.length;
+    this.models.splice(at, 0, ...added);
     this.length = this.models.length;
     const change = {
       kind: "update",
@@ -5011,7 +5011,7 @@ var DataApi2 = {
   },
   subscribe,
   observeCollection(collection, callback, context) {
-    const onUpdate = function(_, {
+    const onUpdate = function(_2, {
       changes
     }) {
       callback.call(context, changes);
@@ -5040,273 +5040,229 @@ var DataApi2 = {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-var N = globalThis;
-var J = void 0;
-var X = N.trustedTypes;
-var Y = X ? X.createPolicy("mnjs-html", { createHTML: (t) => t }) : void 0;
-var Z = document;
-var l = () => Z.createComment("");
-var U = (t) => null === t || "object" != typeof t && "function" != typeof t;
-var tt = Array.isArray;
-var it = (t) => (i, ...s) => ({ _$mnHtmlType$: t, strings: i, values: s });
-var html = it(1);
-var svg = it(2);
-var mathml = it(3);
+var g = globalThis.trustedTypes;
+var _ = g ? g.createPolicy("mnjs-html", { createHTML: (t2) => t2 }) : void 0;
+var $ = document;
+var o = () => $.createComment("");
+var w = (t2) => null === t2 || "object" != typeof t2 && "function" != typeof t2;
+var y = Array.isArray;
+var N = (t2) => (i, ...s) => ({ _$mnHtmlType$: t2, strings: i, values: s });
+var html = N(1);
+var svg = N(2);
 var noChange2 = /* @__PURE__ */ Symbol.for("mn-html-noChange");
 var nothing = /* @__PURE__ */ Symbol.for("mn-html-nothing");
-var st = /* @__PURE__ */ new WeakMap();
-var et = Z.createTreeWalker(Z, 129);
-function nt(t, i) {
-  if (!tt(t) || !t.hasOwnProperty("raw")) {
+var T = /* @__PURE__ */ new WeakMap();
+var E = $.createTreeWalker($, 129);
+function M(t2, i) {
+  if (!y(t2) || !t2.hasOwnProperty("raw")) {
     throw new Error("invalid template strings array");
   }
-  return void 0 !== Y ? Y.createHTML(i) : i;
+  return void 0 !== _ ? _.createHTML(i) : i;
 }
-var ot = (t, i, s) => "@" === t || /^on/i.test(i) && (void 0 === t || ("." === t ? i === i.toLowerCase() && i in s : i.toLowerCase() in s));
-var ht = (t, i) => {
-  const s = Z.createElement("template");
-  return s.innerHTML = t, s;
-};
-var rt;
-var _installTemplatePreparation = (t) => {
-  rt ??= t;
-};
-function at(t, i, s = t, e) {
+var b = (t2, i, s) => "@" === t2 || /^on/i.test(i) && (void 0 === t2 || ("." === t2 ? i === i.toLowerCase() && i in s : i.toLowerCase() in s));
+function V(t2, i, s = t2, n) {
   if (i === noChange2) return i;
-  let n = void 0 !== e ? s._$13?.[e] : s._$v;
-  const o = U(i) ? void 0 : i._$mnHtmlDirective$;
-  return n?.constructor !== o && (n?._$notifyDirectiveConnectionChanged?.(false), void 0 === o ? n = void 0 : (n = new o(t), n._$6(t, s, e)), void 0 !== e ? (s._$13 ??= [])[e] = n : s._$v = n), void 0 !== n && (i = at(t, n._$5(t, i.values), n, e)), i;
+  let e2 = void 0 !== n ? s._$8?.[n] : s._$d;
+  const o3 = w(i) ? void 0 : i._$mnHtmlDirective$;
+  return e2?.constructor !== o3 && (void 0 === o3 ? e2 = void 0 : (e2 = new o3(t2), e2._$5(n)), void 0 !== n ? (s._$8 ??= [])[n] = e2 : s._$d = e2), void 0 !== e2 && (i = V(t2, e2._$7(t2, i.values), e2, n)), i;
 }
-var ct = class {
-  constructor(t, i) {
-    this._$14 = [], this._$0 = void 0, this._$15 = t, this._$1 = i;
+var H = class {
+  constructor(t2, i) {
+    this._$e = [], this._$f = t2, this._$g = i;
   }
   get parentNode() {
-    return this._$1.parentNode;
+    return this._$g.parentNode;
   }
-  get _$7() {
-    return this._$1._$7;
-  }
-  _$16(t) {
-    const { el: { content: i }, parts: s } = this._$15, e = (t?.creationScope ?? Z).importNode(i, true);
-    et.currentNode = e;
-    let n = et.nextNode(), o = 0, h = 0, r = s[0];
+  _$h() {
+    const { el: { content: i }, parts: s } = this._$f, n = $.importNode(i, true);
+    E.currentNode = n;
+    let e2 = E.nextNode(), o3 = 0, h = 0, r = s[0];
     for (; void 0 !== r; ) {
-      if (o === r.index) {
+      if (o3 === r.index) {
         let i2;
-        2 === r.type ? i2 = new p(n, n.nextSibling, this, t) : 1 === r.type ? i2 = new r.ctor(n, r.name, r.strings, this, t) : 6 === r.type && (i2 = new gt(n, this, t)), this._$14.push(i2), r = s[++h];
+        2 === r.type ? i2 = new t(e2, e2.nextSibling, this) : 1 === r.type && (i2 = new r.ctor(e2, r.name, r.strings)), this._$e.push(i2), r = s[++h];
       }
-      o !== r?.index && (n = et.nextNode(), o++);
+      o3 !== r?.index && (e2 = E.nextNode(), o3++);
     }
-    return et.currentNode = Z, e;
+    return E.currentNode = $, n;
   }
-  _$17(t) {
+  _$i(t2) {
     let i = 0;
-    for (const s of this._$14) void 0 !== s && (void 0 !== s.strings ? (s._$9(t, s, i), i += s.strings.length - 2) : s._$9(t[i])), i++;
+    for (const s of this._$e) void 0 !== s && (void 0 !== s.strings ? (s._$2(t2, s, i), i += s.strings.length - 2) : s._$2(t2[i])), i++;
   }
 };
-var p = class _p {
-  get _$7() {
-    return this._$1?._$7 ?? this._$18;
-  }
-  constructor(t, i, s, e) {
-    this.type = 2, this._$2 = nothing, this._$0 = void 0, this._$b = t, this._$c = i, this._$1 = s, this.options = e, this._$18 = e?.isConnected ?? true;
+var t = class _t {
+  constructor(t2, i, s) {
+    this.type = 2, this._$3 = nothing, this._$0 = t2, this._$1 = i, this._$g = s;
   }
   get parentNode() {
-    let t = this._$b.parentNode;
-    const i = this._$1;
-    return void 0 !== i && 11 === t?.nodeType && (t = i.parentNode), t;
+    let t2 = this._$0.parentNode;
+    const i = this._$g;
+    return void 0 !== i && 11 === t2?.nodeType && (t2 = i.parentNode), t2;
   }
   get startNode() {
-    return this._$b;
+    return this._$0;
   }
   get endNode() {
-    return this._$c;
+    return this._$1;
   }
-  _$9(t, i = this) {
-    t = at(this, t, i), U(t) ? t === nothing || null == t || "" === t ? (this._$2 !== nothing && this._$d(), this._$2 = nothing) : t !== this._$2 && t !== noChange2 && this._$19(t) : void 0 !== t._$mnHtmlType$ ? this._$1a(t) : void 0 !== t.nodeType ? this._$1b(t) : ((t2) => tt(t2) || "function" == typeof t2?.[Symbol.iterator])(t) ? this._$1c(t) : this._$19(t);
+  _$2(t2, i = this) {
+    t2 = V(this, t2, i), w(t2) ? t2 === nothing || null == t2 || "" === t2 ? (this._$3 !== nothing && this._$4(), this._$3 = nothing) : t2 !== this._$3 && t2 !== noChange2 && this._$j(t2) : void 0 !== t2._$mnHtmlType$ ? this._$k(t2) : void 0 !== t2.nodeType ? this._$l(t2) : ((t3) => y(t3) || "function" == typeof t3?.[Symbol.iterator])(t2) ? this._$m(t2) : this._$j(t2);
   }
-  _$1d(t) {
-    return this._$b.parentNode.insertBefore(t, this._$c);
+  _$n(t2) {
+    return this._$0.parentNode.insertBefore(t2, this._$1);
   }
-  _$1b(t) {
-    this._$2 !== t && (this._$d(), this._$2 = this._$1d(t));
+  _$l(t2) {
+    this._$3 !== t2 && (this._$4(), this._$3 = nothing, this._$3 = this._$n(t2));
   }
-  _$19(t) {
-    if (this._$2 !== nothing && U(this._$2)) {
-      const i = this._$b.nextSibling;
-      i.data = t;
-    } else this._$1b(Z.createTextNode(t));
-    this._$2 = t;
+  _$j(t2) {
+    this._$3 !== nothing && w(this._$3) ? this._$0.nextSibling.data = t2 : this._$l($.createTextNode(t2)), this._$3 = t2;
   }
-  _$1a(t) {
-    const { values: i } = t, s = this._$1e(t);
-    if (this._$2?._$15 === s) this._$2._$17(i);
+  _$k(t2) {
+    const { values: i } = t2, s = this._$o(t2);
+    if (this._$3?._$f === s) this._$3._$i(i);
     else {
-      const t2 = new ct(s, this), e = t2._$16(this.options);
-      t2._$17(i), this._$1b(e), this._$2 = t2;
+      const t3 = new H(s, this), n = t3._$h();
+      t3._$i(i), this._$l(n), this._$3 = t3;
     }
   }
-  _$1e(t) {
-    let i = st.get(t.strings);
-    if (void 0 === i) {
-      if (void 0 === rt) throw new Error("MN_HTML_TEMPLATE_PREPARATION: import the public renderer entrypoint.");
-      st.set(t.strings, i = rt(t, this.options));
+  _$o(t2) {
+    let i = T.get(t2.strings);
+    return void 0 === i && T.set(t2.strings, i = (function(t3) {
+      return new J(t3);
+    })(t2)), i;
+  }
+  _$m(i) {
+    y(this._$3) || (this._$4(), this._$3 = []);
+    const s = this._$3;
+    let n, e2 = 0;
+    for (const h of i) e2 === s.length ? s.push(n = new _t(this._$n(o()), this._$n(o()), this)) : n = s[e2], n._$2(h), e2++;
+    e2 < s.length && (this._$4(n && n._$1.nextSibling), s.length = e2);
+  }
+  _$4(t2 = this._$0.nextSibling) {
+    for (; t2 !== this._$1; ) {
+      const i = t2.nextSibling;
+      t2.remove(), t2 = i;
     }
-    return i;
-  }
-  _$1c(t) {
-    tt(this._$2) || (this._$d(), this._$2 = []);
-    const i = this._$2;
-    let s, e = 0;
-    for (const n of t) e === i.length ? i.push(s = new _p(this._$1d(l()), this._$1d(l()), this, this.options)) : s = i[e], s._$9(n), e++;
-    e < i.length && (this._$d(s && s._$c.nextSibling, e), i.length = e);
-  }
-  _$d(t = this._$b.nextSibling, i) {
-    for (this._$3?.(false, true, i); t !== this._$c; ) {
-      const i2 = t.nextSibling;
-      t.remove(), t = i2;
-    }
-  }
-  setConnected(t) {
-    void 0 === this._$1 && (this._$18 = t, this._$3?.(t));
   }
 };
-var lt = class {
+var I = class {
   get tagName() {
     return this.element.tagName;
   }
-  get _$7() {
-    return this._$1._$7;
+  constructor(t2, i, s) {
+    this.type = 1, this._$3 = nothing, this.element = t2, this.name = i, s.length > 2 || "" !== s[0] || "" !== s[1] ? (this._$3 = new Array(s.length - 1).fill(new String()), this.strings = s) : this._$3 = nothing;
   }
-  constructor(t, i, s, e, n) {
-    this.type = 1, this._$2 = nothing, this._$0 = void 0, this.element = t, this.name = i, this._$1 = e, this.options = n, s.length > 2 || "" !== s[0] || "" !== s[1] ? (this._$2 = new Array(s.length - 1).fill(new String()), this.strings = s) : this._$2 = nothing;
-  }
-  _$9(t, i = this, s, e) {
+  _$2(t2, i = this, s) {
     const n = this.strings;
-    let o = false;
-    if (void 0 === n) t = at(this, t, i, 0), o = !U(t) || t !== this._$2 && t !== noChange2, o && (this._$2 = t);
+    let e2 = false;
+    if (void 0 === n) t2 = V(this, t2, i, 0), e2 = !w(t2) || t2 !== this._$3 && t2 !== noChange2, e2 && (this._$3 = t2);
     else {
-      const e2 = t;
+      const o3 = t2;
       let h, r;
-      for (t = n[0], h = 0; h < n.length - 1; h++) {
-        if (r = at(this, e2[s + h], i, h), r === noChange2 && (r = this._$2[h], r === noChange2)) return;
-        o ||= !U(r) || r !== this._$2[h], r === nothing ? t = nothing : t !== nothing && (t += (r ?? "") + n[h + 1]), this._$2[h] = r;
-      }
+      for (t2 = n[0], h = 0; h < n.length - 1; h++) r = V(this, o3[s + h], i, h), r === noChange2 && (r = this._$3[h]), e2 ||= !w(r) || r !== this._$3[h], r === nothing ? t2 = nothing : t2 !== nothing && (t2 += (r ?? "") + n[h + 1]), this._$3[h] = r;
     }
-    o && !e && this._$1f(t);
+    e2 && this._$p(t2);
   }
-  _$1f(t) {
-    t === nothing ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
+  _$p(t2) {
+    t2 === nothing ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t2 ?? "");
   }
 };
-var ut = class extends lt {
+var A = class extends I {
   constructor() {
     super(...arguments), this.type = 3;
   }
-  _$1f(t) {
-    this.element[this.name] = t === nothing ? void 0 : t;
+  _$p(t2) {
+    this.element[this.name] = t2 === nothing ? void 0 : t2;
   }
 };
-var dt = class extends lt {
+var L = class extends I {
   constructor() {
     super(...arguments), this.type = 4;
   }
-  _$1f(t) {
-    this.element.toggleAttribute(this.name, !!t && t !== nothing);
+  _$p(t2) {
+    this.element.toggleAttribute(this.name, !!t2 && t2 !== nothing);
   }
 };
-var gt = class {
-  constructor(t, i, s) {
-    this.element = t, this.type = 6, this._$0 = void 0, this._$1 = i, this.options = s;
-  }
-  get _$7() {
-    return this._$1._$7;
-  }
-  _$9(t) {
-    at(this, t);
-  }
-};
-var render = (t, i, s) => {
-  const e = s?.renderBefore ?? i;
-  let n = e._$mnHtmlPart$;
-  if (void 0 === n) {
-    const t2 = s?.renderBefore ?? null;
-    e._$mnHtmlPart$ = n = new p(i.insertBefore(l(), t2), t2, void 0, s ?? {});
-  }
-  return n._$9(t), n;
-};
-
-// node_modules/@mnjs/html/dist/template.js
-var Z2 = document;
-var et2 = Z2.createTreeWalker(Z2, 129);
-var _t = "$lit$";
-var vt = `lit$${Math.random().toFixed(9).slice(2)}$`;
-var yt = "?" + vt;
-var xt = `<${yt}>`;
-var Tt = "[ 	\n\f\r]";
-var Et = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g;
-var Mt = /--!?>/g;
-var bt = />/g;
-var At = new RegExp(`>|${Tt}(?:([^\\s"'>=/]+)(${Tt}*=${Tt}*(?:[^ 	
+var S = $.createTreeWalker($, 129);
+var R = "$lit$";
+var j = `lit$${Math.random().toFixed(9).slice(2)}$`;
+var z = "?" + j;
+var B = `<${z}>`;
+var D = "[ 	\n\f\r]";
+var G = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g;
+var Z = /--!?>/g;
+var k = />/g;
+var P = new RegExp(`>|${D}(?:([^\\s"'>=/]+)(${D}*=${D}*(?:[^ 	
 \f\r"'\`<>=]|("|')|))|$)`, "g");
-var Nt = /'/g;
-var Pt = /"/g;
-var Bt = /^(?:script|style|textarea|title)$/i;
-var kt = class {
-  constructor({ strings: t, _$mnHtmlType$: e }, s) {
-    let r;
+var W = /'/g;
+var q = /"/g;
+var F = /^(?:script|style|textarea|title)$/i;
+var J = class {
+  constructor({ strings: t2, _$mnHtmlType$: i }) {
+    let s;
     this.parts = [];
-    let i = 0, n = 0;
-    const o = t.length - 1, a2 = this.parts, [p2, g] = ((t2, e2) => {
-      const s2 = t2.length - 1, r2 = [];
-      let i2, n2 = 2 === e2 ? "<svg>" : 3 === e2 ? "<math>" : "", o2 = Et;
-      for (let e3 = 0; e3 < s2; e3++) {
-        const s3 = t2[e3];
-        let a4, l3, p3 = -1, g2 = 0;
-        for (; g2 < s3.length && (o2.lastIndex = g2, l3 = o2.exec(s3), null !== l3); ) g2 = o2.lastIndex, o2 === Et ? "!--" === l3[1] ? ">" === s3[g2] ? g2++ : "-" === s3[g2] && ">" === s3[g2 + 1] ? g2 += 2 : o2 = Mt : void 0 !== l3[1] ? o2 = bt : void 0 !== l3[2] ? (Bt.test(l3[2]) && (i2 = new RegExp(`</${l3[2]}`, "g")), o2 = At) : void 0 !== l3[3] && (o2 = At) : o2 === At ? ">" === l3[0] ? (o2 = i2 ?? Et, p3 = -1) : void 0 === l3[1] ? p3 = -2 : (p3 = o2.lastIndex - l3[2].length, a4 = l3[1], o2 = void 0 === l3[3] ? At : '"' === l3[3] ? Pt : Nt) : o2 === Pt || o2 === Nt ? o2 = At : o2 === Mt || o2 === bt ? o2 = Et : (o2 = At, i2 = void 0);
-        const c = o2 === At && t2[e3 + 1].startsWith("/>") ? " " : "";
-        n2 += o2 === Et ? s3 + xt : p3 >= 0 ? (r2.push(a4), s3.slice(0, p3) + _t + s3.slice(p3) + vt + c) : s3 + vt + (-2 === p3 ? e3 : c);
+    let n = 0, e2 = 0;
+    const h = t2.length - 1, r = this.parts, [l, c] = ((t3, i2) => {
+      const s2 = t3.length - 1, n2 = [];
+      let e3, o3 = 2 === i2 ? "<svg>" : "", h2 = G;
+      for (let i3 = 0; i3 < s2; i3++) {
+        const s3 = t3[i3];
+        let r2, l2, c2 = -1, a = 0;
+        for (; a < s3.length && (h2.lastIndex = a, l2 = h2.exec(s3), null !== l2); ) a = h2.lastIndex, h2 === G ? "!--" === l2[1] ? ">" === s3[a] ? a++ : "-" === s3[a] && ">" === s3[a + 1] ? a += 2 : h2 = Z : void 0 !== l2[1] ? h2 = k : void 0 !== l2[2] ? (F.test(l2[2]) && (e3 = new RegExp(`</${l2[2]}(?=[ 	
+\f\r/>])`, "gi")), h2 = P) : void 0 !== l2[3] && (h2 = P) : h2 === P ? ">" === l2[0] ? (h2 = e3 ?? G, c2 = -1) : void 0 === l2[1] ? c2 = -2 : (c2 = h2.lastIndex - l2[2].length, r2 = l2[1], h2 = void 0 === l2[3] ? P : '"' === l2[3] ? q : W) : h2 === q || h2 === W ? h2 = P : h2 === Z || h2 === k ? h2 = G : (h2 = P, e3 = void 0);
+        const g2 = h2 === P && t3[i3 + 1].startsWith("/>") ? " " : "";
+        o3 += h2 === G ? s3 + B : c2 >= 0 ? (n2.push(r2), s3.slice(0, c2) + R + s3.slice(c2) + j + g2) : s3 + j + (-2 === c2 ? i3 : g2);
       }
-      const a3 = n2 + (t2[s2] || "<?>") + (2 === e2 ? "</svg>" : 3 === e2 ? "</math>" : "");
-      return [nt(t2, a3), r2];
-    })(t, e);
-    this.el = ht(p2, s), et2.currentNode = this.el.content;
+      return [M(t3, o3 + (t3[s2] || "<?>") + (2 === i2 ? "</svg>" : "")), n2];
+    })(t2, i);
+    this.el = ((t3) => {
+      const i2 = $.createElement("template");
+      return i2.innerHTML = t3, i2;
+    })(l), S.currentNode = this.el.content;
     try {
-      if (2 === e || 3 === e) {
-        const t2 = this.el.content.firstChild;
-        t2.replaceWith(...t2.childNodes);
+      if (2 === i) {
+        const t3 = this.el.content.firstChild;
+        t3.replaceWith(...t3.childNodes);
       }
-      for (; null !== (r = et2.nextNode()) && a2.length < o; ) {
-        if (1 === r.nodeType) {
-          if (r.hasAttributes()) for (const t2 of r.getAttributeNames()) if (t2.endsWith(_t)) {
-            const e2 = g[n++], s2 = r.getAttribute(t2).split(vt), o2 = /([.?@])?(.*)/.exec(e2);
-            if (ot(o2[1], o2[2], r)) throw new Error(`MN_HTML_EVENT_BINDING: ${e2} is not supported; use Marionette events or triggers.`);
-            a2.push({ type: 1, index: i, name: o2[2], strings: s2, ctor: "." === o2[1] ? ut : "?" === o2[1] ? dt : lt }), r.removeAttribute(t2);
-          } else t2.startsWith(vt) && (a2.push({ type: 6, index: i }), r.removeAttribute(t2));
-          if (Bt.test(r.tagName)) {
-            const t2 = r.textContent.split(vt), e2 = t2.length - 1;
-            if (e2 > 0) {
-              r.textContent = X ? X.emptyScript : "";
-              for (let s2 = 0; s2 < e2; s2++) r.append(t2[s2], l()), et2.nextNode(), a2.push({ type: 2, index: ++i });
-              r.append(t2[e2], l());
+      for (; null !== (s = S.nextNode()) && r.length < h; ) {
+        if (1 === s.nodeType) {
+          if (s.hasAttributes()) {
+            for (const t3 of s.getAttributeNames()) if (t3.endsWith(R)) {
+              const i2 = c[e2++], o3 = s.getAttribute(t3).split(j), h2 = /([.?@])?(.*)/.exec(i2);
+              if (b(h2[1], h2[2], s)) throw new Error(`MN_HTML_EVENT_BINDING: ${i2} is not supported; use Marionette events or triggers.`);
+              r.push({ type: 1, index: n, name: h2[2], strings: o3, ctor: "." === h2[1] ? A : "?" === h2[1] ? L : I }), s.removeAttribute(t3);
+            } else if (t3.startsWith(j)) throw new Error("MN_HTML_ELEMENT_BINDING: bind a child, attribute, property or boolean; use Marionette ui or a child View for element access.");
+          }
+          if (F.test(s.tagName)) {
+            const t3 = s.textContent.split(j), i2 = t3.length - 1;
+            if (i2 > 0) {
+              s.textContent = g ? g.emptyScript : "";
+              for (let e3 = 0; e3 < i2; e3++) s.append(t3[e3], o()), S.nextNode(), r.push({ type: 2, index: ++n });
+              s.append(t3[i2], o());
             }
           }
-        } else if (8 === r.nodeType) if (r.data === yt) a2.push({ type: 2, index: i });
+        } else if (8 === s.nodeType) if (s.data === z) r.push({ type: 2, index: n });
         else {
-          let t2 = -1;
-          for (; -1 !== (t2 = r.data.indexOf(vt, t2 + 1)); ) a2.push({ type: 7, index: i }), t2 += vt.length - 1;
+          let t3 = -1;
+          for (; -1 !== (t3 = s.data.indexOf(j, t3 + 1)); ) r.push({ type: 7, index: n }), t3 += j.length - 1;
         }
-        i++;
+        n++;
       }
-      J && J({ kind: "template prep", template: this, clonableTemplate: this.el, parts: this.parts, strings: t });
     } finally {
-      et2.currentNode = Z2;
+      S.currentNode = $;
     }
   }
 };
-var prepareTemplate = (t, e) => new kt(t, e);
-_installTemplatePreparation(prepareTemplate);
+var render = (i, s, n) => {
+  const e2 = n?.renderBefore ?? s;
+  let h = e2._$mnHtmlPart$;
+  if (void 0 === h) {
+    const i2 = n?.renderBefore ?? null;
+    e2._$mnHtmlPart$ = h = new t(s.insertBefore(o(), i2), i2, void 0);
+  }
+  return h._$2(i), h;
+};
 
 // node_modules/@mnjs/html/dist/index.js
 /** @license Copyright 2017 Google LLC. SPDX-License-Identifier: BSD-3-Clause */
@@ -5318,24 +5274,17 @@ _installTemplatePreparation(prepareTemplate);
  * Copyright (c) 2020 Paul Falgout
  * See THIRD_PARTY_NOTICES.md for its complete license and provenance.
  */
-var F = /* @__PURE__ */ new WeakMap();
-var I = /* @__PURE__ */ new WeakSet();
-function setContents(t, e) {
-  let n = F.get(t);
+var x = /* @__PURE__ */ new WeakMap();
+function setContents(t2, e2) {
+  let n = x.get(t2);
   if (!n) {
-    const e2 = t.ownerDocument.createComment(""), o = t.ownerDocument.createComment("");
-    t.replaceChildren(e2, o), n = new p(e2, o, void 0, { isConnected: I.has(t), renderBefore: o }), F.set(t, n);
+    const e3 = t2.ownerDocument.createComment(""), o3 = t2.ownerDocument.createComment("");
+    t2.replaceChildren(e3, o3), n = new t(e3, o3, void 0), x.set(t2, n);
   }
-  n._$9(e);
+  n._$2(e2);
 }
-function notifyAttach(t) {
-  I.add(t), F.get(t)?.setConnected(true);
-}
-function notifyDetach(t) {
-  I.delete(t), F.get(t)?.setConnected(false);
-}
-var HtmlDomApi = { setContents, notifyAttach, notifyDetach, detachContents: function(t) {
-  F.get(t)?.setConnected(false), F.delete(t), t.replaceChildren();
+var HtmlDomApi = { setContents, detachContents: function(t2) {
+  x.delete(t2), t2.replaceChildren();
 } };
 var marionette_core_default = HtmlDomApi;
 
@@ -5353,22 +5302,19 @@ var marionette_core_default = HtmlDomApi;
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-var PartType = { ATTRIBUTE: 1, CHILD: 2, PROPERTY: 3, BOOLEAN_ATTRIBUTE: 4, ELEMENT: 6 };
-var directive = (t) => (...e) => ({ _$mnHtmlDirective$: t, values: e });
+var PartType = { ATTRIBUTE: 1, CHILD: 2, PROPERTY: 3, BOOLEAN_ATTRIBUTE: 4 };
+var directive = (t2) => (...e2) => ({ _$mnHtmlDirective$: t2, values: e2 });
 var Directive = class {
-  constructor(t) {
+  constructor(t2) {
   }
-  get _$7() {
-    return this._$1._$7;
+  _$5(t2) {
+    this._$6 = t2;
   }
-  _$6(t, e, i) {
-    this._$8 = t, this._$1 = e, this._$a = i;
+  _$7(t2, e2) {
+    return this.update(t2, e2);
   }
-  _$5(t, e) {
-    return this.update(t, e);
-  }
-  update(t, e) {
-    return this.render(...e);
+  update(t2, e2) {
+    return this.render(...e2);
   }
 };
 
@@ -5378,37 +5324,33 @@ var Directive = class {
  * Copyright 2020 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-var isSingleExpression = (t) => void 0 === t.strings;
-var l2 = () => document.createComment("");
-var insertPart = (t, e, o) => {
-  const s = t._$b.parentNode, n = void 0 === e ? t._$c : e._$b;
-  if (void 0 === o) {
-    const e2 = s.insertBefore(l2(), n), r = s.insertBefore(l2(), n);
-    o = new p(e2, r, t, t.options);
+var isSingleExpression = (t2) => void 0 === t2.strings;
+var o2 = () => document.createComment("");
+var insertPart = (e2, n, s) => {
+  const r = e2._$0.parentNode, c = void 0 === n ? e2._$1 : n._$0;
+  if (void 0 === s) {
+    const n2 = r.insertBefore(o2(), c), i = r.insertBefore(o2(), c);
+    s = new t(n2, i, e2);
   } else {
-    const e2 = o._$c.nextSibling, r = o._$1, i = r !== t;
-    if (i) {
-      let e3;
-      o._$4?.(t), o._$1 = t, void 0 !== o._$3 && (e3 = t._$7) !== r._$7 && o._$3(e3);
-    }
-    if (e2 !== n || i) {
-      const t2 = o._$b, r2 = o._$c;
-      let i2 = t2;
-      const c = s, p2 = i2.parentNode === s && "function" == typeof c.moveBefore;
-      for (; i2 !== e2; ) {
-        const e3 = i2.nextSibling;
-        p2 && i2 !== t2 && i2 !== r2 ? c.moveBefore(i2, n) : s.insertBefore(i2, n), i2 = e3;
+    const t2 = s._$1.nextSibling;
+    if (t2 !== c) {
+      const o3 = s._$0, e3 = s._$1;
+      let n2 = o3;
+      const i = r, d = n2.parentNode === r && "function" == typeof i.moveBefore;
+      for (; n2 !== t2; ) {
+        const t3 = n2.nextSibling;
+        d && n2 !== o3 && n2 !== e3 ? i.moveBefore(n2, c) : r.insertBefore(n2, c), n2 = t3;
       }
     }
   }
-  return o;
+  return s;
 };
-var setChildPartValue = (t, e, o = t) => (t._$9(e, o), t);
-var a = {};
-var setCommittedValue = (t, e = a) => t._$2 = e;
-var getCommittedValue = (t) => t._$2;
-var removePart = (t) => {
-  t._$d(), t._$b.remove();
+var setChildPartValue = (t2, o3, e2 = t2) => (t2._$2(o3, e2), t2);
+var e = {};
+var setCommittedValue = (t2, o3 = e) => t2._$3 = o3;
+var getCommittedValue = (t2) => t2._$3;
+var removePart = (t2) => {
+  t2._$4(), t2._$0.remove(), t2._$1.remove();
 };
 
 // node_modules/@mnjs/html/dist/directives/live.js
@@ -5425,15 +5367,15 @@ var live = directive(class extends Directive {
   render(r) {
     return r;
   }
-  update(r, [e]) {
-    if (e === noChange2 || e === nothing) return e;
-    const i = r.element, n = r.name;
-    if (r.type === PartType.PROPERTY) {
-      if (e === i[n]) return noChange2;
-    } else if (r.type === PartType.BOOLEAN_ATTRIBUTE) {
-      if (!!e === i.hasAttribute(n)) return noChange2;
-    } else if (r.type === PartType.ATTRIBUTE && i.getAttribute(n) === String(e)) return noChange2;
-    return setCommittedValue(r), e;
+  update(e2, [i]) {
+    if (i === noChange2 || i === nothing) return i;
+    const t2 = e2.element, o3 = e2.name;
+    if (e2.type === PartType.PROPERTY) {
+      if (i === t2[o3]) return noChange2;
+    } else if (e2.type === PartType.BOOLEAN_ATTRIBUTE) {
+      if (!!i === t2.hasAttribute(o3)) return noChange2;
+    } else if (e2.type === PartType.ATTRIBUTE && t2.getAttribute(o3) === String(i)) return noChange2;
+    return setCommittedValue(e2), i;
   }
 });
 
@@ -5443,59 +5385,55 @@ var live = directive(class extends Directive {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-var V = (e, s, r) => {
-  const t = /* @__PURE__ */ new Map();
-  for (let o = s; o <= r; o++) t.set(e[o], o);
-  return t;
-};
-var q = (e) => {
-  const s = e._$v;
-  void 0 !== s && (s._$notifyDirectiveConnectionChanged?.(false), e._$v = void 0), removePart(e), e._$c?.remove();
+var v = (e2, s, r) => {
+  const t2 = /* @__PURE__ */ new Map();
+  for (let o3 = s; o3 <= r; o3++) t2.set(e2[o3], o3);
+  return t2;
 };
 var repeat = directive(class extends Directive {
-  constructor(e) {
-    if (super(e), e.type !== PartType.CHILD) throw new Error("repeat() can only be used in text expressions");
+  constructor(e2) {
+    if (super(e2), e2.type !== PartType.CHILD) throw new Error("repeat() can only be used in text expressions");
   }
-  _$w(e, s, r) {
-    let t;
-    void 0 === r ? r = s : void 0 !== s && (t = s);
-    const o = [], n = [];
-    let i = 0;
-    for (const s2 of e) o[i] = t ? t(s2, i) : i, n[i] = r(s2, i), i++;
-    return { values: n, keys: o };
+  _$9(e2, s, r) {
+    let t2;
+    void 0 === r ? r = s : void 0 !== s && (t2 = s);
+    const o3 = [], n = [];
+    let l = 0;
+    for (const s2 of e2) o3[l] = t2 ? t2(s2, l) : l, n[l] = r(s2, l), l++;
+    return { values: n, keys: o3 };
   }
-  render(e, s, r) {
-    return this._$w(e, s, r).values;
+  render(e2, s, r) {
+    return this._$9(e2, s, r).values;
   }
-  update(e, [s, r, t]) {
-    const o = getCommittedValue(e), { values: n, keys: i } = this._$w(s, r, t);
-    if (!Array.isArray(o)) return this._$x = i, n;
-    const l3 = this._$x ??= [], f = [];
-    let c, u, d = 0, p2 = o.length - 1, a2 = 0, h = n.length - 1;
-    for (; d <= p2 && a2 <= h; ) if (null === o[d]) d++;
-    else if (null === o[p2]) p2--;
-    else if (l3[d] === i[a2]) f[a2] = setChildPartValue(o[d], n[a2]), d++, a2++;
-    else if (l3[p2] === i[h]) f[h] = setChildPartValue(o[p2], n[h]), p2--, h--;
-    else if (l3[d] === i[h]) f[h] = setChildPartValue(o[d], n[h]), insertPart(e, f[h + 1], o[d]), d++, h--;
-    else if (l3[p2] === i[a2]) f[a2] = setChildPartValue(o[p2], n[a2]), insertPart(e, o[d], o[p2]), p2--, a2++;
-    else if (void 0 === c && (c = V(i, a2, h), u = V(l3, d, p2)), c.has(l3[d])) if (c.has(l3[p2])) {
-      const s2 = u.get(i[a2]), r2 = void 0 !== s2 ? o[s2] : null;
+  update(e2, [s, r, t2]) {
+    const o3 = getCommittedValue(e2), { values: n, keys: i } = this._$9(s, r, t2);
+    if (!Array.isArray(o3)) return this._$a = i, n;
+    const f = this._$a ??= [], c = [];
+    let m, y2, x2 = 0, j2 = o3.length - 1, w2 = 0, k2 = n.length - 1;
+    for (; x2 <= j2 && w2 <= k2; ) if (null === o3[x2]) x2++;
+    else if (null === o3[j2]) j2--;
+    else if (f[x2] === i[w2]) c[w2] = setChildPartValue(o3[x2], n[w2]), x2++, w2++;
+    else if (f[j2] === i[k2]) c[k2] = setChildPartValue(o3[j2], n[k2]), j2--, k2--;
+    else if (f[x2] === i[k2]) c[k2] = setChildPartValue(o3[x2], n[k2]), insertPart(e2, c[k2 + 1], o3[x2]), x2++, k2--;
+    else if (f[j2] === i[w2]) c[w2] = setChildPartValue(o3[j2], n[w2]), insertPart(e2, o3[x2], o3[j2]), j2--, w2++;
+    else if (void 0 === m && (m = v(i, w2, k2), y2 = v(f, x2, j2)), m.has(f[x2])) if (m.has(f[j2])) {
+      const s2 = y2.get(i[w2]), r2 = void 0 !== s2 ? o3[s2] : null;
       if (null === r2) {
-        const s3 = insertPart(e, o[d]);
-        setChildPartValue(s3, n[a2]), f[a2] = s3;
-      } else f[a2] = setChildPartValue(r2, n[a2]), insertPart(e, o[d], r2), o[s2] = null;
-      a2++;
-    } else q(o[p2]), p2--;
-    else q(o[d]), d++;
-    for (; a2 <= h; ) {
-      const s2 = insertPart(e, f[h + 1]);
-      setChildPartValue(s2, n[a2]), f[a2++] = s2;
+        const s3 = insertPart(e2, o3[x2]);
+        setChildPartValue(s3, n[w2]), c[w2] = s3;
+      } else c[w2] = setChildPartValue(r2, n[w2]), insertPart(e2, o3[x2], r2), o3[s2] = null;
+      w2++;
+    } else removePart(o3[j2]), j2--;
+    else removePart(o3[x2]), x2++;
+    for (; w2 <= k2; ) {
+      const s2 = insertPart(e2, c[k2 + 1]);
+      setChildPartValue(s2, n[w2]), c[w2++] = s2;
     }
-    for (; d <= p2; ) {
-      const e2 = o[d++];
-      null !== e2 && q(e2);
+    for (; x2 <= j2; ) {
+      const e3 = o3[x2++];
+      null !== e3 && removePart(e3);
     }
-    return this._$x = i, setCommittedValue(e, f), noChange2;
+    return this._$a = i, setCommittedValue(e2, c), noChange2;
   }
 });
 export {
@@ -5543,16 +5481,13 @@ export {
   StateApi2 as demoPackage1_3,
   triggerMethod2 as demoPackage1_4,
   html as demoPackage2_0,
-  mathml as demoPackage2_1,
-  noChange2 as demoPackage2_2,
-  nothing as demoPackage2_3,
-  render as demoPackage2_4,
-  svg as demoPackage2_5,
+  noChange2 as demoPackage2_1,
+  nothing as demoPackage2_2,
+  render as demoPackage2_3,
+  svg as demoPackage2_4,
   HtmlDomApi as demoPackage3_0,
   marionette_core_default as demoPackage3_1,
-  notifyAttach as demoPackage3_2,
-  notifyDetach as demoPackage3_3,
-  setContents as demoPackage3_4,
+  setContents as demoPackage3_2,
   live as demoPackage4_0,
   repeat as demoPackage5_0,
   extend2 as extend,

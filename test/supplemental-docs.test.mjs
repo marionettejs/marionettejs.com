@@ -104,9 +104,26 @@ test('previous supplemental guides remain immutable archive and MCP documents', 
   assert.match(formkit, /attachFormKit/);
   assert.match(formkit, /updateField/);
   assert.match(formkit, /@mnjs\/formkit` 0\.2\.1/);
+  const archivedHtml = await read('dist/docs/markdown/packages/html/guide.md');
+  assert.match(archivedHtml, /AsyncDirective/);
+  assert.equal(mcp.documents.find(doc => doc.id === 'packages/html/guide.md').markdown, archivedHtml);
+  const migration = await read('dist/docs/packages/html-reference.md');
+  assert.match(migration, /Moving from HTML 1 to HTML 2/);
+  assert.match(migration, /It removes `AsyncDirective`/);
   const html = await read('dist/docs/packages/html.md');
-  assert.match(html, /npm install --save-exact @mnjs\/html@1\.0\.1/);
-  assert.doesNotMatch(html, /unpublished package candidate|before packing a local archive/);
+  assert.match(html, /npm install --save-exact @mnjs\/html@2\.0\.0/);
+  assert.match(html, /packages\/html\/MIGRATION\.md/);
+  assert.doesNotMatch(html, /unpublished package candidate|before packing a local archive|AsyncDirective|asyncAppend|asyncReplace/);
+  const guides = JSON.parse(await read('dist/docs/companions.json'));
+  for (const name of ['html', 'router']) {
+    const guide = guides.find(item => item.packageName === '@mnjs/' + name);
+    const markdown = await read('dist/docs/packages/' + name + '.md');
+    assert.ok(markdown.includes(`[${guide.packageName}@${guide.packageVersion} source](${guide.markdownUrl})`));
+    assert.ok(markdown.includes('[Core 5.3.0 archive](/docs/markdown/'));
+  }
+  for (const name of ['quick-start', 'agent-start']) {
+    assert.match(await read('dist/docs/' + name + '.md'), /npm install [^\n]*@mnjs\/html@2\.0\.0/);
+  }
   const reference = await read('dist/docs/packages/test/guide.md');
   for (const markdown of [await read('dist/docs/packages/test.md'), reference]) {
     assert.match(markdown, /skipped start, not cancellation/);

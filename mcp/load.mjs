@@ -1,3 +1,4 @@
+import { loadCompanions } from '../scripts/companion-docs.mjs';
 import { publishedChannel, publicationStatus } from '../scripts/published-docs.mjs';
 import { indexSections } from './sections.mjs';
 import { documentSections } from './index-sections.mjs';
@@ -6,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { tokenize } from './search.mjs';
 const hash = value => createHash('sha256').update(value).digest('hex');
-export async function loadSnapshot() {
+export async function loadSnapshot({ onCompanionUnavailable } = {}) {
   const { readSnapshot, validateDiagnostics } = await import('../scripts/library-docs.mjs');
   const { manifest, assets, pages } = await readSnapshot(fileURLToPath(new URL('../content/library-docs/', import.meta.url)));
   const sourceUrl = source => `${manifest.sourceRepository}/blob/${manifest.sourceRevision}/${source}`;
@@ -62,7 +63,8 @@ export async function loadSnapshot() {
   for (const id of recipe.relatedDocs) if (!documents.has(id)) throw new Error(`Example references missing documentation: ${id}`);
   const text = JSON.stringify(recipe, null, 2);
   const skillMarkdown = await readFile(new URL('./skills/marionette/SKILL.md', import.meta.url), 'utf8');
-  return { provenance, skillMarkdown, symbols, diagnostics, lookupSections, documents: [...documents.values()], index,
+  const companions = await loadCompanions({ onUnavailable: onCompanionUnavailable });
+  return { provenance, companions, skillMarkdown, symbols, diagnostics, lookupSections, documents: [...documents.values()], index,
     sections, sectionIndex: indexSections(sections, [...documents.values()]),
     examples: [{ id: recipe.id, title: recipe.title, summary: recipe.summary, text, sha256: hash(text) }] };
 }
