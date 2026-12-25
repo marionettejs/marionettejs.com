@@ -145,6 +145,11 @@ The core 5.3.0 tools still return the bundled HTML 1 reference. Check HTML and
 Router against their own versions. If no resource matches, use the installed
 package documentation.
 
+If a companion fails verification, local stdio omits that package and warns on
+stderr. Core tools and other verified packages remain available. Run `npm ci`
+and restart to restore the missing resources. A publication build requires all
+packages to verify.
+
 ## Retrieval workflow
 
 1. Read `marionette://catalog` for the exact supported package version,

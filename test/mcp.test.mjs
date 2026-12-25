@@ -260,17 +260,26 @@ test('companion resources reject wrong versions and changed Markdown independent
     await writeFile(join(dir, file), markdown);
   }
   const dir = join(fixture, 'node_modules/@mnjs/html');
-  assert.deepEqual(await loadCompanions(fixture), artifact.companions);
+  assert.deepEqual(await loadCompanions({ root: fixture }), artifact.companions);
   await writeFile(join(dir, 'guide.md'), 'stale guide');
-  await assert.rejects(loadCompanions(fixture), /Unexpected companion document/);
+  await assert.rejects(loadCompanions({ root: fixture }), /Unexpected companion document/);
   await writeFile(join(dir, 'package.json'), JSON.stringify({ name: '@mnjs/html', version: '1.0.1' }));
-  await assert.rejects(loadCompanions(fixture), /Expected published @mnjs\/html/);
+  await assert.rejects(loadCompanions({ root: fixture }), /Expected published @mnjs\/html/);
   assert.ok(artifact.documents.find(doc => doc.id === 'packages/html/guide.md').markdown.includes('@mnjs/html@1.0.1'));
 });
 
-test('server refuses stale provenance and tampered Markdown before serving tools', { timeout: 10_000 }, async t => {
-  const fixture = await mkdtemp(join(tmpdir(), 'marionette mcp '));
-  t.after(() => rm(fixture, { recursive: true, force: true }));
+async function serverFixture(t) {
+  const parent = await mkdtemp(join(tmpdir(), 'marionette mcp '));
+  t.after(() => rm(parent, { recursive: true, force: true }));
+  // Resolve the SDK from the parent. Only mutate copies of the companion packages.
+  await symlink(fileURLToPath(new URL('node_modules', root)), join(parent, 'node_modules'), 'dir');
+  const fixture = join(parent, 'checkout');
+  await mkdir(join(fixture, 'node_modules/@mnjs'), { recursive: true });
+  await symlink(fileURLToPath(new URL('node_modules/marionette-docs', root)), join(fixture, 'node_modules/marionette-docs'), 'dir');
+  for (const id of ['html', 'router']) {
+    const path = 'node_modules/@mnjs/' + id;
+    await cp(new URL(path, root), join(fixture, path), { recursive: true });
+  }
   for (const directory of ['mcp', 'scripts', 'content', 'dist/docs']) await mkdir(join(fixture, directory), { recursive: true });
   await cp(new URL('content/supplemental-docs', root), join(fixture, 'content/supplemental-docs'), { recursive: true });
   await cp(new URL('dist/docs/supplemental-manifest.json', root), join(fixture, 'dist/docs/supplemental-manifest.json'));
@@ -279,8 +288,35 @@ test('server refuses stale provenance and tampered Markdown before serving tools
     await cp(new URL(path, root), join(fixture, path));
   }
   await writeFile(join(fixture, 'package.json'), '{"type":"module"}');
-  await symlink(fileURLToPath(new URL('node_modules', root)), join(fixture, 'node_modules'), 'dir');
   await writeFile(join(fixture, 'dist/docs/corpus.json'), JSON.stringify(corpus));
+  return fixture;
+}
+
+test('local stdio isolates a corrupt companion while publication rejects it', async t => {
+  const fixture = await serverFixture(t);
+  await writeFile(join(fixture, 'node_modules/@mnjs/html/MIGRATION.md'), 'stale');
+  const loader = await import(new URL('mcp/load.mjs', new URL(`file://${fixture}/`)));
+  await assert.rejects(loader.loadSnapshot(), /Unexpected companion document/);
+  const transport = new StdioClientTransport({ command: process.execPath, args: [join(fixture, 'mcp/server.mjs')], stderr: 'pipe' });
+  let warning = '';
+  transport.stderr.on('data', chunk => { warning += chunk; });
+  const client = new Client({ name: 'companion-isolation', version: '1.0.0' });
+  t.after(() => client.close());
+  await client.connect(transport);
+  const read = async uri => (await client.readResource({ uri })).contents[0].text;
+  const catalog = JSON.parse(await read('marionette://catalog'));
+  assert.deepEqual(catalog.companions, artifact.companions.filter(g => g.metadata.packageName === '@mnjs/router').map(g => g.metadata));
+  await assert.rejects(read('marionette://companions/html/2.0.0/guide.md'));
+  assert.ok(await read(catalog.companions[0].uri));
+  assert.equal(await read('skill://marionette/SKILL.md'), artifact.skillMarkdown);
+  const diagnostic = unpack(await client.callTool({ name: 'get_diagnostic', arguments: { sourceRevision: corpus.sourceRevision, code: 'MN0004', version } }));
+  assert.equal(diagnostic.diagnostic.code, 'MN0004');
+  assert.match(warning, /Unable to verify @mnjs\/html/);
+  assert.ok(!warning.includes(fixture));
+});
+
+test('server refuses stale provenance and tampered Markdown before serving tools', { timeout: 10_000 }, async t => {
+  const fixture = await serverFixture(t);
   const loader = await import(new URL('mcp/load.mjs', new URL(`file://${fixture}/`)));
   assert.equal((await loader.loadSnapshot()).documents.length, corpus.documents.length);
   // Stable now packages this guide, so it belongs to the artifact corpus.

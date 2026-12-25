@@ -197,7 +197,7 @@ Social services may cache old previews after deployment.
 
 ## View locally
 
-Requires Node.js 24.15.0 or newer. With nvm, run `nvm use` before installation. Browser tests also require Chromium (`npx playwright install chromium`). Run `npm ci` before the first build to install the pinned documentation renderer and search tools.
+Requires Node.js 24.15.0 or newer. With nvm, run `nvm install 24` to install and select the latest Node 24 patch. Browser tests also require Chromium (`npx playwright install chromium`). Run `npm ci` before the first build to install the pinned documentation renderer and search tools.
 
 ```sh
 npm run dev

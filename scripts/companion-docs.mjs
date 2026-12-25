@@ -42,11 +42,12 @@ export function companionForPage(source) {
 
 // npm ci verifies the archive integrity. Check each document again before
 // publishing, including when starting the local stdio server from a checkout.
-export async function loadCompanions(root = fileURLToPath(new URL('../', import.meta.url))) {
+export async function loadCompanions({ root = fileURLToPath(new URL('../', import.meta.url)), onUnavailable } = {}) {
   const json = async path => JSON.parse(await readFile(join(root, path), 'utf8'));
   const { packages } = await json('package-lock.json');
-  const guides = [];
-  for (const [id, { version, files }] of Object.entries(releases)) {
+  async function readPackage(id) {
+    const { version, files } = releases[id];
+    const guides = [];
     const name = '@mnjs/' + id;
     const dir = 'node_modules/' + name;
     const pin = packages[dir];
@@ -69,6 +70,19 @@ export async function loadCompanions(root = fileURLToPath(new URL('../', import.
         markdown,
       });
     }
+    return guides;
   }
-  return guides;
+
+  const verified = [];
+  for (const id of Object.keys(releases)) {
+    try {
+      verified.push(...await readPackage(id));
+    } catch (error) {
+      // Builds require every guide. Only the local server opts into partial
+      // availability, and it never serves part of a failed package.
+      if (!onUnavailable) throw error;
+      onUnavailable('@mnjs/' + id);
+    }
+  }
+  return verified;
 }
