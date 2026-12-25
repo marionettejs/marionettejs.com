@@ -56,7 +56,7 @@ Projects created with this starter enable ESLint wiring checks that catch missin
 [Try the new demos.](/demos/) Download one and give your agent something to do.
 
 Merry Christmas from Marionette. Pull a few strings.
-`).replaceAll('<pre>', '<pre tabindex="0">');
+`).replaceAll('<pre>', '<pre class="news-command" tabindex="0">');
 
 export const release530Page = release530Post && {
   ...release530Post,
