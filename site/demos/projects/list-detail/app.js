@@ -60,6 +60,7 @@ const Todos = View.extend({
     'click @ui.change': 'click:neighbor',
   },
   childViewEvents: {
+    'focus:leaving': 'focusInput',
     'press:enter': 'onPressEnterInNotes',
     'select:filter': 'onSelectFilter',
     'click:clearCompleted': 'onClickClearCompleted',
@@ -87,8 +88,11 @@ const Todos = View.extend({
     this.showChildView('footer', new TodoFooter());
     this.refreshSummary();
   },
-  onAttach() {
+  focusInput() {
     this.getUI('input')[0].focus();
+  },
+  onAttach() {
+    this.focusInput();
     this.routeListener = this.onChangeRoute.bind(this);
     window.addEventListener('hashchange', this.routeListener);
     this.onChangeRoute();
@@ -151,6 +155,7 @@ const Todos = View.extend({
   },
   onClickClearCompleted() {
     this.collection.remove(this.collection.completed());
+    this.focusInput();
   },
   refreshSummary() {
     const count = this.collection.length;

@@ -1,10 +1,22 @@
 import { View, Application } from 'marionette';
+import { html } from '@mnjs/html';
 import { FlightDeck } from './flight.js';
 import { animateHangar } from './motion.js';
-import { html } from '@mnjs/html';
+import { ship, shipOutline, launchBay, leftDoor, rightDoor, fallenAntenna } from './art.js';
 
-// Application readiness is a different boundary: there is no flight screen
-// until preparation succeeds. Stop cancels this start; failure rejects it.
+// Chapter 1. start() waits for prepareStart. Marionette supplies the signal and
+// aborts it if the Application stops first, so onStart cannot run too early.
+const MissionControl = Application.extend({
+  async prepareStart({ loader }, { signal }) {
+    await loader.prepare(signal);
+  },
+  onStart() {
+    this.showView(new FlightDeck());
+  },
+});
+
+const steps = 4;
+const stepDuration = 250;
 const PreparationStatus = View.extend({
   tagName: 'p',
   className: 'station-status',
@@ -17,104 +29,64 @@ const StationLoader = View.extend({
   regions: {
     status: '.station-status-slot',
   },
+  ui: {
+    doors: '.hangar-door',
+  },
+  template: ({ phase }) => html`
+    <section class="station-loader" data-phase="${phase}">
+      <div class="hangar" aria-hidden="true">
+        ${launchBay}
+        <div class="floor-marks">${[4, 3, 2, 1, 1, 2, 3, 4].map(step => html`<i>${step}</i>`)}</div>
+        <span class="hangar-ship">${phase === 'open' ? ship : shipOutline}</span>
+        <div class="hangar-door">${leftDoor}</div><div class="hangar-door">${rightDoor}</div>
+        ${phase === 'failed' ? fallenAntenna : null}
+        <span class="hangar-sign">${phase === 'destroyed' ? 'To let. Smells of cheese.' : 'Brie’s Overnight Cheese'}</span>
+      </div>
+      <div class="station-status-slot"></div>
+    </section>`,
   onRender() {
     this.showStatus(this.model.message);
   },
   showStatus(message) {
-    this.showChildView(
-      'status',
-      new PreparationStatus({
-        model: {
-          message,
-        },
-      }),
-    );
+    this.showChildView('status', new PreparationStatus({ model: { message } }));
+  },
+  async prepare(signal) {
+    this.animations = animateHangar(this.getUI('doors'), {
+      duration: steps * stepDuration,
+      signal,
+    });
+    this.step = 0;
+    this.advance();
+    try {
+      await Promise.all(this.animations.map(animation => animation.finished));
+    } catch (error) {
+      throw signal.aborted
+        ? error
+        : new Error('The antenna fell into the cheese', { cause: error });
+    }
   },
   advance() {
-    this.step = Math.min(this.step + 1, 4);
-    this.animations.forEach(animation => {
-      if (this.step === 4) {
+    this.step = Math.min(this.step + 1, steps);
+    for (const animation of this.animations) {
+      if (this.step === steps) {
         animation.finish();
       } else {
-        animation.currentTime = this.step * 250;
+        animation.currentTime = this.step * stepDuration;
       }
-    });
+    }
     this.showStatus(
-      'OPENING. ' +
-        this.step * 25 +
-        '% · step ' +
-        this.step +
-        '/4. Readiness waits for all four steps.',
+      `OPENING. ${this.step * 25}% · step ${this.step}/${steps}. Still no flight screen.`,
     );
     return this.step;
   },
-  ui: {
-    doors: '.hangar-door',
+  fail() {
+    this.cancelDoors();
   },
-  template: ({ phase, message }) => html`
-    <section class="station-loader" data-phase="${phase}">
-      <div class="hangar" aria-label="Ship waiting for the hangar to open">
-        <span class="hangar-ship" aria-hidden="true">🚀</span>
-        <div class="hangar-door"></div><div class="hangar-door"></div>
-        <span class="hangar-sign">CHEESE COURIER · LAUNCH BAY</span>
-      </div>
-      <div class="station-status-slot"></div>
-    </section>`,
-  prepare(signal) {
-    this.animations = animateHangar(this.getUI('doors'));
-    // This paused timeline is a progress ruler, not a countdown.
-    this.step = 0;
-    this.animations.forEach(animation => {
-      animation.pause();
-      animation.currentTime = 0;
-    });
-    this.advance();
-    const cancel = () => this.cancelPreparation();
-    signal.addEventListener('abort', cancel, {
-      once: true,
-    });
-    return Promise.all(this.animations.map(animation => animation.finished)).finally(() =>
-      signal.removeEventListener('abort', cancel),
-    );
-  },
-  cancelPreparation() {
+  cancelDoors() {
     this.animations?.forEach(animation => animation.cancel());
   },
-  fail() {
-    this.cancelPreparation();
-  },
   onBeforeDestroy() {
-    this.cancelPreparation();
-  },
-});
-const MissionControl = Application.extend({
-  createState() {
-    return {
-      readinessWrites: 0,
-      starts: 0,
-    };
-  },
-  prepareStart({ loader }, { signal }) {
-    // Keep this attempt's settling Promise for the lesson inspector.
-    // start() itself can resolve false before this work has finished unwinding.
-    const preparation = { signal, committed: false };
-    preparation.finished = loader.prepare(signal).then(
-      () => preparation,
-      error => {
-        if (!signal.aborted) {
-          throw new Error('The antenna fell into the cheese', { cause: error });
-        }
-      },
-    );
-    this.preparation = preparation;
-    return preparation.finished;
-  },
-  onStart(_application, _options, preparation) {
-    this.showView(new FlightDeck());
-    preparation.committed = true;
-    const state = this.getState();
-    state.readinessWrites++;
-    state.starts++;
+    this.cancelDoors();
   },
 });
 const StationControls = View.extend({
@@ -142,19 +114,21 @@ const StationControls = View.extend({
     this.triggerMethod('toggle:exploration', this.model.exploring);
   },
   template: ({ phase, exploring, preparationStep }) => html`
-    <button id="open-station" ?disabled=${['open', 'destroyed'].includes(phase)}>${phase === 'open' ? 'Hangar open' : 'Open hangar · ' + preparationStep + '/4'}</button>
-    <details class="station-more" ?open=${exploring}><summary>Explore the whole station’s lifetime</summary>
-    <p class="fine">Compare cancellation with failure. Closing a ready station also destroys its root View and any ship it owns.</p>
+    <button id="open-station" class="primary" ?disabled=${['open', 'destroyed'].includes(phase)}>${phase === 'open' ? 'Hangar open' : `Open hangar · ${preparationStep}/${steps}`}</button>
+    <details class="station-more" ?open=${exploring}><summary>Cancel it, break it, or close up</summary>
+    <p class="fine">Cancelling stops the wait. Breaking the antenna fails it. Closing an open station takes its flight screen, and any ship in the air, with it.</p>
     <button id="close-station" ?disabled=${!['opening', 'open'].includes(phase)}>${phase === 'opening' ? 'Cancel opening' : 'Close station'}</button>
     <button id="fail-preparation" ?disabled=${phase !== 'opening'}>Break the antenna</button>
     <button id="destroy-station" ?disabled=${phase === 'destroyed'}>Destroy station</button></details>
-    <button id="reset-station" ?hidden=${phase !== 'destroyed'}>Reset Cheese Patrol</button>`,
+    <button id="reset-station" class="primary" ?hidden=${phase !== 'destroyed'}>Reset Cheese Patrol</button>`,
 });
 const MissionChapters = View.extend({
   className: 'mission-chapters',
   template: ({ chapter, ready }) => html`
-    <button class="readiness-chapter" aria-pressed="${chapter === 1}">1. When may the app appear?</button>
-    <button class="flight-chapter" aria-pressed="${chapter === 2}" ?disabled=${!ready}>2. What happens to unfinished work?</button>`,
+    <button class="readiness-chapter" aria-pressed="${chapter === 1}">
+      <b>1</b><span><small>Readiness</small> When may the app appear?</span></button>
+    <button class="flight-chapter" aria-pressed="${chapter === 2}" ?disabled=${!ready}>
+      <b>2</b><span><small>${ready ? 'Cancellation' : 'Cancellation · locked'}</small> What happens to unfinished work?</span></button>`,
   ui: {
     readiness: '.readiness-chapter',
     flight: '.flight-chapter',

@@ -37,7 +37,7 @@ try {
     const fallback = page.locator('[data-static-code] .hero-code-panel:not([hidden]) pre:visible');
     const first = await fallback.evaluate(el => ({ text: el.innerText, whitespace: getComputedStyle(el).whiteSpace, width: el.clientWidth, height: el.clientHeight }));
     assert.match(first.text, /const Heading = View.extend\(\{\n/);
-    assert.match(first.text, /html`<h1>Pull a few strings\.<\/h1>`/);
+    assert.match(first.text, /html`<h1>The frontend framework for coding agents<\/h1>`/);
     assert.doesNotMatch(first.text, /simplified Marionette sketch|loadCoolIdeas/);
     assert.equal(first.whitespace, 'pre');
     assert.equal(await page.locator('[data-static-code]:visible [role="tab"]:disabled').count(), 5);

@@ -22,7 +22,7 @@ try {
   if (process.env.HTML_DEMOS_SECTION !== 'exports') {
     await page.goto(base);
     await page.waitForFunction(() => window.MarionetteHero?.inspect().ready);
-    assert.equal(await page.locator('h1').first().innerText(), 'Pull a few\nstrings.');
+    assert.equal(await page.locator('h1').first().innerText(), 'The frontend framework for coding agents');
     await page.locator('[data-feature="panel"]').click();
     const controls = await page.locator('.hero-panel-navigation').elementHandle();
     await page.getByRole('button', { name: 'Next panel', exact: true }).click();
@@ -58,6 +58,7 @@ try {
     await edit.fill('Saved title');
     await edit.press('Enter');
     assert.equal(await label.textContent(), 'Saved title');
+    const seedRow = await frame().locator('.todo-item').first().elementHandle();
     const checkbox = row.locator('.toggle');
     const originalCheckbox = await checkbox.elementHandle();
     await checkbox.press('Space');
@@ -77,10 +78,36 @@ try {
     await frame().locator('body').evaluate(() => { location.hash = '#/completed'; });
     await frame().locator('[data-filter="completed"][aria-current="page"]').waitFor();
     assert.equal(await frame().locator('.todo-item').count(), 1);
+    const excerpt = frame().locator('.source-link').first();
+    const inputFocused = () => frame().locator('#new-todo').evaluate(el => el === document.activeElement);
     await frame().locator('#clear-completed').click();
+    assert.equal(await excerpt.getAttribute('data-symbol'), 'Todos.onClickClearCompleted');
+    assert.equal(await inputFocused(), true, 'Todos.onClickClearCompleted returns focus');
     assert.equal(await frame().locator('.todo-item').count(), 0);
+    // The seed row is filtered out, not destroyed. Exercise the draft shortcut in that state.
+    const notesToggle = frame().locator('.notes-experiment > summary');
+    await notesToggle.click();
+    await frame().locator('#draft').press('Enter');
+    assert.equal(await frame().locator('.proof li').first().getAttribute('data-result'), 'pass');
+    await frame().locator('#draft').press('Enter');
+    await notesToggle.click();
     await frame().locator('[data-filter="all"]').click();
     assert.equal(await frame().locator('[data-filter="all"]').getAttribute('aria-current'), 'page');
+    assert.equal(await seedRow.evaluate(el => el === document.querySelector('.todo-item')), true);
+    const input = frame().locator('#new-todo');
+    await input.fill('Delete with an empty title');
+    await input.press('Enter');
+    await label.press('Enter');
+    await edit.fill(' ');
+    await edit.press('Enter');
+    assert.equal(await excerpt.getAttribute('data-symbol'), 'TodoList.onSubmitEmptyTitle');
+    assert.equal(await inputFocused(), true, 'TodoList.onSubmitEmptyTitle returns focus');
+    await input.fill('Delete with the button');
+    await input.press('Enter');
+    await row.hover();
+    await row.locator('.delete-todo').press('Enter');
+    assert.equal(await excerpt.getAttribute('data-symbol'), 'TodoList.onClickRemove');
+    assert.equal(await inputFocused(), true, 'TodoList.onClickRemove returns focus');
     await frame().locator('.notes-experiment > summary').click();
     const notes = frame().locator('#draft');
     await notes.fill('My <unfinished> plan');
@@ -143,7 +170,14 @@ try {
       if (step < 3) assert.equal(await startButton.evaluate(el => el.isConnected && el === document.activeElement), true);
     }
     await frame().locator('.flight-deck').waitFor({ state: 'attached' });
-    await frame().locator('.flight-chapter').click();
+    assert.ok(await frame().locator('.flight-chapter').evaluate(button => button === document.activeElement),
+      'Opening the hangar moves keyboard focus to the newly available chapter');
+    for (const selector of ['.flight-chapter', '.readiness-chapter', '.flight-chapter']) {
+      const chapter = frame().locator(selector);
+      const button = await chapter.elementHandle();
+      await chapter.press('Enter');
+      assert.equal(await button.evaluate(el => el === document.activeElement && el.getAttribute('aria-pressed') === 'true'), true);
+    }
     await frame().locator('.flight-deck').waitFor();
     await frame().locator('#guided-flight').click();
     await frame().locator('.beam-feedback').filter({ hasText: 'Paused at 50%' }).waitFor();
@@ -252,7 +286,11 @@ const record = region.currentView.collection.at(0);
 record.set('id', ${JSON.stringify(hostileId)});
 const button = region.currentView.getChildView('list').children.findByModel(record).el.querySelector('button');
 if (button.id !== 'victory-' + ${JSON.stringify(hostileId)} || button.hasAttribute('onfocus') || button.hasAttribute('autofocus')) throw new Error('Attribute interpolation escaped its boundary');
-record.set('id', 'first');`;
+record.set('id', 'first');
+const board = region.currentView;
+board.collection.reset([{ id: 'reset', title: 'Imported', completed: true }]);
+if (!/1\\s+small victory/.test(board.getChildView('summary').el.textContent)) throw new Error('Stale summary after reset');
+region.show(new board.constructor());`;
   await page.evaluate(app => window.MarionettePlayground.run(app), { ...starter, code: fixture });
   await page.frameLocator('.workshop-preview iframe').locator('body').evaluate(() => window.dispatchEvent(new Event('run-workshop-checks')));
   const personal = await page.evaluate(() => window.MarionettePlayground.inspect());

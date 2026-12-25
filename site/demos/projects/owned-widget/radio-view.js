@@ -7,7 +7,7 @@ import { RadioWidget } from './motion.js';
 // RadioWidget in motion.js owns animation and the external subscription.
 const RadioReadout = View.extend({
   template: ({ frames, deliveries }) =>
-    html`<small class="radio-frames">${frames} animation frames</small><p class="widget">📡 Broadcasts heard: ${deliveries}</p>`,
+    html`<small class="radio-frames">${frames} animation frames</small><p class="widget">Broadcasts heard: <strong>${deliveries}</strong></p>`,
 });
 const RadioTuner = View.extend({
   stateEvents: {
@@ -20,8 +20,10 @@ const RadioTuner = View.extend({
   template: ({
     playing,
     frequency,
-  }) => html`<label class="tuning">Tune the wiggles <input type="range" min="1" max="9" .value=${frequency} aria-label="Radio frequency"></label>
-    <button class="pause-radio">${playing ? 'Pause' : 'Resume'} the radio</button>`,
+  }) => html`<label class="tuning">Frequency <b>${frequency}</b>
+      <input type="range" min="1" max="9" .value=${frequency} aria-label="Radio frequency"></label>
+    <button class="pause-radio">
+      <span aria-hidden="true">${playing ? 'Ⅱ' : '▶'}</span>${playing ? 'Pause' : 'Resume'} wave</button>`,
   ui: {
     frequency: '[type=range]',
     pause: '.pause-radio',
@@ -44,9 +46,14 @@ const RadioTuner = View.extend({
 // The same template call site retains the button and slider across playback
 // renders, including keyboard focus. main.js configures HtmlDomApi for all Views.
 const Radio = View.extend({
-  template:
-    () => html`<div class="radio-display"><div class="radio-dial">📻 &nbsp; FM 404 · SIGNAL FOUND</div>
-    <div class="equalizer" aria-label="Live radio waveform">${Array.from({ length: 9 }, () => html`<i></i>`)}</div><div class="readout"></div></div><div class="tuner"></div>`,
+  className: 'receiver',
+  template: () => html`
+    <div class="radio-display">
+      <div class="radio-dial">FM 404 <span>Listening</span></div>
+      <div class="equalizer" aria-hidden="true">${Array.from({ length: 9 }, () => html`<i></i>`)}</div>
+      <div class="readout"></div>
+    </div>
+    <div class="tuner"></div>`,
   ui: {
     bars: '.equalizer i',
   },
@@ -124,10 +131,10 @@ const RetiredRadio = View.extend({
     levels,
     frames,
     deliveries,
-  }) => html`<p>RETIRED RADIO — its last frame, frozen. No ghost wiggles.</p>
-    <div class="radio-display"><div class="radio-dial">📻 &nbsp; FM 404 · SIGNAL FOUND</div>
-    <div class="equalizer">${levels.map(level => html`<i style="transform:scaleY(${level})"></i>`)}</div>
-    <small class="radio-frames">${frames} animation frames</small><p class="widget">📡 Broadcasts heard: ${deliveries}</p></div>`,
+  }) => html`<p>Retired radio <span>Final frame</span></p>
+    <div class="radio-display">
+    <div class="equalizer" aria-hidden="true">${levels.map(level => html`<i style="transform:scaleY(${level})"></i>`)}</div>
+    <small class="radio-frames">${frames} animation frames</small><p class="widget">Broadcasts heard: <strong>${deliveries}</strong></p></div>`,
 });
 
 export { Radio, RetiredRadio };

@@ -27,6 +27,10 @@ for (const button of document.querySelectorAll('[data-analytics-opt-out]')) {
   });
 }
 
+if (document.querySelector('[data-prompt-desk]')) {
+  import('./stage.js').catch(() => document.querySelector('[data-stage]').classList.add('stage-unavailable'));
+  import('./prompt-desk.js').catch(() => {});
+}
 const homeHero = document.querySelector('[data-home-hero]');
 if (homeHero) import('./hero.js').catch(() => {
   // Keep the readable static header if this optional module cannot load.

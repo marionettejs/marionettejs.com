@@ -1,0 +1,39 @@
+{
+  "request": "At handover I need to pass several notes to someone else at once. Let me tick notes in the list, pick a person, and hand them all over. Don't lose my place: the note I have open and anything I'm typing should stay exactly as they are. If the Wi-Fi drops halfway, hand over what you can, keep the ones that failed ticked, and let me try those again.",
+  "teaser": {
+    "file": "desk-application.js",
+    "from": "async handOver(assignee)",
+    "to": "state.set('handingOver', false)"
+  },
+  "story": [
+    {
+      "title": "It read before it wrote",
+      "text": "Every module of the app, then the guides on lists, async requests and local editing, from the docs inside the installed <code>marionette</code> package."
+    },
+    {
+      "title": "It put each part with its owner",
+      "text": "The row got the tick box. The list’s View got the handover bar. The note got the request, next to its other requests. The Application runs the batch."
+    },
+    {
+      "title": "It protected your place",
+      "text": "Sending a handover through the note’s existing <code>save()</code> would have locked an open editor. It gave handovers their own method instead."
+    },
+    {
+      "title": "It found a trap next door",
+      "text": "The editor saved all four fields every time, so finishing an old edit would have quietly handed the note back. Now it saves only what you changed."
+    }
+  ],
+  "checks": {
+    "intro": "The agent tested its own work in a browser before it committed. Then we ran journeys it had never seen, on both versions, in Chromium. It passed on its first commit:",
+    "passed": [
+      "Several ticked notes go to one person, one request each.",
+      "The open note, its editor, the reply and even the caret stay put.",
+      "When some fail, only those stay ticked, and only those are tried again.",
+      "Ticks outlast a search, a change of tab and a live update.",
+      "It all works from the keyboard, and at a phone’s width.",
+      "Closing the desk halfway through a handover leaves nothing behind.",
+      "All journeys from “Original” still pass in “With handover”."
+    ]
+  },
+  "provenance": "One run, recorded in December 2026. Claude Opus 5.6, in Claude Code, started with a fresh context, the Original project and its installed packages. Alongside the stage manager’s request, we asked it to read the code and docs first, keep the change with the parts that own it, match the existing style, add no packages and test in a browser. Our usual house rules for clear code applied too. It took nine minutes. After the run, we updated both versions to use named UI bindings and row events for keyboard navigation. The six-file diff shows the change between the versions you can run here."
+}

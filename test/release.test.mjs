@@ -144,7 +144,7 @@ test('published pages keep a validator and the sitemap only dates recorded page 
   const manifest = JSON.parse(await read('content/library-docs/manifest.json'));
   const catalog = JSON.parse(await read('dist/docs/diagnostics.json'));
   const supplemental = JSON.parse(await read('dist/docs/supplemental-manifest.json'));
-  const standaloneRoutes = ['/news/', '/case-studies/', ...studies.map(study => study.path), '/privacy/', '/', '/why/', '/thanks/', '/demos/', '/errors/', '/docs/agent-start/', '/docs/coverage/', '/docs/mcp/'];
+  const standaloneRoutes = ['/news/', '/case-studies/', ...studies.map(study => study.path), '/privacy/', '/', '/why/', '/thanks/', '/demos/', '/demos/prompt-desk/', '/errors/', '/docs/agent-start/', '/docs/coverage/', '/docs/mcp/'];
   assert.equal(entries.length, manifest.pages.length + supplemental.pages.length + catalog.diagnostics.length + standaloneRoutes.length + newsPosts.length);
   for (const page of supplemental.pages) assert.ok(sitemap.includes(`<loc>https://marionettejs.com/${page.route}/</loc>`));
   for (const post of newsPosts) assert.ok(sitemap.includes(`<loc>https://marionettejs.com${post.path}</loc>`));

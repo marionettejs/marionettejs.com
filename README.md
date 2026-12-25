@@ -279,6 +279,26 @@ metadata, `/llms.txt`, and the copied prompt. They are generated from
 project or a feature boundary in an existing application. The user chooses when
 to start implementation.
 
+## Prompt Desk and the stage
+
+`/demos/prompt-desk/` runs one application, authored as ordinary
+modules in `site/demos/prompt-desk/`. The build bundles it twice: Original is that
+source, and Handover is the same source with `content/prompt-desk/handover.patch`
+applied by `git apply`. The request, checks and provenance of the recorded agent
+run live in `content/prompt-desk/run.json`. The running versions include a later
+UI binding and keyboard refactor. The displayed patch compares those two projects.
+Keep the original recording separate from later edits, disclose those edits and
+verify the regenerated patch against both downloads. The build fails if the patch
+no longer applies.
+
+`stage.js` mounts the desk and keeps the count under it. `strings.js` draws “Show the
+strings” from Marionette's public API: Regions, `currentView`, CollectionView
+children, child Applications and lifecycle events. Backstage serialises the same
+function into its sandboxed preview, so it works on whatever app an agent builds, and
+`preview.ownership` gives agents the same tree as text. The still images show before
+the app starts and without JavaScript. Recapture them after a visual change with
+`npm run build && node scripts/capture-prompt-desk.mjs`.
+
 ## Motion behavior
 
 `motion.js` updates decorative parallax on scroll/pointer events through a single

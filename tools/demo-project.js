@@ -112,32 +112,56 @@ export function compileProject(input) {
 }
 
 // A portable ZIP containing ordinary relative-import modules and the pinned runtime.
-export function projectArchive(input, vendor, license, runtime = {}) {
+function archiveFiles(input, vendor, license, runtime) {
   const compiled = compileProject(input);
   const imports = Object.fromEntries(Object.entries(vendorModules).map(([name, { file }]) => [name, './vendor/' + file]));
   const files = {
     ...Object.fromEntries(Object.values(vendorModules).map(({ file, declaration }) => ['vendor/' + file, declaration + ' from "./marionette.js";\n'])),
     ...input.files,
-    'source.js': compiled.sourceModule,
+    ...(input.includeSource === false ? {} : { 'source.js': compiled.sourceModule }),
     'style.css': '* { box-sizing: border-box; } body { margin: 0; font: 16px/1.5 system-ui; } button,input { font: inherit; max-width:100%; }\n' + input.css,
     'vendor/marionette.js': vendor,
     'vendor/LICENSE.txt': license,
     'vendor/runtime.json': JSON.stringify(runtime, null, 2) + '\n',
     'index.html': '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escape(input.title) + '</title><link rel="stylesheet" href="style.css"><script type="importmap">' + JSON.stringify({ imports }) + '</script></head><body><main id="app"></main><script type="module" src="main.js"></script></body></html>',
-    'README.md': '# ' + input.title + '\n\nServe this folder over HTTP, for example `python3 -m http.server 8000`, then open http://localhost:8000. No build or package installation is needed.\n\nmain.js mounts the app and its lesson controller. app.js and feature modules run without the teaching controller; mount the exported View in your own Region. lesson.js contains narration and observations. lesson-ui.js renders the teaching interface. source.js is generated from this exported source snapshot for exact excerpts. All other JavaScript files are ordinary ES modules with explicit imports and exports.\n\nThe pinned Marionette, data, and HTML runtime, with its licenses, is included in vendor/.\n',
+    'README.md': input.readme || '# ' + input.title + '\n\nServe this folder over HTTP, for example `python3 -m http.server 8000`, then open http://localhost:8000. No build or package installation is needed.\n\nmain.js mounts the app and its lesson controller. app.js and feature modules run without the teaching controller; mount the exported View in your own Region. lesson.js contains narration and observations. lesson-ui.js renders the teaching interface. source.js is generated from this exported source snapshot for exact excerpts. All other JavaScript files are ordinary ES modules with explicit imports and exports.\n\nThe pinned Marionette, data, and HTML runtime, with its licenses, is included in vendor/.\n',
   };
+  return files;
+}
+
+export function projectArchive(input, vendor, license, runtime = {}) {
+  return zip(archiveFiles(input, vendor, license, runtime));
+}
+
+// Keep synchronous exports for existing demos. Prompt Desk has no lesson
+// reader and can compress its editable modules without another dependency.
+export async function compactArchive(input, vendor, license, runtime = {}) {
+  const files = archiveFiles(input, vendor, license, runtime);
+  const packed = new Map();
+  try {
+    for (const [name, text] of Object.entries(files)) {
+      const stream = new Blob([text]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+      const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+      if (bytes.length < text.length) packed.set(name, bytes);
+    }
+  } catch { /* Browsers without raw DEFLATE use stored entries. */ }
+  return zip(files, packed);
+}
+
+function zip(files, packed = new Map()) {
   const encoder = new TextEncoder(), chunks = [], directory = [];
   let offset = 0;
   const header = (size, signature) => { const bytes = new Uint8Array(size); const view = new DataView(bytes.buffer); view.setUint32(0, signature, true); return [bytes,view]; };
   const crc32 = bytes => { let crc = -1; for (const byte of bytes) { crc ^= byte; for (let i=0;i<8;i++) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1)); } return (crc ^ -1) >>> 0; };
   for (const [name,text] of Object.entries(files)) {
     const filename = encoder.encode(name), content = encoder.encode(text), crc = crc32(content);
+    const bytes = packed.get(name) || content, method = bytes === content ? 0 : 8;
     const [local,l] = header(30,0x04034b50);
-    l.setUint16(4,20,true); l.setUint16(6,0x800,true); l.setUint32(14,crc,true); l.setUint32(18,content.length,true); l.setUint32(22,content.length,true); l.setUint16(26,filename.length,true);
-    chunks.push(local,filename,content);
+    l.setUint16(4,20,true); l.setUint16(6,0x800,true); l.setUint32(14,crc,true); l.setUint16(8,method,true); l.setUint32(18,bytes.length,true); l.setUint32(22,content.length,true); l.setUint16(26,filename.length,true);
+    chunks.push(local,filename,bytes);
     const [central,c] = header(46,0x02014b50);
-    c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x800,true); c.setUint32(16,crc,true); c.setUint32(20,content.length,true); c.setUint32(24,content.length,true); c.setUint16(28,filename.length,true); c.setUint32(42,offset,true);
-    directory.push(central,filename); offset += local.length + filename.length + content.length;
+    c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x800,true); c.setUint32(16,crc,true); c.setUint16(10,method,true); c.setUint32(20,bytes.length,true); c.setUint32(24,content.length,true); c.setUint16(28,filename.length,true); c.setUint32(42,offset,true);
+    directory.push(central,filename); offset += local.length + filename.length + bytes.length;
   }
   const [end,e] = header(22,0x06054b50), directorySize = directory.reduce((sum, chunk)=>sum+chunk.length,0);
   e.setUint16(8,Object.keys(files).length,true); e.setUint16(10,Object.keys(files).length,true); e.setUint32(12,directorySize,true); e.setUint32(16,offset,true);

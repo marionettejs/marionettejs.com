@@ -2,6 +2,7 @@ import { setDomApi } from 'marionette';
 import { HtmlDomApi } from '@mnjs/html/marionette';
 import { StationConsole } from './app.js';
 import { MissionLesson } from './lesson.js';
+import { masthead } from './art.js';
 export { inspectRecipe } from './lesson-ui.js';
 
 // Configure the template adapter before constructing Views or Regions.
@@ -10,9 +11,10 @@ setDomApi(HtmlDomApi);
 export const controller = new MissionLesson({
   ViewClass: StationConsole,
   configuration: {
-    icon: '🚀',
+    icon: masthead,
     title: 'Cheese Patrol',
-    introduction: 'Prepare the app. Then launch a ship whose View owns the delivery.',
+    introduction:
+      'A mouse, a wedge and a very hungry moon. First keep the app offstage until it is ready. Then call off a delivery that has already left.',
     evidence: [
       {
         id: 'beam-miss-continues',

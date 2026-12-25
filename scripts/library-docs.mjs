@@ -143,7 +143,7 @@ export function renderMarkdown(page, pages, manifest) {
 
 function sidebar(page, pages) {
   const groups = Map.groupBy(pages, item => item.section);
-  return `<aside class="docs-nav" aria-label="Documentation navigation"><a class="docs-home" href="/docs/">DOCUMENTATION <span>↗</span></a><div id="docs-search"></div><noscript><p class="docs-js-note">Browse the contents below. Search requires JavaScript.</p></noscript><details class="docs-menu"><summary>Browse documentation</summary><nav class="docs-shortcuts" aria-label="Start here"><a href="/docs/agent-start/">Equip your agent</a><a href="/docs/mcp/">Connect the docs MCP</a><a href="/docs/quick-start/">Install and render</a><a href="/docs/tooling/">Check and debug</a></nav>${[...groups].map(([section, entries]) => `<details class="docs-group" open><summary>${escapeHtml(section)}</summary>${entries.map(item => `<a href="${pageUrl(item)}" ${item.source === page.source ? 'aria-current="page"' : ''}>${escapeHtml(item.title)}</a>`).join('')}</details>`).join('')}</details></aside>`;
+  return `<aside class="docs-nav" aria-label="Documentation navigation"><a class="docs-home" href="/docs/">DOCUMENTATION <span>↗</span></a><div id="docs-search"></div><noscript><p class="docs-js-note">Browse the contents below. Search requires JavaScript.</p></noscript><details class="docs-menu"><summary>Browse documentation</summary><nav class="docs-shortcuts" aria-label="Start here"><a href="/docs/agent-start/">Equip your agent</a><a href="/docs/quick-start/">Install and render</a><a href="/docs/tooling/">Check and debug</a><a href="/docs/mcp/">Optional MCP setup</a></nav>${[...groups].map(([section, entries]) => `<details class="docs-group" open><summary>${escapeHtml(section)}</summary>${entries.map(item => `<a href="${pageUrl(item)}" ${item.source === page.source ? 'aria-current="page"' : ''}>${escapeHtml(item.title)}</a>`).join('')}</details>`).join('')}</details></aside>`;
 }
 
 function adjacentPages(page, pages) {
@@ -179,7 +179,14 @@ export async function buildLibraryDocs({ directory, out, shell }) {
   const sourcePages = [...archivedPages, ...supplementalPages];
   const pages = publishedTitles(readingNavigation(sourcePages, publication), sourcePages);
   for (const page of pages) {
-    const { html, headings } = renderMarkdown(page, pages, manifest);
+    const { html: article, headings } = renderMarkdown(page, pages, manifest);
+    // Website navigation stays separate from the versioned package Markdown.
+    const agentLink = page.route === 'docs'
+      ? '<a href="/docs/agent-start/">Equip your agent</a> with the project skill, or <a href="/docs/quick-start/">build your first View</a>.'
+      : page.route === 'docs/quick-start'
+        ? 'Working with a coding agent? <a href="/docs/agent-start/">Add the project skill</a> after installing Marionette.'
+        : '';
+    const html = agentLink ? article.replace('</h1>', `</h1><p class="docs-agent-path" data-pagefind-ignore>${agentLink}</p>`) : article;
     const release = page.sourceRevision ? 'Supplemental guide' : `v${manifest.packageVersion}`;
     const provenance = page.sourceRevision
       ? `Supplemental guide. Source snapshot: ${page.sourceRevision}. Reading source: ${readingRevision(page, manifest)}. Check the guide's compatibility requirements against your installed packages.`

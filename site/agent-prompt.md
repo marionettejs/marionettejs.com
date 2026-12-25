@@ -46,9 +46,8 @@ for the relevant contract.
 
 ## Build, try, finish
 
-Use clear type, a small palette and a narrow layout. Build with the supplied
-Marionette, data and template APIs, system fonts, CSS and inline SVG. Keep this
-browser app self-contained: no package installs, servers, external network
+Use clear type, a small palette and a narrow layout. Use the supplied
+APIs, system fonts, CSS and inline SVG. Keep this app self-contained: no installs, servers, external network
 services, accounts or persistence. Use permitted conversation details directly;
 keep private details out of code and leave accounts, files and chat archives alone.
 
@@ -56,6 +55,7 @@ Open with `open_marionette_playground({})`, “Open the agent workshop”, or
 `/#playground`. Use `update_marionette_workshop` for drafts,
 `run_marionette_app` for title/code/CSS, and `inspect_marionette_app` or
 `interact_with_marionette_app` to try it. The editor and Run app work too.
+`preview.ownership` lists the live Views and their Regions; use it to find owners.
 
 Try the main interaction, invalid input, keyboard editing and repeated use.
 For async work, interrupt and retry it, checking that the replacement owns its

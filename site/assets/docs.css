@@ -88,3 +88,14 @@
 .agent-setup :is(select,button):focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 @media print { .agent-selector,.agent-copy-controls { display: none; } .agent-setup [data-agent-client][hidden] { display: block; } }
 .agent-selector .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+.docs-agent-path { border-left:2px solid var(--red); padding-left:16px; }
+.agent-install .agent-copy-controls { margin:0; gap:0; }
+.agent-install .agent-copy-controls button { color:var(--paper); background:var(--red); border:0; font-weight:700; padding:10px 13px; border-radius:3px; }
+.agent-install .agent-copy-controls [role=status]:not(:empty) { padding-inline:10px; }
+.agent-command { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-bottom:20px; padding:10px 12px; border:1px solid var(--line); border-radius:5px; background:#18191b; }
+.agent-command pre { flex:1 1 auto; margin:0; padding:0; border:0; background:transparent; white-space:pre-wrap; }
+.agent-command pre code { font-size:clamp(.875rem, 1.6vw, 1.04rem); }
+@media(max-width:360px) { .agent-command .agent-copy-controls, .agent-command button { width:100%; } }
+.agent-alternatives { margin-top:20px; border-block:1px solid var(--line); }
+.agent-alternatives > summary { cursor:pointer; padding:15px 0; color:var(--ink); font-weight:600; }

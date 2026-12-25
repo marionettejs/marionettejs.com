@@ -80,14 +80,12 @@ const TodoItem = View.extend({
       this.edit();
     }
   },
+  onBeforeDetach() {
+    // A removed or filtered row can no longer hold keyboard focus.
+    if (this.el.matches(':focus-within')) this.trigger('focus:leaving');
+  },
   onChangeCompleted() {
-    const focused = this.getUI('toggle')[0] === document.activeElement;
     this.model.set('completed', !this.model.get('completed'));
-    if (focused) {
-      this.getUI('toggle')[0].focus({
-        preventScroll: true,
-      });
-    }
   },
   edit() {
     this.getState().editing = true;
@@ -132,6 +130,7 @@ const TodoItem = View.extend({
 const TodoList = CollectionView.extend({
   tagName: 'ul',
   childView: TodoItem,
+  childViewTriggers: { 'focus:leaving': 'focus:leaving' },
   childViewEvents: {
     'click:remove': 'onClickRemove',
     'submit:emptyTitle': 'onSubmitEmptyTitle',
