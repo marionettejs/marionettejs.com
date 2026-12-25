@@ -2,7 +2,7 @@ import { escapeHtml as escape } from './html.mjs';
 export const siteOrigin = 'https://marionettejs.com';
 export const defaultSocialImage = {
   src: '/assets/marionette-social.png', width: 1200, height: 630,
-  alt: 'Marionette 5. JavaScript with a little structure. A coral string connects the application to its parts on a dark background.'
+  alt: 'Marionette. The frontend framework for coding agents. Pull a few strings.'
 };
 const rasterTypes = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
 const absolute = path => new URL(path, siteOrigin).href;

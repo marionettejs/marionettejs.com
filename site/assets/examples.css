@@ -82,3 +82,14 @@
 .source-editor .syntax-punctuation { color:#d5dce5; }
 @media(max-width:600px) { .source-editor-toolbar select { flex-basis:100%; } .source-editor-position { margin-left:auto; } .source-editor-viewport { height:420px; } }
 @media(forced-colors:active) { .source-editor-highlight { display:none; } .example-source .source-editor textarea { color:CanvasText; caret-color:CanvasText; background:Canvas; } .example-source .source-editor textarea::selection { color:HighlightText; background:Highlight; } }
+.flagship { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:center; gap:0; margin:0 0 72px; border:1px solid #6d4a43; border-radius:10px; overflow:hidden; background:#1b1c20; color:var(--ink); text-decoration:none; }
+.flagship:hover { border-color:#e5a084; }
+.flagship img { display:block; width:100%; height:100%; min-height:320px; object-fit:cover; object-position:top left; }
+.flagship-copy { display:grid; gap:14px; padding:32px; }
+.flagship strong { font-size:clamp(2rem,3.4vw,3rem); font-weight:600; line-height:1; letter-spacing:-.045em; }
+.flagship-copy > span:not(.eyebrow) { color:#c9c6c4; line-height:1.6; }
+.flagship .flagship-go { color:#ffae98; }
+.examples-smaller { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 30px; margin-bottom:18px; }
+.examples-smaller h2 { margin:0; font-size:1.9rem; font-weight:550; letter-spacing:-.035em; }
+.examples-smaller p { margin:0; color:#cbc2bb; }
+@media(max-width:760px) { .flagship { grid-template-columns:minmax(0,1fr); margin-bottom:52px; } .flagship img { min-height:0; aspect-ratio:16/9; } .flagship-copy { padding:24px; } }

@@ -2,18 +2,22 @@ import { View } from 'marionette';
 import { html } from '@mnjs/html';
 import { MissionControl, StationLoader, StationControls, MissionChapters } from './readiness.js';
 
-// Two lessons, one Application. This shell coordinates chapter navigation.
-// readiness.js gates the root View; flight.js owns each cancellable delivery.
+// The shell around both chapters. readiness.js decides when the flight screen may
+// appear. flight.js decides what happens to a delivery that is called off.
+const messages = {
+  closed: 'CLOSED. There is no flight screen. Open the hangar to start.',
+  opening: 'PREPARING. There is no flight screen yet.',
+  open: 'OPEN. The flight screen exists now. Chapter 2 is unlocked.',
+  failed: 'FAILED. The antenna fell into the cheese. Open again to retry.',
+  destroyed: 'DESTROYED. Even the cat has gone home. Reset builds a new Application.',
+};
 const StationConsole = View.extend({
   className: 'mission-console',
   template: () => html`
     <div class="chapters-slot"></div>
-    <div class="controls-slot station-controls"></div>
-    <div class="station-stage">
-      <div class="station-screen"></div>
-      <div class="loader-slot"></div>
-    </div>
-    `,
+    <div class="station-screen"></div>
+    <div class="loader-slot"></div>
+    <div class="controls-slot station-controls"></div>`,
   ui: {
     screen: '.station-screen',
   },
@@ -42,15 +46,15 @@ const StationConsole = View.extend({
     this.chapter = chapter;
     this.el.dataset.chapter = chapter;
     this.triggerMethod('change:chapter', chapter);
-    this.showChildView(
-      'chapters',
-      new MissionChapters({
-        model: {
-          chapter,
-          ready: this.phase === 'open',
-        },
-      }),
-    );
+    // Keep the chapter buttons and keyboard focus while the selection changes.
+    const model = { chapter, ready: this.phase === 'open' };
+    const chapters = this.getChildView('chapters');
+    if (chapters) {
+      Object.assign(chapters.model, model);
+      chapters.render();
+    } else {
+      this.showChildView('chapters', new MissionChapters({ model }));
+    }
   },
   onToggleExploration(exploring) {
     this.exploring = exploring;
@@ -67,54 +71,37 @@ const StationConsole = View.extend({
         el: this.getUI('screen')[0],
       },
     });
-    this.present('closed', 'CLOSED. No flight screen exists yet.');
+    this.present('closed');
   },
-  async onClickOpen() {
+  onClickOpen() {
     if (this.phase === 'opening') {
       this.preparationStep = this.getChildView('loader').advance();
       this.updateControls();
       return;
     }
+    return this.openStation();
+  },
+  // start() resolves true when ready, resolves false when cancelled, and rejects on failure.
+  async openStation() {
     const attempt = ++this.attempt;
-    const application = this.application;
-    this.present(
-      'opening',
-      'PREPARING. The flight screen is still absent. Each click opens another 25%.',
-    );
+    const { application } = this;
+    this.present('opening');
+    const loader = this.getChildView('loader');
     try {
-      const started = await application.start({
-        loader: this.getChildView('loader'),
-      });
+      const started = await application.start({ loader });
       if (application !== this.application || this.isDestroyed()) return;
       this.triggerMethod('settle:start', started);
-      if (!started) {
-        return;
-      }
-      if (attempt !== this.attempt || this.isDestroyed()) {
-        return;
-      }
-      this.present(
-        'open',
-        'OPEN. Preparation completed; the Application attached its flight screen.',
-      );
+      if (started && attempt === this.attempt) this.present('open');
     } catch (error) {
-      if (attempt !== this.attempt || this.isDestroyed()) {
-        return;
-      }
+      if (attempt !== this.attempt) return;
       this.triggerMethod('fail:start', error);
-      this.present(
-        'failed',
-        'FAILED. Antenna in cheese. No flight screen. Repair by opening again.',
-      );
+      this.present('failed');
     }
   },
   onClickClose() {
     ++this.attempt;
     this.application.stop();
-    this.present(
-      'closed',
-      'CLOSED. The Application has no flight screen. Open again for a fresh start.',
-    );
+    this.present('closed');
   },
   onClickFailPreparation() {
     this.getChildView('loader').fail();
@@ -122,10 +109,7 @@ const StationConsole = View.extend({
   onClickDestroy() {
     ++this.attempt;
     this.application.destroy();
-    this.present(
-      'destroyed',
-      'DESTROYED. Even mission control has left the building. Reset to build a new Application.',
-    );
+    this.present('destroyed');
   },
   onClickReset() {
     this.triggerMethod('reset:station');
@@ -145,20 +129,15 @@ const StationConsole = View.extend({
       this.showChildView('controls', new StationControls({ model }));
     }
   },
-  present(phase, message) {
+  present(phase) {
     this.phase = phase;
     this.preparationStep = phase === 'opening' ? 1 : phase === 'open' ? 4 : 0;
-    this.showChildView(
-      'loader',
-      new StationLoader({
-        model: {
-          phase,
-          message,
-        },
-      }),
-    );
+    this.showChildView('loader', new StationLoader({ model: { phase, message: messages[phase] } }));
+    // The last step disables Open. Follow the keyboard only if it is still there.
+    const advanceFocus = phase === 'open' && this.getChildView('controls').getUI('open')[0].matches(':focus');
     this.updateControls();
     this.showChapter(1);
+    if (advanceFocus) this.getChildView('chapters').getUI('flight')[0].focus();
     this.triggerMethod('change:phase', phase);
   },
   releaseApplication() {

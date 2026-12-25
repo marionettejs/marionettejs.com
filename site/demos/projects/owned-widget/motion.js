@@ -58,6 +58,8 @@ const RadioWidget = MnObject.extend({
       this.start();
     } else {
       cancelAnimationFrame(this.frame);
+      // The readout normally samples every sixth frame. Freeze it on the actual last one.
+      this.triggerMethod('render:frame');
     }
   },
   onBeforeDestroy() {

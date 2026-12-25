@@ -80,7 +80,7 @@ test('supplemental sources allow an empty manifest but reject corrupt bytes and 
 
 test('previous supplemental guides remain immutable archive and MCP documents', async () => {
   const { manifest, pages } = await readSnapshot('content/library-docs');
-  assert.equal(manifest.packageVersion, '5.2.1');
+  assert.equal(manifest.packageVersion, '5.3.0');
   assert.ok((await readSupplementalPages('content/supplemental-docs', pages, syncedSupplementalPages(publication))).every(guide => !pages.some(page => page.source === guide.source)));
   const mcp = await loadSnapshot();
   const worker = JSON.parse(await read('output/mcp/snapshot.json'));

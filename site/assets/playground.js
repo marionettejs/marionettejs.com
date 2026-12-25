@@ -12,6 +12,7 @@ const nextSteps = dialog.querySelector('.workshop-next-steps');
 const status = dialog.querySelector('#workshop-status');
 const errors = dialog.querySelector('#workshop-errors');
 const runButton = dialog.querySelector('[data-workshop-run]');
+const stringsButton = dialog.querySelector('[data-workshop-strings]');
 const copyButton = document.querySelector('[data-agent-copy]');
 const invitationStatus = document.querySelector('#invitation-status');
 const humanLink = document.querySelector('[data-playground-human]');
@@ -72,7 +73,8 @@ function normalizeSnapshot(value) {
     })),
     region: value.region && typeof value.region === 'object' ? {
       hasView: Boolean(value.region.hasView), rendered: Boolean(value.region.rendered), attached: Boolean(value.region.attached)
-    } : null
+    } : null,
+    ownership: (Array.isArray(value.ownership) ? value.ownership : []).slice(0, 60).map(line => String(line).slice(0, 160))
   };
 }
 function stop(reason = 'Preview stopped.') {
@@ -87,6 +89,7 @@ function stop(reason = 'Preview stopped.') {
   for (const { resolve, timeout } of requests.values()) { clearTimeout(timeout); resolve({ status: 'cancelled', reason }); }
   requests.clear();
   runButton.disabled = false;
+  stringsButton.hidden = true;
 }
 function state(includeSource = false) {
   return {
@@ -145,7 +148,7 @@ async function run(input, { signal } = {}) {
   setStatus('Setting the stage…', 'loading');
   runButton.disabled = true;
   try {
-    const { vendor } = await loadAssets();
+    const [{ vendor }, inspector] = await Promise.all([loadAssets(), import('./strings.js').catch(() => null)]);
     if (generation !== id || !dialog.open) return { status: 'cancelled' };
     const frame = document.createElement('iframe');
     frame.title = `App preview: ${app.title}`;
@@ -154,13 +157,13 @@ async function run(input, { signal } = {}) {
     frame.setAttribute('allow', "camera 'none'; microphone 'none'; geolocation 'none'; clipboard-read 'none'; clipboard-write 'none'; tools 'none'");
     const token = crypto.randomUUID();
     const result = new Promise(resolve => {
-      active = { frame, token, resolve, id, connected: false };
+      active = { frame, token, resolve, id, connected: false, inspector };
       active.timeout = setTimeout(() => {
         stop('The app did not finish starting within 5 seconds.');
         present({ ready: false, text: '', controls: [], region: null, errors: ['The preview took too long to start. Check for an unfinished await or a loop, then run again.'] });
       }, 5000);
     });
-    frame.srcdoc = runnerDocument({ app, vendor, token });
+    frame.srcdoc = runnerDocument({ app, vendor, token, inspector });
     preview.append(frame);
     return await result;
   } catch (error) {
@@ -178,6 +181,16 @@ addEventListener('message', event => {
   session.port = channel.port1;
   session.port.onmessage = ({ data }) => {
     if (active !== session) return;
+    if (data?.type === 'owner-source' && Number.isInteger(data.start)) {
+      selectTab(tabs[0]);
+      code.focus();
+      if (lastRun?.code === code.value && data.start >= 0 && data.start < code.value.length) {
+        const end = code.value.indexOf('\n', data.start);
+        code.setSelectionRange(data.start, end < 0 ? code.value.length : end);
+        code.scrollTop = Math.max(0, (code.value.slice(0, data.start).split('\n').length - 4) * parseFloat(getComputedStyle(code).lineHeight));
+      }
+      return;
+    }
     if (data?.type === 'action-error') {
       const request = requests.get(data.id);
       if (request) { clearTimeout(request.timeout); requests.delete(data.id); request.resolve({ error: String(data.error).slice(0, 1500) }); }
@@ -190,6 +203,10 @@ addEventListener('message', event => {
     if (snapshot.ready || snapshot.errors.length) {
       clearTimeout(session.timeout);
       runButton.disabled = false;
+      if (session.resolve && snapshot.region && session.inspector) {
+        stringsButton.hidden = false;
+        if (stringsButton.getAttribute('aria-pressed') === 'true') session.port.postMessage({ type: 'strings', on: true, id: ++requestId });
+      }
       if (session.resolve) track(snapshot.errors.length ? 'workshop_failed' : 'workshop_ready');
       session.resolve?.(state());
       session.resolve = null;
@@ -208,6 +225,12 @@ function query(type, action) {
     active.port.postMessage({ type, action, id });
   });
 }
+stringsButton.addEventListener('click', () => {
+  const on = stringsButton.getAttribute('aria-pressed') !== 'true';
+  stringsButton.setAttribute('aria-pressed', String(on));
+  stringsButton.textContent = on ? 'Hide the strings' : 'Show the strings';
+  active?.port?.postMessage({ type: 'strings', on, id: ++requestId });
+});
 async function read(input = {}) {
   if (!dialog.open) throw new Error('Open the playground before reading it.');
   if (!input || typeof input !== 'object' || Array.isArray(input) ||

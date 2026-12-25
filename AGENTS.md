@@ -37,6 +37,11 @@ derived from vendor provenance. Edit those sources, not generated
 evaluation requires the declared profile in `test/personal-app-evaluation.md`;
 reference-solution success is not agent-effectiveness evidence.
 
+The flagship demo is `site/demos/prompt-desk/`, with its recorded agent change in
+`content/prompt-desk/`. Read “Prompt Desk and the stage” in [README.md](README.md)
+before editing either: preserve the agent's original work, identify
+later edits separately and verify the displayed patch against both downloads.
+
 Use `npm run dev` for the loopback-only preview and `npm run check` for build and tests.
 Run `npm ci` with Node 24 before the first build. Static pages remain readable without JavaScript.
 The demo must use real Marionette Views/Regions and public lifecycle APIs.

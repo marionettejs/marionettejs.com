@@ -1,5 +1,7 @@
 import { projects } from './demo-projects.js';
 import todoCSS from './todomvc-style.js';
+import radioCSS from './radio-style.js';
+import cheesePatrolCSS from './cheese-patrol-style.js';
 import { runtime } from './workshop-starter.js';
 
 export const recipeRuntime = Object.freeze({ ...runtime, data: Object.freeze({ ...runtime.data }), html: Object.freeze({ ...runtime.html }) });
@@ -105,66 +107,6 @@ const lessonCSS = `
 @media(max-width:440px) { .object-board { grid-template-columns:1fr; } .lesson-step { padding:16px; } }
 `;
 
-const motionCSS = `
-.controls { display:flex; flex-wrap:wrap; gap:4px 10px; margin:18px 0; }
-.flight-path { position:relative; height:240px; background:radial-gradient(circle at 40% 15%,#465784,#142138); border-radius:14px; overflow:hidden; }
-.planet { position:absolute; bottom:14px; font-size:40px; }
-.earth { left:3%; } .moon { right:3%; }
-.rocket { position:absolute; left:10%; top:70px; font-size:36px; line-height:1; }
-.flight-slot { min-height:240px; }
-.flight-arena { position:relative; }
-#experiment .flight-arena .slot { padding:0; border:0; margin:0; background:transparent; }
-#experiment .flight-arena .slot:empty { min-height:240px; border-radius:14px; background:radial-gradient(circle at 40% 15%,#465784,#142138); display:grid; place-items:center; }
-#experiment .flight-arena .slot:empty::before { content:'Intercepted. Zero cheese delivered.'; color:#d5e9df; font:600 15px system-ui; }
-.beam-slot { position:absolute; top:0; left:0; right:0; height:240px; pointer-events:none; }
-.beam,.beam-zone { position:absolute; left:42%; width:16%; top:0; bottom:40px; }
-.beam-zone { border-left:1px dashed #ffd97999; border-right:1px dashed #ffd97999; background:#ffd97912; }
-.beam { background:linear-gradient(90deg,#8affd700,#bcffe8cc,#ffffff,#bcffe8cc,#8affd700); box-shadow:0 0 30px #7affd4; }
-.beam-cannon { position:absolute; bottom:10px; left:calc(50% - 18px); font-size:36px; }
-.beam-label { position:absolute; bottom:4px; width:100%; text-align:center; color:#ffd979; font:10px monospace; }
-.beam-feedback { padding:12px 16px; border-left:3px solid #3f7261; background:#dce9df; line-height:1.6; }
-.retired-flight,.retired-radio { border:1px solid #bcae98; border-radius:12px; padding:16px; margin:24px 0; background:#e8e1d3; }
-.retired-flight .flight-path { opacity:.6; }
-.retired-flight small,.retired-radio>p { font:12px/1.6 monospace; display:block; margin:0 0 12px; }
-.radio-display { padding:22px; border:7px solid #705a47; border-radius:20px; background:#152e31; color:#bce8b7; box-shadow:0 6px 0 #443d34; }
-.radio-dial { font:13px/1.5 monospace; letter-spacing:1px; }
-.equalizer { height:100px; display:flex; align-items:stretch; gap:8px; padding:15px 0; }
-.equalizer i { flex:1; background:linear-gradient(#efc577,#6fbfa2); transform-origin:center; border-radius:3px; }
-.radio-frames { font:12px monospace; } .radio-display .widget { font:13px monospace; margin:14px 0 0; }
-.tuning { margin-top:24px; } .tuning input { padding:0; accent-color:#3f7261; }
-.retired-radio .radio-display { filter:saturate(.2); opacity:.75; }
-.mission-console .flight-arena { min-height:320px; }
-.mission-console .flight-arena .result { min-height:64px; margin:12px 0 0; }
-.mission-console .feedback-slot { min-height:100px; }
-.mission-console .station-stage { display:grid; min-height:760px; align-items:start; }
-.mission-console .station-screen,.mission-console .loader-slot { grid-area:1 / 1; min-width:0; }
-.mission-console .loader-slot:has([data-phase="open"]) { visibility:hidden; pointer-events:none; }
-.mission-console .station-controls { position:relative; margin-bottom:10px; }
-.mission-console .station-controls> .controls { margin:0; }
-#experiment .station-more { flex-basis:auto; margin:0; padding:0; border:0; align-self:center; }
-#experiment .station-more[open] { flex-basis:100%; }
-.mission-console #reset-station { position:absolute; left:0; top:12px; margin:0; }
-.mission-console #open-station { min-width:220px; }
-.mission-console .station-controls:has(#reset-station:not([hidden])) #open-station { visibility:hidden; }
-
-
-@media(max-width:800px) { .mission-console .station-stage { min-height:900px; }  }
-.station-loader { padding:24px; border:2px solid #748a9b; border-radius:14px; background:#e6edf0; }
-.station-loader h2,.flight-deck h2 { margin:0 0 16px; }
-.hangar { position:relative; height:180px; overflow:hidden; border-radius:10px; background:radial-gradient(ellipse,#354562,#111827); }
-.hangar-ship { position:absolute; font-size:70px; left:calc(50% - 35px); top:45px; transform:rotate(45deg); }
-.hangar-door { position:absolute; width:50%; height:100%; left:0; background:repeating-linear-gradient(0deg,#576579 0 20px,#485467 20px 23px); border-right:3px solid #f1c35a; }
-.hangar-door:nth-of-type(2) { left:50%; border-left:3px solid #f1c35a; border-right:0; }
-.hangar-sign { position:absolute; bottom:12px; left:0; right:0; text-align:center; color:#ffe6a1; font:12px monospace; }
-.station-loader[data-phase="open"] .hangar,.station-loader[data-phase="open"] .fine { display:none; }
-.station-loader[data-phase="open"] { padding:10px 18px; margin-top:24px; }
-.station-loader[data-phase="failed"] { border-color:#a64c38; background:#f2dfd4; }
-.station-status { font-weight:700; }
-.flight-deck { margin-bottom:24px; }
-@media(max-width:440px) { .radio-display { padding:14px; } .equalizer { gap:5px; } .station-loader { padding:16px; } }
-
-`;
-
 const spacingCSS = `
 #experiment button { margin-top:12px; margin-bottom:12px; }
 #experiment .slot, #experiment .feature { margin-bottom:16px; }
@@ -246,7 +188,7 @@ export const recipes = [
       "expected": true
     }
   ],
-  css: css + lessonCSS + spacingCSS + motionCSS,
+  css: radioCSS,
   readingGuide: [
     { label: '1. Mount the integration', file: 'radio-view.js', symbol: 'Radio.onDomRefresh', detail: 'The View creates the widget when its DOM is ready. Read onDomRemove for its matching cleanup during render, detach or destroy.' },
     { label: '2. Keep tuner controls', file: 'radio-view.js', symbol: 'RadioTuner.template', detail: 'RadioTuner uses @mnjs/html at one template call site. Global HtmlDomApi setup in main.js keeps the button and slider across playback renders.' },
@@ -325,11 +267,13 @@ export const recipes = [
       "expected": true
     }
   ],
-  css: css + lessonCSS + spacingCSS + motionCSS,
+  css: cheesePatrolCSS,
   readingGuide: [
-    { label: '1. Wait before showing the app', file: 'readiness.js', symbol: 'MissionControl.prepareStart', detail: 'MissionControl.prepareStart awaits readiness. onStart shows the root View only after success.' },
-    { label: '2. A View owns unfinished work', file: 'flight.js', symbol: 'Mission.fly', detail: 'Mission.fly awaits the animation. onBeforeDestroy aborts it; our code prevents a cancelled delivery.' },
-    { label: '3. Cancel through the Region', file: 'flight.js', symbol: 'FlightDeck.cancelFlight', detail: 'FlightDeck.cancelFlight empties the worker Region. Marionette destroys its View and invokes our abort hook.' },
+    { label: '1. Wait until ready', file: 'readiness.js', symbol: 'MissionControl.prepareStart', detail: 'Chapter 1. start() waits here for the hangar. Stopping the Application first aborts the signal.' },
+    { label: '2. Then show the app', file: 'readiness.js', symbol: 'MissionControl.onStart', detail: 'Chapter 1. Marionette calls onStart only after prepareStart succeeds, so this is where the flight screen first appears.' },
+    { label: '3. Do the work', file: 'flight.js', symbol: 'Mission.fly', detail: 'Chapter 2. The ship’s View awaits its flight. The delivery is recorded only if the lines after await get to run.' },
+    { label: '4. Remove the View', file: 'flight.js', symbol: 'FlightDeck.cancelFlight', detail: 'Chapter 2. Emptying the worker Region destroys the ship’s View. The rest of the screen stays.' },
+    { label: '5. Stop its work', file: 'flight.js', symbol: 'Mission.onBeforeDestroy', detail: 'Chapter 2. Marionette calls this as the View leaves. Our line aborts the flight.' },
   ],
   sourceFiles: projects['mission-control']
 },

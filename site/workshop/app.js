@@ -42,6 +42,7 @@ const VictorySummary = View.extend({
     <span class="seal" aria-hidden="true">✳</span></div>`,
   collectionEvents: {
     update: 'render',
+    reset: 'render',
     'change:completed': 'render',
   },
 });

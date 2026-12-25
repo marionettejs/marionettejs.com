@@ -1,0 +1,393 @@
+diff --git a/desk-application.js b/desk-application.js
+index 6384b74..9eaae9f 100644
+--- a/desk-application.js
++++ b/desk-application.js
+@@ -5,17 +5,19 @@ import { Note } from './note.js';
+ import { NoteApplication } from './note-application.js';
+ import { showService } from './show-service.js';
+ 
+-// Owns the evening: the notes, what is selected, and the live feed.
++// Owns the evening: the notes, what is selected, handing notes over, and the
++// live feed.
+ export const DeskApplication = Application.extend({
+   childApps: { note: NoteApplication },
+   viewEvents: {
+     'select:note': 'selectNote',
+     'close:note': 'showQueue',
+     'retry:show': 'retry',
++    'hand:over': 'handOver',
+   },
+   stateEvents: { 'change:selectedId': 'openSelectedNote' },
+   createState() {
+-    return new Model({ selectedId: null, tab: 'open', query: '', pane: 'queue', announcement: '' });
++    return new Model({ selectedId: null, tab: 'open', query: '', pane: 'queue', announcement: '', handingOver: false });
+   },
+   open(options) {
+     return this.start(options).catch(() => this.showView(new DeskError()));
+@@ -48,6 +50,20 @@ export const DeskApplication = Application.extend({
+     note.set('unread', false);
+     this.getChildApp('note').open(note, this.getView().getRegion('note'));
+   },
++  // One at a time, so a drop halfway costs only the notes that had not gone yet.
++  async handOver(assignee) {
++    const state = this.getState();
++    if (state.get('handingOver')) return;
++    const notes = [...this.notes].filter(note => note.get('ticked'));
++    notes.forEach(note => note.set('handoverError', ''));
++    state.set('handingOver', true);
++    const handed = [];
++    for (const note of notes) {
++      if (await note.handOver(assignee)) handed.push(note.id);
++    }
++    state.set('handingOver', false);
++    if (handed.length) state.set('announcement', `${handed.join(', ')} handed to ${assignee}`);
++  },
+   receive({ note: record, entry }) {
+     const isSelected = record.id === this.getState().get('selectedId');
+     let note = this.notes.get(record.id);
+diff --git a/desk-views.js b/desk-views.js
+index db39041..3b22af4 100644
+--- a/desk-views.js
++++ b/desk-views.js
+@@ -130,6 +130,7 @@ export const DeskView = View.extend({
+   childViewTriggers: {
+     'select:note': 'select:note',
+     'close:note': 'close:note',
++    'hand:over': 'hand:over',
+   },
+   events: { keydown: 'onKeydown' },
+   onRender() {
+@@ -147,7 +148,7 @@ export const DeskView = View.extend({
+     else if (!this.getChildView('queue').el.offsetParent) this.getChildView('note').focusHeading();
+   },
+   onKeydown(event) {
+-    if (event.key !== '/' || event.target.closest('input, textarea, select')) return;
++    if (event.key !== '/' || event.target.closest('input:not([type=checkbox]), textarea, select')) return;
+     event.preventDefault();
+     this.getChildView('queue').focusSearch();
+   },
+diff --git a/note-editor.js b/note-editor.js
+index bd8c148..a25cf4b 100644
+--- a/note-editor.js
++++ b/note-editor.js
+@@ -4,10 +4,9 @@ import { html } from '@mnjs/html';
+ import { live } from '@mnjs/html/directives/live.js';
+ import { crew, urgencies } from './show-data.js';
+ 
+-const fields = ['title', 'place', 'assignee', 'urgency'];
+-
+ // Edits stay on the note until they are saved or discarded. Leaving for another
+-// note and coming back opens the editor where it was.
++// note and coming back opens the editor where it was. Only changed fields are
++// kept, so saving a title never undoes a handover made in the meantime.
+ export const NoteEditor = View.extend({
+   tagName: 'form',
+   className: 'note-editor',
+@@ -17,12 +16,13 @@ export const NoteEditor = View.extend({
+     return new Model({ changedBy: '' });
+   },
+   initialize() {
+-    this.model.edits ??= Object.fromEntries(fields.map(field => [field, this.model.get(field) || '']));
++    this.model.edits ??= {};
+   },
+   modelEvents: {
+     entry: 'onEntry',
+     'change:saving': 'render',
+     'change:saveError': 'render',
++    'change:assignee': 'render',
+   },
+   stateEvents: { 'change:changedBy': 'render' },
+   templateContext() {
+@@ -65,8 +65,9 @@ export const NoteEditor = View.extend({
+   },
+   async onSubmit(event) {
+     event.preventDefault();
+-    const { assignee, ...changes } = this.model.edits;
+-    if (!await this.model.save({ ...changes, assignee: assignee || null })) return;
++    const changes = { ...this.model.edits };
++    if (changes.assignee === '') changes.assignee = null;
++    if (!await this.model.save(changes)) return;
+     this.model.edits = null;
+     if (!this.isDestroyed()) this.trigger('close:editor');
+   },
+diff --git a/note.js b/note.js
+index 974400a..a57f9b1 100644
+--- a/note.js
++++ b/note.js
+@@ -2,8 +2,8 @@ import { Model } from '@mnjs/data';
+ import { showService } from './show-service.js';
+ 
+ // A note outlives whichever View is showing it, so work that must survive a
+-// change of selection lives here: the unsent reply, unsaved edits and both
+-// kinds of pending request.
++// change of selection lives here: the unsent reply, unsaved edits and every
++// kind of pending request.
+ export const Note = Model.extend({
+   initialize() {
+     this.reply = new Model({ text: '', sending: false, error: '' });
+@@ -25,6 +25,16 @@ export const Note = Model.extend({
+       return false;
+     }
+   },
++  // Separate from save(), which locks an open editor and replaces its unsaved edits.
++  async handOver(assignee) {
++    try {
++      this.set({ ...await showService.saveNote(this.id, { assignee }), ticked: false });
++      return true;
++    } catch (error) {
++      this.set('handoverError', error.message);
++      return false;
++    }
++  },
+   async sendReply() {
+     const text = this.reply.get('text').trim();
+     if (!text || this.reply.get('sending')) return;
+diff --git a/queue-views.js b/queue-views.js
+index 4638e42..6236315 100644
+--- a/queue-views.js
++++ b/queue-views.js
+@@ -1,6 +1,7 @@
+ import { CollectionView, View } from 'marionette';
+ import { html } from '@mnjs/html';
+-import { me, urgencies } from './show-data.js';
++import { live } from '@mnjs/html/directives/live.js';
++import { crew, me, urgencies } from './show-data.js';
+ 
+ const urgencyOrder = Object.keys(urgencies);
+ 
+@@ -10,29 +11,46 @@ const tabs = {
+   done: { label: 'Done', includes: note => note.get('status') === 'done' },
+ };
+ 
++const isListed = (note, state) => {
++  const { tab, query } = state.toObject();
++  const text = `${note.id} ${note.get('title')} ${note.get('place')} ${note.get('assignee')}`;
++  return tabs[tab].includes(note) && text.toLowerCase().includes(query.trim().toLowerCase());
++};
++
++const countNotes = count => `${count} ${count === 1 ? 'note' : 'notes'}`;
++
+ const NoteRow = View.extend({
+   tagName: 'li',
+   className: 'note-row',
+   modelEvents: { change: 'render' },
+-  stateEvents: { 'change:selectedId': 'onChangeSelected' },
++  stateEvents: { 'change:selectedId': 'onChangeSelected', 'change:handingOver': 'render' },
+   templateContext() {
++    const handingOver = this.getState().get('handingOver');
+     return {
++      handingOver,
+       selected: this.isSelected(),
+-      flag: this.model.get('saveError') ? 'Not saved'
++      flag: this.model.get('handoverError') ? 'Not handed over'
++        : handingOver && this.model.get('ticked') ? 'Handing over'
++        : this.model.get('saveError') ? 'Not saved'
+         : this.model.get('replyFailed') ? 'Not sent'
+         : this.model.get('saving') ? 'Saving'
+         : this.model.get('hasDraft') ? 'Draft'
+         : this.model.get('unread') ? 'New' : '',
+     };
+   },
+-  template: ({ id, dept, title, place, assignee, urgency, selected, flag }) => html`
++  template: ({ id, dept, title, place, assignee, urgency, ticked, handingOver, selected, flag }) => html`
++    <label class="tick"><input type="checkbox" aria-label="Tick ${id}: ${title}" .checked=${live(Boolean(ticked))} ?disabled=${handingOver}></label>
+     <button type="button" class="note-row-button" data-urgency=${urgency} aria-current=${selected}>
+       <span class="note-row-title">${title}</span>
+       ${flag ? html`<span class="flag" data-flag=${flag}>${flag}</span>` : ''}
+       <span class="note-row-meta"><span class="dept" data-dept=${dept}>${id}</span> ${urgencies[urgency]} · ${assignee || 'Nobody yet'}</span>
+     </button>`,
+-  ui: { open: '.note-row-button' },
+-  events: { 'click @ui.open': 'onClick', 'keydown @ui.open': 'onKeydown' },
++  ui: { open: '.note-row-button', tick: '.tick input' },
++  events: {
++    'click @ui.open': 'onClick',
++    'change @ui.tick': 'onChangeTick',
++    'keydown @ui.open, @ui.tick': 'onKeydown',
++  },
+   isSelected() {
+     return this.getState().get('selectedId') === this.model.id;
+   },
+@@ -45,14 +63,19 @@ const NoteRow = View.extend({
+   onClick() {
+     this.trigger('select:note', this.model.id);
+   },
++  onChangeTick({ delegateTarget }) {
++    this.model.set({ ticked: delegateTarget.checked, handoverError: '' });
++    this.el.scrollIntoView({ block: 'nearest' });
++  },
+   onKeydown(event) {
+     const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+     if (!step) return;
+     event.preventDefault();
+-    this.trigger('move:focus', this, step);
++    const control = event.delegateTarget === this.getUI('tick')[0] ? 'tick' : 'open';
++    this.trigger('move:focus', this, step, control);
+   },
+-  focus() {
+-    this.getUI('open')[0].focus();
++  focus({ control = 'open', ...options } = {}) {
++    this.getUI(control)[0].focus(options);
+   },
+ });
+ 
+@@ -73,21 +96,20 @@ const NoteList = CollectionView.extend({
+   childViewTriggers: { 'select:note': 'select:note' },
+   viewComparator: ({ model }) => urgencyOrder.indexOf(model.get('urgency')),
+   viewFilter({ model }) {
+-    const { tab, query } = this.getState().toObject();
+-    const text = `${model.id} ${model.get('title')} ${model.get('place')} ${model.get('assignee')}`;
+-    return tabs[tab].includes(model) && text.toLowerCase().includes(query.trim().toLowerCase());
++    return isListed(model, this.getState());
+   },
+   stateEvents: { 'change:tab': 'filter', 'change:query': 'filter' },
+   collectionEvents: { 'change:status': 'filter', 'change:assignee': 'filter', 'change:urgency': 'sort' },
+   childViewEvents: { 'move:focus': 'onMoveFocus' },
+-  onMoveFocus(row, step) {
++  onMoveFocus(row, step, control) {
+     const index = this.children.findIndexByView(row);
+-    this.children.findByIndex(index + step)?.focus();
++    this.children.findByIndex(index + step)?.focus({ control });
+   },
+ });
+ 
+ const QueueTabs = View.extend({
+   className: 'queue-tabs',
++  ui: { selected: '[aria-pressed=true]' },
+   attributes: { role: 'group', 'aria-label': 'Show' },
+   stateEvents: { 'change:tab': 'render' },
+   collectionEvents: { update: 'render', 'change:status': 'render', 'change:assignee': 'render' },
+@@ -105,6 +127,57 @@ const QueueTabs = View.extend({
+   onClickTab({ delegateTarget }) {
+     this.getState().set('tab', delegateTarget.value);
+   },
++  focus(options) {
++    this.getUI('selected')[0].focus(options);
++  },
++});
++
++// Only there while something is ticked. Ticks outlast a search or a change of
++// tab, so it says when some of them are out of sight.
++const Handover = View.extend({
++  ui: { person: '#handover-person' },
++  stateEvents: { 'change:handingOver': 'render', 'change:tab': 'render', 'change:query': 'render' },
++  collectionEvents: {
++    'change:ticked': 'render',
++    'change:handoverError': 'render',
++    'change:status': 'render',
++    'change:assignee': 'render',
++  },
++  templateContext() {
++    const state = this.getState();
++    const handingOver = state.get('handingOver');
++    const ticked = [...this.collection].filter(note => note.get('ticked'));
++    const failed = handingOver ? [] : ticked.filter(note => note.get('handoverError'));
++    return {
++      handingOver,
++      count: ticked.length,
++      hidden: ticked.filter(note => !isListed(note, state)).length,
++      error: failed.length ? `${failed[0].get('handoverError')} ${countNotes(failed.length)} not handed over.` : '',
++    };
++  },
++  template: ({ count, hidden, handingOver, error }) => html`${count ? html`
++    <form class="handover" aria-label="Hand over ticked notes">
++      <p><strong>${countNotes(count)} ticked</strong>${hidden ? `, ${hidden} not in this list` : ''}</p>
++      <label class="sr-only" for="handover-person">Hand over to</label>
++      <select id="handover-person" required ?disabled=${handingOver}>
++        <option value="">Hand over to…</option>
++        ${crew.filter(name => name !== me).map(name => html`<option value=${name}>${name}</option>`)}
++      </select>
++      <button type="submit" class="primary" aria-disabled=${handingOver}>${handingOver ? 'Handing over…' : error ? 'Try again' : 'Hand over'}</button>
++      ${error ? html`<p class="save-error" role="alert">${error}</p>` : ''}
++    </form>` : ''}`,
++  events: { 'submit form': 'onSubmit' },
++  onSubmit(event) {
++    event.preventDefault();
++    this.trigger('hand:over', this.getUI('person')[0].value);
++  },
++  onBeforeRender() {
++    // Only restore focus if this render removes the focused control.
++    this.hadFocus = this.el.matches(':focus-within');
++  },
++  onRender() {
++    if (this.hadFocus && !this.el.matches(':focus-within')) this.trigger('lose:focus');
++  },
+ });
+ 
+ export const QueueView = View.extend({
+@@ -115,19 +188,22 @@ export const QueueView = View.extend({
+       <input id="queue-search" type="search" placeholder="Search notes" autocomplete="off">
+       <div class="tabs-region"></div>
+     </div>
+-    <div class="list-region"></div>`,
+-  regions: { tabs: '.tabs-region', list: '.list-region' },
++    <div class="list-region"></div>
++    <div class="handover-region"></div>`,
++  regions: { tabs: '.tabs-region', list: '.list-region', handover: '.handover-region' },
+   ui: { search: '#queue-search' },
+   events: {
+     'input @ui.search': 'onInputSearch',
+     'keydown @ui.search': 'onKeydownSearch',
+   },
+-  childViewTriggers: { 'select:note': 'select:note' },
++  childViewEvents: { 'lose:focus': 'onHandoverLoseFocus' },
++  childViewTriggers: { 'select:note': 'select:note', 'hand:over': 'hand:over' },
+   onRender() {
+     const { collection } = this;
+     const state = this.getState();
+     this.showChildView('tabs', new QueueTabs({ collection, state }));
+     this.showChildView('list', new NoteList({ collection, state }));
++    this.showChildView('handover', new Handover({ collection, state }));
+   },
+   onInputSearch({ delegateTarget }) {
+     this.getState().set('query', delegateTarget.value);
+@@ -140,8 +216,11 @@ export const QueueView = View.extend({
+   focusSearch() {
+     this.getUI('search')[0].focus();
+   },
+-  focusSelected() {
++  focusSelected(options) {
+     const rows = this.getChildView('list').children;
+-    (rows.find(row => row.isSelected()) || rows.first())?.focus();
++    (rows.find(row => row.isSelected()) || rows.first() || this.getChildView('tabs')).focus(options);
++  },
++  onHandoverLoseFocus() {
++    this.focusSelected({ preventScroll: true });
+   },
+ });
+diff --git a/style.css b/style.css
+index 84803b9..a045e7e 100644
+--- a/style.css
++++ b/style.css
+@@ -44,7 +44,7 @@
+   .clock-label { margin-top:3px; font-size:12px; }
+ 
+   .queue-region { min-height:0; }
+-  .queue { height:100%; display:grid; grid-template-rows:auto minmax(0,1fr); }
++  .queue { height:100%; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+   .queue-tools { padding:28px 16px 10px; display:grid; gap:10px; border-bottom:1px solid var(--rule); }
+   input, select, textarea { width:100%; padding:9px 11px; border:1.5px solid var(--ink); border-radius:4px; background:var(--card); color:var(--ink); font:inherit; font-size:14px; }
+   input::placeholder, textarea::placeholder { color:#6b6377; opacity:1; }
+@@ -53,8 +53,10 @@
+   .queue-tabs button span { font-weight:400; }
+   .queue-tabs button[aria-pressed=true] { background:var(--wash); color:var(--ink); }
+   .list-region { overflow-y:auto; overscroll-behavior:auto; scrollbar-width:thin; }
+-  .note-row { border-bottom:1px solid var(--rule); }
+-  .note-row-button { position:relative; display:grid; grid-template-columns:1fr auto; gap:6px 12px; width:100%; padding:11px 16px 12px 20px; border:0; border-radius:0; text-align:left; font-weight:400; }
++  .note-row { position:relative; border-bottom:1px solid var(--rule); }
++  .tick { position:absolute; z-index:1; inset:0 auto 0 4px; width:40px; display:grid; place-items:center; cursor:pointer; }
++  .tick input { width:18px; height:18px; margin:0; padding:0; accent-color:var(--ink); cursor:inherit; }
++  .note-row-button { position:relative; display:grid; grid-template-columns:1fr auto; gap:6px 12px; width:100%; padding:11px 16px 12px 46px; border:0; border-radius:0; text-align:left; font-weight:400; }
+   .note-row-button:hover { background:#f6f4f9; }
+   .note-row-button[aria-current=true] { background:var(--tint); }
+   .note-row-button:has([data-dept=AUT]) { --tint:#ffd45e; } .note-row-button:has([data-dept=LX]) { --tint:#a9c6ff; } .note-row-button:has([data-dept=SND]) { --tint:#9fdccb; }
+@@ -70,6 +72,10 @@
+   [aria-current=true] .flag { color:var(--ink); }
+   .no-matches { display:grid; gap:4px; padding:36px 20px; text-align:center; color:var(--soft); }
+   .no-matches strong { color:var(--ink); }
++  .handover { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; padding:12px 16px; border-top:1px solid var(--rule); background:var(--card); }
++  .handover p { grid-column:1/-1; color:var(--soft); font-size:13px; }
++  .handover strong { color:var(--ink); }
++  .handover .save-error { margin-top:0; padding:0; color:#a81d0e; }
+ 
+   .note-region { min-height:0; min-width:0; background:var(--wash); }
+   .note { height:100%; display:grid; grid-template:auto auto minmax(0,1fr) auto / minmax(0,1fr) clamp(150px,30%,250px); background:var(--tint); }

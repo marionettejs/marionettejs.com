@@ -44,11 +44,11 @@ export function validateAction(input) {
 const scriptJSON = value => JSON.stringify(value).replaceAll('<', '\\u003c').replaceAll('>', '\\u003e').replaceAll('&', '\\u0026');
 const html = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-function boot(config, loadProject, provideBindings) {
-  const { app, vendor, token, standalone, version, revision, project, vendorModules } = config;
+function boot(config, loadProject, provideBindings, createStrings) {
+  const { app, vendor, token, standalone, version, revision, project, vendorModules, stringsStyle } = config;
   const postToParent = parent.postMessage.bind(parent);
   const errors = [];
-  let port, appModule, library, ready = false, snapshotTimer;
+  let port, appModule, library, strings, ready = false, snapshotTimer;
   const clip = (value, length = 1500) => String(value).slice(0, length);
   function inspectRecipe() {
     if (typeof appModule?.inspectRecipe !== 'function') return null;
@@ -68,6 +68,29 @@ function boot(config, loadProject, provideBindings) {
     };
     } catch (error) { return { inspectionError: clip(error?.message || error) }; }
   }
+  function ownership() {
+    if (createStrings && !strings && library && appModule?.region instanceof library.Region) {
+      strings = createStrings({ root: appModule.region, surface: document.body, watch: false,
+        locate({ owner, name, slot }) {
+          // Match a live function or class declaration in the submitted module.
+          // For arbitrary code without a unique match, open the file at its start.
+          const source = app.code;
+          const unique = text => text && source.indexOf(text) === source.lastIndexOf(text) ? source.indexOf(text) : -1;
+          let pos = typeof owner.template === 'function' ? unique(Function.prototype.toString.call(owner.template)) : -1;
+          if (pos < 0) pos = unique("className: '" + name + "'");
+          if (pos < 0) pos = unique('className: "' + name + '"');
+          const match = [...source.slice(0, pos < 0 ? 0 : pos).matchAll(/(?:const|let|var)\s+(\w+)\s*=\s*(?:Collection)?View\.extend\(/g)].at(-1);
+          const start = match?.index ?? Math.max(pos,0);
+          return { file:'app.js', symbol:match?.[1] || slot || name, start, line:pos < 0 ? 0 : source.slice(0,start).split('\n').length };
+        },
+        reveal({ start }) { port?.postMessage({type:'owner-source', start}); } });
+    }
+    return strings;
+  }
+  function outline() {
+    try { return ownership()?.outline().slice(0, 60).map(line => clip(line, 160)) ?? []; }
+    catch { return []; }
+  }
   function snapshot() {
     const region = appModule?.region;
     return {
@@ -80,7 +103,8 @@ function boot(config, loadProject, provideBindings) {
       region: library && region instanceof library.Region ? {
         hasView: region.hasView(), rendered: region.currentView?.isRendered() ?? false,
         attached: region.currentView?.isAttached() ?? false
-      } : null
+      } : null,
+      ownership: outline()
     };
   }
   function send(id) {
@@ -103,7 +127,7 @@ function boot(config, loadProject, provideBindings) {
   document.addEventListener('click', event => { if (event.target.closest?.('a')) event.preventDefault(); }, true);
   async function start() {
     const css = document.createElement('style');
-    css.textContent = app.css;
+    css.textContent = app.css + (standalone ? '' : stringsStyle);
     document.head.append(css);
     if (project) {
       try {
@@ -157,6 +181,7 @@ function boot(config, loadProject, provideBindings) {
             el.dispatchEvent(new Event('change', { bubbles: true }));
           }
         }
+        if (data.type === 'strings') ownership()?.[data.on ? 'show' : 'hide']();
         send(data.id);
       } catch (error) { port.postMessage({ type: 'action-error', id: data.id, error: clip(error.message) }); }
     };
@@ -166,11 +191,12 @@ function boot(config, loadProject, provideBindings) {
   postToParent({ type: 'pg-ready', token }, '*');
 }
 
-export function runnerDocument({ app, vendor, token, standalone = false, project }) {
+export function runnerDocument({ app, vendor, token, standalone = false, project, inspector }) {
+  const { createStrings, stringsStyle = '' } = inspector || {};
   validateApp(app);
   if (!/^[a-f0-9-]+$/.test(token)) throw new Error('Invalid runner token.');
   const csp = `default-src 'none'; script-src 'nonce-${token}' blob:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${html(app.title)}</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif}button,input,select,textarea{font:inherit;max-width:100%}:focus-visible{outline:3px solid #2869e8;outline-offset:3px}#runner-errors{white-space:pre-wrap;overflow-wrap:anywhere;background:#2e1518;color:#ffd1cb;padding:20px;font:12px/1.6 monospace}</style></head><body><main id="app"></main><pre id="runner-errors" hidden role="alert"></pre><script nonce="${token}" type="module">(${boot.toString()})(${scriptJSON({ app, vendor, token, standalone, version, revision, project, vendorModules })}, ${importProject.toString()}, ${provideWorkshopBindings.toString()});</script></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${html(app.title)}</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif}button,input,select,textarea{font:inherit;max-width:100%}:focus-visible{outline:3px solid #2869e8;outline-offset:3px}body[data-strings]{position:relative;min-height:100vh;isolation:isolate}#runner-errors{white-space:pre-wrap;overflow-wrap:anywhere;background:#2e1518;color:#ffd1cb;padding:20px;font:12px/1.6 monospace}</style></head><body><main id="app"></main><pre id="runner-errors" hidden role="alert"></pre><script nonce="${token}" type="module">(${boot.toString()})(${scriptJSON({ app, vendor, token, standalone, version, revision, project, vendorModules, stringsStyle })}, ${importProject.toString()}, ${provideWorkshopBindings.toString()}, ${createStrings?.toString() || 'null'});</script></body></html>`;
 }
 
 export function standaloneDocument(app, vendor, license, token) {
