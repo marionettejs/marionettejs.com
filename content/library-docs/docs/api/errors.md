@@ -32,7 +32,7 @@ Only the listed metadata fields (`code`, `description`, `fileName`, `lineNumber`
 
 ## Find a diagnostic
 
-Use the package's [local documentation helper](../agents.md#local-contract-lookup) from the application's directory. Replace `<skill>` with the installed or copied `skills/marionette` directory:
+Use the package's [local documentation helper](../agents.md#local-contract-lookup) from the application's directory. Replace `<skill>` with the installed package's `skills/marionette` directory.
 
 ```sh
 node <skill>/scripts/docs.mjs --diagnostic MN0019
@@ -289,5 +289,11 @@ Use the documented public Marionette API instead of reading or calling this priv
 application-root-region-required. Status: **active**. Applies to Application.
 
 Configure the Application region before calling showView() with a root View.
+
+## MN0042
+
+unknown-view-wiring. Status: **active**. Applies to CollectionView, View.
+
+Match the literal name to a declared handler, ui key or Region on the View. See [docs/tooling.md#lint-javascript](../tooling.md#lint-javascript) for the opt-in marionette/no-unknown-view-wiring rule.
 
 <!-- diagnostics:end -->

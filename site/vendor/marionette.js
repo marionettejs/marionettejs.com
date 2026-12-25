@@ -3974,7 +3974,7 @@ var ApplicationBase = /* @__PURE__ */ ((methods) => {
     return this._preparedView || this._displayedView;
   }
 });
-var version = "5.2.1";
+var version = "5.3.0";
 function copyApi(api) {
   return {
     ...api

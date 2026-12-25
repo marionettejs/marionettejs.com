@@ -209,7 +209,7 @@ check('the downloaded project runs on its own, with the brief an agent needs', a
   }
   assert.equal(zip.getEntry('source.js'), null);
   assert.match(zip.readAsText('README.md'), /Who owns what[\s\S]*note-application\.js[\s\S]*llms\.txt/);
-  assert.equal(JSON.parse(zip.readAsText('vendor/runtime.json')).version, '5.2.1');
+  assert.equal(JSON.parse(zip.readAsText('vendor/runtime.json')).version, '5.3.0');
   const local = await staticServer({ root: directory, types: { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' } });
   try {
     const project = await session.newPage();

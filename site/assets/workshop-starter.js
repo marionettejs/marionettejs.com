@@ -6,13 +6,13 @@ export const starter = {
 };
 export const runtime = {
   "package": "marionette",
-  "version": "5.2.1",
-  "revision": "5dfdf955d0a05d09dd70413bfed118bc08f9e15e",
-  "bundleSha256": "6be694622dbd97e5e5d3ff49891c0b46048be186718a2247f8449f352cc1962f",
+  "version": "5.3.0",
+  "revision": "49d1463399088af07495dd2b9ade9616fb008ebf",
+  "bundleSha256": "3a3d7e100c1907cd56ec0beee7e99901d122a4270b919ed837cbfa6f838fc0c5",
   "data": {
     "package": "@mnjs/data",
-    "version": "5.2.1",
-    "integrity": "sha512-VENNyvX90O4k1FCejDewQ2qH0BzamFw16zerV4lrV1E/uEzb7Yx+HEaWHP2bqXbte2UYCdCo/etYFf7G0wNZ2Q=="
+    "version": "5.3.0",
+    "integrity": "sha512-KEObiNKdZ0cpmEQBqJf5R70882sWTFlQIBisuQCbgiONU5RiE4hogxtqVMm4wT9+bf1Q9IBf9eh80LVo+SPGqA=="
   },
   "html": {
     "package": "@mnjs/html",

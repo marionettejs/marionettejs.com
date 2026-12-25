@@ -1,9 +1,7 @@
 import { marked } from 'marked';
 import { escapeHtml as escape } from '../../scripts/html.mjs';
-import { installerPreview } from '../../scripts/agent-setup.mjs';
 
-// Private Christmas proof. Confirm publication approval and date after the npm smoke test.
-export const release530Post = installerPreview ? {
+export const release530Post = {
   title: 'The frontend framework for coding agents',
   description: 'Marionette 5.3.0 gives your agent a skill, a starting point, and a few more ways to catch its own mistakes.',
   path: '/news/marionette-5-3/',
@@ -19,7 +17,7 @@ export const release530Post = installerPreview ? {
   author: { '@type': 'Organization', name: 'Marionette project', url: 'https://marionettejs.com' },
   article: true,
   active: 'news'
-} : null;
+};
 
 const reading = marked.parse(`’Twas the night before Christmas, and all through the code,<br>
 The elves were still working in high reasoning mode.<br>
@@ -60,7 +58,7 @@ Projects created with this starter enable ESLint wiring checks that catch missin
 Merry Christmas from Marionette. Pull a few strings.
 `).replaceAll('<pre>', '<pre class="news-command" tabindex="0">');
 
-export const release530Page = release530Post && {
+export const release530Page = {
   ...release530Post,
   title: `${release530Post.title} — Marionette`,
   headline: release530Post.title,

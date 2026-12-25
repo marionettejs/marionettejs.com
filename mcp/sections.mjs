@@ -18,7 +18,11 @@ export function searchSections(sections, query, index, lookup = new Map(sections
   }));
 }
 
-export const sectionMetadata = ({ content, ...section }) => ({ ...section, characters: content.length });
+export function sectionMetadata({ content, ...section }) {
+  // Node and workerd can differ in the last bit of logarithms. Round only the score sent after ranking.
+  if (section.score !== undefined) section.score = Number(section.score.toPrecision(12));
+  return { ...section, characters: content.length };
+}
 
 export function selectSections(sections, ids, maxCharacters, lookup = new Map(sections.map(section => [section.id, section]))) {
   const requested = [...new Set(ids)].map(id => {

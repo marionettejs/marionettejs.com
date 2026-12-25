@@ -95,11 +95,8 @@ export const setupOutro = `### Prefer just the docs connection?
 [Standalone MCP setup](https://marionettejs.com/docs/mcp/) remains available. Before using the plugin's hosted docs, confirm that **both version and source revision match** your installed package. If they differ, use the installed Markdown and lookup scripts. Copying the skill does not require MCP.
 `;
 
-// Preview the launch against an older archive without relabelling that archive.
-export const installerPreview = process.env.MARIONETTE_SKILL_PREVIEW === '1';
 export const released = /^5\.(?:[3-9]|\d{2,})\.\d+$/.test(release);
-const showInstaller = released || installerPreview;
-const primary = `${!installerPreview ? '' : '**5.3.0 preview · Wait for publication before running this command.**\n\n'}Run once from the repository root. This installs project skill loaders for Codex and Claude Code. They point your agent to the guides in your app’s installed Marionette package.
+const primary = `Run once from the repository root. This installs project skill loaders for Codex and Claude Code. They point your agent to the guides in your app’s installed Marionette package.
 
 If you previously copied the skill by hand, move your old \`.agents/skills/marionette\` or \`.claude/skills/marionette\` folder aside first so you can keep your changes.
 
@@ -110,13 +107,13 @@ ${fence('npx marionette@latest skill')}
 New project? [Install Marionette and render your first View](https://marionettejs.com/docs/quick-start/).`;
 
 const alternatives = `${setupPrerequisites}\n## Choose your coding agent\n\n${clients.map(client => client.markdown).join('\n')}\n${setupOutro}`;
-export const setupMarkdown = showInstaller
+export const setupMarkdown = released
   ? `${primary}\n\n## Manual setup, plugins and MCP\n\n${alternatives}`
   : `${setupIntro}\n${alternatives}`;
 
 export function setupHtml(render, moduleUrl) {
   const options = `${render(setupPrerequisites)}${render("## Choose your coding agent")}<div class="agent-selector" hidden><label for="agent-client">Your coding agent</label><select id="agent-client" aria-controls="agent-instructions">${clients.map(client => `<option value="${client.id}">${client.name}</option>`).join('')}</select><p id="agent-selection-status" class="sr-only" role="status"></p></div><noscript><p>All client instructions are shown below. Select and copy commands directly.</p></noscript><div id="agent-instructions">${clients.map(client => `<section data-agent-client="${client.id}" aria-label="${client.name} setup">${render(client.markdown)}</section>`).join('')}</div>${render(setupOutro)}`;
-  const instructions = showInstaller
+  const instructions = released
     ? `<div class="agent-install">${render(primary.replace('https://marionettejs.com/docs/quick-start/', '/docs/quick-start/'))}</div><details class="agent-alternatives"><summary>Manual setup, plugins and MCP</summary>${options}</details>`
     : render(setupIntro) + options;
   return `<div class="agent-setup">${instructions}</div><script type="module" src="${moduleUrl}"></script>`;

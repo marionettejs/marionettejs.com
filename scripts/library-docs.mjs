@@ -108,7 +108,7 @@ function linkResolver(page, pages, manifest, format = 'html') {
       return href;
     }
     const [pathname, fragment] = (github ? github[3] : href).split('#');
-    const source = github ? pathname : posix.normalize(posix.join(posix.dirname(page.source), pathname));
+    const source = github ? pathname : posix.normalize(posix.join(posix.dirname(page.linkSource ?? page.source), pathname));
     const target = bySource.get(source);
     return `${target ? (format === 'markdown' ? markdownUrl(target) : pageUrl(target)) : resources.has(source) ? `/docs/source/${source}` : githubUrl({ ...manifest, sourceRevision: readingRevision(page, manifest) }, source)}${fragment ? `#${fragment}` : ''}`;
   };
@@ -297,10 +297,12 @@ async function buildDiagnostics({ out, shell, manifest, asset, schema, sectionId
       .filter(Boolean).map(page => `[${page.title}](/${page.route}/)`).join(' · ');
     const markdown = `# ${title}\n\nStatus: ${diagnostic.status}\nReported by: ${diagnostic.surfaces.join(', ')}\nObjects: ${diagnostic.objects.join(', ')}\nCategory: ${diagnostic.category}\nSeverity: ${diagnostic.severity}\n\n## Remediation\n\n${diagnostic.remediation}\n\n${references}\n\n[Check and debug an application](/docs/tooling/)\n\n[Diagnostic catalog](/errors/) · [Source identity](/docs/manifest.json)\n`;
     index += `- [${title}](${diagnostic.docsAnchor}): ${diagnostic.status}\n`;
-    const page = { source: asset.source, route: `errors/${diagnostic.code}`, title, sha256: asset.sha256, markdown };
-    const { html } = renderMarkdown(page, [], manifest);
+    // Remediation links are relative to their packaged guide, while the source remains the JSON catalog.
+    const linkSource = diagnostic.docsSection?.split('#')[0];
+    const page = { source: asset.source, linkSource, route: `errors/${diagnostic.code}`, title, sha256: asset.sha256, markdown };
+    const { html } = renderMarkdown(page, manifest.pages, manifest);
     await mkdir(resolve(out, 'errors', diagnostic.code), { recursive: true });
-    await writeFile(resolve(out, 'errors', `${diagnostic.code}.md`), deriveMarkdown(page, [], manifest));
+    await writeFile(resolve(out, 'errors', `${diagnostic.code}.md`), deriveMarkdown(page, manifest.pages, manifest));
     await writeFile(resolve(out, 'errors', diagnostic.code, 'index.html'), shell({ title: `${title} — Marionette`, description: `${title}. ${diagnostic.remediation}`, active: 'docs', route: `/errors/${diagnostic.code}/`, markdown: `/errors/${diagnostic.code}.md`, body: wrap(html) }));
   }
   await writeFile(resolve(out, 'errors/index.md'), deriveMarkdown({ source: asset.source, route: 'errors', title: 'Diagnostic codes', sha256: asset.sha256, markdown: index }, [], manifest));

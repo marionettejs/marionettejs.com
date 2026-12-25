@@ -93,8 +93,14 @@ test('diagnostics retain active and retired identities with machine-readable rem
     const markdown = await readFile(resolve(root, 'dist/errors', `${entry.code}.md`), 'utf8');
     assert.ok(markdown.includes(`Status: ${entry.status}`));
     assert.ok(markdown.includes(`Reported by: ${entry.surfaces.join(', ')}`));
-    assert.ok(markdown.includes(entry.remediation));
+    const remedy = entry.remediation.replace('(../tooling.md#lint-javascript)', '(/docs/tooling.md#lint-javascript)');
+    assert.ok(markdown.includes(remedy), entry.code);
     const html = await readFile(resolve(root, 'dist/errors', entry.code, 'index.html'), 'utf8');
+    if (entry.code === 'MN0042') {
+      assert.ok(html.includes('href="/docs/tooling/#lint-javascript"'));
+      assert.ok(markdown.includes('](/docs/tooling.md#lint-javascript)'));
+      assert.match(await readFile(resolve(root, 'dist/docs/tooling/index.html'), 'utf8'), /id="lint-javascript"/);
+    }
     if (entry.objects.includes('Radio')) assert.ok(html.includes('href="/docs/packages/radio/"'), entry.code);
     if (entry.objects.includes('StateApi')) assert.ok(html.includes('href="/docs/api/providers/data/"'), entry.code);
     assert.ok(html.includes(`type="text/markdown" href="/errors/${entry.code}.md"`));
