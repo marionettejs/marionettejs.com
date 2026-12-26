@@ -7,9 +7,9 @@ import { Radio } from './radio-view.js';
 const RadioStation = View.extend({
   template: () => html`
     <div class="slot"></div>
-    <div class="controls"><button id="replace-widget">1. Swap radio</button>
-    <button id="broadcast-radio">2. Broadcast again 📡</button>
-    <button id="destroy-owner">Close the station</button></div>
+    <div class="controls"><button id="replace-widget"><b>1</b> Swap radio</button>
+    <button id="broadcast-radio"><b>2</b> Broadcast</button>
+    <button id="destroy-owner">Close station</button></div>
   `,
   regions: {
     widget: '.slot',

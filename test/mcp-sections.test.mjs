@@ -1,8 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { documentSections } from '../mcp/index-sections.mjs';
-import { indexSections, searchSections, selectSections } from '../mcp/sections.mjs';
+import { indexSections, searchSections, selectSections, sectionMetadata } from '../mcp/sections.mjs';
 import { searchSections as canonicalSearch, prepareSectionSearch } from '../content/library-docs/skills/marionette/scripts/search.mjs';
+test('section metadata stabilizes wire scores without changing the ranked input', () => {
+  const hit = { content: 'text', score: 7.287799903767414 };
+  assert.deepEqual(sectionMetadata(hit), sectionMetadata({ ...hit, score: 7.2877999037674135 }));
+  assert.equal(sectionMetadata(hit).score, 7.28779990377);
+  assert.equal(hit.score, 7.287799903767414);
+  assert.deepEqual(sectionMetadata({ content: 'text' }), { characters: 4 });
+});
+
 const doc = markdown => ({ id: 'docs/example.md', title: 'Example', markdown, url: 'https://marionettejs.com/docs/example/', sha256: 'fixture' });
 
 test('sections preserve source, ignore fenced headings, and match nested duplicate anchors', () => {

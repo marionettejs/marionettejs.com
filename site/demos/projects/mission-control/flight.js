@@ -1,9 +1,8 @@
 import { View } from 'marionette';
-import { animateFlight } from './motion.js';
 import { html } from '@mnjs/html';
+import { animateFlight } from './motion.js';
+import { ship, wedge, bang, scenery } from './art.js';
 
-// Region replacement destroys the old Mission. Its owned AbortController
-// cancels the flight; only successful completion updates the View's state.
 const flightDuration = 3000;
 const beamWindow = {
   start: 0.4,
@@ -11,79 +10,64 @@ const beamWindow = {
 };
 function flightContext({ progress, status, commits }) {
   const outcomes = {
-    ready: ['🚀', 'Ready on the launchpad. Three seconds to the moon.'],
-    flying: ['🚀', 'In flight. The moon has ordered extra cheese.'],
-    landed: ['🧀', 'Delivered! One cheese write. Zero interplanetary invoices paid.'],
-    failed: ['💥', 'Engine failed. No cheese delivered. Try a fresh mission.'],
-    retired: ['🚀', `Retired: ${commits} deliveries. This flight cannot do more work.`],
+    ready: [ship, 'Ready on the roof. Three seconds to the moon.'],
+    flying: [ship, 'In flight. The moon has ordered extra cheese.'],
+    landed: [wedge, 'Delivered! One wedge. Zero interplanetary invoices paid.'],
+    failed: [bang, 'Engine failed. No cheese delivered. Try a fresh ship.'],
+    retired: [ship, `Retired: ${commits} deliveries. This flight cannot do more work.`],
   };
-  const [icon, message] = outcomes[status];
+  const [picture, message] = outcomes[status];
   return {
-    icon,
+    picture,
     message,
     left: 10 + 80 * progress,
   };
 }
-const flightTemplate = ({ left, icon, message }) => html`
-  <div class="flight-path">
-    <span class="planet earth">🌍</span>
-    <div class="beam-zone" aria-hidden="true"></div>
-    <span class="beam-cannon" aria-hidden="true">📡</span>
-    <small class="beam-label">BEAM ZONE · 40–60%</small>
-    <span class="rocket" aria-label="Cheese delivery rocket"
-      style="left:${left}%;transform:translateX(-50%) rotate(45deg)">${icon}</span>
-    <span class="planet moon">🌕</span>
-  </div>
+const flightTemplate = ({ left, picture, message }) => html`
+  <span class="rocket" role="img" aria-label="Cheese delivery rocket" style="left:${left}%">${picture}</span>
   <p class="result" role="status">${message}</p>`;
+
+// Chapter 2. A Mission is a View with one unfinished job. It makes its own
+// AbortController, so destroying the View also calls off the delivery.
 const Mission = View.extend({
   ui: {
     rocket: '.rocket',
   },
+  initialize() {
+    this.controller = new AbortController();
+  },
   createState() {
     return {
-      controller: new AbortController(),
-      commits: 0,
       status: 'flying',
       progress: 0,
+      commits: 0,
     };
   },
   templateContext() {
     return flightContext(this.getState());
   },
   template: flightTemplate,
-  // An explicit background task, started by FlightDeck after region.show.
-  // View lifecycle hooks remain synchronous; they do not await this Promise.
+  // FlightDeck starts this after showing the View. Lifecycle hooks do not await it.
   async fly({ guided = false } = {}) {
     const state = this.getState();
-    const [rocket] = this.getUI('rocket');
-    this.animation = animateFlight(rocket, {
+    const { signal } = this.controller;
+    this.animation = animateFlight(this.getUI('rocket')[0], {
       duration: flightDuration,
+      signal,
       guided,
       onPause: () => this.triggerMethod('pause:flight'),
     });
-    const cancel = () => this.animation.cancel();
-    state.controller.signal.addEventListener('abort', cancel, {
-      once: true,
-    });
     try {
       await this.animation.finished;
-      if (state.controller.signal.aborted || this.isDestroyed()) {
-        return;
-      }
+      if (signal.aborted) return;
       Object.assign(state, {
-        commits: state.commits + 1,
         status: 'landed',
         progress: 1,
+        commits: state.commits + 1,
       });
     } catch (error) {
-      if (state.controller.signal.aborted) {
-        return;
-      }
-      if (state.status !== 'failed') {
-        throw error;
-      }
-    } finally {
-      state.controller.signal.removeEventListener('abort', cancel);
+      if (signal.aborted) return;
+      if (state.status !== 'failed') throw error;
     }
     this.animation.cancel();
     this.render();
@@ -95,12 +79,10 @@ const Mission = View.extend({
       : this.getState().progress;
   },
   snapshot() {
-    const state = this.getState();
-    const progress = this.getProgress();
     return {
-      progress,
-      commits: state.commits,
       status: 'retired',
+      progress: this.getProgress(),
+      commits: this.getState().commits,
     };
   },
   fail() {
@@ -108,14 +90,11 @@ const Mission = View.extend({
     if (state.status !== 'flying') {
       return;
     }
-    Object.assign(state, {
-      progress: this.snapshot().progress,
-      status: 'failed',
-    });
+    Object.assign(state, { status: 'failed', progress: this.getProgress() });
     this.animation.cancel();
   },
   onBeforeDestroy() {
-    this.getState().controller.abort();
+    this.controller.abort();
   },
 });
 const RetiredFlight = View.extend({
@@ -123,28 +102,19 @@ const RetiredFlight = View.extend({
   templateContext() {
     return flightContext(this.model);
   },
-  template: model =>
-    html`<small>RETIRED FLIGHT — frozen at the moment its View left</small>${flightTemplate(model)}`,
+  template: model => html`
+    <small>RETIRED FLIGHT, frozen at the moment its View left</small>
+    <div class="flight-arena">${scenery}${flightTemplate(model)}</div>`,
 });
 // The beam is a sibling View, so its flash survives a hit destroying the ship.
 const Beam = View.extend({
   className: 'beam',
   template: () => html``,
   flash() {
-    this.animation = this.el.animate(
-      [
-        {
-          opacity: 1,
-        },
-        {
-          opacity: 0,
-        },
-      ],
-      {
-        duration: 500,
-        fill: 'forwards',
-      },
-    );
+    this.animation = this.el.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 500,
+      fill: 'forwards',
+    });
   },
   onBeforeDestroy() {
     this.animation?.cancel();
@@ -173,16 +143,13 @@ const FlightControls = View.extend({
   onClickExploration() {
     this.getState().exploring = !this.getState().exploring;
   },
-  template: ({
-    flying,
-    exploring,
-    paused,
-  }) => html`<button id="guided-flight">Guided flight · pause halfway</button>
-    <button id="cancel-flight" ?disabled=${!paused}>Cancel this flight</button>
-    <p class="fine flight-game-label">Or play: launch a three-second courier and time your beam.</p>
-    <button id="launch-worker">Launch / restart 🚀</button>
-    <button id="fire-beam" ?disabled=${!flying}>Fire beam ⚡</button>
-    <details class="flight-more" ?open=${exploring}><summary>Try an engine failure</summary><button id="fail-worker" ?disabled=${!flying}>Break the engine 💥</button></details>`,
+  template: ({ flying, exploring, paused }) => html`
+    <button id="guided-flight" class="primary">Guided flight · pause halfway</button>
+    <button id="cancel-flight" class="primary" ?disabled=${!paused}>Cancel this flight</button>
+    <p class="fine flight-game-label">Or work the beam yourself. The ship crosses in three seconds.</p>
+    <button id="launch-worker">Launch / restart</button>
+    <button id="fire-beam" ?disabled=${!flying}>Fire beam</button>
+    <details class="flight-more" ?open=${exploring}><summary>Try an engine failure</summary><button id="fail-worker" ?disabled=${!flying}>Break the engine</button></details>`,
   ui: {
     guided: '#guided-flight',
     cancel: '#cancel-flight',
@@ -199,22 +166,22 @@ const FlightControls = View.extend({
     'click @ui.fail': 'click:breakEngine',
   },
 });
+// The deck owns the night sky, the beam and the controls. Only the ship and its
+// caption live in the worker Region, so only they leave when a flight does.
 const FlightDeck = View.extend({
   className: 'flight-deck',
   template: () => html`
     <div class="flight-arena">
-      <div class="slot flight-slot">${flightTemplate(
-        flightContext({
-          progress: 0,
-          status: 'ready',
-          commits: 0,
-        }),
-      )}</div>
+      ${scenery}
+      <div class="beam-zone" aria-hidden="true"></div>
+      <small class="beam-label">BEAM ZONE · 40–60%</small>
       <div class="beam-slot"></div>
+      <div class="slot flight-slot">${flightTemplate(
+        flightContext({ status: 'ready', progress: 0, commits: 0 }),
+      )}</div>
     </div>
-    <div class="controls-slot"></div><div class="feedback-slot"></div>
-
-  `,
+    <div class="feedback-slot"></div>
+    <div class="controls-slot"></div>`,
   regions: {
     worker: '.slot',
     beam: '.beam-slot',
@@ -239,13 +206,7 @@ const FlightDeck = View.extend({
         model: { flying: false, paused: false },
       }),
     );
-  },
-  retire() {
-    const old = this.getChildView('worker');
-    if (!old) {
-      return;
-    }
-    this.triggerMethod('retire:flight', old);
+    this.feedback('Patrol here. Take the guided flight first. It stops halfway and waits for you.');
   },
   onClickGuidedFlight() {
     this.launch({ guided: true });
@@ -254,12 +215,11 @@ const FlightDeck = View.extend({
     this.launch({ guided: false });
   },
   launch({ guided }) {
-    this.retire();
     this.getRegion('beam').empty();
     this.feedback(
       guided
-        ? 'The ship will pause at 50%. Its Promise will still be pending.'
-        : 'Aim for the marked lane: 40–60% of the flight.',
+        ? 'Ship sighted. It will pause at 50% with its Promise still pending.'
+        : 'Ship sighted. Fire while it is in the lane, 40–60% of the way.',
     );
     const mission = new Mission();
     this.showChildView('worker', mission);
@@ -270,15 +230,17 @@ const FlightDeck = View.extend({
   onPauseFlight() {
     this.updateControls({ flying: true, paused: true });
     this.feedback(
-      'Paused at 50%. The View is alive, the Promise is pending, and deliveries are still zero. Click Cancel this flight when you are ready.',
+      'Paused at 50%. The View is alive, the Promise is pending and nothing has been delivered. Cancel this flight when you are ready.',
     );
   },
   onClickCancelFlight() {
     this.cancelFlight();
+    this.feedback(
+      'View destroyed. Flight aborted. Zero cheese delivered. The station is still open.',
+    );
   },
   onClickFireBeam() {
-    const mission = this.getChildView('worker');
-    const progress = mission.getProgress();
+    const progress = this.getChildView('worker').getProgress();
     const beam = new Beam();
     this.showChildView('beam', beam);
     beam.flash();
@@ -293,16 +255,6 @@ const FlightDeck = View.extend({
       `Miss at ${Math.round(progress * 100)}%. The ship keeps flying. Fire between 40% and 60%.`,
     );
   },
-  feedback(message) {
-    this.showChildView(
-      'feedback',
-      new BeamFeedback({
-        model: {
-          message,
-        },
-      }),
-    );
-  },
   onHitFlight(progress) {
     this.cancelFlight();
     this.feedback(
@@ -310,27 +262,28 @@ const FlightDeck = View.extend({
     );
   },
   cancelFlight() {
-    this.retire();
     this.getRegion('worker').empty();
     this.updateControls({ flying: false });
     this.triggerMethod('cancel:flight');
-    this.feedback(
-      'View destroyed. Flight aborted. Zero cheese delivered. The station is still running.',
-    );
   },
   onClickBreakEngine() {
     this.getChildView('worker').fail();
+  },
+  onSettleFlight(mission) {
+    this.updateControls({ flying: false });
+    this.feedback(
+      mission.getState().status === 'failed'
+        ? 'Engine failed. No delivery was committed. Launch again for a fresh ship.'
+        : 'It got through. This flight delivered once. Launch again for a fresh ship.',
+    );
   },
   updateControls({ flying, paused = false }) {
     const controls = this.getChildView('controls');
     Object.assign(controls.model, { flying, paused });
     controls.render();
   },
-  onSettleFlight(mission) {
-    this.updateControls({ flying: false });
-    this.feedback(mission.getState().status === 'failed'
-      ? 'Engine failed. No delivery was committed. Launch a fresh flight to retry.'
-      : 'Delivery finished. This flight committed once; launch a fresh flight to deliver again.');
+  feedback(message) {
+    this.showChildView('feedback', new BeamFeedback({ model: { message } }));
   },
 });
 

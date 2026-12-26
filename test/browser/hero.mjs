@@ -38,11 +38,34 @@ try {
     assert.ok(Math.abs(actual.height - expected.height) < 2 && Math.abs(actual.next - expected.next) < 2,
       `${label} stays stable: ${JSON.stringify({ expected, actual })}`);
   }
+  let releaseAnswers;
+  const pending = new Promise(resolve => { releaseAnswers = resolve; });
+  await page.route('**/hero-answers.json', async route => {
+    await pending;
+    await route.continue();
+  }, { times: 1 });
   await page.goto(base);
   await page.locator('.hero-heading h1').waitFor();
   const loadingGeometry = await geometry();
-  await page.locator('.hero-loader').waitFor();
+  async function usableHeader(page, loading) {
+    for (const selector of ['.hero-heading h1', '.night-intro code', '.copy-skill', '.hero-explore', '.hero-equip']) {
+      assert.ok(await page.locator(selector).isVisible(), selector);
+    }
+    if (loading) {
+      const loader = page.locator('.hero-loading-slot .hero-loader');
+      await loader.waitFor();
+      assert.equal(await page.locator('.hero-interaction-stage').isVisible(), false);
+      assert.ok(await loader.evaluate(el => el.getBoundingClientRect().top >=
+        document.querySelector('.hero-actions-slot').getBoundingClientRect().bottom));
+    }
+  }
+  assert.equal((await inspect()).ready, false);
+  await usableHeader(page, true);
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.locator('.copy-skill').press('Enter');
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'npx marionette@latest skill');
   await page.screenshot({ path: 'output/playwright/hero-loading-desktop.png' });
+  releaseAnswers();
   await ready();
   await stable(loadingGeometry, 'Startup loader → ready');
   const response = await page.request.get(new URL('/docs/manifest.json', base).href);
@@ -54,10 +77,12 @@ try {
   const order = await page.evaluate(() => window.heroRevealOrder);
   assert.deepEqual(order.map(item => item.name), ['code', 'heading', 'ready']);
   assert.ok(order[1].time - order[0].time < 700, 'First reveal is quick');
-  assert.ok(order[2].time - order[1].time >= 1400, 'Loader is readable');
+  assert.ok(await page.locator('.hero-interaction-stage').isVisible());
   assert.equal(await page.locator('.hero-heading h1').evaluate(el => getComputedStyle(el).clipPath), 'none');
-  assert.equal(await page.locator('.hero-heading h1').innerText(), 'Pull a few\nstrings.');
-  assert.match(await page.locator('.night-intro').innerText(), /agent-led development/);
+  assert.equal(await page.locator('.hero-heading h1').innerText(), 'The frontend framework for coding agents');
+  assert.equal(await page.locator('.night-intro code').innerText(), 'npx marionette@latest skill');
+  // The code trace advances independently of network readiness.
+  await page.waitForFunction(() => window.MarionetteHero.inspect().stage === 'onStart');
   // The connector is checked visually and geometrically below the complete hero.
   assert.match(await source().textContent(), /onBeforeStart\(\)/);
   assert.doesNotMatch(await source().textContent(), /simplified Marionette sketch/);
@@ -187,6 +212,8 @@ try {
 
   await tab('View').click();
   await page.locator('.hero-replay').press('Enter');
+  await usableHeader(page, true);
+  await page.screenshot({ path: 'output/playwright/hero-replay.png' });
   await ready();
   assert.equal((await inspect()).shell, initial.shell);
   assert.equal((await inspect()).following, true);
@@ -249,8 +276,22 @@ try {
   await page.goto(base); await ready();
   assert.equal(await page.locator('.interactive-hero').count(), 1);
   assert.equal(await page.locator('#application-slot').count(), 0);
-  assert.equal(await page.locator('.night-copy h1').innerText(), 'Pull a few\nstrings.');
+  assert.equal(await page.locator('.night-copy h1').innerText(), 'The frontend framework for coding agents');
   assert.equal(await page.locator('.night-actions a[href="/why/"]').count(), 1);
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  const copySkill = page.getByRole('button', { name:'Copy skill installation command' });
+  const feedback = page.locator('.night-intro [role=status]');
+  assert.equal((await copySkill.innerText()).trim(), 'Copy');
+  assert.equal(await page.locator('.site-footer p').innerText(), 'Pull a few strings.');
+  await copySkill.press('Enter');
+  await feedback.filter({ hasText:'Copied' }).waitFor();
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'npx marionette@latest skill');
+  assert.ok(await copySkill.evaluate(el => el === document.activeElement));
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value:undefined }));
+  await copySkill.press('Space');
+  await feedback.filter({ hasText:'Copy the selected command.' }).waitFor();
+  assert.equal(await page.evaluate(() => getSelection().toString()), 'npx marionette@latest skill');
+  console.log('PASS installer command keyboard copy and manual selection fallback');
   assert.deepEqual(errors, []);
   console.log('PASS normal homepage uses the Application with no legacy header or page errors');
   await page.close();
@@ -299,6 +340,7 @@ try {
   await failed.route('**/hero-answers.json', route => route.fulfill({ status: 503, body: 'Test failure' }));
   await failed.goto(base);
   await failed.getByRole('heading', { name: 'The header couldn’t prepare its answers.' }).waitFor();
+  await usableHeader(failed, false);
   await failed.locator('.lifecycle-live').waitFor();
   const retry = failed.getByRole('button', { name: 'Retry startup', exact: true });
   assert.equal(await failed.locator('.hero-live-code').evaluate(el => el.open), false);

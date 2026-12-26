@@ -65,7 +65,7 @@ try {
   assert.deepEqual(errors, []);
   const staticPage = await browser.newPage({ javaScriptEnabled:false });
   await staticPage.goto(base);
-  assert.equal(await staticPage.locator('h1').innerText(), 'Pull a few\nstrings.');
+  assert.equal(await staticPage.locator('h1').innerText(), 'The frontend framework for coding agents');
   assert.equal(await staticPage.getByRole('link', { name:/Explore Marionette/ }).count(), 1);
   assert.match(await staticPage.locator('.hero-initial-purpose').innerText(), /The code stays yours to follow/);
   console.log('PASS normal homepage remains readable without JavaScript; Lit wording rendered; no page exceptions.');

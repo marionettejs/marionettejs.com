@@ -29,7 +29,9 @@ test('Workers HTTP and local stdio agree on every document, example, and provena
   await assert.rejects(verifyMcp(endpoint, 'wrong-revision'), /MCP deployment revision/);
   const result = await verifyMcp(endpoint, snapshot.deploymentRevision);
   assert.equal(result.deploymentRevision, snapshot.deploymentRevision);
-  t.diagnostic(`${result.documents} complete documents, ${result.examples} complete examples, ${result.equivalentToolCalls} equivalent tool calls`);
+  assert.equal(result.companions, snapshot.companions.length);
+  assert.ok(result.checks.includes('every companion resource'));
+  t.diagnostic(`${result.documents} complete documents, ${result.companions} companion resources, ${result.examples} complete examples, ${result.equivalentToolCalls} equivalent tool calls`);
 });
 
 test('MCP verification reports upstream failures before revision mismatches', async t => {

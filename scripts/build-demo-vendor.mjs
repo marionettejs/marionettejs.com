@@ -16,8 +16,8 @@ if (version !== provenance.packageVersion || manifest.sourceRevision !== provena
 const core = await read('site/vendor/marionette.js');
 const data = lock.packages['node_modules/@mnjs/data'];
 const html = lock.packages['node_modules/@mnjs/html'];
-if (html?.version !== '1.0.1' || html.resolved !== 'https://registry.npmjs.org/@mnjs/html/-/html-1.0.1.tgz' ||
-    lock.packages[''].devDependencies['@mnjs/html'] !== html.version) throw new Error('Expected exact published @mnjs/html@1.0.1.');
+if (html?.version !== '2.0.0' || html.resolved !== 'https://registry.npmjs.org/@mnjs/html/-/html-2.0.0.tgz' ||
+    lock.packages[''].devDependencies['@mnjs/html'] !== html.version) throw new Error('Expected exact published @mnjs/html@2.0.0.');
 if (createHash('sha256').update(core).digest('hex') !== provenance.bundleSha256) {
   throw new Error('Demos require the verified core snapshot and matching @mnjs/data release.');
 }
@@ -76,4 +76,4 @@ await writeFile(new URL('../site/vendor/demos.provenance.json', import.meta.url)
   htmlVersion: html.version, htmlIntegrity: html.integrity,
   bundleSha256: createHash('sha256').update(bundle).digest('hex')
 }, null, 2) + '\n');
-console.log(`Bundled the verified core snapshot with @mnjs/data@${data.version}.`);
+console.log(`Bundled the verified core snapshot with @mnjs/data@${data.version} and @mnjs/html@${html.version}.`);

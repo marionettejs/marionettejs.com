@@ -24,7 +24,7 @@ export const RadioLesson = LessonController.extend({
         { file: 'app.js', symbol: 'RadioStation.onClickCloseStation' },
         'Destroying the owner destroys its Regions and child Views. Their cleanup hooks release external work. Reset the demo to reopen it.',
       );
-      story('Silence. Finally, a station that knows when to stop.');
+      story('FM 404 is off the air. Reset the example to reopen the station.');
     });
   },
   ready() {
@@ -34,7 +34,7 @@ export const RadioLesson = LessonController.extend({
     explain(
       'A View owns an external widget.',
       { file: 'radio-view.js', symbol: 'Radio.onDomRefresh' },
-      'The widget starts when its DOM is ready and stops before that DOM is rendered again or detached. A fresh widget uses the same tuning and playback settings. Swap the radio, then broadcast again to challenge cleanup.',
+      'Radio mounts a widget when its DOM is ready. The widget draws the wave and listens for broadcasts. Pausing stops the drawing. Swapping the radio must also remove the listener.',
     );
   },
   snapshot(view) {
@@ -57,14 +57,14 @@ export const RadioLesson = LessonController.extend({
         { file: 'app.js', symbol: 'RadioStation.onClickReplaceRadio' },
         { file: 'radio-view.js', symbol: 'Radio.onDomRemove' },
       ],
-      'The frozen radio preserves its final frame. Broadcast again and compare the live and retired receivers’ counters.',
+      'The Region destroys the old View. Its onDomRemove hook releases the widget before its DOM goes away. The strip above is a snapshot of the last frame.',
       [
         'The Region replaced its child.',
         'Marionette invoked View cleanup.',
         'Our code destroyed the widget.',
       ],
     );
-    story('Send another broadcast. The live receiver should hear it; the retired receiver should stay quiet.');
+    story('Send a broadcast. Only the new receiver should hear it.');
   },
   onSendBroadcast() {
     const current = this.view.getChildView('widget');
@@ -88,7 +88,7 @@ export const RadioLesson = LessonController.extend({
     explain(
       'A new broadcast cannot reach the retired receiver.',
       { file: 'motion.js', symbol: 'RadioWidget.onBeforeDestroy' },
-      'Marionette calls our cleanup hook; the widget removes its external listener. Use the same handoff to release a chart or editor when its View leaves.',
+      'The widget cancels its animation frame and removes the document listener. Use the same two hooks to release a map, chart or editor when its View leaves.',
       [
         'You sent another broadcast.',
         'The current receiver heard it.',
@@ -96,11 +96,7 @@ export const RadioLesson = LessonController.extend({
       ],
     );
     story(
-      'Broadcast sent. Live receiver: ' +
-        live +
-        '. Retired receiver: ' +
-        retired +
-        '. The old object was checked again; it heard nothing new.',
+      'Live receiver: ' + live + '. Retired receiver: ' + retired + '. The old counter stayed put.',
     );
     demoInspector.updateObjects('radio', [
       ['Retired receiver', 'DESTROYED', retired + ' broadcasts'],

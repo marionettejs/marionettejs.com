@@ -17,6 +17,12 @@ try {
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${base}/docs/agent-start/`);
+    const install = page.locator('.agent-install');
+    const copy = install.getByRole('button', { name: 'Copy skill installation command' });
+    await copy.press('Enter');
+    assert.equal(await page.evaluate(() => window.copied), 'npx marionette@latest skill');
+    assert.equal(await page.locator('.agent-copy-controls:visible').count(), 1);
+    await page.locator('.agent-alternatives > summary').press('Space');
     const selector = page.getByLabel('Your coding agent', { exact: true });
     await selector.waitFor({ state: 'visible' });
     await selector.focus();
@@ -47,6 +53,9 @@ try {
     }
   }
   await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw Error('Permission denied'); }; });
+  await page.locator('.agent-command button').click();
+  await page.locator('.agent-command [role=status]').filter({ hasText:'Copy unavailable.' }).waitFor();
+  assert.equal(await page.evaluate(() => getSelection().toString().trim()), 'npx marionette@latest skill');
   const failure = page.locator('[data-agent-client="other"] .agent-copy-controls').first();
   await failure.getByRole('button').click();
   await failure.getByRole('status').filter({ hasText: 'Copy unavailable.' }).waitFor();
@@ -54,6 +63,8 @@ try {
   assert.equal(await page.getByRole('heading', { name: 'Find the contract for your task', exact: false }).isVisible(), true);
   const staticPage = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   await staticPage.goto(`${base}/docs/agent-start/`);
+  assert.equal((await staticPage.locator('.agent-install pre').textContent()).trim(), 'npx marionette@latest skill');
+  await staticPage.locator('.agent-alternatives > summary').click();
   assert.equal(await staticPage.locator('[data-agent-client]:visible').count(), 5);
   assert.equal(await staticPage.locator('.agent-copy-controls').count(), 0);
   assert.equal(await staticPage.locator('.agent-selector').isVisible(), false);

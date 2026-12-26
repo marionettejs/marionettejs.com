@@ -12,7 +12,7 @@ export const headingSource = () => source('a first entrance', [
     '  createState: () => ({ visible: false }),',
     '  templateContext() { return this.getState(); },',
     '  template: ({ visible }) => visible',
-    '    ? html`<h1>Pull a few strings.</h1>` : null',
+    '    ? html`<h1>The frontend framework for coding agents</h1>` : null',
     '});',
   ].join('\n')],
   ['heading', 'Now give it the stage.', 'heading.getState().visible = true;\nheading.render();'],

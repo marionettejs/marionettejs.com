@@ -135,13 +135,13 @@ test('entry, workshop and nested runtime imports use content versions to invalid
   const setupModule = await readFile(resolve(out, 'assets/agent-setup.js'), 'utf8');
   assert.ok(setup.includes(`src="/assets/agent-setup.js?v=${version(setupModule)}"`));
   const imports = [...entry.matchAll(/import\('(.+?)\?v=([a-f0-9]+)'\)/g)];
-  assert.equal(imports.length, 9);
+  assert.equal(imports.length, 11);
   for (const [, path, hash] of imports) {
     assert.equal(hash, version(await readFile(resolve(out, 'assets', path))), path);
   }
   const workshop = await readFile(resolve(out, 'assets/playground.js'), 'utf8');
   const dependencies = [...workshop.matchAll(/(?:from |import\()'(\.\/[^']+\.js)\?v=([a-f0-9]+)'/g)];
-  assert.deepEqual(dependencies.map(([, path]) => path).sort(), ['./analytics.js', './playground-export.js', './playground-runtime.js']);
+  assert.deepEqual(dependencies.map(([, path]) => path).sort(), ['./analytics.js', './playground-export.js', './playground-runtime.js', './strings.js']);
   for (const [, path, hash] of dependencies) {
     assert.equal(hash, version(await readFile(resolve(out, 'assets', path))), path);
   }
@@ -157,7 +157,7 @@ test('entry, workshop and nested runtime imports use content versions to invalid
   }
   const recipes = await readFile(resolve(out, 'assets/playground-recipes.js'), 'utf8');
   const examples = [...recipes.matchAll(/from '(\.\/[^']+\.js)\?v=([a-f0-9]+)'/g)];
-  assert.equal(examples.length, 3);
+  assert.equal(examples.length, 5);
   for (const [, path, hash] of examples) assert.equal(hash, version(await readFile(resolve(out, 'assets', path))), path);
 
 });

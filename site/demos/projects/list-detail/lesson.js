@@ -7,6 +7,14 @@ export const TodoLesson = LessonController.extend({
   observe(view) {
     this.listenTo(view, 'render', () => {
       this.listenTo(view.list, 'add:child', (list, child) => this.trackChild(child));
+      this.listenTo(view.getChildView('footer'), 'click:clearCompleted', () =>
+        explain(
+          'Clear completed removes the finished tasks.',
+          at('Todos.onClickClearCompleted'),
+          'The footer sends one event. Todos removes the completed Models and CollectionView destroys their rows.',
+          ['The footer requested a clear.', 'Todos removed the finished Models.', 'The list released their Views.'],
+        ),
+      );
       demoInspector.observeView('list', view.list);
       demoInspector.observeView('notes', view.notes);
       demoInspector.observeRegion('todos.list', view.getRegion('list'));
@@ -14,12 +22,11 @@ export const TodoLesson = LessonController.extend({
     });
     this.listenTo(view, 'change:neighbor', this.onChangeNeighbor);
     this.listenTo(view.collection, 'add', () => {
-      this.trackRows();
       explain(
         'A Model becomes a row.',
         [at('Todos.addTodo'), row('TodoList.childView')],
         'The Collection stores the task. CollectionView creates a TodoItem for it—no manual row insertion.',
-        ['You submitted a task.', 'Todos added its Model.', 'CollectionView attached its row.'],
+        ['You submitted a task.', 'Todos added its Model.', 'CollectionView applied the current filter.'],
       );
     });
     this.listenTo(view.collection, 'remove', model => {
@@ -28,16 +35,6 @@ export const TodoLesson = LessonController.extend({
         this.retained = null;
         this.element = null;
       }
-      explain(
-        'Removing data removes its owned row.',
-        row('TodoList.onClickRemove'),
-        'The child emits click:remove. TodoList removes its Model, and CollectionView destroys that child.',
-        [
-          'The row emitted an event.',
-          'Its owner removed the Model.',
-          'The child View was destroyed.',
-        ],
-      );
     });
     this.listenTo(view.collection, 'change:completed', () =>
       explain(
@@ -89,6 +86,26 @@ export const TodoLesson = LessonController.extend({
       return;
     }
     this.children.set(child.model, child);
+    this.listenTo(child, 'click:remove', () => {
+      explain(
+        'Removing data removes its owned row.',
+        row('TodoList.onClickRemove'),
+        'The child emits click:remove. TodoList removes its Model, and CollectionView destroys that child.',
+        [
+          'The row emitted an event.',
+          'Its owner removed the Model.',
+          'The child View was destroyed.',
+        ],
+      );
+    });
+    this.listenTo(child, 'submit:emptyTitle', () =>
+      explain(
+        'An empty title removes the task.',
+        row('TodoList.onSubmitEmptyTitle'),
+        'The row submits its Model instead of saving a blank title. TodoList removes it from the Collection.',
+        ['The title was blank.', 'The list removed the Model.', 'CollectionView destroyed the row.'],
+      ),
+    );
     this.listenTo(child, 'destroy', () =>
       demoInspector.check('removed-child-destroyed', child.isDestroyed()),
     );
@@ -105,7 +122,9 @@ export const TodoLesson = LessonController.extend({
     if (this.retained) {
       demoInspector.check(
         'child-identity',
-        view.list.children.findByCid(this.retained.cid) === this.retained &&
+        // list.children only presents rows that match the active filter.
+        this.children.get(this.retained.model) === this.retained &&
+          !this.retained.isDestroyed() &&
           this.retained.el === this.element,
       );
     }

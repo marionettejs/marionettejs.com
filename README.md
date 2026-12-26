@@ -13,7 +13,7 @@ rendering integrations remain supported.
 
 ## Work on the site
 
-Use Node 24, then run:
+Use Node 24.15.0 or newer, then run:
 
 ```sh
 npm ci
@@ -27,19 +27,19 @@ in `site/agent-prompt.md`, and runnable demo modules in `site/demos/projects/`.
 
 ## Runtime and documentation
 
-The browser demos and Backstage use Marionette and `@mnjs/data` **5.2.1**, with
-`@mnjs/html` **1.0.1**. Package pins, installed archive identities, bundle hashes
+The browser demos and Backstage use Marionette and `@mnjs/data` **5.3.0**, with
+`@mnjs/html` **2.0.0**. Package pins, installed archive identities, bundle hashes
 and licenses travel together through the preview and exports.
 
-The immutable documentation archive is **5.2.1**, from source
-`5dfdf955d0a05d09dd70413bfed118bc08f9e15e`. `marionette-docs` installs that exact
+The immutable documentation archive is **5.3.0**, from source
+`49d1463399088af07495dd2b9ade9616fb008ebf`. `marionette-docs` installs that exact
 npm alias for the publication gate. Reviewed reading copies track their source
 updates separately. `/reference/provenance.json`, `/docs/manifest.json` and
 `/docs/publication.json` expose these identities.
 
-The [5.2.1 release](https://github.com/marionettejs/marionette/releases/tag/v5.2.1)
-and [5.2.1 archive receipt](release/5.2.1-readiness.md) identify the imported package.
-The [5.2.0 receipt](release/5.2.0-readiness.md) and its original archive remain
+The [5.3.0 release](https://www.npmjs.com/package/marionette/v/5.3.0)
+and [5.3.0 archive receipt](release/5.3.0-readiness.md) identify the imported package.
+The [5.2.1 receipt](release/5.2.1-readiness.md) and its original archive remain
 recoverable from the recorded repository revision and published npm package.
 Keep historical results and archive bytes intact.
 
@@ -48,13 +48,20 @@ www.marionettejs.com and the noindexed v5.marionettejs.com mirror serve the same
 site. Merging to main deploys the website and MCP through the reviewed workflow;
 merge and deployment require explicit authorization.
 
+The site pins `@mnjs/router` **0.3.2** for documentation only. The browser
+demos do not need Router. MCP lists independent npm guides under `marionette://companions/`.
+The same versioned resource URIs, source revisions and hashes are in
+`/docs/companions.json`. When updating a companion, compare the published
+archive with the release source before refreshing the pins in
+`scripts/companion-docs.mjs`. Keep these files separate from the core corpus.
+
 ## Versioned integration
 
 Browser runtime and documentation archive packages are pinned separately in
 `package-lock.json`. Import a reviewed documentation export with
 `npm run docs:import -- /path/to/export`.
 Website retrieval includes reviewed reading-copy edits and supplemental guides;
-MCP retrieval serves only the immutable imported corpus. Both expose the same
+MCP core tools serve only the immutable imported corpus. Both expose the same
 packaged records assets.
 Runtime version and revision come from the installed package's vendor provenance;
 `/docs/manifest.json` identifies the documentation snapshot. Builds do not publish
@@ -190,7 +197,7 @@ Social services may cache old previews after deployment.
 
 ## View locally
 
-Requires Node.js 24 or newer. With nvm, run `nvm use` before installation. Browser tests also require Chromium (`npx playwright install chromium`). Run `npm ci` before the first build to install the pinned documentation renderer and search tools.
+Requires Node.js 24.15.0 or newer. With nvm, run `nvm install 24` to install and select the latest Node 24 patch. Browser tests also require Chromium (`npx playwright install chromium`). Run `npm ci` before the first build to install the pinned documentation renderer and search tools.
 
 ```sh
 npm run dev
@@ -278,6 +285,26 @@ metadata, `/llms.txt`, and the copied prompt. They are generated from
 `content/adoption.mjs` and kept out of the human page’s reading flow. The brief connects requirements to an implementation and revision plan for a new
 project or a feature boundary in an existing application. The user chooses when
 to start implementation.
+
+## Prompt Desk and the stage
+
+`/demos/prompt-desk/` runs one application, authored as ordinary
+modules in `site/demos/prompt-desk/`. The build bundles it twice: Original is that
+source, and Handover is the same source with `content/prompt-desk/handover.patch`
+applied by `git apply`. The request, checks and provenance of the recorded agent
+run live in `content/prompt-desk/run.json`. The running versions include a later
+UI binding and keyboard refactor. The displayed patch compares those two projects.
+Keep the original recording separate from later edits, disclose those edits and
+verify the regenerated patch against both downloads. The build fails if the patch
+no longer applies.
+
+`stage.js` mounts the desk and keeps the count under it. `strings.js` draws “Show the
+strings” from Marionette's public API: Regions, `currentView`, CollectionView
+children, child Applications and lifecycle events. Backstage serialises the same
+function into its sandboxed preview, so it works on whatever app an agent builds, and
+`preview.ownership` gives agents the same tree as text. The still images show before
+the app starts and without JavaScript. Recapture them after a visual change with
+`npm run build && node scripts/capture-prompt-desk.mjs`.
 
 ## Motion behavior
 
@@ -384,7 +411,7 @@ assets from the same export, rather than an independently maintained supplement.
 
 `content/docs-publication-edits.json` records publication status and any reviewed
 reading-copy changes separately. The website corpus includes these reading copies
-and separately tracked supplemental guides. MCP serves only the immutable imported
+and separately tracked supplemental guides. MCP core tools serve only the immutable imported
 package artifact, with its own corpus hash and source identity. Both use the same
 packaged records source assets. The browser workshop identifies its exact runtime
 independently.
@@ -398,13 +425,13 @@ packages and stay outside the documentation export. Pin core/data together when
 updating the browser runtime:
 
 ```sh
-npm install --save-dev --save-exact marionette@5.2.1 @mnjs/data@5.2.1 @mnjs/html@1.0.1
+npm install --save-dev --save-exact marionette@5.3.0 @mnjs/data@5.3.0 @mnjs/html@2.0.0
 npm ls marionette @mnjs/data @mnjs/radio @mnjs/utils
 ```
 
 Require all four core/data/radio/utils versions to match; HTML is versioned separately.
-The browser demos and Backstage currently use core/data 5.2.1 and HTML 1.0.1.
-The immutable documentation archive and its release evidence are at 5.2.1.
+The browser demos and Backstage currently use core/data 5.3.0 and HTML 2.0.0.
+The immutable documentation archive and its release evidence are at 5.3.0.
 `marionette-docs` installs that exact npm alias for the build publication gate.
 Downloaded demos include `vendor/runtime.json` with runtime source, versions,
 archive integrities and the bundled runtime hash. The vendor builder reads the package's
@@ -492,7 +519,7 @@ preserved for source and social previews, with unchanged artwork and dimensions.
 
 ## Documentation releases
 
-See [the 5.2.1 archive receipt](release/5.2.1-readiness.md) for the current docs
+See [the 5.3.0 archive receipt](release/5.3.0-readiness.md) for the current docs
 import and publication sequence. The historical
 [5.1 website and MCP handoff](release/5.1.0-readiness.md) retains its registry-backed
 import, companion-package checks, announcement and deployment gates. The homepage

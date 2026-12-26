@@ -1,4 +1,5 @@
 import { setDomApi, setStateApi } from 'marionette';
+import { html } from '@mnjs/html';
 import { StateApi } from '@mnjs/data';
 import { HtmlDomApi } from '@mnjs/html/marionette';
 import { RadioStation } from './app.js';
@@ -12,13 +13,13 @@ setStateApi(StateApi);
 export const controller = new RadioLesson({
   ViewClass: RadioStation,
   configuration: {
-    icon: '📻',
-    title: 'Radio Ghostbusters',
-    question: 'When a View leaves, who switches off its widget?',
+    icon: '',
+    title: html`<span>Radio</span> Ghostbusters`,
+    question: 'Can a dead radio still listen?',
     introduction:
-      'Charts, maps, and editors can keep working after their elements leave the page. This radio has the same problem to solve: who stops its animation and subscription?',
+      'Swap the receiver, then send a broadcast. If the old counter moves, you’ve got a ghost.',
     instruction:
-      'First swap the radio, then broadcast again. The live receiver should count the message; the retired receiver must not.',
+      'Try pausing the wave. The receiver can still hear a broadcast.',
     evidence: [
       {
         id: 'old-view-destroyed',

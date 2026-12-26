@@ -35,6 +35,14 @@ if (selector) {
       }
     });
     controls.append(button, status);
-    pre.before(controls);
+    if (pre.closest('.agent-install')) {
+      const command = document.createElement('div');
+      command.className = 'agent-command';
+      pre.before(command);
+      command.append(pre, controls);
+      button.setAttribute('aria-label', 'Copy skill installation command');
+    } else {
+      pre.before(controls);
+    }
   }
 }

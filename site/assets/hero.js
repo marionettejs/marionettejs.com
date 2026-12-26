@@ -49,7 +49,15 @@ const CodeTrace = View.extend({
     <div class="hero-code-follow"><span role="status">${manual ? 'Browsing · auto-follow paused' : 'Following the walkthrough'}</span>
       <button type="button" class="hero-follow" ?hidden=${!manual}>Follow walkthrough <span aria-hidden="true">→</span></button></div>
     <p class="hero-code-note">Illustrative code, with the plumbing left out. The header stays live while the highlight follows.</p>`,
-  ui: { tabs: '[role="tab"]', replay: '.hero-replay', follow: '.hero-follow' },
+  ui: {
+    tabs: '[role="tab"]',
+    selectedTab: '[role="tab"][aria-selected=true]',
+    rail: '.hero-code-tabs',
+    visibleCode: '.hero-code-panel:not([hidden]) .hero-code-source',
+    activeMethod: '.hero-code-panel:not([hidden]) .hero-code-method[data-active=true]',
+    replay: '.hero-replay',
+    follow: '.hero-follow',
+  },
   events: { 'click @ui.tabs': 'onClickTab', 'keydown @ui.tabs': 'onKeydownTab',
     'click @ui.follow': 'onClickFollow', 'click @ui.replay': 'onClickReplay',
     'focusin .hero-code-source': 'onReadCode', 'wheel .hero-code-source': 'onReadCode',
@@ -66,12 +74,12 @@ const CodeTrace = View.extend({
   },
   saveScroll() {
     const state = this.getState();
-    const code = this.el.querySelector('.hero-code-panel:not([hidden]) .hero-code-source');
+    const code = this.getUI('visibleCode')[0];
     if (code) state.scroll[state.selected] = code.scrollTop;
   },
   continueReading({ focused, top, left }) {
     this.onReadCode();
-    const code = this.el.querySelector('.hero-code-panel:not([hidden]) .hero-code-source');
+    const code = this.getUI('visibleCode')[0];
     code.scrollTop = top;
     code.scrollLeft = left;
     if (focused) code.focus({ preventScroll: true });
@@ -79,16 +87,16 @@ const CodeTrace = View.extend({
   },
   restoreScroll({ follow = false } = {}) {
     const state = this.getState();
-    const code = this.el.querySelector('.hero-code-panel:not([hidden]) .hero-code-source');
+    const code = this.getUI('visibleCode')[0];
     if (!code) return;
-    const rail = this.el.querySelector('.hero-code-tabs');
-    const selected = rail.querySelector('[aria-selected="true"]');
+    const rail = this.getUI('rail')[0];
+    const selected = this.getUI('selectedTab')[0];
     const railBox = rail.getBoundingClientRect();
     const tabBox = selected.getBoundingClientRect();
     if (tabBox.right > railBox.right) rail.scrollLeft += tabBox.right - railBox.right;
     else if (tabBox.left < railBox.left) rail.scrollLeft += tabBox.left - railBox.left;
     code.scrollTop = state.scroll[state.selected] || 0;
-    const active = follow && code.querySelector('.hero-code-method[data-active="true"]');
+    const active = follow && this.getUI('activeMethod')[0];
     if (active) {
       const bounds = code.getBoundingClientRect();
       const target = active.getBoundingClientRect();
@@ -130,7 +138,7 @@ const CodeTrace = View.extend({
   },
   onClickFollow() {
     this.follow();
-    this.el.querySelector('[role="tab"][aria-selected="true"]').focus();
+    this.getUI('selectedTab')[0].focus();
   },
   onClickReplay() {
     this.follow();
@@ -212,7 +220,8 @@ const Answer = View.extend({
     ${points.length ? html`<ul>${points.map(point => html`<li>${point}</li>`)}</ul>` : null}
     <div class="hero-answer-links">${retry ? html`<button type="button" class="hero-retry-startup">Retry startup <span aria-hidden="true">↻</span></button>` : null}${links.map(link => html`<a href=${link.href}>${link.label} <span aria-hidden="true">↗</span></a>`)}</div>
     ${another ? html`<button type="button" class="hero-another-idea">Another sentence <span aria-hidden="true">↻</span></button>` : null}`,
-  triggers: { 'click .hero-another-idea': 'load:idea', 'click .hero-retry-startup': 'replay:startup' },
+  ui: { another: '.hero-another-idea' },
+  triggers: { 'click @ui.another': 'load:idea', 'click .hero-retry-startup': 'replay:startup' },
 });
 const SentenceAnswer = Answer.extend({ className: 'hero-answer hero-sentence-answer' });
 const PanelContent = Answer.extend({ className: 'hero-panel-detail' });
@@ -248,19 +257,20 @@ const Loader = View.extend({
     <p class="hero-answer-eyebrow">A FEW WORDS, REARRANGED <span class="hero-loader-mark" aria-hidden="true">✳</span></p>
     <h2 class="hero-loader-title" aria-label="Finding the right words…"><span class="hero-word-machine" aria-hidden="true"><span>A</span>${[['curious', 'sleepy', 'dramatic'], ['robot', 'teapot', 'pigeon'], ['dances', 'bakes', 'naps']].map(words => html`<span class="hero-word-window"><span>${words.map(word => html`<span>${word}</span>`)}</span></span>`)}</span></h2>
     <p class="hero-sentence-description">${sentenceDescription}</p><button type="button" class="hero-cancel-idea">Cancel</button></div>`
-    : html`<span class="hero-boot-spinner" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="hero-spinner-track" cx="20" cy="20" r="17"/><circle class="hero-spinner-arc" cx="20" cy="20" r="17" pathLength="100"/></svg><img src="/assets/mark.svg" width="13" height="14" alt=""></span><div><strong>Waiting on something good…</strong><p>This wait is fake. The async code is the point.</p></div>`,
-  triggers: { 'click .hero-cancel-idea': 'cancel:idea' },
+    : html`<span class="hero-boot-spinner" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="hero-spinner-track" cx="20" cy="20" r="17"/><circle class="hero-spinner-arc" cx="20" cy="20" r="17" pathLength="100"/></svg><img src="/assets/mark.svg" width="13" height="14" alt=""></span><div><strong>Preparing the interactive examples…</strong></div>`,
+  ui: { cancel: '.hero-cancel-idea' },
+  triggers: { 'click @ui.cancel': 'cancel:idea' },
 });
 const Heading = View.extend({
   className: 'hero-heading',
   createState() { return { visible: false }; },
   templateContext() { return this.getState(); },
-  template: ({ visible }) => visible ? html`<h1 class="hero-heading-text">Pull a few<br><em>strings.</em></h1>` : null,
+  template: ({ visible }) => visible ? html`<h1 class="hero-heading-text">The frontend framework for <em>coding agents</em></h1>` : null,
 });
 const HeroActions = View.extend({
   className: 'night-actions hero-choices',
   template: () => html`
-    <a href="/why/" class="button hero-explore">Explore Marionette <span aria-hidden="true">↗</span></a>
+    <a href="/why/" class="hero-explore">Explore Marionette <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14 14 2M3 2h11v11"/></svg></span></a>
     <a href="/docs/agent-start/" class="hero-equip">Equip your agent <span aria-hidden="true">→</span></a>`,
   events: { 'click a': 'onClickLink' },
   onClickLink(event) {
@@ -275,7 +285,8 @@ const FeatureChoice = View.extend({
   createState() { return { selected: false }; },
   templateContext() { return this.getState(); },
   template: ({ id, label, selected }) => html`<button type="button" class="hero-feature" data-feature=${id} aria-pressed=${selected} aria-controls="hero-answer-slot">${label}</button>`,
-  events: { 'click .hero-feature': 'choose' },
+  ui: { button: '.hero-feature' },
+  events: { 'click @ui.button': 'choose' },
   choose() { this.triggerMethod('choose', this.model); },
 });
 const FeatureChoices = CollectionView.extend({
@@ -283,6 +294,9 @@ const FeatureChoices = CollectionView.extend({
   className: 'hero-features',
   childView: FeatureChoice,
   childViewTriggers: { choose: 'select:feature' },
+  focusChoice(id) {
+    this.children.find(view => view.model.id === id).getUI('button')[0].focus();
+  },
   select(id) {
     this.children.each(view => {
       view.getState().selected = view.model.id === id;
@@ -295,7 +309,8 @@ const ExampleRow = View.extend({
   tagName: 'li',
   className: 'hero-sample-row',
   template: ({ number, label }) => html`<span><small>${String(number).padStart(2, '0')}</small> ${label}</span><button type="button" class="hero-remove-row" aria-label=${'Remove ' + label}>×</button>`,
-  triggers: { 'click .hero-remove-row': 'click:remove' },
+  ui: { remove: '.hero-remove-row' },
+  triggers: { 'click @ui.remove': 'click:remove' },
 });
 const ExampleRows = CollectionView.extend({
   tagName: 'ul',
@@ -337,8 +352,10 @@ const ListAnswer = View.extend({
     const used = new Set(this.collection.models.map(model => model.get('label')));
     const number = ++this.getState().next;
     this.collection.add({ id: number, number, label: rowLabels.find(label => !used.has(label)) });
-    const list = this.getChildView('rows').el;
-    if (this.collection.length === 3) list.lastElementChild.querySelector('button').focus({ preventScroll: true });
+    if (this.collection.length === 3) {
+      const row = this.getChildView('rows').children.last();
+      row.getUI('remove')[0].focus({ preventScroll: true });
+    }
     this.triggerMethod('trace:list', 'add');
   },
   onListChange(active) {
@@ -356,12 +373,23 @@ const HeroShell = View.extend({
     <div class="hero-ambient" aria-hidden="true"><div class="hero-ambient-light"></div><div class="hero-ambient-texture"></div></div>
     <div class="night-copy"><p class="eyebrow"><span class="signal-dot"></span> MARIONETTE ${releaseMinor} <span class="hero-app-label">THIS HEADER IS AN APP</span></p>
       <div class="hero-heading-slot"></div>
-      <div class="hero-content-stage"><div class="hero-loading-slot"></div><div class="hero-support">
-      <p class="night-intro">A JavaScript UI library for<br><strong>agent-led development.</strong></p>
-      <div class="hero-actions-slot"></div>
+      <div class="hero-support">
+      <div class="night-intro">
+        <span class="skill-label">Install the skill for your coding agent</span>
+        <span role="status"></span>
+        <div class="skill-command"><span class="skill-prompt" aria-hidden="true">$</span><code>npx marionette@latest skill</code>
+          <button class="copy-skill" type="button" aria-label="Copy skill installation command">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="7" y="7" width="10" height="11" rx="1.5"/><path d="M4 13H3.5A1.5 1.5 0 0 1 2 11.5v-8A1.5 1.5 0 0 1 3.5 2h7A1.5 1.5 0 0 1 12 3.5V4"/>
+            </svg> Copy
+          </button>
+        </div>
+      </div>
+      <div class="hero-actions-slot"></div></div>
+      <div class="hero-content-stage"><div class="hero-loading-slot"></div>
       <section class="hero-interaction-stage" aria-label="Try small interactions"><p class="hero-try-label">OR PULL ONE OF THESE:</p><div class="hero-features-slot"></div>
       <div id="hero-answer-slot" class="hero-answer-slot" aria-live="polite" aria-atomic="true"><div class="hero-panel-sizer" aria-hidden="true" inert>${listHeading()}<div class="hero-rows-stage"></div></div><div class="hero-answer-view-slot"></div><div class="hero-idea-loading-slot"></div></div></section>
-      </div></div>
+      </div>
     </div>
     <details class="rig hero-live-code" data-rig open><summary class="hero-code-toggle">Explore the code <span aria-hidden="true">＋</span></summary><div class="rig-decoration" aria-hidden="true"><div class="rig-control"><span class="yoke-pin pin-left"></span><img src="/assets/mark.svg" width="68" height="70" alt=""><span class="yoke-pin pin-right"></span></div><svg class="rig-strings" viewBox="0 0 560 96" preserveAspectRatio="none"><path d="M84 0 V96 M476 0 V96"/></svg></div><section class="demo hero-code-frame" aria-label="An illustrative Marionette sketch"><div class="hero-code-slot"></div></section>
       <p class="rig-caption">A real Application. <span>A few strings worth following.</span></p></details>
@@ -369,6 +397,31 @@ const HeroShell = View.extend({
   regions: { heading: '.hero-heading-slot', loading: '.hero-loading-slot', actions: '.hero-actions-slot', features: '.hero-features-slot', answer: '.hero-answer-view-slot', ideaLoading: '.hero-idea-loading-slot', code: '.hero-code-slot' },
   childViewEvents: { navigate: 'onNavigate', 'select:feature': 'onSelectFeature', 'trace:list': 'onTraceList', 'swap:panel': 'onSwapPanel', 'load:idea': 'loadIdea', 'cancel:idea': 'cancelIdea' },
   childViewTriggers: { 'replay:startup': 'replay:startup' },
+  ui: {
+    disclosure: '.hero-live-code',
+    command: '.night-intro code',
+    copyStatus: '.night-intro [role="status"]',
+  },
+  events: { 'click .copy-skill': 'copySkill' },
+  async copySkill() {
+    const command = this.getUI('command')[0];
+    const status = this.getUI('copyStatus')[0];
+    try {
+      await navigator.clipboard.writeText(command.textContent);
+      if (!command.isConnected) return;
+      status.textContent = 'Copied to clipboard.';
+    } catch {
+      if (!command.isConnected) return;
+      const range = document.createRange();
+      range.selectNodeContents(command);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Copy the selected command.';
+    }
+    clearTimeout(this.copyTimer);
+    this.copyTimer = setTimeout(() => { status.textContent = ''; }, 3000);
+  },
   onRender() {
     this.showChildView('heading', new Heading());
     this.showChildView('actions', new HeroActions());
@@ -377,7 +430,7 @@ const HeroShell = View.extend({
     ]) }));
     this.showChildView('code', new CodeTrace());
     const compact = matchMedia('(max-width: 420px)');
-    const disclosure = this.el.querySelector('.hero-live-code');
+    const disclosure = this.getUI('disclosure')[0];
     disclosure.open = this.options.codeDisclosureOpen ?? !compact.matches;
     this.layoutLifetime = new AbortController();
     compact.addEventListener('change', () => { disclosure.open = !compact.matches; }, { signal: this.layoutLifetime.signal });
@@ -388,23 +441,6 @@ const HeroShell = View.extend({
     const heading = this.getChildView('heading');
     heading.getState().visible = true;
     heading.render();
-  },
-  revealHeading(signal) {
-    if (reducedMotion.matches || document.documentElement.classList.contains('motion-off')) {
-      this.showHeading();
-      return Promise.resolve();
-    }
-    // One quick first beat: paint the code, then let its line reveal the heading.
-    return new Promise(resolve => {
-      const done = () => {
-        clearTimeout(timer);
-        signal.removeEventListener('abort', done);
-        if (!signal.aborted && !this.isDestroyed()) this.showHeading();
-        resolve();
-      };
-      const timer = setTimeout(done, 90);
-      signal.addEventListener('abort', done, { once: true });
-    });
   },
   onNavigate(href) {
     const source = { ...interactionSource('hero-explore'), methods: [{ name: 'navigate', label: '// Native links keep navigation immediate.', lines: [
@@ -439,7 +475,7 @@ const HeroShell = View.extend({
     const style = getComputedStyle(header);
     const clearance = ['fixed', 'sticky'].includes(style.position)
       ? header.getBoundingClientRect().height + (Number.parseFloat(style.top) || 0) : 0;
-    const top = this.el.querySelector('.hero-features-slot').getBoundingClientRect().top + scrollY - clearance - 16;
+    const top = this.getRegion('features').el.getBoundingClientRect().top + scrollY - clearance - 16;
     scrollTo({ top, behavior: reducedMotion.matches || document.documentElement.classList.contains('motion-off') ? 'instant' : 'smooth' });
   },
   onSwapPanel() { this.getChildView('code').choose('panel'); },
@@ -461,7 +497,7 @@ const HeroShell = View.extend({
   showIdeaLoader() {
     const moveFocus = this.getChildView('answer')?.el.contains(document.activeElement);
     this.showChildView('ideaLoading', new Loader({ model: new Model({ cancellable: true }) }));
-    if (moveFocus) this.getChildView('ideaLoading').el.querySelector('button').focus();
+    if (moveFocus) this.getChildView('ideaLoading').getUI('cancel')[0].focus();
     const trace = this.getChildView('code');
     trace.record({ title: 'A View click requests another run', active: 'restart', source: sentenceEventsSource() }, { reset: true });
     trace.record({ title: 'Application shows its loader', active: 'showLoader', source: ideaSource() });
@@ -471,7 +507,7 @@ const HeroShell = View.extend({
     const waitingFocus = this.getChildView('ideaLoading').el.contains(document.activeElement);
     this.getRegion('ideaLoading').empty();
     this.showChildView('answer', new SentenceAnswer({ model: new Model({ title: sentence, body: sentenceDescription, links: [], eyebrow: 'A FEW WORDS, REARRANGED', another: true }) }));
-    if (waitingFocus) this.getChildView('answer').el.querySelector('.hero-another-idea').focus();
+    if (waitingFocus) this.getChildView('answer').getUI('another')[0].focus();
     this.getChildView('code').record({ title: 'onStart receives the new sentence', active: 'onStart', source: ideaSource() });
   },
   cancelPendingIdea() {
@@ -483,7 +519,7 @@ const HeroShell = View.extend({
     this.getState().selection = this.ideaPriorSelection || '';
     this.getChildView('features').select(this.getState().selection);
     this.getChildView('code').record({ title: 'Cancel the unfinished work', active: 'cancel', source: sentenceEventsSource() }, { reset: true });
-    this.getChildView('features').el.querySelector('[data-feature="idea"]').focus();
+    this.getChildView('features').focusChoice('idea');
   },
   activate(answers) {
     const state = this.getState();
@@ -491,7 +527,7 @@ const HeroShell = View.extend({
     this.getRegion('loading').empty();
     this.showAnswer(state.selection || 'intro');
   },
-  onBeforeDestroy() { this.ideaApplication?.destroy(); },
+  onBeforeDestroy() { clearTimeout(this.copyTimer); this.ideaApplication?.destroy(); },
 });
 
 function pause(milliseconds, signal) {
@@ -532,10 +568,7 @@ const IdeaApplication = Application.extend({
 async function loadAnswers(signal) {
   const response = await fetch(new URL('../hero-answers.json', import.meta.url), { signal });
   if (!response.ok) throw new Error('Header answers could not load.');
-  const answers = await response.json();
-  await pause(1600, signal);
-  signal.throwIfAborted();
-  return answers;
+  return response.json();
 }
 const HeroApplication = Application.extend({
   initialize({ codeReading, codeDisclosureOpen }) {
@@ -546,10 +579,11 @@ const HeroApplication = Application.extend({
   onBeforeStart() {
     this.showLoader();
   },
-  async prepareStart(_options, { signal }) {
-    await this.shell.revealHeading(signal);
-    if (signal.aborted) return;
+  async prepareStart(options, { signal }) {
     const answers = await loadAnswers(signal);
+    // Only the explicit walkthrough slows down to follow the trace.
+    if (options?.walkthrough) await pause(1600, signal);
+    signal.throwIfAborted();
     return answers;
   },
   onStart(_app, _options, answers) {
@@ -560,16 +594,14 @@ const HeroApplication = Application.extend({
     this.showView(this.shell);
     this.shell.cancelPendingIdea();
     Object.assign(this.shell.getState(), { answers: null, selection: '' });
-    const heading = this.shell.getChildView('heading');
-    heading.getState().visible = false;
-    heading.render();
+    if (!this.shell.getChildView('heading').getState().visible) this.shell.showHeading();
     this.shell.getChildView('features').select('');
     this.shell.getRegion('answer').empty();
     this.shell.showChildView('loading', new Loader());
     const frames = startup();
     this.shell.getChildView('code').record(frames[0], { reset: true });
     if (this.codeReading) {
-      this.shell.el.querySelector('.hero-live-code').open = true;
+      this.shell.getUI('disclosure')[0].open = true;
       this.shell.getChildView('code').continueReading(this.codeReading);
       this.codeReading = null;
     }
@@ -581,7 +613,7 @@ const HeroApplication = Application.extend({
     this.shell.getChildView('code').record(startup()[3]);
   },
   replay() {
-    this.restart().catch(error => this.showFailure(error));
+    this.restart({ walkthrough: this.isRunning() }).catch(error => this.showFailure(error));
   },
   showFailure(error) {
     if (this.isDestroyed()) return;

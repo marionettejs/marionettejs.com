@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Marionette website with versioned consumer documentation and separately pinned browser examples",
   "engines": {
-    "node": ">=24"
+    "node": ">=24.15.0"
   },
   "scripts": {
     "build": "node scripts/build-workshop-starter.mjs && node scripts/build-demo-projects.mjs && node scripts/build.mjs && node scripts/build-mcp.mjs",
@@ -15,7 +15,7 @@
     "docs:import": "node scripts/import-docs.mjs",
     "vendor:build": "node scripts/build-vendor.mjs",
     "mcp": "node mcp/server.mjs",
-    "test:browser": "node test/browser/agent-workshop.mjs && node test/browser/hero.mjs && node test/browser/hero-opening.mjs && node test/browser/hero-list.mjs && node test/browser/hero-panels.mjs && node test/browser/html-demos.mjs",
+    "test:browser": "node test/browser/agent-workshop.mjs && node test/browser/hero.mjs && node test/browser/hero-opening.mjs && node test/browser/hero-list.mjs && node test/browser/hero-panels.mjs && node test/browser/html-demos.mjs && node test/browser/prompt-desk.mjs && node test/browser/stage.mjs",
     "mcp:build": "npm run build",
     "mcp:dev": "wrangler dev --ip 127.0.0.1",
     "mcp:deploy": "wrangler deploy",
@@ -27,15 +27,16 @@
   },
   "devDependencies": {
     "@babel/parser": "8.0.4",
-    "@mnjs/data": "5.2.1",
-    "@mnjs/html": "1.0.1",
+    "@mnjs/data": "5.3.0",
+    "@mnjs/html": "2.0.0",
+    "@mnjs/router": "0.3.2",
     "@modelcontextprotocol/client": "2.4.0",
     "@modelcontextprotocol/server": "2.4.0",
     "adm-zip": "0.6.1",
     "ajv": "8.20.0",
     "esbuild": "0.28.2",
-    "marionette": "5.2.1",
-    "marionette-docs": "npm:marionette@5.2.1",
+    "marionette": "5.3.0",
+    "marionette-docs": "npm:marionette@5.3.0",
     "marked": "18.0.12",
     "pagefind": "1.5.2",
     "playwright": "1.63.0",

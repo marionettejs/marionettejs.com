@@ -151,3 +151,14 @@ test('the FormKit launch is discoverable and links to the published package, gui
   assert.match(article, /property="og:image" content="https:\/\/marionettejs\.com\/assets\/news\/introducing-formkit\/hero\.png"/);
   assert.match(notes, /40 paired latency runs and 40 separate paired heap runs/);
 });
+
+test('the 5.3 release story links the skill command to the existing skills and ships with the starter instructions', async () => {
+  const path = '/news/marionette-5-3/';
+  const post = newsItems.find(item => item.path === path);
+  assert.equal(post.title, 'The frontend framework for coding agents');
+  const article = await readFile(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
+  const commands = [...article.matchAll(/<code class="language-sh">([^<]+)<\/code>/g)].map(match => match[1].trim());
+  assert.deepEqual(commands, ['npx marionette@latest skill', 'npx marionette@latest create my-app\ncd my-app\nnpm install\nnpm run check']);
+  assert.match(article, /Marionette 5\.0 introduced skills for coding agents\.[\s\S]*npx marionette@latest skill/);
+  assert.ok(article.includes(`src="${post.image.src}"`));
+});
