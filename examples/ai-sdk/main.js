@@ -1,7 +1,7 @@
 import { Application, Region, View } from 'marionette';
 import HtmlDomApi from '@mnjs/html/marionette';
 import { html } from '@mnjs/html';
-import { readUIMessageStream } from 'ai/ui';
+import { isToolUIPart, readUIMessageStream } from 'ai/ui';
 import { synthetic } from './synthetic.js';
 
 function hasCount(part) {
@@ -111,8 +111,9 @@ export const ChatApplication = Application.extend({
         view.update([...messages, reply], true, 'Streaming…');
       }
       request.signal.throwIfAborted();
-      const finalCount = reply?.parts.some(part => hasCount(part) && part.preliminary !== true);
-      if (!finished || !finalCount) throw new Error('Incomplete response');
+      const tools = reply?.parts.filter(isToolUIPart) ?? [];
+      const completeCounts = tools.length > 0 && tools.every(part => hasCount(part) && part.preliminary !== true);
+      if (!finished || !completeCounts) throw new Error('Incomplete response');
       this.messages = [...messages, reply];
     } catch {
       // The SDK can report an error while the source is still open.

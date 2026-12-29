@@ -67,6 +67,27 @@ test('built word count example', { timeout: 60000 }, async t => {
           cancel() { window.lateCancelled = true; }
         }));
       });
+      if (text.startsWith('two tools: ')) return new ReadableStream({
+        start(controller) {
+          const outcome = text.slice('two tools: '.length);
+          const chunks = [
+            { type: 'start', messageId: crypto.randomUUID() },
+            { type: 'tool-input-available', toolCallId: 'first', toolName: 'countWords', input: { text: 'one' } },
+            { type: 'tool-output-available', toolCallId: 'first', output: { count: 1 } }
+          ];
+          const toolName = outcome === 'other' ? 'otherTool' : 'countWords';
+          chunks.push({ type: 'tool-input-available', toolCallId: 'second', toolName,
+            dynamic: outcome === 'dynamic', input: { text: 'two words' } });
+          if (outcome === 'error') chunks.push({ type: 'tool-output-error', toolCallId: 'second', errorText: 'synthetic tool failed' });
+          else if (outcome !== 'pending') chunks.push({
+            type: 'tool-output-available', toolCallId: 'second', output: { count: outcome === 'invalid' ? -1 : 2 },
+            preliminary: outcome === 'preliminary'
+          });
+          chunks.push({ type: 'finish', finishReason: 'stop' });
+          for (const chunk of chunks) controller.enqueue(chunk);
+          controller.close();
+        }
+      });
       if (text === 'error chunk') return new ReadableStream({
         start(controller) { controller.enqueue({ type: 'error', errorText: 'synthetic failure' }); },
         cancel() { window.failedSourceCancelled = true; }
@@ -139,6 +160,20 @@ test('built word count example', { timeout: 60000 }, async t => {
     assert.equal(await page.locator('img').count(), 0);
     assert.equal(await page.locator('article').count(), 4);
     assert.deepEqual(await page.evaluate(() => sentHistory), committed);
+  });
+  await t.test('all count calls must be valid and final before history is saved', async () => {
+    const before = await history();
+    for (const outcome of ['pending', 'error', 'preliminary', 'invalid', 'other', 'dynamic']) {
+      await send('two tools: ' + outcome);
+      await expectDiscard();
+      assert.deepEqual(await history(), before);
+    }
+    await send('two tools: complete');
+    await page.locator('button[type=submit]:enabled').waitFor();
+    const after = await history();
+    assert.equal(after.length, before.length + 2);
+    assert.deepEqual(after.slice(0, -2), before);
+    assert.deepEqual(after.at(-1).parts.map(part => part.output?.count), [1, 2]);
   });
   await t.test('an error chunk cancels an upstream source that stays open', async () => {
     const before = await history();

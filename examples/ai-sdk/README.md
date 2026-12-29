@@ -26,7 +26,7 @@ In the folder you just built, open `index.html` in Firefox. Keep the generated `
 ## Follow a turn
 
 - In [main.js](main.js), the Region displays one `Conversation` View. Its template updates the transcript without replacing the input. `ChatApplication` keeps completed messages separately from the preview.
-- In [synthetic.js](synthetic.js), compare the chunks for a complete reply and a cutoff. The SDK’s [stream reader](https://ai-sdk.dev/docs/reference/ai-sdk-ui/read-ui-message-stream) can stop yielding snapshots even when the source omitted its `finish` chunk. This example commits a pair only after a clean end, an accepted finish reason (`stop` or absent) and a non-preliminary, nonnegative integer word count.
+- In [synthetic.js](synthetic.js), compare the chunks for a complete reply and a cutoff. The SDK’s [stream reader](https://ai-sdk.dev/docs/reference/ai-sdk-ui/read-ui-message-stream) can stop yielding snapshots even when the source omitted its `finish` chunk. This example commits a pair only after a clean end, an accepted finish reason (`stop` or absent) and at least one static `countWords` call, with every tool part being a completed `countWords` call containing a non-preliminary, nonnegative safe-integer count. Other tools, including dynamic tools, are outside this simulator’s completion policy.
 - Stop, restart and View destruction signal cancellation of the pending local read. A late response cannot overwrite a newer turn. A remote service might continue work after a client aborts. With a real transport, define completion for your own tools and handle credentials, validation and tool authorization on the server. This simulator has no approval flow or reconnection.
 
 ## Optional browser checks
