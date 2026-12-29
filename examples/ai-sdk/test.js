@@ -1,9 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { firefox } from 'playwright-core';
+import { chromium, firefox } from 'playwright-core';
+
+const browserName = process.env.PLAYWRIGHT_BROWSER ?? 'firefox';
+const browserType = { chromium, firefox }[browserName];
+assert.ok(browserType && ['chromium', 'firefox'].includes(browserName), 'Choose chromium or firefox');
+const executablePath = process.env.PLAYWRIGHT_BROWSER_EXECUTABLE;
 
 test('built word count example', { timeout: 60000 }, async t => {
-  const browser = await firefox.launch();
+  const browser = await browserType.launch({ executablePath });
   t.after(() => browser.close());
   const page = await browser.newPage();
   page.setDefaultTimeout(5500);
@@ -47,6 +52,18 @@ test('built word count example', { timeout: 60000 }, async t => {
       if (text === 'fail') throw Error('synthetic failure');
       if (text === 'late') return new Promise(resolve => {
         window.resolveLate = () => resolve(new ReadableStream({
+          start(controller) {
+            for (const chunk of [
+              { type: 'start', messageId: 'obsolete-message' },
+              { type: 'text-start', id: 'obsolete-text' },
+              { type: 'text-delta', id: 'obsolete-text', delta: 'Obsolete reply' },
+              { type: 'text-end', id: 'obsolete-text' },
+              { type: 'tool-input-available', toolCallId: 'obsolete-count', toolName: 'countWords', input: { text } },
+              { type: 'tool-output-available', toolCallId: 'obsolete-count', output: { count: 1 } },
+              { type: 'finish', finishReason: 'stop' }
+            ]) controller.enqueue(chunk);
+          },
+          pull(controller) { controller.close(); },
           cancel() { window.lateCancelled = true; }
         }));
       });
@@ -161,6 +178,16 @@ test('built word count example', { timeout: 60000 }, async t => {
     await page.waitForFunction(() => window.lateCancelled);
     await wait('Streaming…');
     assert.equal(await page.getByText('destroy', { exact: true }).count(), 1);
+    assert.equal(await page.getByText('Obsolete reply', { exact: true }).count(), 0);
+    assert.ok(!(await page.evaluate(() => framesSeen)).some(frame => frame.includes('Obsolete reply')));
+    assert.deepEqual(await history(), []);
+    await wait('Saved turns · 1');
+    const current = await history();
+    assert.deepEqual(current.map(message => message.role), ['user', 'assistant']);
+    assert.equal(current[0].parts[0].text, 'destroy');
+    assert.ok(!JSON.stringify(current).includes('Obsolete reply'));
+    assert.ok(!(await page.evaluate(() => framesSeen)).some(frame => frame.includes('Obsolete reply')));
+    await send('stalled');
     await page.evaluate(() => { demo.app.destroy(); demo.app.destroy(); });
     assert.deepEqual(await page.evaluate(() => [aborts, closes]), [baseline + 4, 1]);
     assert.equal(await page.locator('main').innerText(), '');

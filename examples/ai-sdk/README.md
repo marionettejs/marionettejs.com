@@ -36,6 +36,6 @@ npm run browser
 npm test
 ```
 
-The first command downloads Playwright’s Firefox if needed. [test.js](test.js) checks the built page, including draft selection, the history sent on the next turn, early endings and teardown.
+The first command downloads Playwright’s Firefox if needed. Tests default to Firefox. For Chromium on a POSIX shell, run `npm run browser:chromium`, then `PLAYWRIGHT_BROWSER=chromium npm test`. An existing compatible executable can be selected with `PLAYWRIGHT_BROWSER_EXECUTABLE=/path/to/browser` instead of downloading a browser. [test.js](test.js) checks the built page, including draft selection, the history sent on the next turn, early endings and teardown.
 
 The [MIT notice](LICENSE) accompanies this example. Dependencies retain their own licenses.
