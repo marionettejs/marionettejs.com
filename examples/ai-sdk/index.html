@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream a word count · Marionette + AI SDK</title>
+<style>
+* { box-sizing: border-box }
+body { max-width: 43rem; margin: 6vh auto; padding: 1rem; color: #18353a; background: #f3f6f6; font: 1rem/1.5 system-ui, sans-serif }
+h1 { margin: .3rem 0; letter-spacing: -.04em; line-height: 1.1 }
+small { font-weight: bold; color: #106a57; letter-spacing: .085em }
+label, header, form { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap }
+label, header { justify-content: space-between }
+label { font-size: .9rem; margin: 1.5rem 0 }
+header, [role=status] { font-size: .9rem; color: #135e57 }
+main { padding: clamp(.85rem, 4vw, 1.5rem); border: 1px solid #dce5e4; border-radius: 1rem; background: white }
+input, button, select { font: inherit; border: 1px solid #acbdbb; padding: .6rem; border-radius: .45rem; background: white; color: inherit }
+input { flex: 1; min-width: 8rem; width: 100% }
+button { cursor: pointer }
+button[type=submit] { background: #135e57; color: white }
+button:disabled { background: #dee6e4; color: #536465; cursor: default }
+section { margin-bottom: 1.25rem }
+article { margin-top: .65rem; padding: .85rem 1rem; border-radius: .65rem; background: #f0f5f5; overflow-wrap: anywhere }
+article:nth-child(even) { background: #e3f6ec }
+article strong { font-size: .85rem }
+aside { margin-top: .5rem; color: #135e57; font-weight: 600 }
+[role=status] { margin-bottom: 0 }
+</style>
+<small>MARIONETTE + AI SDK</small>
+<h1>Stream a word count</h1>
+<p>Send a sentence to the local simulator. Only completed turns stay in this chat.</p>
+<label>Next reply
+  <select id="scenario">
+    <option value="complete">Complete</option>
+    <option value="input">Cut off before count</option>
+    <option value="output">Cut off after count</option>
+  </select>
+</label>
+<main id="app"></main>
+<script src="dist/demo.js"></script>
+</html>

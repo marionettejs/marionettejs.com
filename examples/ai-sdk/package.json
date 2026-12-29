@@ -1,0 +1,21 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@mnjs/html": "2.0.0",
+    "@mnjs/radio": "5.3.0",
+    "@mnjs/utils": "5.3.0",
+    "ai": "7.1.22",
+    "marionette": "5.3.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.1"
+  },
+  "scripts": {
+    "build": "esbuild main.js --bundle --minify --global-name=demo --outfile=dist/demo.js",
+    "test": "npm run build && node --test test.js",
+    "browser": "playwright-core install firefox"
+  }
+}
