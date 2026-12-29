@@ -1,0 +1,32 @@
+content/why.mjs
+  h_0f06c286dda36f 25
+examples/ai-sdk/.gitignore
+  h_0f06c286dda36f 1-2
+examples/ai-sdk/LICENSE
+  h_0f06c286dda36f 1-21
+examples/ai-sdk/README.md
+  h_0f06c286dda36f 1-41
+examples/ai-sdk/index.html
+  h_0f06c286dda36f 1-40
+examples/ai-sdk/main.js
+  h_0f06c286dda36f 1-131
+examples/ai-sdk/package-lock.json
+  h_0f06c286dda36f 1-932
+examples/ai-sdk/package.json
+  h_0f06c286dda36f 1-21
+examples/ai-sdk/synthetic.js
+  h_0f06c286dda36f 1-49
+examples/ai-sdk/test.js
+  h_0f06c286dda36f 1-169
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e56a3703eb2d5e5794ef3995fd06d77009bcc4b8",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
