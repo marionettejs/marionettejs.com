@@ -6,7 +6,7 @@ export function builtSite() {
     base: process.env.MARIONETTE_PREVIEW_URL.replace(/\/$/, ''), close: async () => {},
   };
   return staticServer({ root: 'dist', types: {
-    '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
+    '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
     '.json': 'application/json', '.md': 'text/plain', '.svg': 'image/svg+xml',
     '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2',
   } });

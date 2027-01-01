@@ -106,6 +106,13 @@ test('production headers stay within Cloudflare limits and expose safe retrieval
   assert.ok(headers.includes('/errors/:code.md\n  Content-Type: text/markdown; charset=utf-8'));
   assert.ok(headers.includes('/docs/:resource.json\n  Content-Type: application/json; charset=utf-8'));
   assert.ok(headers.includes('/llms-full.txt\n  Content-Type: text/plain; charset=utf-8'));
+  assert.ok(headers.includes('/ecosystem/:guide/\n  Cache-Control: public, max-age=0, must-revalidate, no-transform'));
+  assert.ok(headers.includes('/ecosystem/:guide/guide.md\n  Content-Type: text/markdown; charset=utf-8'));
+  assert.ok(headers.includes('/ecosystem/index.md\n  Content-Type: text/markdown; charset=utf-8'));
+  assert.ok(headers.includes('/ecosystem/recipes/recipes.md\n  Content-Type: text/markdown; charset=utf-8'));
+  assert.ok(headers.includes('/ecosystem/:resource.json\n  Content-Type: application/json; charset=utf-8'));
+  assert.doesNotMatch(headers, /^\/ecosystem\/[^\n]*\*[^\n]*$/m);
+  assert.doesNotMatch(headers, /^\/ecosystem\/ag-grid\/$/m);
   assert.doesNotMatch(headers, /rel="alternate"/);
   assert.match(headers, /Link: <https:\/\/marionettejs\.com\/llms\.txt>; rel="describedby"/);
   // Actual documents expose verified HTML alternates without advertising

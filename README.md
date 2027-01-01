@@ -526,3 +526,29 @@ import, companion-package checks, announcement and deployment gates. The homepag
 heading follows the stable documentation release; the footer reports the exact
 bundled demo runtime. Check both when promoting a release.
 An authorized merge publishes the website and MCP through the shared workflow.
+
+### Ecosystem guides and runnable browser examples
+
+The ecosystem is website-authored, distinct from the pinned consumer API docs.
+Edit `content/ecosystem.json`, the guide records, and the source/download files
+belonging to the corresponding runnable example; the build generates its
+catalog, reading corpus, guide pages and MCP discovery artifacts. Recorded
+runnable evidence describes the specific example and dependency versions.
+
+Run `npm run check` for the normal build and source checks. The full optional
+ecosystem browser suite also verifies lifecycle teardown and deliberate negative
+controls against the actual example libraries. Restore the separately locked
+test-only fixture dependencies (not production dependencies):
+
+```sh
+for fixture in chart-js echarts-d3 leaflet quill openlayers; do
+  npm ci --ignore-scripts --prefix "test/browser/fixtures/$fixture/deps"
+done
+node test/browser/fixtures/chart-js/rebuild.mjs test/browser/fixtures/chart-js/deps/node_modules
+node test/browser/ecosystem.mjs
+```
+
+Use the Playwright version pinned by the root manifest. An already restored
+exact demo closure can also be provided to the individual fixture rebuild
+scripts, as described in their usage errors. This browser suite does not install
+dependencies or use a hosted runtime.

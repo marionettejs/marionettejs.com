@@ -6,9 +6,17 @@ Your agent client's own access and model costs are separate.
 
 The hosted Cloudflare Worker and the optional local, read-only stdio server share
 `search_docs`, `get_doc`, `search_sections`, `get_sections`, `get_symbol`, `get_diagnostic`, `get_example`, and `marionette://catalog`. Both serve the
-same verified package artifact and packaged records example. Website reading-copy edits and supplemental guides are excluded from MCP contracts. Links identify the immutable source revision. This integration
+same verified package artifact and packaged records example. Website reading-copy edits and supplemental guides are excluded from package contracts.
+
+Package-document links identify the immutable source revision. The package artifact
 is verified against the version and source revision reported by its catalog. Importing or
 building does not update the hosted endpoint: read its catalog before using it.
+
+When available, `marionette://ecosystem`, `search_ecosystem` and `get_ecosystem_guide`
+expose the separately verified website-authored integration directory and guides.
+They are discovery material, not installed-version API contracts. Their website links
+may change; the independently verified ecosystem corpus digest identifies the returned
+snapshot.
 
 **Bundled Markdown remains the installed-version reference.** First inspect your
 application's installed package: `docs-manifest.json` is at the package root and
@@ -176,9 +184,9 @@ For this snapshot, a search call is:
 {"query":"Region", "version":"<version from installed docs>", "sourceRevision":"<exact 40-character revision from installed docs>", "limit":5}
 ```
 
-`version` is required for every tool. Candidate requests also require `sourceRevision` matching both your installed documentation and the catalog. Unsupported versions, including `latest`
+`version` is required for package-document tools. Candidate requests also require `sourceRevision` matching both your installed documentation and the catalog. Unsupported versions, including `latest`
 and `next`, return errors instead of silently choosing another release.
-Successful tool results contain snapshot version, revision, original content
+Successful package-document tool results contain snapshot version, revision, original content
 hash, publication edit hash, and generated corpus hash. Document results also
 include canonical links and the reading Markdown hash. Example results include
 the hash of the exact returned recipe JSON.
@@ -188,6 +196,28 @@ offsets. Document and example reads default to 8,000 characters and allow at mos
 12,000 per call. Their offsets count UTF-16 characters, not bytes. Use the
 returned `nextOffset` exactly. A requested limit never silently loses the rest
 of a document or example.
+
+## Ecosystem discovery (independent website corpus)
+
+Start with [the compact index](https://marionettejs.com/ecosystem/index.md),
+[the machine-readable catalog](https://marionettejs.com/ecosystem/catalog.json)
+or the MCP resource `marionette://ecosystem`. If the ecosystem snapshot is
+unavailable, verified package-document tools remain usable.
+
+Call `search_ecosystem` with optional query, category, offset and limit (1–20). The category filter includes secondary memberships. A record’s `category` is its stable primary category; optional `categories` lists primary and secondary memberships. Category counts can overlap; unfiltered results remain unique.
+The initial page may omit `expectedCorpusSha256`; send the returned corpus digest
+on each subsequent page with `nextOffset`. Read `get_ecosystem_guide` using the
+exact returned `guide.id` (not package aliases) and the same digest. The guide
+contains original Markdown, its hash and canonical Markdown URL, which resolves
+relative links. A stale digest returns an explicit revision error; restart
+discovery. Ecosystem tools take no package version or source revision and may be
+used even if package-document identity does not match. Confirm project API
+contracts in installed and upstream docs.
+
+Directory evidence, guide evidence, and runnable example evidence are distinct.
+A recorded browser check qualifies that example's documented scope and versions,
+not every integration or the guide snippets. Links and commands are reference
+material; these tools do not run examples or follow URLs.
 
 ## Boundaries and verification
 
@@ -252,13 +282,13 @@ and modified Markdown. The HTTP test also checks the current MCP protocol.
 For an explicitly selected endpoint, run:
 
 ```sh
-node scripts/verify-mcp.mjs https://mcp.marionettejs.com/mcp
+node scripts/verify-mcp.mjs https://mcp.marionettejs.com/mcp --verify-website-ecosystem
 ```
 
 This performs bounded read-only requests and compares results against the locally
 built snapshot. The maintenance runbook lives in `mcp/DEPLOYMENT.md` in the website
 repository. Local builds and pull-request checks do not publish anything; the
-deployment workflow publishes both services after a reviewed merge to `main`.
+deployment workflow publishes both services after a reviewed merge to `main`. Pages and Worker publication are not atomic; the required post-deploy check compares both ecosystem revisions and fixed canonical guide bytes. Deployment skew is not package incompatibility.
 
 Implementation references: [official SDK web-standard HTTP](https://ts.sdk.modelcontextprotocol.io/v2/serving/web-standard.html),
 and [SDK client compatibility](https://ts.sdk.modelcontextprotocol.io/v2/serving/legacy-clients.html).

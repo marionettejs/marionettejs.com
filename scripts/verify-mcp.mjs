@@ -1,4 +1,5 @@
 import { isCandidatePublication } from './publication-status.mjs';
+import { verifyEcosystemPublication } from './verify-ecosystem.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -6,9 +7,9 @@ import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/cli
 import { SkillsClient } from '@modelcontextprotocol/client/ext/skills';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 
-export async function verifyMcp(endpoint, expectedRevision) {
+export async function verifyMcp(endpoint, expectedRevision, { verifyWebsiteEcosystem = false } = {}) {
   const { loadSnapshot } = await import('../mcp/load.mjs');
-  const snapshot = await loadSnapshot();
+  const snapshot = await loadSnapshot({ requireEcosystem: true });
   const corpus = { ...snapshot.provenance, documents: snapshot.documents };
   const version = corpus.packageVersion;
   const clients = [new Client({ name: 'marionette-http-verification', version: '1.0.0' }), new Client({ name: 'marionette-stdio-verification', version: '1.0.0' })];
@@ -48,7 +49,7 @@ export async function verifyMcp(endpoint, expectedRevision) {
     assert.deepEqual(clients[0].getServerVersion(), clients[1].getServerVersion());
     const tools = await clients[0].listTools();
     assert.deepEqual(tools, await clients[1].listTools());
-    assert.deepEqual(tools.tools.map(t => t.name).sort(), ['get_diagnostic', 'get_doc', 'get_example', 'get_sections', 'get_symbol', 'search_docs', 'search_sections']);
+    assert.deepEqual(tools.tools.map(t => t.name).sort(), ['get_diagnostic', 'get_doc', 'get_ecosystem_guide', 'get_example', 'get_sections', 'get_symbol', 'search_docs', 'search_ecosystem', 'search_sections']);
     assert.ok(tools.tools.every(t => t.annotations.readOnlyHint && !t.annotations.openWorldHint));
     assert.deepEqual(await clients[0].listResources(), await clients[1].listResources());
     const skills = await Promise.all(clients.map(verifySkill));
@@ -58,6 +59,51 @@ export async function verifyMcp(endpoint, expectedRevision) {
     const catalog = JSON.parse(catalogs[0].contents[0].text);
     assert.equal(catalog.provenance.packageVersion, version);
     assert.deepEqual(catalog.companions, snapshot.companions.map(guide => guide.metadata));
+    const ecosystemResources = await Promise.all(clients.map(c => c.readResource({ uri: 'marionette://ecosystem' })));
+    assert.deepEqual(ecosystemResources[0], ecosystemResources[1]);
+    const ecosystem = JSON.parse(ecosystemResources[0].contents[0].text);
+    assert.deepEqual(ecosystem.provenance, snapshot.ecosystem.provenance, 'MCP ecosystem revision');
+    const search = await Promise.all(clients.map(c => c.callTool({ name:'search_ecosystem', arguments:{ query:'Zag' } })));
+    assert.deepEqual(search[0], search[1]);
+    assert.notEqual(search[0].isError, true);
+    assert.equal(search[0].structuredContent.results[0].guide.id, 'zag');
+    const ecosystemGuides = await Promise.all(clients.map(c => c.callTool({ name:'get_ecosystem_guide', arguments:{ id:'zag', expectedCorpusSha256:ecosystem.provenance.corpusSha256 } })));
+    assert.deepEqual(ecosystemGuides[0], ecosystemGuides[1]);
+    assert.notEqual(ecosystemGuides[0].isError, true);
+    calls += 2;
+    let ecosystemOffset=0; const ecosystemIds=[];
+    do {
+      const pages=await Promise.all(clients.map(c=>c.callTool({name:'search_ecosystem',arguments:{offset:ecosystemOffset,limit:20,expectedCorpusSha256:ecosystem.provenance.corpusSha256}})));
+      assert.deepEqual(pages[0],pages[1]);assert.notEqual(pages[0].isError,true);calls++;
+      ecosystemIds.push(...pages[0].structuredContent.results.map(row=>row.id));
+      ecosystemOffset=pages[0].structuredContent.nextOffset;
+    }while(ecosystemOffset!==null);
+    assert.equal(ecosystemIds.length,new Set(ecosystemIds).size);
+    assert.equal(ecosystemIds.length,ecosystem.packageCount+snapshot.ecosystem.catalog.recipes.filter(recipe=>recipe.packageId===null).length);
+    // Category pages may overlap, but pagination within each category never does.
+    for (const category of ecosystem.categories) {
+      let offset=0; const ids=[];
+      do {
+        const pages=await Promise.all(clients.map(c=>c.callTool({name:'search_ecosystem',arguments:{category:category.id,offset,limit:20,expectedCorpusSha256:ecosystem.provenance.corpusSha256}})));
+        assert.deepEqual(pages[0],pages[1],category.id);
+        assert.notEqual(pages[0].isError,true);calls++;
+        const page=pages[0].structuredContent;
+        assert.equal(page.total,category.count,category.id);
+        ids.push(...page.results.map(row=>row.id)); offset=page.nextOffset;
+      }while(offset!==null);
+      const expected=category.id==='application-guides' ? snapshot.ecosystem.catalog.recipes.filter(r=>r.packageId===null).map(r=>r.id) :
+        snapshot.ecosystem.catalog.entries.filter(row=>(row.categories??[row.category]).includes(category.id)).map(row=>row.id);
+      assert.equal(ids.length,new Set(ids).size,category.id);
+      assert.deepEqual(ids.sort(),expected.sort(),category.id);
+    }
+    const stale=await Promise.all(clients.map(c=>c.callTool({name:'get_ecosystem_guide',arguments:{id:'zag',expectedCorpusSha256:'0'.repeat(64)}})));
+    assert.deepEqual(stale[0],stale[1]);assert.equal(stale[0].isError,true);calls++;
+
+    const ecosystemGuide = ecosystemGuides[0].structuredContent.guide;
+    const knownGuide = snapshot.ecosystem.guides.find(guide => guide.url === '/ecosystem/zag/guide.md');
+    assert.equal(ecosystemGuide.markdown, knownGuide.body);
+    assert.equal(ecosystemGuide.sha256, knownGuide.sha256);
+    const websiteEcosystem = verifyWebsiteEcosystem ? await verifyEcosystemPublication(snapshot.ecosystem, ecosystem, ecosystemGuide) : undefined;
     for (const { metadata, markdown } of snapshot.companions) {
       for (const client of clients) {
         const resource = await client.readResource({ uri: metadata.uri });
@@ -179,15 +225,16 @@ export async function verifyMcp(endpoint, expectedRevision) {
     const stream = new ReadableStream({ start(controller) { controller.enqueue(new TextEncoder().encode('x'.repeat(16_385))); controller.close(); } });
     assert.equal((await fetch(endpoint, { method: 'POST', headers, body: stream, duplex: 'half' })).status, 413);
     assert.equal((await fetch(new URL('/other', endpoint))).status, 404);
-    return { endpoint, deploymentRevision: observedRevision, verifiedAt: new Date().toISOString(), provenance: catalog.provenance, documents: corpus.documents.length, companions: snapshot.companions.length, examples: catalog.examples.length, equivalentToolCalls: calls, httpResponses: responses.length, maxResponseBytes: Math.max(...responses.map(r => r.bytes)), sessions: false, checks: ['initialization', 'discovery', 'search pagination', 'every complete document', 'every companion resource', 'every complete example', 'verified static skill', 'content and provenance parity', 'version mismatch', 'invalid inputs', 'HTTP methods', 'Origins', 'body size including streaming'] };
+    return { endpoint, ...(websiteEcosystem ? { websiteEcosystem } : {}), deploymentRevision: observedRevision, verifiedAt: new Date().toISOString(), provenance: catalog.provenance, documents: corpus.documents.length, companions: snapshot.companions.length, examples: catalog.examples.length, equivalentToolCalls: calls, httpResponses: responses.length, maxResponseBytes: Math.max(...responses.map(r => r.bytes)), sessions: false, checks: ['initialization', 'discovery', 'search pagination', 'every complete document', 'every companion resource', 'every complete example', 'verified static skill', 'content and provenance parity', 'ecosystem resource and tool parity', ...(websiteEcosystem ? ['website/MCP ecosystem revision and canonical guide bytes'] : []), 'version mismatch', 'invalid inputs', 'HTTP methods', 'Origins', 'body size including streaming'] };
   } finally { await Promise.allSettled(clients.map(c => c.close())); }
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2);
+  const verifyWebsiteEcosystem = process.argv.includes('--verify-website-ecosystem');
+  const args = process.argv.slice(2).filter(arg => arg !== '--verify-website-ecosystem');
   if (!(args.length === 1 || (args.length === 3 && args[1] === '--revision' && /^[a-f0-9]{40}$/.test(args[2])))) {
-    throw new Error('Usage: node scripts/verify-mcp.mjs <MCP endpoint URL> [--revision SHA]');
+    throw new Error('Usage: node scripts/verify-mcp.mjs <MCP endpoint URL> [--revision SHA] [--verify-website-ecosystem]');
   }
-  const result = await verifyMcp(args[0], args[2]);
+  const result = await verifyMcp(args[0], args[2], { verifyWebsiteEcosystem });
   await mkdir(new URL('../output/', import.meta.url), { recursive: true });
   await writeFile(new URL('../output/mcp-verification.json', import.meta.url), JSON.stringify(result, null, 2)+'\n');
   console.log(JSON.stringify(result, null, 2));

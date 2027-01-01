@@ -4,6 +4,9 @@ import { createDocsServerFactory } from './tools.mjs';
 
 async function main() {
   const snapshot = await loadSnapshot({
+    onEcosystemUnavailable() {
+      console.error('Unable to verify the website ecosystem snapshot. Package documentation remains available.');
+    },
     onCompanionUnavailable(name) {
       console.error(`Unable to verify ${name} documentation. Run npm ci and restart to restore these resources.`);
     },

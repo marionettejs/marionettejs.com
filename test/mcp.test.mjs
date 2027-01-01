@@ -38,7 +38,7 @@ test('official MCP client initializes a subprocess, retrieves exact contracts an
   assert.equal(client.getServerVersion().name, 'marionette-docs');
   assert.match(client.getInstructions(), /@mnjs\/html and @mnjs\/router.*installed docs/);
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map(tool => tool.name).sort(), ['get_diagnostic', 'get_doc', 'get_example', 'get_sections', 'get_symbol', 'search_docs', 'search_sections']);
+  assert.deepEqual(tools.map(tool => tool.name).sort(), ['get_diagnostic', 'get_doc', 'get_ecosystem_guide', 'get_example', 'get_sections', 'get_symbol', 'search_docs', 'search_ecosystem', 'search_sections']);
   assert.ok(tools.every(tool => tool.annotations.readOnlyHint && !tool.annotations.openWorldHint));
   const { resources } = await client.listResources();
   const guides = JSON.parse(await readFile(new URL('../dist/docs/companions.json', import.meta.url)));
@@ -50,7 +50,7 @@ test('official MCP client initializes a subprocess, retrieves exact contracts an
     'marionette://companions/router/0.3.2/changelog.md',
   ]);
   assert.deepEqual(resources.map(resource => resource.uri).sort(),
-    ['marionette://catalog', 'skill://marionette/SKILL.md', ...guides.map(guide => guide.uri)].sort());
+    ['marionette://catalog', 'marionette://ecosystem', 'skill://marionette/SKILL.md', ...guides.map(guide => guide.uri)].sort());
   for (const guide of guides) {
     const { contents } = await client.readResource({ uri: guide.uri });
     const installed = await readFile(new URL(`../node_modules/${guide.packageName}/${guide.file}`, import.meta.url), 'utf8');
@@ -62,6 +62,41 @@ test('official MCP client initializes a subprocess, retrieves exact contracts an
   assert.equal(catalog.provenance.packageVersion, version);
   assert.deepEqual(catalog.examples.map(example => example.id), ['records']);
   assert.equal(catalog.documentCount, corpus.documents.length);
+  const eco = JSON.parse((await client.readResource({ uri: 'marionette://ecosystem' })).contents[0].text);
+  assert.equal(eco.provenance.corpusKind, 'website-authored-ecosystem');
+  assert.equal(eco.provenance.corpusSha256, artifact.ecosystem.provenance.corpusSha256);
+  assert.equal(catalog.ecosystem.corpusSha256, eco.provenance.corpusSha256);
+  const searchEco = await client.callTool({ name: 'search_ecosystem', arguments: { query: 'Zag' } });
+  assert.notEqual(searchEco.isError, true);
+  const matchEco = JSON.parse(searchEco.content[0].text);
+  assert.deepEqual(matchEco, searchEco.structuredContent);
+  assert.equal(matchEco.results[0].id, 'zag');
+  assert.equal(matchEco.provenance.packageVersion, undefined);
+  const guideEco = await client.callTool({ name: 'get_ecosystem_guide', arguments: { id: matchEco.results[0].guide.id, expectedCorpusSha256: eco.provenance.corpusSha256 } });
+  assert.notEqual(guideEco.isError, true);
+  const ecoBody = JSON.parse(guideEco.content[0].text).guide;
+  const expectedEco = artifact.ecosystem.guides.find(guide => 'https://marionettejs.com' + guide.url === ecoBody.markdownUrl);
+  assert.equal(ecoBody.markdown, expectedEco.body);
+  assert.equal(ecoBody.sha256, expectedEco.sha256);
+  for (const args of [{ id: 'unknown-guide', expectedCorpusSha256: eco.provenance.corpusSha256 }, { id: 'tanstack-virtual', expectedCorpusSha256: eco.provenance.corpusSha256 }, { id: 'https://example.com/guide.md', expectedCorpusSha256: eco.provenance.corpusSha256 }, { id: 'zag', expectedCorpusSha256: eco.provenance.corpusSha256, version: 'latest' }, { id: 'zag' }, { id: 'zag', expectedCorpusSha256: '0'.repeat(64) }]) {
+    assert.equal((await client.callTool({ name: 'get_ecosystem_guide', arguments: args })).isError, true);
+  }
+  assert.equal((await client.callTool({ name: 'search_ecosystem', arguments: { limit: 21 } })).isError, true);
+  assert.equal((await client.callTool({ name:'search_ecosystem', arguments:{ offset:1 } })).isError,true);
+  assert.equal((await client.callTool({ name:'search_ecosystem', arguments:{ offset:1, expectedCorpusSha256:'0'.repeat(64) } })).isError,true);
+  let ecoOffset=0; const ecoIds=[];
+  do {
+    const page=await client.callTool({name:'search_ecosystem',arguments:{offset:ecoOffset,limit:20,expectedCorpusSha256:eco.provenance.corpusSha256}});
+    assert.notEqual(page.isError,true);
+    assert.equal(page.structuredContent.offset,ecoOffset);
+    ecoIds.push(...page.structuredContent.results.map(row=>row.id));
+    ecoOffset=page.structuredContent.nextOffset;
+  } while(ecoOffset!==null);
+  assert.equal(ecoIds.length,new Set(ecoIds).size);
+  assert.equal(ecoIds.length,eco.packageCount + artifact.ecosystem.catalog.recipes.filter(recipe=>recipe.packageId===null).length);
+
+  assert.equal((await client.callTool({ name: 'search_docs', arguments: { query: 'Zag', version: 'latest' } })).isError, true);
+
   for (const sourceRevision of [undefined, '0'.repeat(40)]) {
     for (const name of ['search_docs', 'search_sections']) {
       const response = await client.callTool({ name, arguments: { query: 'Region', version, sourceRevision } });
@@ -284,7 +319,7 @@ async function serverFixture(t) {
   await cp(new URL('content/supplemental-docs', root), join(fixture, 'content/supplemental-docs'), { recursive: true });
   await cp(new URL('dist/docs/supplemental-manifest.json', root), join(fixture, 'dist/docs/supplemental-manifest.json'));
   await cp(new URL('content/library-docs', root), join(fixture, 'content/library-docs'), { recursive: true });
-  for (const path of ['package-lock.json', 'scripts/heading-ids.mjs', 'mcp/index-sections.mjs', 'mcp/sections.mjs', 'mcp/server.mjs', 'mcp/load.mjs', 'mcp/skills/marionette/SKILL.md', 'mcp/tools.mjs', 'mcp/search.mjs', 'content/docs-publication-edits.json', 'content/provenance.json', 'scripts/library-docs.mjs', 'scripts/reading-navigation.mjs', 'scripts/html.mjs', 'scripts/search-index.mjs', 'scripts/published-docs.mjs', 'scripts/publication-status.mjs', 'scripts/agent-discovery.mjs', 'scripts/agent-setup.mjs', 'scripts/companion-docs.mjs']) {
+  for (const path of ['package-lock.json', 'scripts/heading-ids.mjs', 'mcp/index-sections.mjs', 'mcp/sections.mjs', 'mcp/server.mjs', 'mcp/load.mjs', 'mcp/skills/marionette/SKILL.md', 'mcp/tools.mjs', 'mcp/search.mjs', 'mcp/ecosystem.mjs', 'mcp/ecosystem-integrity.mjs', 'content/ecosystem-index.mjs', 'content/ecosystem-categories.mjs', 'content/docs-publication-edits.json', 'content/provenance.json', 'scripts/library-docs.mjs', 'scripts/reading-navigation.mjs', 'scripts/html.mjs', 'scripts/search-index.mjs', 'scripts/published-docs.mjs', 'scripts/publication-status.mjs', 'scripts/agent-discovery.mjs', 'scripts/agent-setup.mjs', 'scripts/companion-docs.mjs']) {
     await cp(new URL(path, root), join(fixture, path));
   }
   await writeFile(join(fixture, 'package.json'), '{"type":"module"}');
@@ -306,12 +341,57 @@ test('local stdio isolates a corrupt companion while publication rejects it', as
   const read = async uri => (await client.readResource({ uri })).contents[0].text;
   const catalog = JSON.parse(await read('marionette://catalog'));
   assert.deepEqual(catalog.companions, artifact.companions.filter(g => g.metadata.packageName === '@mnjs/router').map(g => g.metadata));
+  assert.equal(catalog.ecosystem, undefined);
+  assert.ok(!(await client.listTools()).tools.some(tool => tool.name === 'search_ecosystem'));
+  await assert.rejects(read('marionette://ecosystem'));
   await assert.rejects(read('marionette://companions/html/2.0.0/guide.md'));
   assert.ok(await read(catalog.companions[0].uri));
   assert.equal(await read('skill://marionette/SKILL.md'), artifact.skillMarkdown);
   const diagnostic = unpack(await client.callTool({ name: 'get_diagnostic', arguments: { sourceRevision: corpus.sourceRevision, code: 'MN0004', version } }));
   assert.equal(diagnostic.diagnostic.code, 'MN0004');
   assert.match(warning, /Unable to verify @mnjs\/html/);
+  assert.ok(!warning.includes(fixture));
+});
+
+test('local stdio omits a tampered optional ecosystem but keeps exact package contracts', async t => {
+  const fixture = await serverFixture(t);
+  for (const path of ['content/ecosystem.mjs', 'content/ecosystem.json', 'content/ecosystem-recipes.mjs',
+    'content/ecosystem-brands.json', 'content/ecosystem-identifiers.mjs',
+    'content/ecosystem-additional-guides.json', 'content/ecosystem-details.mjs',
+    'content/ecosystem-examples.mjs', 'content/ecosystem-runnable-evidence.mjs',
+    'content/ecosystem-runnable-evidence.json', 'mcp/ecosystem-load.mjs',
+    'site/ecosystem', 'site/assets/code-colors.js']) {
+    await mkdir(join(fixture, path, '..'), { recursive: true });
+    await cp(new URL(path, root), join(fixture, path), { recursive: true });
+  }
+  const load = await import(new URL('mcp/load.mjs', new URL(`file://${fixture}/`)));
+  assert.equal((await load.loadSnapshot({ requireEcosystem: true })).ecosystem.provenance.corpusSha256,
+    artifact.ecosystem.provenance.corpusSha256);
+  const target = join(fixture, 'site/ecosystem/ag-grid/run/source/index.js.txt');
+  await writeFile(target, (await readFile(target, 'utf8')) + '\n// changed fixture bytes\n');
+  // Fresh subprocess is required: static module imports are cached within a process.
+  const validator = spawn(process.execPath, ['--input-type=module', '-e',
+    "import {loadSnapshot} from './mcp/load.mjs'; try { await loadSnapshot({requireEcosystem:true}); process.exitCode=2; } catch(error) { console.error(error.message); process.exitCode=1; }"], { cwd: fixture });
+  let errorText = '';
+  validator.stderr.on('data', chunk => { errorText += chunk; });
+  assert.equal((await once(validator, 'exit'))[0], 1);
+  assert.match(errorText, /Unqualified runnable source changes/);
+  const transport = new StdioClientTransport({ command: process.execPath, args: [join(fixture,'mcp/server.mjs')], stderr:'pipe' });
+  let warning = '';
+  transport.stderr.on('data', chunk=>{ warning += chunk; });
+  const client = new Client({name:'ecosystem-isolation',version:'1.0.0'});
+  t.after(()=>client.close());
+  await client.connect(transport);
+  const catalog = JSON.parse((await client.readResource({uri:'marionette://catalog'})).contents[0].text);
+  assert.deepEqual(catalog.provenance, artifact.provenance);
+  assert.equal(catalog.ecosystem, undefined);
+  assert.ok(!(await client.listTools()).tools.some(t=>t.name==='search_ecosystem'||t.name==='get_ecosystem_guide'));
+  await assert.rejects(client.readResource({uri:'marionette://ecosystem'}));
+  const request = {version,sourceRevision:corpus.sourceRevision,code:'MN0004'};
+  assert.equal(unpack(await client.callTool({name:'get_diagnostic',arguments:request})).diagnostic.code,'MN0004');
+  assert.equal((await client.callTool({name:'get_diagnostic',arguments:{...request,version:'wrong'}})).isError,true);
+  assert.equal((await client.callTool({name:'get_diagnostic',arguments:{...request,sourceRevision:'0'.repeat(40)}})).isError,true);
+  assert.match(warning,/Unable to verify the website ecosystem snapshot/);
   assert.ok(!warning.includes(fixture));
 });
 
