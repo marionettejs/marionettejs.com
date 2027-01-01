@@ -120,10 +120,11 @@ function diagnosticHref(href, tokens = []) {
   return href === 'diagnostic-catalog.md#look-up-a-code' && /^MN[0-9]{4}$/.test(label) ? `/errors/${label}/` : href;
 }
 
-export function renderMarkdown(page, pages, manifest) {
+export function renderMarkdown(page, pages, manifest, codeRenderer) {
   const headings = [];
   const used = new Map();
   const renderer = new Renderer();
+  if (codeRenderer) renderer.code = codeRenderer;
   renderer.html = ({ text }) => /^\s*<!--[\s\S]*-->\s*$/.test(text) ? '' : escapeHtml(text);
   renderer.heading = function ({ tokens, depth }) {
     const text = this.parser.parseInline(tokens);
@@ -175,13 +176,16 @@ export function documentationDescription(page, version) {
 }
 
 export async function buildLibraryDocs({ directory, out, shell }) {
+  // Presentation only: source-corpus and MCP readers do not load the highlighter.
+  const { renderColoredCode } = await import('./code-colors.mjs');
+  const renderPage = (page, pages, manifest) => renderMarkdown(page, pages, manifest, renderColoredCode);
   const { manifest, pages: archivedPages, assets } = await readSnapshot(directory);
   const companions = (await loadCompanions()).map(guide => guide.metadata);
   const supplementalPages = await readSupplementalPages(fileURLToPath(new URL('../content/supplemental-docs/', import.meta.url)), archivedPages, syncedSupplementalPages(publication));
   const sourcePages = [...archivedPages, ...supplementalPages];
   const pages = publishedTitles(readingNavigation(sourcePages, publication), sourcePages);
   for (const page of pages) {
-    const { html: article, headings } = renderMarkdown(page, pages, manifest);
+    const { html: article, headings } = renderPage(page, pages, manifest);
     // Website navigation stays separate from the versioned package Markdown.
     const agentLink = page.route === 'docs'
       ? '<a href="/docs/agent-start/">Equip your agent</a> with the project skill, or <a href="/docs/quick-start/">build your first View</a>.'
@@ -223,10 +227,10 @@ export async function buildLibraryDocs({ directory, out, shell }) {
   }
   await writeFile(resolve(out, 'docs/schema-provenance.json'), `${JSON.stringify(schemaSource, null, 2)}\n`);
   const catalog = assets.find(asset => asset.source === 'config/diagnostics/catalog.json');
-  await buildDiagnostics({ out, shell, manifest, asset: catalog,
+  await buildDiagnostics({ out, shell, manifest, asset: catalog, renderPage,
     schema: JSON.parse(assets.find(asset => asset.source === 'config/diagnostics/catalog.schema.json').content),
     sectionIds: new Set(JSON.parse(assets.find(asset => asset.source === 'docs-sections.json').content).sections.map(section => section.id)) });
-  await buildAgentDiscovery({ out, manifest, pages, assets, shell, renderMarkdown, companions });
+  await buildAgentDiscovery({ out, manifest, pages, assets, shell, renderMarkdown: renderPage, companions });
   const searchUrls = [...pages.map(page => `/${page.route}/`),
     ...JSON.parse(catalog.content).diagnostics.map(diagnostic => diagnostic.docsAnchor),
     '/errors/', '/docs/agent-start/', '/docs/coverage/', '/docs/mcp/'];
@@ -285,7 +289,7 @@ export function validateDiagnostics(catalog, schema, sectionIds = new Set()) {
   return catalog.diagnostics;
 }
 
-async function buildDiagnostics({ out, shell, manifest, asset, schema, sectionIds }) {
+async function buildDiagnostics({ out, shell, manifest, asset, schema, sectionIds, renderPage }) {
   const catalog = JSON.parse(asset.content);
   validateDiagnostics(catalog, schema, sectionIds);
   await mkdir(resolve(out, 'errors'), { recursive: true });
@@ -306,13 +310,13 @@ async function buildDiagnostics({ out, shell, manifest, asset, schema, sectionId
     // Remediation links are relative to their packaged guide, while the source remains the JSON catalog.
     const linkSource = diagnostic.docsSection?.split('#')[0];
     const page = { source: asset.source, linkSource, route: `errors/${diagnostic.code}`, title, sha256: asset.sha256, markdown };
-    const { html } = renderMarkdown(page, manifest.pages, manifest);
+    const { html } = renderPage(page, manifest.pages, manifest);
     await mkdir(resolve(out, 'errors', diagnostic.code), { recursive: true });
     await writeFile(resolve(out, 'errors', `${diagnostic.code}.md`), deriveMarkdown(page, manifest.pages, manifest));
     await writeFile(resolve(out, 'errors', diagnostic.code, 'index.html'), shell({ title: `${title} — Marionette`, description: `${title}. ${diagnostic.remediation}`, active: 'docs', route: `/errors/${diagnostic.code}/`, markdown: `/errors/${diagnostic.code}.md`, body: wrap(html) }));
   }
   await writeFile(resolve(out, 'errors/index.md'), deriveMarkdown({ source: asset.source, route: 'errors', title: 'Diagnostic codes', sha256: asset.sha256, markdown: index }, [], manifest));
-  const { html } = renderMarkdown({ source: 'docs/diagnostics.md', markdown: index }, [], manifest);
+  const { html } = renderPage({ source: 'docs/diagnostics.md', markdown: index }, [], manifest);
   await writeFile(resolve(out, 'errors/index.html'), shell({ title: 'Diagnostic codes', description: 'Stable diagnostic codes and remediation.', active: 'docs', route: '/errors/', markdown: '/errors/index.md', body: wrap(html) }));
 }
 

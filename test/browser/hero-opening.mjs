@@ -40,6 +40,18 @@ try {
     assert.match(first.text, /html`<h1>The frontend framework for coding agents<\/h1>`/);
     assert.doesNotMatch(first.text, /simplified Marionette sketch|loadCoolIdeas/);
     assert.equal(first.whitespace, 'pre');
+    const emphasis = await fallback.evaluate(el => {
+      const color = selector => getComputedStyle(el.querySelector(selector)).color;
+      return {
+        ordinary: color('[data-active="false"] .syntax-keyword'),
+        focused: color('[data-focus="true"] .syntax-keyword'),
+        focusedOperator: color('[data-focus="true"] .syntax-operator'),
+        mutedWeight: getComputedStyle(el.querySelector('.hero-code-muted .syntax-comment')).getPropertyValue('--syntax-weight').trim(),
+      };
+    });
+    assert.notEqual(emphasis.focused, emphasis.ordinary, 'The active keyword is emphasized');
+    assert.notEqual(emphasis.focused, emphasis.focusedOperator, 'The active line retains token distinctions');
+    assert.equal(emphasis.mutedWeight, '45%', 'Muted framing quiets the syntax palette');
     assert.equal(await page.locator('[data-static-code]:visible [role="tab"]:disabled').count(), 5);
     assert.equal(await page.getByRole('button', { name: 'Replay startup', exact: true }).count(), 1);
     await page.locator('.hero-code-frame:visible').screenshot({ path: `output/playwright/hero-opening-static-${width}-${reducedMotion}.png` });
@@ -92,7 +104,7 @@ try {
     await page.goto(base);
     if (javaScriptEnabled) {
       await page.locator('.hero-unavailable').waitFor();
-      await page.locator('.lifecycle-live').waitFor();
+      await page.locator('.motion-toggle:visible').waitFor();
     }
     await page.locator('[data-code-fallback]:visible > summary').click();
     const code = page.locator('[data-static-code] .hero-code-panel:not([hidden]) pre:visible');
@@ -103,6 +115,21 @@ try {
     assert.equal(await code.evaluate(el => el === document.activeElement), true);
     assert.equal(await page.locator('body').evaluate(el => el.scrollWidth <= innerWidth), true);
     await page.screenshot({ path: `output/playwright/hero-opening-${javaScriptEnabled ? 'module-failure' : 'no-js'}.png` });
+    assert.equal(await page.locator('.legacy-home-anchor:visible').count(), 0);
+    if (javaScriptEnabled) await page.route('**/assets/site.js*', route => route.abort());
+    for (const [fragment, destination] of [['lifecycle', 'lifecycle'], ['ownership', 'agents']]) {
+      // A full navigation makes the broken site entry load independent of the
+      // preceding hero-code failure or the no-JS page.
+      await page.goto(base + '/why/');
+      await page.goto(base + '/#' + fragment);
+      const fallback = page.locator('#' + fragment + ':target');
+      await fallback.waitFor({ state: 'visible' });
+      assert.equal(await page.locator('.legacy-home-anchor:visible').count(), 1);
+      assert.equal(await fallback.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto', 'Legacy fragment navigation settles immediately');
+      await fallback.getByRole('link').click();
+      await page.waitForURL('**/why/#' + destination);
+      assert.equal(await page.locator('#' + destination).isVisible(), true);
+    }
     await page.close();
   }
   console.log('PASS no-JS and failed code-module fallback: readable indented code, keyboard access and no horizontal overflow');

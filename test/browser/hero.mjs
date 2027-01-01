@@ -88,7 +88,37 @@ try {
   assert.doesNotMatch(await source().textContent(), /simplified Marionette sketch/);
   assert.doesNotMatch(await source().textContent(), /dataset|revealHeading/);
   assert.match(await source().textContent(), /prepareStart\(_options, \{ signal \}\)/);
-  await page.waitForFunction(() => document.querySelector('.phase-controls button:not(:disabled)'));
+  await page.locator('.motion-toggle:visible').waitFor();
+  assert.equal(await page.locator('[data-story], .structure-map').count(), 0);
+  const sharedAmbient = () => page.evaluate(() => {
+    const style = selector => {
+      const ambient = document.querySelector(selector + ' .hero-ambient');
+      const light = ambient.querySelector('.hero-ambient-light');
+      const texture = ambient.querySelector('.hero-ambient-texture');
+      const lightStyle = getComputedStyle(light);
+      const glowStyle = getComputedStyle(light, '::after');
+      const textureStyle = getComputedStyle(texture);
+      const bounds = texture.getBoundingClientRect();
+      return {
+        light: lightStyle.backgroundImage,
+        glow: glowStyle.backgroundImage,
+        mask: glowStyle.maskImage,
+        scale: glowStyle.maskSize,
+        texture: textureStyle.maskImage,
+        texturePosition: textureStyle.maskPosition,
+        textureOpacity: textureStyle.opacity,
+        position: lightStyle.position,
+        fade: getComputedStyle(ambient).maskImage,
+        bounds: [bounds.x, bounds.y, bounds.width, bounds.height],
+        xy: [lightStyle.getPropertyValue('--hero-light-x').trim(), lightStyle.getPropertyValue('--hero-light-y').trim()],
+        red: lightStyle.getPropertyValue('--hero-red-glow').trim(),
+      };
+    };
+    return { hero: style('[data-home-hero]'), closing: style('.night-closing') };
+  });
+  const initialAmbient = await sharedAmbient();
+  assert.deepEqual(initialAmbient.closing, initialAmbient.hero, 'Hero and closing section share one visual field');
+  assert.equal(initialAmbient.hero.position, 'fixed');
   const mark = page.locator('.hero-live-code .rig-control img');
   const markBefore = await mark.evaluate(el => getComputedStyle(el).transform);
   await page.locator('.hero-live-code').hover({ position: { x: 30, y: 30 } });
@@ -102,13 +132,41 @@ try {
   await page.screenshot({ path: 'output/playwright/hero-interactive-desktop.png' });
   await page.locator('.agent-invitation').evaluate(el => scrollTo(0, el.getBoundingClientRect().top + scrollY - 550));
   await page.screenshot({ path: 'output/playwright/hero-transition-desktop.png' });
+  const scrolledAmbient = await sharedAmbient();
+  assert.deepEqual(scrolledAmbient.closing, scrolledAmbient.hero, 'Both sections share the same glow position while scrolling');
+  assert.deepEqual(scrolledAmbient.hero.bounds, initialAmbient.hero.bounds, 'Marks stay fixed to the viewport');
+  assert.equal(scrolledAmbient.hero.texturePosition, initialAmbient.hero.texturePosition);
   const clearance = await page.locator('.hero-live-code').evaluate(el => {
     const caption = el.getBoundingClientRect();
     const next = document.querySelector('.agent-invitation').getBoundingClientRect();
     return next.top - caption.bottom;
   });
   assert.ok(clearance >= 32, 'The sticky editor retains lower clearance from the next section');
-  await page.evaluate(() => scrollTo(0, 0));
+  assert.equal(await page.locator('#demos .hero-ambient').count(), 0);
+  const closingDrift = [];
+  for (const fraction of [.4, 0]) {
+    await page.evaluate(async fraction => {
+      const closing = document.querySelector('.night-closing').getBoundingClientRect();
+      scrollTo({ top: closing.top + scrollY - innerHeight * fraction, behavior: 'instant' });
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }, fraction);
+    const field = await sharedAmbient();
+    assert.deepEqual(field.closing, field.hero, 'The ambient field remains shared during closing drift');
+    assert.deepEqual(field.hero.bounds, initialAmbient.hero.bounds, 'Texture stays fixed in the viewport');
+    const section = await page.locator('.night-closing').evaluate(el => {
+      const box = el.getBoundingClientRect();
+      return { top: box.top, height: box.height, viewport: innerHeight };
+    });
+    const centerY = parseFloat(field.closing.xy[1]) * section.viewport / 100;
+    closingDrift.push({
+      x: parseFloat(field.closing.xy[0]),
+      localY: (centerY - section.top) / section.height,
+    });
+    assert.ok(centerY >= Math.max(0, section.top) && centerY <= Math.min(section.viewport, section.top + section.height));
+  }
+  assert.ok(closingDrift[1].x - closingDrift[0].x > 18, 'Red cloud drifts horizontally while marks remain fixed');
+  assert.ok(closingDrift[1].localY - closingDrift[0].localY > .2, 'Red cloud drifts vertically relative to the section');
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
 
   await feature('panel').click();
   await page.waitForFunction(() => window.MarionetteHero.inspect().stage === 'region');
@@ -222,6 +280,11 @@ try {
   await page.locator('.hero-replay').press('Enter'); await ready();
   assert.equal((await inspect()).queued, 0);
   assert.equal(await page.locator('.hero-heading-text').evaluate(el => getComputedStyle(el).animationName), 'none');
+  await page.waitForFunction(() => document.documentElement.classList.contains('motion-off'));
+  const reducedAmbient = await sharedAmbient();
+  assert.deepEqual(reducedAmbient.closing, reducedAmbient.hero);
+  assert.deepEqual(reducedAmbient.hero.xy, ['32%', '68%']);
+  assert.equal(reducedAmbient.hero.red, '#9e49431c');
   console.log('PASS replay and reduced motion: real app restart, retained keyboard control and immediate content');
 
   for (const width of [980, 792, 390, 320]) {
@@ -296,7 +359,7 @@ try {
   console.log('PASS normal homepage uses the Application with no legacy header or page errors');
   await page.close();
 
-  // The lifecycle story works before either the hero module or its data is ready.
+  // Motion binds independently of the delayed hero module or data.
   // Releasing the module also exercises motion binding to the newly mounted rig.
   for (const resource of ['module', 'answers']) {
     const delayed = await browser.newPage({ viewport: { width: 1440, height: 1080 }, reducedMotion: 'reduce' });
@@ -310,10 +373,8 @@ try {
     });
     await delayed.goto(base);
     await held;
-    await delayed.locator('.lifecycle-live').waitFor();
+    await delayed.locator('.motion-toggle:visible').waitFor();
     assert.equal(await delayed.evaluate(() => Boolean(window.MarionetteHero?.inspect().ready)), false);
-    await delayed.locator('[data-phase="1"][type="button"]').click();
-    assert.match(await delayed.locator('#lifecycle-events').innerText(), /NotesView: destroy.*TasksView: attach/);
     await release();
     await delayed.waitForFunction(() => window.MarionetteHero?.inspect().ready);
     await delayed.locator('.interactive-opening.thread-connected').waitFor();
@@ -333,7 +394,7 @@ try {
     });
     await delayed.close();
   }
-  console.log('PASS delayed hero module/data: independent lifecycle controls, live rig binding and sticky connector');
+  console.log('PASS delayed hero module/data: independent motion controls, live rig binding and sticky connector');
 
   const failed = await browser.newPage({ viewport: { width: 320, height: 844 }, reducedMotion: 'reduce' });
   failed.on('pageerror', error => errors.push(error.message));
@@ -341,7 +402,7 @@ try {
   await failed.goto(base);
   await failed.getByRole('heading', { name: 'The header couldn’t prepare its answers.' }).waitFor();
   await usableHeader(failed, false);
-  await failed.locator('.lifecycle-live').waitFor();
+  await failed.locator('.motion-toggle:visible').waitFor();
   const retry = failed.getByRole('button', { name: 'Retry startup', exact: true });
   assert.equal(await failed.locator('.hero-live-code').evaluate(el => el.open), false);
   assert.equal(await retry.isVisible(), true, 'Retry is outside the collapsed code disclosure');
@@ -350,8 +411,6 @@ try {
     const slot = el.closest('.hero-answer-slot').getBoundingClientRect();
     return rect.left >= 0 && rect.right <= innerWidth && rect.bottom <= slot.bottom + 1;
   }), true, 'Narrow retry fits the reserved panel');
-  await failed.locator('[data-phase="1"][type="button"]').click();
-  assert.match(await failed.locator('#lifecycle-events').innerText(), /TasksView: attach/);
   await failed.screenshot({ path: 'output/playwright/hero-retry-320.png', fullPage: true });
   const timeOrigin = await failed.evaluate(() => performance.timeOrigin);
   await failed.unroute('**/hero-answers.json');
@@ -361,7 +420,7 @@ try {
   assert.equal(await failed.evaluate(() => performance.timeOrigin), timeOrigin);
   assert.match(await failed.locator('.hero-initial-purpose').innerText(), /Your agent learns the patterns/);
   await failed.close();
-  console.log('PASS failed startup: independent lifecycle and visible 320px keyboard retry without reload');
+  console.log('PASS failed startup: independent motion and visible 320px keyboard retry without reload');
 
   // Real links: no timer/preventDefault; modified click opens a new tab.
   const navContext = await browser.newContext();

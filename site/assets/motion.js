@@ -3,8 +3,8 @@ import { View, Region, html } from './demo-setup.js';
 let rig;
 let rigLifetime;
 const hero = document.querySelector('[data-home-hero]');
-const ambientSections = [hero, document.querySelector('#ownership')].filter(Boolean);
-const ambientLightPositions = new WeakMap();
+const closing = document.querySelector('.night-closing');
+let ambientLightPosition;
 const scene = document.querySelector('.ownership-scene');
 const description = document.querySelector('#phase-description');
 const command = document.querySelector('#story-command');
@@ -21,13 +21,13 @@ let invitationPointer = null;
 let playback = 0;
 let phase = 0;
 const eventOutput = document.querySelector('#lifecycle-events');
-const region = new Region({ el:scene.querySelector('.lifecycle-slot') });
+const region = scene && new Region({ el:scene.querySelector('.lifecycle-slot') });
 const events = [];
 let previous = null;
 let ghostTimer = 0;
 function clearGhost() {
   clearTimeout(ghostTimer);
-  scene.querySelector('.lifecycle-ghost')?.remove();
+  scene?.querySelector('.lifecycle-ghost')?.remove();
 }
 function record(name, event) {
   events.push(`${name}: ${event}`);
@@ -61,7 +61,7 @@ function reflectRegion() {
   scene.querySelector('[data-receipt]').textContent = cleanup.trim();
   for (const button of controls) button.setAttribute('aria-pressed', String(Number(button.dataset.phase) === phase));
 }
-region.on('before:empty', (_, view) => {
+region?.on('before:empty', (_, view) => {
   previous = view;
   if (paused || reduced.matches || document.hidden) return;
   // This decorative copy has no View instance, event handlers, or Region ownership.
@@ -74,8 +74,8 @@ region.on('before:empty', (_, view) => {
   ghost.addEventListener('animationend', () => ghost.remove(), {once:true});
   ghostTimer = setTimeout(() => ghost.remove(), 850);
 });
-region.on('show', reflectRegion);
-region.on('empty', () => {
+region?.on('show', reflectRegion);
+region?.on('empty', () => {
   if (!region.isSwappingView()) reflectRegion();
 });
 function selectPhase(next) {
@@ -89,14 +89,18 @@ function selectPhase(next) {
   else region.show(createCard(next));
 }
 // Replace the readable, no-JavaScript illustration with the actual owned View.
-scene.classList.add('lifecycle-live');
-region.show(createCard(0));
-eventOutput.hidden = false;
+if (region) {
+  scene.classList.add('lifecycle-live');
+  region.show(createCard(0));
+  eventOutput.hidden = false;
+}
 function stopPlayback() {
   clearTimeout(playback);
   playback = 0;
-  play.textContent = 'Play the lifecycle ▷';
-  play.setAttribute('aria-label', 'Play the lifecycle');
+  if (play) {
+    play.textContent = 'Play the lifecycle ▷';
+    play.setAttribute('aria-label', 'Play the lifecycle');
+  }
 }
 function advance() {
   selectPhase(phase + 1);
@@ -108,25 +112,39 @@ function render() {
   if (opening?.classList.contains('interactive-opening')) connectThread();
   const off = paused || reduced.matches || document.hidden;
   document.documentElement.classList.toggle('motion-off', off);
-  for (const section of ambientSections) {
-    // Reuse the existing event-driven frame; no autonomous animation loop.
-    const box = off ? null : section.getBoundingClientRect();
-    const travel = off ? 0 : section === hero ? (80 - box.top) / Math.max(box.height, 1)
-      : (innerHeight * .75 - box.top) / Math.max(innerHeight * .75 + box.height * .5, 1);
+  if (hero) {
+    // The hero and closing section share the same viewport field and scroll position.
+    // Reuse the existing event-driven frame; no second animation or reset.
+    const box = off ? null : hero.getBoundingClientRect();
+    const travel = off ? 0 : (80 - box.top) / Math.max(box.height, 1);
     const progress = Math.max(0, Math.min(1, travel));
-    const x = (section === hero ? 32 + progress * 40 : 22 + progress * 30).toFixed(2);
-    const y = (68 - progress * 24).toFixed(2);
+    // Continue drifting through the space between sections, so the glow
+    // reaches the centered closing message instead of drifting past it.
+    const closingBox = !off && progress === 1 && closing?.getBoundingClientRect();
+    const onward = closingBox ? Math.max(0, Math.min(1, -box.bottom / Math.max(1, closingBox.top - box.bottom - innerHeight * .45))) : 0;
+    const blend = onward * onward * (3 - 2 * onward);
+    // Drift within the shorter closing section as it scrolls through
+    // the viewport; the texture stays fixed while the red center moves.
+    const closingTravel = closingBox ? Math.max(0, Math.min(1, (innerHeight * .65 - closingBox.top) / (innerHeight * .8))) : 0;
+    const closingX = 28 + closingTravel * 44;
+    const closingAnchor = .20 + closingTravel * .48;
+    const closingY = closingBox ? Math.max(0, Math.min(100, (closingBox.top + closingBox.height * closingAnchor) / innerHeight * 100)) : 44;
+    const heroX = 32 + progress * 40;
+    const heroY = 68 - progress * 24;
+    const x = (heroX + (closingX - heroX) * blend).toFixed(2);
+    const y = (heroY + (closingY - heroY) * blend).toFixed(2);
     const position = `${x},${y}`;
-    if (position !== ambientLightPositions.get(section)) {
-      section.style.setProperty('--hero-light-x', `${x}%`);
-      section.style.setProperty('--hero-light-y', `${y}%`);
-      ambientLightPositions.set(section, position);
+    if (position !== ambientLightPosition) {
+      document.documentElement.style.setProperty('--hero-light-x', `${x}%`);
+      document.documentElement.style.setProperty('--hero-light-y', `${y}%`);
+      // A little more red behind the closing message.
+      const redGlow = blend ? `rgba(158,73,67,${((28 + blend * 16) / 255).toFixed(5)})` : '#9e49431c';
+      document.documentElement.style.setProperty('--hero-red-glow', redGlow);
+      ambientLightPosition = position;
     }
   }
   rig?.style.setProperty('--rig-tilt', `${off ? 0 : pointerX * 10}deg`);
   rig?.style.setProperty('--rig-y', `${off ? 0 : pointerY * 6}px`);
-  const sceneBox = scene.getBoundingClientRect();
-  scene.style.setProperty('--scene-lift', `${off ? 0 : Math.max(-12, Math.min(12, (innerHeight / 2 - sceneBox.top) * .04))}px`);
   let starTilt = 0;
   let starPresence = 0;
   if (!off && finePointer.matches && innerWidth > 760 && invitationPointer) {
@@ -136,9 +154,9 @@ function render() {
     starPresence = Math.max(0, 1 - Math.hypot(dx, dy) / 240);
     starTilt = -Math.max(-1, Math.min(1, dx / 80)) * 24 * starPresence;
   }
-  invitationMark.style.setProperty('--star-tilt', `${starTilt}deg`);
-  invitationMark.style.setProperty('--star-scale', String(1 + starPresence * .045));
-  invitationMark.style.setProperty('--star-light', String(1 + starPresence * .18));
+  invitationMark?.style.setProperty('--star-tilt', `${starTilt}deg`);
+  invitationMark?.style.setProperty('--star-scale', String(1 + starPresence * .045));
+  invitationMark?.style.setProperty('--star-light', String(1 + starPresence * .18));
 }
 function requestRender() {
   if (!frame) frame = requestAnimationFrame(render);
@@ -149,7 +167,7 @@ function refreshMotion() {
   toggle.disabled = reduced.matches;
   toggle.setAttribute('aria-pressed', String(off));
   toggle.textContent = reduced.matches ? 'Reduced motion enabled' : paused ? 'Restore motion' : 'Reduce motion';
-  play.disabled = off;
+  if (play) play.disabled = off;
   document.documentElement.classList.toggle('motion-off', off);
   requestRender();
 }
@@ -157,7 +175,7 @@ for (const button of controls) button.addEventListener('click', () => {
   stopPlayback();
   selectPhase(Number(button.dataset.phase));
 });
-play.addEventListener('click', () => {
+play?.addEventListener('click', () => {
   if (playback) { stopPlayback(); return; }
   selectPhase(0);
   play.textContent = 'Stop playback □';
@@ -175,33 +193,34 @@ reduced.addEventListener('change', refreshMotion);
 addEventListener('pagehide', event => {
   stopPlayback(); clearGhost(); cancelAnimationFrame(frame); frame = 0;
   if (!event.persisted) {
-    region.off(); region.destroy(); rigLifetime?.abort(); heroMountObserver.disconnect();
+    region?.off(); region?.destroy(); rigLifetime?.abort(); heroMountObserver.disconnect();
   }
 });
 addEventListener('pageshow', requestRender);
 for (const button of controls) button.disabled = false;
-description.setAttribute('aria-live', 'polite');
-description.setAttribute('aria-atomic', 'true');
+description?.setAttribute('aria-live', 'polite');
+description?.setAttribute('aria-atomic', 'true');
 toggle.hidden = false;
 refreshMotion();
 
 // A static thread joins the two sections; it needs layout updates, not animation.
 const opening = document.querySelector('.opening-act');
-const thread = opening.querySelector('.opening-thread');
-const invitationMark = opening.querySelector('.invitation-thread span');
-const invitation = opening.querySelector('.agent-invitation');
-invitation.addEventListener('pointermove', event => {
+const thread = opening?.querySelector('.opening-thread');
+const invitationMark = opening?.querySelector('.invitation-thread span');
+const invitation = opening?.querySelector('.agent-invitation');
+invitation?.addEventListener('pointermove', event => {
   if (!finePointer.matches || paused || reduced.matches || event.pointerType === 'touch') return;
   invitationPointer = { x:event.clientX, y:event.clientY };
   requestRender();
 });
-invitation.addEventListener('pointerleave', () => { invitationPointer = null; requestRender(); });
+invitation?.addEventListener('pointerleave', () => { invitationPointer = null; requestRender(); });
 addEventListener('blur', () => { invitationPointer = null; requestRender(); });
 finePointer.addEventListener('change', () => { invitationPointer = null; requestRender(); });
 function connectThread() {
+  if (!opening) return;
   if (innerWidth <= 760) { opening.classList.remove('thread-connected'); return; }
-  const cardElement = opening.querySelector('.demo');
-  const bandElement = opening.querySelector('.hero-bottom');
+  const cardElement = opening?.querySelector('.demo');
+  const bandElement = opening?.querySelector('.hero-bottom');
   // The static fallback has no live rig or connector band. It remains readable
   // while the independent lifecycle illustration starts, even if hero.js fails.
   if (!cardElement || !bandElement) { opening.classList.remove('thread-connected'); return; }
@@ -221,8 +240,8 @@ function connectThread() {
   opening.classList.add('thread-connected');
 }
 const layoutObserver = new ResizeObserver(connectThread);
-layoutObserver.observe(opening);
-layoutObserver.observe(invitationMark);
+if (opening) layoutObserver.observe(opening);
+if (invitationMark) layoutObserver.observe(invitationMark);
 function bindHeroRig() {
   const next = hero?.querySelector('[data-rig]');
   if (next === rig) return;
