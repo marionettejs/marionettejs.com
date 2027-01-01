@@ -1,0 +1,18 @@
+site/assets/ecosystem.js
+  h_0f06c286dda36f 13-16,18-19,34,44,48,52,54,64,70,72,74,92,98,100,107-108,112-143,145-157,159,183,189-190,194,201,208,226,230,286,299,309-310
+test/browser/ecosystem-owner-checks.mjs
+  h_0f06c286dda36f 1-47
+test/browser/ecosystem.mjs
+  h_0f06c286dda36f 6,137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "117d66d1d6f32acdc6136579de3b5c8c4b1b4683",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
