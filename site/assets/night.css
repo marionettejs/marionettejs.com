@@ -131,7 +131,7 @@ body { -webkit-font-smoothing:antialiased; }
 .night-honesty>div p { margin-bottom:22px; max-width:380px; }
 .night-honesty .text-link { color:#251514; }
 .honesty-mark { position:absolute; font:37rem/1 Arial,sans-serif; color:#f5876738; right:-15px; top:20px; transform:rotate(-10deg); }
-.night-closing { position:relative; isolation:isolate; max-width:1200px; margin:auto; padding:100px 5% 110px; text-align:center; }
+.night-closing { position:relative; isolation:isolate; max-width:1200px; margin:auto; padding:100px 5% 110px; text-align:center; background:radial-gradient(ellipse at 50% 47%,#9e49433b,transparent 72%); }
 .night-closing::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at center,#c3644b66,transparent 72%); mask:url("/assets/hero-marks.svg") center/cover no-repeat; }
 .night-closing>.eyebrow { color:#d68c7f; text-transform:uppercase; }
 .night-closing h2 { font-size:clamp(3rem,5.8vw,5.8rem); margin:28px 0; font-weight:500; line-height:1.05; letter-spacing:-.045em; }
