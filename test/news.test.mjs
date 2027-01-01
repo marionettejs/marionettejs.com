@@ -162,3 +162,18 @@ test('the 5.3 release story links the skill command to the existing skills and s
   assert.match(article, /Marionette 5\.0 introduced skills for coding agents\.[\s\S]*npx marionette@latest skill/);
   assert.ok(article.includes(`src="${post.image.src}"`));
 });
+
+test('the ecosystem article publishes the approved illustrated source and News entry', async () => {
+  const path = 'news/the-ecosystem-was-already-there';
+  const article = await readFile(new URL('../dist/' + path + '/index.html', import.meta.url), 'utf8');
+  const index = await readFile(new URL('../dist/news/index.html', import.meta.url), 'utf8');
+  assert.ok(article.includes('100+ libraries and tools across 13 categories'));
+  assert.ok(index.includes('href="/' + path + '/"'));
+  assert.ok(article.includes('<meta name="robots" content="index, follow">'));
+  assert.ok(!article.includes('Draft for review'));
+  const assetPath = 'news/ecosystem-was-already-there';
+  for (const asset of ['spot-discovery.webp', 'spot-history.webp', 'spot-toolbox.webp']) {
+    assert.ok(article.includes('/assets/' + assetPath + '/' + asset));
+    assert.deepEqual(await readFile(new URL('../dist/assets/' + assetPath + '/' + asset, import.meta.url)), await readFile(new URL('../site/assets/' + assetPath + '/' + asset, import.meta.url)));
+  }
+});

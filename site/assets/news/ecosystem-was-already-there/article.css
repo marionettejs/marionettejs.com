@@ -1,0 +1,53 @@
+.news-ecosystem-feature .news-article-heading h1>span { color:var(--red); }
+.news-ecosystem-feature .ecosystem-badge-figure,.news-ecosystem-feature .ecosystem-paths { border-block:1px solid var(--line); padding-block:22px; }
+.news-ecosystem-feature .news-prose .eyebrow { font: 600 .7rem/1.4 var(--mono); letter-spacing:.08em; color:var(--muted); margin:0 0 18px; }
+.ecosystem-badge-row { display:flex; gap:10px; flex-wrap:wrap; }
+.ecosystem-integration-badge { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 15px; border:1px solid var(--line); border-radius:7px; font:600 .9rem/1.3 var(--sans, system-ui); color:var(--ink); background:var(--paper); }
+.ecosystem-integration-badge.missing { border-style:dashed; color:var(--muted); background:transparent; }
+.ecosystem-integration-badge img { display:block; }
+.badge-dot { width:9px; height:9px; border-radius:2px; flex:none; }
+.react-dot { background:#61dafb; }.vue-dot { background:#42b883; }.svelte-dot { background:#ff6334; }
+.ecosystem-paths { display:grid; gap:18px; }
+.ecosystem-paths>.eyebrow { margin-bottom:0!important; }
+.ecosystem-path { display:grid; gap:9px; }
+.ecosystem-path-label { color:var(--ink); font-weight:650; font-size:.95rem; }
+.ecosystem-path-steps { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font:600 .8rem/1.35 var(--mono); }
+.ecosystem-path-steps span { border:1px solid var(--line); padding:12px 14px; border-radius:7px; background:var(--paper); }
+.ecosystem-path-steps b { color:var(--muted); font-size:1.05rem; }
+.ecosystem-path-steps .ecosystem-wrapper { border-style:dashed; color:var(--muted); }
+.ecosystem-path-steps .ecosystem-own { border-color:var(--red); }
+.ecosystem-path-steps .ecosystem-direct { border-color:var(--red); color:var(--ink); }
+.news-ecosystem-feature .ecosystem-article-code { max-width:100%; overflow:auto; margin:28px 0; padding:24px; border:1px solid var(--line); border-radius:8px; background:#14171c;color:#e6edf5; font:.84rem/1.65 var(--mono); }
+.news-ecosystem-feature .ecosystem-article-code code { padding:0; background:transparent; font:inherit; color:inherit; }
+.ecosystem-article-code .syntax-keyword {color:#91baff}.ecosystem-article-code .syntax-string{color:#b4dfa0}.ecosystem-article-code .syntax-number{color:#edc18e}.ecosystem-article-code .syntax-comment{color:#9ba6b8}.ecosystem-article-code .syntax-builtin{color:#8ddce5}.ecosystem-article-code .syntax-operator{color:#bccbed}
+.news-ecosystem-feature .ecosystem-catalog-link { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:24px; text-decoration:none; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink); }
+.ecosystem-catalog-stat { border-top:3px solid var(--red); padding-top:12px; display:flex; flex-direction:column; gap:3px; }
+.ecosystem-catalog-stat strong { font-size:clamp(2.8rem,8vw,4.6rem); letter-spacing:-.07em; line-height:1; }
+.ecosystem-catalog-stat span { font-size:.9rem; color:var(--muted); }
+.ecosystem-catalog-cta { grid-column:1/-1; border-top:1px solid var(--line); padding-top:18px; }
+.news-ecosystem-feature .ecosystem-catalog-cta p { color:var(--ink); margin:0 0 10px; font-weight:600; }
+.ecosystem-catalog-cta>span { color:var(--red); font-weight:650; }
+.ecosystem-catalog-link:hover { border-color:var(--red); }
+@media(max-width:430px) { .ecosystem-badge-row {gap:7px}.ecosystem-integration-badge{padding:9px 11px;font-size:.8rem}.ecosystem-path-steps{gap:7px}.ecosystem-path-steps span{padding:9px;font-size:.75rem}.news-ecosystem-feature .ecosystem-article-code{padding:14px;font-size:.78rem}.news-ecosystem-feature .ecosystem-catalog-link{padding:18px} }
+
+/* The concrete runnable example is a small editorial callout, not evidence for every listing. */
+.news-ecosystem-feature .news-prose > blockquote { margin:28px 0; padding:16px 20px; border-left:3px solid var(--red); background:var(--paper); border-radius:0 7px 7px 0; }
+.news-ecosystem-feature .news-prose > blockquote p { margin:0; font-size:.95rem; line-height:1.65; }
+/* Narrow flow diagrams must never leave a forward arrow orphaned on a wrapped row. */
+@media(max-width:430px) {
+  .ecosystem-path:first-of-type .ecosystem-path-steps { display:grid; grid-template-columns:minmax(0,1fr); justify-items:stretch; gap:5px; }
+  .ecosystem-path:first-of-type .ecosystem-path-steps span { text-align:center; }
+  .ecosystem-path:first-of-type .ecosystem-path-steps b { justify-self:center; line-height:1; transform:rotate(90deg); }
+}
+
+/* Editorial illustrations: the opening meme is readable; the later spots sit beside the prose. */
+.news-ecosystem-feature .news-prose h2 { clear:both; margin:clamp(48px, 6vw, 64px) 0 28px; }
+.news-ecosystem-feature .news-prose .ecosystem-spot { width:min(100%, 520px); margin:36px auto 40px; padding:0; border:0; background:transparent; }
+.news-ecosystem-feature .news-prose .ecosystem-spot img { display:block; width:100%; max-width:100%; height:auto; margin:0; padding:0; border:0; border-radius:0; background:transparent; }
+.news-ecosystem-feature .news-prose .ecosystem-spot-history { float:right; width:min(36%, 240px); margin:4px 0 16px 22px; }
+.news-ecosystem-feature .news-prose .ecosystem-spot-toolbox { float:left; width:min(36%, 240px); margin:4px 22px 16px 0; }
+@media(max-width:680px) {
+  .news-ecosystem-feature .news-prose .ecosystem-spot { margin:24px auto 30px; }
+  .news-ecosystem-feature .news-prose .ecosystem-spot-history,
+  .news-ecosystem-feature .news-prose .ecosystem-spot-toolbox { float:none; width:min(100%, 200px); margin:22px auto 24px; }
+}
