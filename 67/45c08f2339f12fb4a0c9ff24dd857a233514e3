@@ -1,0 +1,14 @@
+content/why.mjs
+  h_0f06c286dda36f 11,15,34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6745c08f2339f12fb4a0c9ff24dd857a233514e3",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
