@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { builtSite } from './built-site.mjs';
+import { checkEcosystemOwners } from './ecosystem-owner-checks.mjs';
 import { checkEcosystemDetails } from './ecosystem-detail-checks.mjs';
 import entries from '../../content/ecosystem.json' with { type: 'json' };
 
@@ -133,6 +134,7 @@ try {
   await staticPage.waitForURL('**/ecosystem/?category=routing#category-routing');
   assert.equal(await staticPage.locator('#category-routing .ecosystem-secondary a[href="/ecosystem/backbone/"]').count(),1);
   await staticPage.close();
+  await checkEcosystemOwners({ browser, base, localOnly });
   await checkEcosystemDetails({ browser, base, localOnly });
   assert.deepEqual(forbidden,[]);
   console.log('Existing main analytics intercepted locally:', interceptedMainAnalytics.length, 'exact HOME analytics denied/no egress:', deniedHomeAnalytics.length);

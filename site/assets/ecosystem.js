@@ -10,10 +10,13 @@ const shuffle = items => {
   return result;
 };
 
-export const EcosystemBrands = View.extend({
-  template: false,
+export class EcosystemBrands extends View {
+  get template() { return false; }
+
+  ui() { return { tiles: '[data-brand-tile]' }; }
   initialize({ pauseControl }) {
-    this.tiles = [...this.el.querySelectorAll('[data-brand-tile]')];
+    this.active = true;
+    this.tiles = [...this.getUI('tiles')];
     // All URLs originate from the finite server-rendered, vetted brand manifest.
     this.markSurfaces = JSON.parse(this.el.dataset.brandMarks);
     this.marks = Object.keys(this.markSurfaces);
@@ -28,6 +31,7 @@ export const EcosystemBrands = View.extend({
     this.pause.hidden = false;
     this.onMotion = () => this.refreshMotion();
     this.observer = new IntersectionObserver(([entry]) => {
+      if (!this.active) return;
       this.inView = entry.isIntersecting && entry.intersectionRatio >= .15;
       this.refreshMotion();
     }, { threshold: 0.15 });
@@ -37,16 +41,17 @@ export const EcosystemBrands = View.extend({
     this.bag = shuffle(this.marks);
     for (const tile of this.tiles) this.setMark(tile, this.bag.shift());
     this.refreshMotion();
-  },
+  }
   setMark(tile, mark) {
     tile.querySelector('img').setAttribute('src', mark);
     tile.dataset.surface = this.markSurfaces[mark];
-  },
+  }
   toggleMotion() {
     this.paused = !this.paused;
     this.refreshMotion();
-  },
+  }
   refreshMotion() {
+    if (!this.active) return;
     const reduced = this.motion.matches;
     this.pause.hidden = reduced;
     const label = this.paused ? 'Resume motion' : 'Pause motion';
@@ -56,17 +61,18 @@ export const EcosystemBrands = View.extend({
     this.pause.querySelector('[data-resume-icon]').toggleAttribute('hidden', !this.paused);
     if (this.paused || reduced || document.hidden || !this.inView) this.stopMotion();
     else if (!this.timer && !this.transition) this.schedule();
-  },
+  }
   schedule() {
     this.timer = setTimeout(() => {
       this.timer = undefined;
       this.advance();
     }, 7200);
-  },
+  }
   advance() {
+    if (!this.active) return;
     const visible = this.tiles.filter(tile => tile.getClientRects().length);
+    if (!visible.length) { this.schedule(); return; }
     const tile = visible[this.cursor++ % visible.length];
-    if (!tile) { this.schedule(); return; }
     const used = new Set(this.tiles.map(item => item.querySelector('img').getAttribute('src')));
     if (!this.bag.length) this.bag = shuffle(this.marks);
     let next = this.bag.findIndex(mark => !used.has(mark));
@@ -83,52 +89,74 @@ export const EcosystemBrands = View.extend({
         this.refreshMotion();
       }, 760);
     }, 480);
-  },
+  }
   stopMotion() {
     clearTimeout(this.timer);
     clearTimeout(this.transition);
     this.timer = this.transition = undefined;
     for (const tile of this.tiles) delete tile.dataset.phase;
-  },
+  }
   onBeforeDestroy() {
+    this.active = false;
     this.stopMotion();
     this.pause.removeEventListener('click', this.onPause);
     this.pause.hidden = true;
     this.observer.disconnect();
     this.motion.removeEventListener('change', this.onMotion);
     document.removeEventListener('visibilitychange', this.onMotion);
-  },
-});
+  }
+}
 
 
 // Adopt the crawlable static directory rather than rebuilding its cards.
-export const EcosystemDirectory = View.extend({
-  template: false,
-  createState() { return { category: 'all', query: '', view: 'cards' }; },
-  events: {
-    'submit [data-ecosystem-search]': 'onSubmitSearch',
-    'input #ecosystem-query': 'onSearch',
-    'reset [data-ecosystem-search]': 'onResetSearch',
-    'click [data-ecosystem-category]': 'onCategory',
-    'click [data-ecosystem-view]': 'onLayout',
-  },
+export class EcosystemDirectory extends View {
+  get template() { return false; }
+
+  ui() {
+    return {
+      brands: '[data-ecosystem-brands]',
+      pause: '[data-brand-pause]',
+      form: '[data-ecosystem-search]',
+      query: '#ecosystem-query',
+      categories: '[data-ecosystem-category]',
+      count: '[data-ecosystem-count]',
+      empty: '[data-ecosystem-empty]',
+      featured: '[data-ecosystem-featured]',
+      viewSwitch: '[data-ecosystem-view-switch]',
+      viewButtons: '[data-ecosystem-view]',
+      results: '#catalog',
+      resultsHeading: '.ecosystem-results-head',
+      groups: '[data-ecosystem-group]',
+    };
+  }
+
+  createState() { return { category: 'all', query: '', view: 'cards' }; }
+
+  events() {
+    return {
+      'submit @ui.form': 'onSubmitSearch',
+      'input @ui.query': 'onSearch',
+      'reset @ui.form': 'onResetSearch',
+      'click @ui.categories': 'onCategory',
+      'click @ui.viewButtons': 'onLayout',
+    };
+  }
   initialize() {
-    const find = selector => this.el.querySelector(selector);
-    const all = selector => [...this.el.querySelectorAll(selector)];
-    const brands = find('[data-ecosystem-brands]');
-    if (brands) this.brands = new EcosystemBrands({ el: brands, pauseControl: find('[data-brand-pause]') });
-    this.form = find('[data-ecosystem-search]');
-    this.query = find('#ecosystem-query');
-    this.links = all('[data-ecosystem-category]');
-    this.count = find('[data-ecosystem-count]');
-    this.empty = find('[data-ecosystem-empty]');
-    this.featured = find('[data-ecosystem-featured]');
-    this.viewSwitch = find('[data-ecosystem-view-switch]');
-    this.viewButtons = all('[data-ecosystem-view]');
-    this.results = find('#catalog');
-    this.resultsHeading = find('.ecosystem-results-head');
+    // Existing non-empty el is already UI-bound by View before initialize.
+    const brands = this.getUI('brands')[0];
+    if (brands) this.brands = new EcosystemBrands({ el: brands, pauseControl: this.getUI('pause')[0] });
+    this.form = this.getUI('form')[0];
+    this.query = this.getUI('query')[0];
+    this.links = [...this.getUI('categories')];
+    this.count = this.getUI('count')[0];
+    this.empty = this.getUI('empty')[0];
+    this.featured = this.getUI('featured')[0];
+    this.viewSwitch = this.getUI('viewSwitch')[0];
+    this.viewButtons = [...this.getUI('viewButtons')];
+    this.results = this.getUI('results')[0];
+    this.resultsHeading = this.getUI('resultsHeading')[0];
     this.allowed = new Set(this.links.map(link => link.dataset.ecosystemCategory));
-    this.groups = all('[data-ecosystem-group]').map(group => ({
+    this.groups = [...this.getUI('groups')].map(group => ({
       id: group.dataset.ecosystemGroup,
       name: group.querySelector('h2').textContent,
       group,
@@ -152,32 +180,32 @@ export const EcosystemDirectory = View.extend({
     this.restore();
     this.form.hidden = false;
     this.viewSwitch.hidden = false;
-  },
+  }
   onBeforeDestroy() {
     this.brands?.destroy();
     this.el.removeAttribute('data-ecosystem-mounted');
     removeEventListener('pagehide', this.onPageHide);
     removeEventListener('popstate', this.restore);
-  },
-  onSubmitSearch(event) { event.preventDefault(); },
+  }
+  onSubmitSearch(event) { event.preventDefault(); }
   onSearch({ delegateTarget }) {
     this.getState().query = delegateTarget.value;
     this.update('replaceState');
-  },
+  }
   onResetSearch(event) {
     event.preventDefault();
     Object.assign(this.getState(), { category: 'all', query: '' });
     this.query.value = '';
     this.update('pushState');
     this.query.focus();
-  },
+  }
   onCategory(event) {
     if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     this.getState().category = event.delegateTarget.dataset.ecosystemCategory;
     this.update('pushState');
     this.revealResults();
-  },
+  }
   // Only deliberate category navigation reveals the filtered results. Search,
   // layout changes and history restoration never force the document to scroll.
   revealResults() {
@@ -195,11 +223,11 @@ export const EcosystemDirectory = View.extend({
       inline: 'nearest',
       behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     });
-  },
+  }
   onLayout({ delegateTarget }) {
     this.getState().view = delegateTarget.dataset.ecosystemView;
     this.update('pushState');
-  },
+  }
   apply() {
     const { category, query, view } = this.getState();
     this.results.dataset.view = view;
@@ -255,7 +283,7 @@ export const EcosystemDirectory = View.extend({
     this.count.textContent = `${visible} ${visible === 1 ? 'entry' : 'entries'}`;
     this.empty.hidden = visible !== 0;
     if (this.featured) this.featured.hidden = category !== 'all' || tokens.length !== 0;
-  },
+  }
   update(method) {
     const { category, query, view } = this.getState();
     const url = new URL(location.href);
@@ -268,7 +296,7 @@ export const EcosystemDirectory = View.extend({
     url.hash = '';
     if (url.href !== location.href) history[method](null, '', url);
     this.apply();
-  },
+  }
   restore() {
     const { searchParams } = new URL(location.href);
     const selected = searchParams.get('category');
@@ -278,8 +306,8 @@ export const EcosystemDirectory = View.extend({
     state.view = searchParams.get('view') === 'list' ? 'list' : 'cards';
     this.query.value = state.query;
     this.apply();
-  },
-});
+  }
+}
 
 const catalog = document.querySelector('[data-ecosystem]');
 if (catalog && !catalog.hasAttribute('data-ecosystem-mounted')) {
