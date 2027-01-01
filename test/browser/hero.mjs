@@ -98,7 +98,7 @@ try {
       const lightStyle = getComputedStyle(light);
       const glowStyle = getComputedStyle(light, '::after');
       const textureStyle = getComputedStyle(texture);
-      const bounds = light.getBoundingClientRect();
+      const bounds = texture.getBoundingClientRect();
       return {
         light: lightStyle.backgroundImage,
         glow: glowStyle.backgroundImage,
@@ -110,12 +110,14 @@ try {
         position: lightStyle.position,
         fade: getComputedStyle(ambient).maskImage,
         bounds: [bounds.x, bounds.y, bounds.width, bounds.height],
+        xy: [lightStyle.getPropertyValue('--hero-light-x').trim(), lightStyle.getPropertyValue('--hero-light-y').trim()],
+        red: lightStyle.getPropertyValue('--hero-red-glow').trim(),
       };
     };
-    return { hero: style('[data-home-hero]'), demos: style('#demos') };
+    return { hero: style('[data-home-hero]'), closing: style('.night-closing') };
   });
   const initialAmbient = await sharedAmbient();
-  assert.deepEqual(initialAmbient.demos, initialAmbient.hero, 'Hero and demos share one visual field');
+  assert.deepEqual(initialAmbient.closing, initialAmbient.hero, 'Hero and closing section share one visual field');
   assert.equal(initialAmbient.hero.position, 'fixed');
   const mark = page.locator('.hero-live-code .rig-control img');
   const markBefore = await mark.evaluate(el => getComputedStyle(el).transform);
@@ -131,7 +133,7 @@ try {
   await page.locator('.agent-invitation').evaluate(el => scrollTo(0, el.getBoundingClientRect().top + scrollY - 550));
   await page.screenshot({ path: 'output/playwright/hero-transition-desktop.png' });
   const scrolledAmbient = await sharedAmbient();
-  assert.deepEqual(scrolledAmbient.demos, scrolledAmbient.hero, 'Both sections share the same glow position while scrolling');
+  assert.deepEqual(scrolledAmbient.closing, scrolledAmbient.hero, 'Both sections share the same glow position while scrolling');
   assert.deepEqual(scrolledAmbient.hero.bounds, initialAmbient.hero.bounds, 'Marks stay fixed to the viewport');
   assert.equal(scrolledAmbient.hero.texturePosition, initialAmbient.hero.texturePosition);
   const clearance = await page.locator('.hero-live-code').evaluate(el => {
@@ -140,7 +142,31 @@ try {
     return next.top - caption.bottom;
   });
   assert.ok(clearance >= 32, 'The sticky editor retains lower clearance from the next section');
-  await page.evaluate(() => scrollTo(0, 0));
+  assert.equal(await page.locator('#demos .hero-ambient').count(), 0);
+  const closingDrift = [];
+  for (const fraction of [.4, 0]) {
+    await page.evaluate(async fraction => {
+      const closing = document.querySelector('.night-closing').getBoundingClientRect();
+      scrollTo({ top: closing.top + scrollY - innerHeight * fraction, behavior: 'instant' });
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }, fraction);
+    const field = await sharedAmbient();
+    assert.deepEqual(field.closing, field.hero, 'The ambient field remains shared during closing drift');
+    assert.deepEqual(field.hero.bounds, initialAmbient.hero.bounds, 'Texture stays fixed in the viewport');
+    const section = await page.locator('.night-closing').evaluate(el => {
+      const box = el.getBoundingClientRect();
+      return { top: box.top, height: box.height, viewport: innerHeight };
+    });
+    const centerY = parseFloat(field.closing.xy[1]) * section.viewport / 100;
+    closingDrift.push({
+      x: parseFloat(field.closing.xy[0]),
+      localY: (centerY - section.top) / section.height,
+    });
+    assert.ok(centerY >= Math.max(0, section.top) && centerY <= Math.min(section.viewport, section.top + section.height));
+  }
+  assert.ok(closingDrift[1].x - closingDrift[0].x > 18, 'Red cloud drifts horizontally while marks remain fixed');
+  assert.ok(closingDrift[1].localY - closingDrift[0].localY > .2, 'Red cloud drifts vertically relative to the section');
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
 
   await feature('panel').click();
   await page.waitForFunction(() => window.MarionetteHero.inspect().stage === 'region');
@@ -254,6 +280,11 @@ try {
   await page.locator('.hero-replay').press('Enter'); await ready();
   assert.equal((await inspect()).queued, 0);
   assert.equal(await page.locator('.hero-heading-text').evaluate(el => getComputedStyle(el).animationName), 'none');
+  await page.waitForFunction(() => document.documentElement.classList.contains('motion-off'));
+  const reducedAmbient = await sharedAmbient();
+  assert.deepEqual(reducedAmbient.closing, reducedAmbient.hero);
+  assert.deepEqual(reducedAmbient.hero.xy, ['32%', '68%']);
+  assert.equal(reducedAmbient.hero.red, '#9e49431c');
   console.log('PASS replay and reduced motion: real app restart, retained keyboard control and immediate content');
 
   for (const width of [980, 792, 390, 320]) {

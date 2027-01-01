@@ -3,6 +3,7 @@ import { View, Region, html } from './demo-setup.js';
 let rig;
 let rigLifetime;
 const hero = document.querySelector('[data-home-hero]');
+const closing = document.querySelector('.night-closing');
 let ambientLightPosition;
 const scene = document.querySelector('.ownership-scene');
 const description = document.querySelector('#phase-description');
@@ -112,17 +113,33 @@ function render() {
   const off = paused || reduced.matches || document.hidden;
   document.documentElement.classList.toggle('motion-off', off);
   if (hero) {
-    // The hero and demos share the same viewport field and scroll position.
+    // The hero and closing section share the same viewport field and scroll position.
     // Reuse the existing event-driven frame; no second animation or reset.
     const box = off ? null : hero.getBoundingClientRect();
     const travel = off ? 0 : (80 - box.top) / Math.max(box.height, 1);
     const progress = Math.max(0, Math.min(1, travel));
-    const x = (32 + progress * 40).toFixed(2);
-    const y = (68 - progress * 24).toFixed(2);
+    // Continue drifting through the space between sections, so the glow
+    // reaches the centered closing message instead of drifting past it.
+    const closingBox = !off && progress === 1 && closing?.getBoundingClientRect();
+    const onward = closingBox ? Math.max(0, Math.min(1, -box.bottom / Math.max(1, closingBox.top - box.bottom - innerHeight * .45))) : 0;
+    const blend = onward * onward * (3 - 2 * onward);
+    // Drift within the shorter closing section as it scrolls through
+    // the viewport; the texture stays fixed while the red center moves.
+    const closingTravel = closingBox ? Math.max(0, Math.min(1, (innerHeight * .65 - closingBox.top) / (innerHeight * .8))) : 0;
+    const closingX = 28 + closingTravel * 44;
+    const closingAnchor = .20 + closingTravel * .48;
+    const closingY = closingBox ? Math.max(0, Math.min(100, (closingBox.top + closingBox.height * closingAnchor) / innerHeight * 100)) : 44;
+    const heroX = 32 + progress * 40;
+    const heroY = 68 - progress * 24;
+    const x = (heroX + (closingX - heroX) * blend).toFixed(2);
+    const y = (heroY + (closingY - heroY) * blend).toFixed(2);
     const position = `${x},${y}`;
     if (position !== ambientLightPosition) {
       document.documentElement.style.setProperty('--hero-light-x', `${x}%`);
       document.documentElement.style.setProperty('--hero-light-y', `${y}%`);
+      // A little more red behind the closing message.
+      const redGlow = blend ? `rgba(158,73,67,${((28 + blend * 16) / 255).toFixed(5)})` : '#9e49431c';
+      document.documentElement.style.setProperty('--hero-red-glow', redGlow);
       ambientLightPosition = position;
     }
   }
