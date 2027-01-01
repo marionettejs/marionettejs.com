@@ -655,12 +655,21 @@ body { -webkit-font-smoothing:antialiased; }
 }
 
 /* Shared, restrained syntax palette for the docs, homepage and source editor. */
-.hero-code-source .syntax-keyword,.docs-prose pre .syntax-keyword,.source-editor-highlight .syntax-keyword { color:#91baff; }
-.hero-code-source .syntax-string,.docs-prose pre .syntax-string,.source-editor-highlight .syntax-string { color:#b4dfa0; }
-.hero-code-source .syntax-number,.docs-prose pre .syntax-number,.source-editor-highlight .syntax-number { color:#edc18e; }
-.hero-code-source .syntax-comment,.docs-prose pre .syntax-comment,.source-editor-highlight .syntax-comment { color:#9ba6b8; }
-.hero-code-source .syntax-builtin,.docs-prose pre .syntax-builtin,.source-editor-highlight .syntax-builtin,.source-editor-highlight .syntax-name { color:#8ddce5; }
-.hero-code-source .syntax-operator,.docs-prose pre .syntax-operator,.source-editor-highlight .syntax-operator,.source-editor-highlight .syntax-punctuation { color:#bccbed; }
+.hero-code-source .syntax-keyword,.docs-prose pre .syntax-keyword,.source-editor-highlight .syntax-keyword { --syntax-color:#91baff; }
+.hero-code-source .syntax-string,.docs-prose pre .syntax-string,.source-editor-highlight .syntax-string { --syntax-color:#b4dfa0; }
+.hero-code-source .syntax-number,.docs-prose pre .syntax-number,.source-editor-highlight .syntax-number { --syntax-color:#edc18e; }
+.hero-code-source .syntax-comment,.docs-prose pre .syntax-comment,.source-editor-highlight .syntax-comment { --syntax-color:#9ba6b8; }
+.hero-code-source .syntax-builtin,.docs-prose pre .syntax-builtin,.source-editor-highlight .syntax-builtin,.source-editor-highlight .syntax-name { --syntax-color:#8ddce5; }
+.hero-code-source .syntax-operator,.docs-prose pre .syntax-operator,.source-editor-highlight .syntax-operator,.source-editor-highlight .syntax-punctuation { --syntax-color:#bccbed; }
+/* Keep token distinctions while bringing the active path forward. Muted
+   framing remains quieter; only the homepage changes emphasis. */
+.hero-code-source [class^="syntax-"],.docs-prose pre [class^="syntax-"],.source-editor-highlight [class^="syntax-"] {
+ color:var(--syntax-color);
+ color:color-mix(in srgb,var(--syntax-color) var(--syntax-weight,100%),var(--syntax-tone,white));
+}
+.hero-code-method[data-active="true"] { --syntax-weight:75%; --syntax-tone:#ffe2ce; }
+.hero-code-line[data-focus="true"] { --syntax-weight:58%; --syntax-tone:#fff1df; }
+.hero-code-muted { --syntax-weight:45%; --syntax-tone:#a2a7ad; }
 @media(forced-colors:active) {
  .hero-code-source span[class^="syntax-"],.docs-prose pre span[class^="syntax-"] { color:CanvasText; }
 }

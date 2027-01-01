@@ -12,7 +12,8 @@ import { readingNavigation, syncedSupplementalPages } from '../scripts/reading-n
 const decode = html => html.replace(/&(?:amp|lt|gt|quot|#39);/g, entity =>
   ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" })[entity]);
 const plain = markup => decode(markup.replace(/<span class="syntax-[a-z]+">|<\/span>/g, ''));
-const snippets = html => [...html.matchAll(/<pre><code(?: [^>]*)?>([\s\S]*?)<\/code><\/pre>/g)].map(m => plain(m[1]));
+const blocks = html => [...html.matchAll(/<pre><code(?: class="language-([^"]*)")?>([\s\S]*?)<\/code><\/pre>/g)].map(([,language,markup]) => ({ language, markup }));
+const snippets = html => blocks(html).map(({ markup }) => plain(markup));
 
 test('homepage teaching fragments are not parsed as complete programs and lose no source text', () => {
   const frames = [headingSource(), startupSource(), listSource(), ideaSource(), sentenceEventsSource(), interactionSource('panel'), interactionSource('list')];
@@ -28,6 +29,18 @@ test('homepage teaching fragments are not parsed as complete programs and lose n
   assert.match(markup, /syntax-string">`&lt;h1&gt;/);
   assert.match(markup, /data-focus="true"/);
   assert.match(markup, /syntax-comment">\/\/ A View renders its state/);
+});
+
+test('the lexical fallback colors complete numeric literals in incomplete code fragments', () => {
+  const literals = ['0x2a', '0XFFn', '0b101', '0B1_0n', '0o755', '0O7n', '1_000', '123n', '.5', '1.', '1.e2', '1e-3', '1_000.25_5e+2', '42'];
+  for (const literal of literals) {
+    const source = `const value = ${literal};`;
+    const parts = javascriptParts(source);
+    assert.deepEqual(parts.filter(part => part.type === 'number').map(part => part.text), [literal], source);
+    assert.equal(parts.map(part => part.text).join(''), source);
+    assert.equal(plain(colorMarkup(parts)), source);
+  }
+  assert.equal(javascriptParts('const value1 = "0x2a"; // .5').some(part => part.type === 'number'), false);
 });
 
 test('colored source is escaped; unsupported or escaped blocks still use the stock renderer', () => {
@@ -56,16 +69,23 @@ test('all supported code blocks in the actual published reading corpus preserve 
   const supplemental = await readSupplementalPages(new URL('../content/supplemental-docs/', import.meta.url).pathname, archive, syncedSupplementalPages(publication));
   const sourcePages = [...archive, ...supplemental];
   const pages = publishedTitles(readingNavigation(sourcePages, publication), sourcePages);
-  let total = 0, colored = 0;
+  const supported = new Set(['js', 'javascript', 'mjs', 'ts', 'typescript', 'sh', 'bash', 'shell', 'html', 'json']);
+  const counts = new Map();
   for (const page of pages) {
     const stock = renderMarkdown(page, pages, manifest);
     const highlighted = renderMarkdown(page, pages, manifest, renderColoredCode);
     assert.deepEqual(snippets(highlighted.html), snippets(stock.html), page.source);
     assert.deepEqual(highlighted.headings, stock.headings, page.source);
-    total += snippets(stock.html).length;
-    colored += (highlighted.html.match(/<pre><code[^>]*>(?:(?!<\/code><\/pre>)[\s\S])*?<span class="syntax-/g) || []).length;
+    const originalBlocks = blocks(stock.html);
+    const highlightedBlocks = blocks(highlighted.html);
+    assert.deepEqual(highlightedBlocks.map(block => block.language), originalBlocks.map(block => block.language), page.source);
+    for (const [index, block] of highlightedBlocks.entries()) {
+      const { language, markup } = block;
+      const expected = supported.has(language);
+      assert.equal(markup.includes('<span class="syntax-'), expected, `${page.source}: block ${index + 1} (${language})`);
+      counts.set(language, (counts.get(language) || 0) + 1);
+    }
   }
-  assert.ok(total >= 100, total);
-  assert.ok(colored >= 100, colored);
-  console.log(`${total} reading-corpus code blocks: unchanged text; ${colored} colored blocks.`);
+  for (const language of ['js', 'ts', 'sh', 'html', 'json']) assert.ok(counts.has(language), `Missing corpus example: ${language}`);
+  console.log('Reading-corpus code blocks unchanged and classified:', Object.fromEntries(counts));
 });

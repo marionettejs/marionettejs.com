@@ -40,6 +40,18 @@ try {
     assert.match(first.text, /html`<h1>The frontend framework for coding agents<\/h1>`/);
     assert.doesNotMatch(first.text, /simplified Marionette sketch|loadCoolIdeas/);
     assert.equal(first.whitespace, 'pre');
+    const emphasis = await fallback.evaluate(el => {
+      const color = selector => getComputedStyle(el.querySelector(selector)).color;
+      return {
+        ordinary: color('[data-active="false"] .syntax-keyword'),
+        focused: color('[data-focus="true"] .syntax-keyword'),
+        focusedOperator: color('[data-focus="true"] .syntax-operator'),
+        mutedWeight: getComputedStyle(el.querySelector('.hero-code-muted .syntax-comment')).getPropertyValue('--syntax-weight').trim(),
+      };
+    });
+    assert.notEqual(emphasis.focused, emphasis.ordinary, 'The active keyword is emphasized');
+    assert.notEqual(emphasis.focused, emphasis.focusedOperator, 'The active line retains token distinctions');
+    assert.equal(emphasis.mutedWeight, '45%', 'Muted framing quiets the syntax palette');
     assert.equal(await page.locator('[data-static-code]:visible [role="tab"]:disabled').count(), 5);
     assert.equal(await page.getByRole('button', { name: 'Replay startup', exact: true }).count(), 1);
     await page.locator('.hero-code-frame:visible').screenshot({ path: `output/playwright/hero-opening-static-${width}-${reducedMotion}.png` });

@@ -21,11 +21,11 @@ export function coloredParts(source, tokens) {
 }
 
 function javascriptTokens(source) {
-  return [...source.matchAll(/\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*|"(?:\\[\s\S]|[^"\\\n])*"|'(?:\\[\s\S]|[^'\\\n])*'|`(?:\\[\s\S]|[^`\\])*`|[\p{ID_Start}_$][\p{ID_Continue}$\u200c\u200d]*|(?:\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|=>|\?\.|\?\?|[!=<>+*/%&|^~?:-]+/gu)].map(match => {
+  return [...source.matchAll(/\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*|"(?:\\[\s\S]|[^"\\\n])*"|'(?:\\[\s\S]|[^'\\\n])*'|`(?:\\[\s\S]|[^`\\])*`|[\p{ID_Start}_$][\p{ID_Continue}$\u200c\u200d]*|(?:0[xX][\da-fA-F](?:_?[\da-fA-F])*n?|0[bB][01](?:_?[01])*n?|0[oO][0-7](?:_?[0-7])*n?|(?:\d(?:_?\d)*\.(?:\d(?:_?\d)*)?|\.\d(?:_?\d)*)(?:[eE][+-]?\d(?:_?\d)*)?|\d(?:_?\d)*(?:[eE][+-]?\d(?:_?\d)*|n)?)|=>|\?\.|\?\?|[!=<>+*/%&|^~?:-]+/gu)].map(match => {
     const value = match[0];
     const type = /^(\/\*|\/\/)/.test(value) ? 'comment'
       : /^["'`]/.test(value) ? 'string'
-      : /^\d/.test(value) ? 'number'
+      : /^(?:\d|\.\d)/.test(value) ? 'number'
       : /^[\p{ID_Start}_$]/u.test(value) ? wordColor(value)
       : 'operator';
     return { start: match.index, end: match.index + value.length, type };
