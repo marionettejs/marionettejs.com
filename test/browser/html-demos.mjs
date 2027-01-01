@@ -28,11 +28,22 @@ try {
     await page.getByRole('button', { name: 'Next panel', exact: true }).click();
     assert.equal(await page.locator('.hero-panel-detail h2').innerText(), 'A new answer. The same place.');
     assert.equal(await controls.evaluate(el => el === document.querySelector('.hero-panel-navigation')), true);
+    assert.equal(await page.locator('[data-story], .structure-map').count(), 0);
+    await page.goto(base + '/#lifecycle');
+    await page.waitForURL('**/why/#lifecycle');
+    await page.locator('.lifecycle-live').waitFor();
+    assert.equal(await page.locator('.motion-toggle').isVisible(), true);
+    assert.equal(await page.locator('.sequence-play').isDisabled(), true, 'Reduced motion disables automatic playback');
+    assert.equal(await page.locator('#phase-description').getAttribute('aria-live'), 'polite');
+    assert.equal(await page.locator('[data-phase="0"][type="button"]').getAttribute('aria-pressed'), 'true');
     await page.locator('[data-phase="1"][type="button"]').click();
     assert.match(await page.locator('#lifecycle-events').innerText(), /NotesView: destroy.*TasksView: attach/);
     await page.locator('[data-phase="2"][type="button"]').click();
     assert.equal(await page.locator('.lifecycle-slot').locator('.diagram-view').count(), 0);
-    console.log('PASS homepage: retained controls, owned panel replacement and real lifecycle replacement');
+    assert.equal(await page.locator('[data-phase="2"][type="button"]').getAttribute('aria-pressed'), 'true');
+    await page.locator('[data-phase="0"][type="button"]').click();
+    assert.match(await page.locator('#lifecycle-events').innerText(), /NotesView: attach/);
+    console.log('PASS homepage retained controls and Why real lifecycle replacement, legacy anchor, reduced motion and announcements');
 
     await page.goto(base + '/demos/#list-detail');
     const api = (method, input) => page.evaluate(({ method, input }) => window.MarionetteExamples[method](input), { method, input });

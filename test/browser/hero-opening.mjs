@@ -92,7 +92,7 @@ try {
     await page.goto(base);
     if (javaScriptEnabled) {
       await page.locator('.hero-unavailable').waitFor();
-      await page.locator('.lifecycle-live').waitFor();
+      await page.locator('.motion-toggle:visible').waitFor();
     }
     await page.locator('[data-code-fallback]:visible > summary').click();
     const code = page.locator('[data-static-code] .hero-code-panel:not([hidden]) pre:visible');

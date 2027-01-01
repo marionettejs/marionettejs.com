@@ -36,7 +36,15 @@ if (homeHero) import('./hero.js').catch(() => {
   // Keep the readable static header if this optional module cannot load.
   homeHero.classList.add('hero-unavailable');
 });
-if (document.querySelector('[data-story]')) {
+if (homeHero) {
+  const moveOldAnchor = () => {
+    const destination = { '#lifecycle': '#lifecycle', '#ownership': '#agents' }[location.hash];
+    if (destination) location.replace('/why/' + destination);
+  };
+  moveOldAnchor();
+  addEventListener('hashchange', moveOldAnchor);
+}
+if (homeHero || document.querySelector('[data-story]')) {
   import('./motion.js').catch(() => {
     document.documentElement.classList.add('motion-off');
   });

@@ -15,7 +15,18 @@ ${adoptionInvitation}
 <section id="agents"><p class="eyebrow">01 / EVERY CHANGE HAS AN OWNER</p><h2>Keep each change<br>with the part that owns it.</h2><p>“When I select a new record, keep the list where I left it.” Your agent can follow the selection event to the screen that owns the detail Region and change just that panel.</p><pre><code>this.showChildView(
   'detail',
   new Detail({ model: item }),
-);</code></pre><p>The Region destroys the previous Detail View and shows the new one. The list keeps its rows and scroll position. Destroy the screen and its child Views go with it. <a href="/#demo">Try swapping a panel.</a></p>
+);</code></pre><p>The Region destroys the previous Detail View and shows the new one. The list keeps its rows and scroll position. Destroy the screen and its child Views go with it. <a href="#lifecycle">Try swapping a panel.</a></p>
+<section class="lifecycle-story" id="lifecycle" aria-labelledby="story-title" data-story>
+ <div class="story-layout">
+  <div class="story-copy"><p class="eyebrow">A LIFECYCLE, ILLUSTRATED</p><h3 id="story-title">A good entrance.<br><em>A clean exit.</em></h3><p>Ask for a different panel. The Region replaces its View and cleans up the old one. Follow the change below.</p><div class="phase-controls" aria-label="Explore lifecycle stages"><button type="button" data-phase="0" aria-pressed="true" disabled>01 <span>Show</span></button><button type="button" data-phase="1" aria-pressed="false" disabled>02 <span>Replace</span></button><button type="button" data-phase="2" aria-pressed="false" disabled>03 <span>Empty</span></button></div><div class="sequence-actions"><button type="button" class="sequence-play" aria-label="Play the lifecycle" disabled>Play the lifecycle <span aria-hidden="true">▷</span></button><span>Or choose a step above.</span></div><code class="story-command" id="story-command">region.show(notes);</code><p class="phase-description" id="phase-description">The Region renders and attaches its current View.</p><output class="lifecycle-events" id="lifecycle-events" aria-label="Observed lifecycle events" hidden></output><a class="text-link" href="/docs/api/region/">The contract your agent reads →</a></div>
+  <div class="ownership-scene" data-phase="0" role="img" aria-label="Lifecycle illustration: a Region displays NotesView.">
+   <div class="scene-floor"></div><div class="owner-node"><span class="signal-dot"></span> Region <code>preview</code></div><div class="ownership-thread"></div>
+   <div class="lifecycle-slot"><div class="diagram-view old-view"><span>VIEW / 01</span><strong>NotesView</strong><div class="skeleton"><i></i><i></i><i></i></div><small>rendered → attached</small></div></div>
+   <div class="empty-boundary"><span>Nothing here.</span><small>The Region is ready for another View.</small></div><div class="exit-receipt"><span>✓</span> <span data-receipt>Previous View destroyed</span></div><span class="scene-label">OWNERSHIP IS A RELATIONSHIP.<br>LEAVING IS PART OF IT.</span>
+  </div>
+ </div>
+</section>
+
 <p>Now ask for a change to a running app. In <a href="/demos/prompt-desk/#change">Prompt Desk</a>, a stage manager wants to hand several notes to one person without losing a half-written reply.</p>
 <dl class="working-agreement"><div><dt>You direct.</dt><dd>“Don’t lose my place: the note I have open and anything I’m typing should stay exactly as they are. If the Wi-Fi drops halfway, hand over what you can, keep the ones that failed ticked, and let me try those again.”</dd></div><div><dt>Your agent implements.</dt><dd>Keep the selection with the queue. Save each assignment on its Model. Leave the reply editor mounted.</dd></div></dl>
 <p>Turn on <strong>Show the strings</strong> to find each owner. Compare the <a href="/demos/prompt-desk/#change">six-file change</a> with the behavior you can try in the app.</p><a class="text-link" href="/docs/agent-start/">Equip your agent →</a></section>

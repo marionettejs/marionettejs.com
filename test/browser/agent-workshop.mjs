@@ -22,9 +22,7 @@ try {
   await failedHero.route('**/assets/hero.js*', route => route.abort());
   await failedHero.goto(`${base}/`);
   await failedHero.locator('[data-home-hero].hero-unavailable').waitFor();
-  await failedHero.locator('.lifecycle-live').waitFor();
-  await failedHero.locator('[data-phase="1"][type="button"]').click();
-  assert.match(await failedHero.locator('#lifecycle-events').innerText(), /NotesView: destroy.*TasksView: attach/);
+  await failedHero.locator('.motion-toggle:visible').waitFor();
   assert.equal(await failedHero.locator('[data-home-hero] h1').innerText(), 'The frontend framework for coding agents');
   assert.match(await failedHero.locator('.hero-initial-purpose').innerText(), /Your agent learns the patterns/);
   assert.equal(await failedHero.evaluate(() => typeof window.MarionetteHero), 'undefined');
@@ -32,7 +30,7 @@ try {
   await failedHero.waitForFunction(() => window.MarionettePlayground && document.querySelector('#playground').open);
   assert.deepEqual(fallbackErrors, []);
   await failedHero.close();
-  console.log('PASS hero module failure: readable homepage fallback, working lifecycle illustration and independent Backstage');
+  console.log('PASS hero module failure: readable homepage fallback, working motion control and independent Backstage');
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));

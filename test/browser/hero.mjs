@@ -88,7 +88,8 @@ try {
   assert.doesNotMatch(await source().textContent(), /simplified Marionette sketch/);
   assert.doesNotMatch(await source().textContent(), /dataset|revealHeading/);
   assert.match(await source().textContent(), /prepareStart\(_options, \{ signal \}\)/);
-  await page.waitForFunction(() => document.querySelector('.phase-controls button:not(:disabled)'));
+  await page.locator('.motion-toggle:visible').waitFor();
+  assert.equal(await page.locator('[data-story], .structure-map').count(), 0);
   const mark = page.locator('.hero-live-code .rig-control img');
   const markBefore = await mark.evaluate(el => getComputedStyle(el).transform);
   await page.locator('.hero-live-code').hover({ position: { x: 30, y: 30 } });
@@ -296,7 +297,7 @@ try {
   console.log('PASS normal homepage uses the Application with no legacy header or page errors');
   await page.close();
 
-  // The lifecycle story works before either the hero module or its data is ready.
+  // Motion binds independently of the delayed hero module or data.
   // Releasing the module also exercises motion binding to the newly mounted rig.
   for (const resource of ['module', 'answers']) {
     const delayed = await browser.newPage({ viewport: { width: 1440, height: 1080 }, reducedMotion: 'reduce' });
@@ -310,10 +311,8 @@ try {
     });
     await delayed.goto(base);
     await held;
-    await delayed.locator('.lifecycle-live').waitFor();
+    await delayed.locator('.motion-toggle:visible').waitFor();
     assert.equal(await delayed.evaluate(() => Boolean(window.MarionetteHero?.inspect().ready)), false);
-    await delayed.locator('[data-phase="1"][type="button"]').click();
-    assert.match(await delayed.locator('#lifecycle-events').innerText(), /NotesView: destroy.*TasksView: attach/);
     await release();
     await delayed.waitForFunction(() => window.MarionetteHero?.inspect().ready);
     await delayed.locator('.interactive-opening.thread-connected').waitFor();
@@ -333,7 +332,7 @@ try {
     });
     await delayed.close();
   }
-  console.log('PASS delayed hero module/data: independent lifecycle controls, live rig binding and sticky connector');
+  console.log('PASS delayed hero module/data: independent motion controls, live rig binding and sticky connector');
 
   const failed = await browser.newPage({ viewport: { width: 320, height: 844 }, reducedMotion: 'reduce' });
   failed.on('pageerror', error => errors.push(error.message));
@@ -341,7 +340,7 @@ try {
   await failed.goto(base);
   await failed.getByRole('heading', { name: 'The header couldn’t prepare its answers.' }).waitFor();
   await usableHeader(failed, false);
-  await failed.locator('.lifecycle-live').waitFor();
+  await failed.locator('.motion-toggle:visible').waitFor();
   const retry = failed.getByRole('button', { name: 'Retry startup', exact: true });
   assert.equal(await failed.locator('.hero-live-code').evaluate(el => el.open), false);
   assert.equal(await retry.isVisible(), true, 'Retry is outside the collapsed code disclosure');
@@ -350,8 +349,6 @@ try {
     const slot = el.closest('.hero-answer-slot').getBoundingClientRect();
     return rect.left >= 0 && rect.right <= innerWidth && rect.bottom <= slot.bottom + 1;
   }), true, 'Narrow retry fits the reserved panel');
-  await failed.locator('[data-phase="1"][type="button"]').click();
-  assert.match(await failed.locator('#lifecycle-events').innerText(), /TasksView: attach/);
   await failed.screenshot({ path: 'output/playwright/hero-retry-320.png', fullPage: true });
   const timeOrigin = await failed.evaluate(() => performance.timeOrigin);
   await failed.unroute('**/hero-answers.json');
@@ -361,7 +358,7 @@ try {
   assert.equal(await failed.evaluate(() => performance.timeOrigin), timeOrigin);
   assert.match(await failed.locator('.hero-initial-purpose').innerText(), /Your agent learns the patterns/);
   await failed.close();
-  console.log('PASS failed startup: independent lifecycle and visible 320px keyboard retry without reload');
+  console.log('PASS failed startup: independent motion and visible 320px keyboard retry without reload');
 
   // Real links: no timer/preventDefault; modified click opens a new tab.
   const navContext = await browser.newContext();
