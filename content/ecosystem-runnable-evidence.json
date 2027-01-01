@@ -294,10 +294,10 @@
     "runTreeSha256": "f62deb0736171afab50d2dc0774fd4c6487b9b9c7138fb665fabcb8145091353"
   },
   "cytoscape-js": {
-    "receiptSha256": "622862a9259e2899da4167d27b98c1223394444c58deabc34a9577a839e6e28e",
-    "recordedChecks": "PASS cytoscape-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158; separately qualified native keyboard/ownership correction retained: Chromium158. Native node buttons and actual canvas pointer select same Cytoscape node, aria-pressed and live status match real public node selection, retired graph and fresh remount. Actual direct/guide900/320 and opaque320; central guide close/reopen and 1440/390/320 responsive, exact noJS source downloads/notices; exact ordinary Vite downloadable module build and real controls. No runtime/CSP/network errors observed.",
-    "sourceSetSha256": "ce4de9894100cee3f9d1ef257c40550df43ae35059b97b5ba510fb2585a5f1d1",
-    "runTreeSha256": "79ce92f087e39a7b15f6bd1a562b2911ecc22973d12ef308250a9981d9ba4a93"
+    "receiptSha256": "5cab909afd08085e81877a062b75bce267f4fdff552149de7d24c67bcf401c3a",
+    "recordedChecks": "PASS cytoscape-js native graph background deselection synchronizes status and pressed controls; actual shared keyboard and canvas pointer selection, owner retirement and fresh remount; exact downloadable Vite module build and actual standalone interaction; hosted exact source and notices, no runtime errors or external requests. Actual built guide lazy iframe and direct controls, close/reopen, responsive, exact source downloads and notices, noJS.",
+    "sourceSetSha256": "3311ae91eb7ff9533f412e4c94fe7cbc29bbbd04dd431d77cdcdccd9ecdb6498",
+    "runTreeSha256": "bcf9d95f4bcdf1648bc0d410a52eb9691caea1f9d466867c40f5812551fbedf5"
   },
   "mermaid": {
     "receiptSha256": "da8ac3d7d39263380c31d9912b523f8999f847cfbfcab14793049bc6a089e9ee",

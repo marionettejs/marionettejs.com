@@ -33,6 +33,7 @@ const Graph = View.extend({
     const cy = cytoscape({
       container: this.getUI('graph')[0],
       elements: nodes,
+      selectionType: 'single',
       layout: { name: 'preset' },
       style: [
         { selector: 'node', style: { label: 'data(label)', 'background-color': '#2582ab' } },
@@ -42,28 +43,33 @@ const Graph = View.extend({
     });
     const current = { cy };
     this.current = current;
-    current.select = event => {
-      if (this.current === current) this.selectNode(event.target);
-    };
-    cy.on('tap', 'node', current.select);
+    current.selection = () => this.syncSelection(current);
+    cy.on('select unselect', 'node', current.selection);
+    this.syncSelection(current);
   },
   chooseNode(event) {
     const node = this.current?.cy.getElementById(event.delegateTarget.dataset.node);
     if (node?.length) this.selectNode(node);
   },
   selectNode(node) {
-    this.current.cy.nodes().unselect();
+    this.current.cy.nodes(':selected').not(node).unselect();
     node.select();
-    this.getUI('status')[0].textContent = node.data('label');
+  },
+  syncSelection(current) {
+    if (this.current !== current) return;
+    const selected = current.cy.nodes(':selected');
+    const ids = new Set(selected.map(node => node.id()));
+    this.getUI('status')[0].textContent =
+      selected.map(node => node.data('label')).join(', ') || 'Choose a node';
     for (const button of this.getUI('node')) {
-      button.setAttribute('aria-pressed', String(button.dataset.node === node.id()));
+      button.setAttribute('aria-pressed', String(ids.has(button.dataset.node)));
     }
   },
   stop() {
     const current = this.current;
     if (!current) return;
     this.current = undefined;
-    current.cy.off('tap', 'node', current.select);
+    current.cy.off('select unselect', 'node', current.selection);
     current.cy.destroy();
   },
 });

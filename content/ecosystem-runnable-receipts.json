@@ -329,6 +329,17 @@
     },
     "recordSha256": "9bb2cdc489f71fbdac08aae1f9cb4c22a96f21d2bf092ac73f2164bab2217106"
   },
+  "5cab909afd08085e81877a062b75bce267f4fdff552149de7d24c67bcf401c3a": {
+    "sourceReceiptSha256": "5cab909afd08085e81877a062b75bce267f4fdff552149de7d24c67bcf401c3a",
+    "excerpts": [
+      "PASS cytoscape-js actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 3311ae91eb7ff9533f412e4c94fe7cbc29bbbd04dd431d77cdcdccd9ecdb6498 run bcf9d95f4bcdf1648bc0d410a52eb9691caea1f9d466867c40f5812551fbedf5",
+      "PASS cytoscape-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "cytoscape-js": "4caa3a030b781231710d879e2046a31ca36e47197d2e90e4c5efc86a226c1565"
+    },
+    "recordSha256": "c017128a5a706fe7f8aff69a429947e910504c2ca9a3eb25c3c831e578d3850f"
+  },
   "60f8a6e9cf55fdedc4211fd2041ec40de02f8ef759b6aeaf926ab023dfaa4711": {
     "sourceReceiptSha256": "60f8a6e9cf55fdedc4211fd2041ec40de02f8ef759b6aeaf926ab023dfaa4711",
     "excerpts": [
@@ -350,17 +361,6 @@
       "uppy": "dee9bd0b4162b60a5f42c3167a5f826c68221b08d72b8c4c37298d3604ef8e75"
     },
     "recordSha256": "62676b203bda6804c0f5d0189e4799de8516a4af7329489993c1e56e604c4b53"
-  },
-  "622862a9259e2899da4167d27b98c1223394444c58deabc34a9577a839e6e28e": {
-    "sourceReceiptSha256": "622862a9259e2899da4167d27b98c1223394444c58deabc34a9577a839e6e28e",
-    "excerpts": [
-      "PASS cytoscape-js actual hosted initial UI, exact source and notices, no runtime errors or external requests; source ce4de9894100cee3f9d1ef257c40550df43ae35059b97b5ba510fb2585a5f1d1 run 79ce92f087e39a7b15f6bd1a562b2911ecc22973d12ef308250a9981d9ba4a93",
-      "PASS exact downloaded Vite module entry cytoscape-js"
-    ],
-    "claims": {
-      "cytoscape-js": "30a19cd88e7737dc8c98cb0899a2f64e1b2d61d9f261473446a43ee8bfe323ba"
-    },
-    "recordSha256": "db127e3d42b8d6854b170e9e4bd79508ed10163bb19add6f57687932991ea7b9"
   },
   "63c08b61d79cb1bbca0a10802d298aa2d81c5e54857a44f164a3c49319fba417": {
     "sourceReceiptSha256": "63c08b61d79cb1bbca0a10802d298aa2d81c5e54857a44f164a3c49319fba417",
