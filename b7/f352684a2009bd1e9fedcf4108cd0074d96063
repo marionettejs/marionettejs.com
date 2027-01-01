@@ -1,0 +1,25 @@
+content/ecosystem-runnable-evidence.json
+  h_0f06c286dda36f 297-300
+test/browser/ecosystem-wave17-demo-checks.mjs
+  h_0f06c286dda36f 33
+content/ecosystem-additional-guides.json
+  h_0f06c286dda36f 4104,4112
+  h_0f06c286dda36f 4123
+site/ecosystem/cytoscape-js/run/source/index.js.txt
+  h_0f06c286dda36f 36,46-48,55,57-63,65,72
+site/ecosystem/cytoscape-js/run/assets/demo.js
+  h_0f06c286dda36f 332
+content/ecosystem-runnable-receipts.json
+  h_0f06c286dda36f 332-342
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b7f352684a2009bd1e9fedcf4108cd0074d96063",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
