@@ -1,0 +1,28 @@
+test/browser/agent-workshop.mjs
+  h_0f06c286dda36f 10,20,35,179,209,476,538,855
+test/browser/context7-widget-checks.mjs
+  h_0f06c286dda36f 2,11,50-51,65
+test/browser/hero-list.mjs
+  h_0f06c286dda36f 3,11
+test/browser/hero-opening.mjs
+  h_0f06c286dda36f 4,19,83,102,139,173
+test/browser/hero-panels.mjs
+  h_0f06c286dda36f 3,11,67
+test/browser/hero.mjs
+  h_0f06c286dda36f 5,14,366,400,428
+test/browser/html-demos.mjs
+  h_0f06c286dda36f 6,19,223
+test/browser/stub-context7-widget.mjs
+  h_0f06c286dda36f 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e6ef8a06b6f967fb48e23ccfad0680932d621709",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
