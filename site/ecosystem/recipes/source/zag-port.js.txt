@@ -1,0 +1,80 @@
+import { VanillaMachine, normalizeProps, spreadProps } from '@zag-js/vanilla';
+
+// This is a vanilla helper, shared equally in R, A and B. It deliberately
+// knows no View lifecycle. The upstream helpers own all prop/event diffing.
+export class Port {
+  constructor(spec, context) {
+    this.spec = spec;
+    this.context = context;
+    this.bound = new Map();
+  }
+  get api() {
+    return this.machine && this.spec.connect(this.machine.service, normalizeProps);
+  }
+  start() {
+    if (this.machine) return;
+    this.machine = new VanillaMachine(this.spec.machine, this.spec.props());
+    const d = this.context.metrics;
+    d.starts++;
+    d.liveMachines++;
+    const current = this.machine;
+    this.unsubscribe = current.subscribe(() => {
+      if (this.machine !== current) return;
+      d.callbacks++;
+      this.queue();
+    });
+    d.subscriptions++;
+    current.start();
+    this.context.link();
+    this.refresh();
+  }
+  queue() {
+    const current = this.machine;
+    if (!current || this.queued === current) return;
+    this.queued = current;
+    queueMicrotask(() => {
+      if (this.queued !== current) return;
+      this.queued = null;
+      if (this.machine === current) this.refresh();
+    });
+  }
+  refresh() {
+    if (!this.machine || !this.context.el()?.isConnected) return;
+    const next = new Map(this.spec.parts(this.api, this.context).filter(([el]) => el));
+    for (const el of this.bound.keys()) {
+      if (!next.has(el)) {
+        this.releaseElement(el);
+      }
+    }
+    for (const [el, props] of next) {
+      if (!this.bound.has(el)) this.context.metrics.boundElements++;
+      spreadProps(el, props, this.spec.id);
+      this.bound.set(el, true);
+    }
+  }
+  update() {
+    if (!this.machine) return;
+    this.machine.updateProps(this.spec.props());
+    this.queue();
+  }
+  releaseElement(el) {
+    // Empty props goes through upstream removal; cleanup alone releases
+    // events but would leave machine attributes and values behind.
+    spreadProps(el, {}, this.spec.id)();
+    this.bound.delete(el);
+    this.context.metrics.boundElements--;
+    this.context.remember(el);
+  }
+  stop() {
+    if (!this.machine) return;
+    const current = this.machine;
+    this.machine = null;
+    this.queued = null;
+    this.unsubscribe();
+    this.context.metrics.subscriptions--;
+    for (const el of this.bound.keys()) this.releaseElement(el);
+    current.stop();
+    this.context.metrics.stops++;
+    this.context.metrics.liveMachines--;
+  }
+}

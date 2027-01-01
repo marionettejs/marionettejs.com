@@ -1,0 +1,94 @@
+import { Region, View, setDomApi, setDataApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { Model,DataApi } from '@mnjs/data';
+setDomApi(HtmlDomApi);
+setDataApi(DataApi);
+import { html } from '@mnjs/html';
+import Map from 'ol/Map.js';
+import MapView from 'ol/View.js';
+import Feature from 'ol/Feature.js';
+import Point from 'ol/geom/Point.js';
+import Polygon from 'ol/geom/Polygon.js';
+import Style from 'ol/style/Style.js';
+import Fill from 'ol/style/Fill.js';
+import Stroke from 'ol/style/Stroke.js';
+import CircleStyle from 'ol/style/Circle.js';
+import Text from 'ol/style/Text.js';
+import VectorLayer from 'ol/layer/Vector.js';
+import VectorSource from 'ol/source/Vector.js';
+import { fromLonLat } from 'ol/proj.js';
+import 'ol/ol.css';
+
+const boundary = [[0.006,0.004], [0.014,0.004], [0.016,0.008], [0.014,0.014], [0.006,0.012], [0.006,0.004]];
+export const FeatureMap = View.extend({
+  template: () => html`
+    <div class="map" tabindex="0" aria-label="Local vector picnic area" style="height:240px"></div>
+    <button type="button" class="fit-area">Fit features</button><output aria-live="polite"></output>`,
+  ui: { map: '.map', fit: '.fit-area', coordinates: 'output' },
+  events: { 'click @ui.fit': 'fitFeatures' },
+  modelEvents: { 'change:coordinates': 'movePoint' },
+  onAttach() { this.start(); },
+  onRender() { if (this.isAttached()) this.start(); },
+  onBeforeRender() { this.stop(); },
+  onBeforeDetach() { this.stop(); },
+  onBeforeDestroy() { this.stop(); },
+  start() {
+    if (this.map) return;
+    const projected = fromLonLat(this.model.get('coordinates') || [0, 0]);
+    this.point = new Point(projected);
+    this.area = new Polygon([boundary.map(coordinate => fromLonLat(coordinate))]);
+    const park = new Feature(this.area);
+    park.setStyle(new Style({
+      fill: new Fill({ color: 'rgba(91,157,96,0.22)' }),
+      stroke: new Stroke({ color: '#4f8151', width: 2 }),
+      text: new Text({ text: 'Picnic area', offsetY: -20, font: '600 13px system-ui', fill: new Fill({ color: '#315b36' }) }),
+    }));
+    const marker = new Feature(this.point);
+    marker.setStyle(new Style({ image: new CircleStyle({
+      radius: 8, fill: new Fill({ color: '#c75663' }),
+      stroke: new Stroke({ color: '#91313e', width: 2 }),
+    }) }));
+    this.source = new VectorSource({ features: [park, marker] });
+    this.map = new Map({
+      target: this.getUI('map')[0],
+      layers: [new VectorLayer({ source: this.source })],
+      view: new MapView({ center: projected, zoom: 14 }),
+    });
+    this.fitFeatures();
+    this.showCoordinates();
+  },
+  movePoint() {
+    const projected = fromLonLat(this.model.get('coordinates') || [0, 0]);
+    this.point?.setCoordinates(projected);
+    this.map?.getView().setCenter(projected);
+    this.showCoordinates();
+  },
+  fitFeatures() {
+    if (!this.map) return;
+    const view = this.map.getView();
+    view.cancelAnimations();
+    view.fit(this.source.getExtent(), { padding: [30,30,30,30], maxZoom: 17, duration: 0 });
+  },
+  showCoordinates() {
+    const [longitude, latitude] = this.model.get('coordinates') || [0, 0];
+    const inside = this.area?.intersectsCoordinate(fromLonLat([longitude, latitude]));
+    this.getUI('coordinates')[0].textContent = `${inside ? 'Inside' : 'Outside'} the picnic area · ${longitude}°, ${latitude}°`;
+  },
+  stop() {
+    this.map?.getView().cancelAnimations();
+    this.map?.setTarget(undefined);
+    this.map?.dispose();
+    this.map = this.point = this.area = this.source = undefined;
+  },
+});
+const model=new Model({coordinates:[0,0]}),region=new Region({el:'#stage'});
+function mount() {
+  if (!region.hasView()) region.show(new FeatureMap({ model }));
+}
+function unmount() { region.empty(); }
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#unmount').addEventListener('click', unmount);
+document.querySelector('#action').addEventListener('click', () => {
+  if (region.hasView()) model.set('coordinates', [0.012,0.009]);
+});
+mount();

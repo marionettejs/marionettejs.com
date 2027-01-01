@@ -1,0 +1,21 @@
+{
+  "name": "mn-demo-uppy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "marionette": "5.3.0",
+    "@mnjs/html": "2.0.0",
+    "@mnjs/radio": "5.3.0",
+    "@mnjs/utils": "5.3.0",
+    "@uppy/core": "6.5.0",
+    "@uppy/dashboard": "6.0.5"
+  },
+  "devDependencies": {
+    "vite": "8.3.2"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  }
+}

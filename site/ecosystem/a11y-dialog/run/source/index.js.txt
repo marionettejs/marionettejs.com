@@ -1,0 +1,51 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import A11yDialog from 'a11y-dialog';
+
+let next = 0;
+const Demo = View.extend({
+  initialize() { this.titleId = 'shortcuts-' + (++next); },
+  templateContext() { return {titleId: this.titleId}; },
+  template: ({titleId}) => html`<section class="card">
+    <button class="open">Keyboard shortcuts</button>
+    <div class="dialog" aria-hidden="true" aria-labelledby=${titleId}>
+      <div class="overlay" data-a11y-dialog-hide></div>
+      <div class="dialog-content" role="document">
+        <h2 id=${titleId}>Keyboard shortcuts</h2>
+        <p>Use Tab to navigate, Escape to close this panel.</p>
+        <button autofocus data-a11y-dialog-hide>Close</button>
+        <button class="retire">Destroy dialog View</button>
+      </div>
+    </div>
+  </section>`,
+  events: { 'click .open': 'open', 'click .retire': 'retireView' },
+  onAttach() { this.startDialog(); },
+  onRender() { if (this.isAttached()) this.startDialog(); },
+  startDialog() {
+    if (!this.dialog) this.dialog = new A11yDialog(this.el.querySelector('.dialog'));
+  },
+  open() { this.dialog?.show(); },
+  retireView() { this.trigger('retire'); },
+  stopDialog() {
+    const dialog = this.dialog;
+    this.dialog = undefined;
+    dialog?.destroy();
+  },
+  onBeforeRender() { this.stopDialog(); },
+  onBeforeDetach() { this.stopDialog(); },
+  onBeforeDestroy() { this.stopDialog(); },
+});
+const region = new Region({ el: document.querySelector('#owner') });
+const mountButton = document.querySelector('#mount');
+function destroy() { region.empty(); mountButton.focus(); }
+function mount() {
+  if (region.hasView()) return;
+  const view = new Demo();
+  view.once('retire', destroy);
+  region.show(view);
+}
+mountButton.addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+mount();

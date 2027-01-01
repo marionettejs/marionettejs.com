@@ -1,0 +1,67 @@
+import { View, Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { html } from '@mnjs/html';
+import '@spectrum-web-components/styles/tokens-v2/light-vars.css';
+import '@spectrum-web-components/styles/tokens-v2/medium-vars.css';
+import '@spectrum-web-components/styles/tokens-v2/global-vars.css';
+import '@spectrum-web-components/styles/tokens-v2/system-theme-bridge.css';
+import '@spectrum-web-components/switch/sp-switch.js';
+import '@spectrum-web-components/checkbox/sp-checkbox.js';
+import './style.css';
+
+setDomApi(HtmlDomApi);
+
+export const DemoView = View.extend({
+  template: () => html`
+    <h2>One more chapter?</h2>
+    <div class="reading-checklist" role="group" aria-label="Reading checklist">
+      <sp-checkbox class="chapter">Read a chapter</sp-checkbox>
+      <sp-checkbox class="quote">Save a favorite quote</sp-checkbox>
+    </div>
+    <div class="reading-progress">
+      <progress value="0" max="2" aria-label="Reading checklist progress"></progress>
+      <p class="progress-summary" aria-live="polite">0 of 2 complete</p>
+    </div>
+    <div class="preference-row"><sp-switch size="l" emphasized>Reading reminders</sp-switch></div>
+    <output class="reminder-status" aria-live="polite">Reminders off</output>`,
+  ui: {
+    chapter: '.chapter',
+    quote: '.quote',
+    progress: 'progress',
+    progressSummary: '.progress-summary',
+    reminder: 'sp-switch',
+    reminderStatus: '.reminder-status',
+  },
+  events: {
+    'change @ui.chapter': 'updateProgress',
+    'change @ui.quote': 'updateProgress',
+    'change @ui.reminder': 'updatePreference',
+  },
+  updateProgress() {
+    const done = Number(this.getUI('chapter')[0].checked) + Number(this.getUI('quote')[0].checked);
+    this.getUI('progress')[0].value = done;
+    this.getUI('progressSummary')[0].textContent = done + ' of 2 complete';
+  },
+  updatePreference() {
+    const checked = this.getUI('reminder')[0].checked;
+    this.getUI('reminderStatus')[0].textContent = checked ? 'Reminders on' : 'Reminders off';
+  },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new DemoView());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); });
+show();

@@ -1,0 +1,65 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { zipSync, strToU8, unzipSync, strFromU8 } from 'fflate';
+import './style.css';
+
+setDomApi(HtmlDomApi);
+
+function createProjectExport(title, note) {
+  return zipSync({
+    'README.txt': strToU8(title),
+    'note.txt': strToU8(note),
+  });
+}
+
+const ExportPanel = View.extend({
+  ui: { form: 'form', download: '#download', output: 'output' },
+  template: () => html`
+    <form>
+      <label>Project title <input name="title" value="Project archive" required maxlength="80"></label>
+      <label>Note <textarea name="note" maxlength="240">A short note.</textarea></label>
+      <button type="submit">Create ZIP</button>
+    </form>
+    <p><a id="download" download="project.zip" hidden>Download ZIP</a></p>
+    <output aria-live="polite"></output>`,
+  events: { 'submit @ui.form': 'createExport' },
+  createExport(event) {
+    event.preventDefault();
+    const form = event.delegateTarget;
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const archive = createProjectExport(data.get('title'), data.get('note'));
+    const files = unzipSync(archive);
+    this.releaseExport();
+    this.url = URL.createObjectURL(new Blob([archive], { type: 'application/zip' }));
+    const link = this.getUI('download')[0];
+    link.href = this.url;
+    link.hidden = false;
+    this.getUI('output')[0].textContent =
+      'README.txt: ' + strFromU8(files['README.txt']) + '\n' +
+      'note.txt: ' + strFromU8(files['note.txt']) + '\n' +
+      archive.length + ' bytes';
+  },
+  releaseExport() {
+    if (!this.url) return;
+    URL.revokeObjectURL(this.url);
+    this.url = undefined;
+    const link = this.getUI('download')[0];
+    if (link) {
+      link.removeAttribute('href');
+      link.hidden = true;
+    }
+    const output = this.getUI('output')[0];
+    if (output) output.textContent = '';
+  },
+  onBeforeRender() { this.releaseExport(); },
+  onBeforeDetach() { this.releaseExport(); },
+  onBeforeDestroy() { this.releaseExport(); },
+});
+
+const region = new Region({ el: '#owner' });
+function mount() { if (!region.hasView()) region.show(new ExportPanel()); }
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', () => region.empty());
+mount();

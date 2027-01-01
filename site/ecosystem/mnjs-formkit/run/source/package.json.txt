@@ -1,0 +1,16 @@
+{
+  "name": "marionette-mnjs-formkit-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base ./"
+  },
+  "dependencies": {
+    "marionette": "5.3.0",
+    "@mnjs/formkit": "0.2.0"
+  },
+  "devDependencies": {
+    "vite": "8.3.2"
+  }
+}

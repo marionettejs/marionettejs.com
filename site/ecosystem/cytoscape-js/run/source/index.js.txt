@@ -1,0 +1,64 @@
+import { Region, View, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import { html } from '@mnjs/html';
+import cytoscape from 'cytoscape';
+
+const nodes = [
+  { data: { id: 'plan', label: 'Plan' }, position: { x: 30, y: 70 } },
+  { data: { id: 'build', label: 'Build' }, position: { x: 130, y: 30 } },
+  { data: { id: 'test', label: 'Test' }, position: { x: 230, y: 70 } },
+  { data: { id: 'p-b', source: 'plan', target: 'build' } },
+  { data: { id: 'b-t', source: 'build', target: 'test' } },
+];
+
+const Graph = View.extend({
+  template: () => html`
+    <div class="graph" aria-label="Project dependency graph" style="height:240px"></div>
+    <p class="status" aria-live="polite">Choose a node</p>`,
+  onAttach() { this.start(); },
+  onRender() { if (this.isAttached()) this.start(); },
+  onBeforeRender() { this.stop(); },
+  onBeforeDetach() { this.stop(); },
+  onBeforeDestroy() { this.stop(); },
+  start() {
+    if (this.current) return;
+    const status = this.el.querySelector('.status');
+    const cy = cytoscape({
+      container: this.el.querySelector('.graph'),
+      elements: nodes,
+      layout: { name: 'preset' },
+      style: [
+        { selector: 'node', style: { label: 'data(label)', 'background-color': '#2582ab' } },
+        { selector: 'edge', style: { width: 2, 'line-color': '#7897ac' } },
+      ],
+    });
+    const current = { cy };
+    this.current = current;
+    current.select = event => {
+      if (this.current === current) status.textContent = event.target.data('label');
+    };
+    cy.on('tap', 'node', current.select);
+  },
+  stop() {
+    const current = this.current;
+    if (!current) return;
+    this.current = undefined;
+    current.cy.off('tap', 'node', current.select);
+    current.cy.destroy();
+  },
+});
+
+const region = new Region({el:'#stage'});
+let active, prior;
+function mount(){ if(active)return; active=new Graph();region.show(active); }
+function unmount(){ if(!active)return;prior=active;region.empty();active=undefined; }
+document.querySelector('#mount').addEventListener('click',mount);
+document.querySelector('#unmount').addEventListener('click',unmount);
+
+window.demoProof={
+ get active(){return active;},get prior(){return prior;},
+ state(){if(!active)return;return {point:active.current?.cy.getElementById('build').renderedPosition(), status:active.el.querySelector('.status').textContent};},
+ retired(){return !!prior&&(prior.current===undefined && !prior.el.isConnected);},
+};
+mount();

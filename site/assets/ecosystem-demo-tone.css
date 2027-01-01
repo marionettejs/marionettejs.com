@@ -1,0 +1,8 @@
+/* A small site-hosted shell treatment; example implementation stays untouched. */
+.mn-demo-tone { --mn-demo-red:#bb343d; --mn-demo-quiet:#61565d; background:#fffafa; }
+.mn-demo-tone h1::before { content:""; display:inline-block; width:.58em; height:.58em; margin-right:.48em; background:var(--mn-demo-red); border-radius:2px; transform:rotate(-8deg); vertical-align:.05em; }
+.mn-demo-tone .mn-demo-intro { color:var(--mn-demo-quiet); line-height:1.55; max-width:56ch; margin-top:.55rem; margin-bottom:1rem; }
+.mn-demo-tone > button, .mn-demo-tone > main > button { border:1px solid #b34d54; border-radius:6px; background:white; color:#8b2730; font:inherit; padding:.42rem .72rem; cursor:pointer; }
+.mn-demo-tone > button:focus-visible, .mn-demo-tone > main > button:focus-visible { outline:3px solid #322b82; outline-offset:2px; }
+.mn-demo-tone h1 { font-size:clamp(1.3rem,3vw,1.6rem); line-height:1.25; letter-spacing:-.015em; }
+.mn-demo-tone > nav a,.mn-demo-tone > main > nav a,.mn-demo-tone > p > a { color:#8b2730; }

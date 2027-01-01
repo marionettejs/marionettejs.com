@@ -1,0 +1,110 @@
+import { View, Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { html } from '@mnjs/html';
+import { GridStack } from 'gridstack';
+import 'gridstack/dist/gridstack.min.css';
+import './style.css';
+setDomApi(HtmlDomApi);
+
+const tiles = {
+  moon: '🌙 Moon', earth: '🌍 Earth', beacon: '📡 Beacon',
+};
+
+const Dashboard = View.extend({
+  initialize() {
+    this.layout = [{ id: 'moon', x: 0, y: 0, w: 1, h: 1 },
+      { id: 'earth', x: 3, y: 0, w: 1, h: 1 },
+      { id: 'beacon', x: 2, y: 1, w: 1, h: 1 }];
+    this.selected = 'moon';
+  },
+  ui: { grid: '.grid-stack', selection: '.tile-select', move: '[data-shift]', size: '[data-size]', status: 'output' },
+  events: {
+    'change @ui.selection': 'selectTile',
+    'click @ui.move': 'moveTile',
+    'click @ui.size': 'resizeTile',
+  },
+  templateContext() { return { layout: this.layout, selected: this.selected }; },
+  template: ({ layout, selected }) => html`
+    <section aria-label="Moon dashboard">
+      <div class="grid-stack">
+        ${layout.map(({ id, x, y, w, h }) => html`<div class="grid-stack-item" gs-id=${id} gs-x=${x} gs-y=${y} gs-w=${w} gs-h=${h}>
+          <div class="grid-stack-item-content tile-handle">${tiles[id]}</div>
+        </div>`)}
+      </div>
+      <label class="tile-picker">Tile to move or resize
+        <select class="tile-select">${Object.entries(tiles).map(([id, label])=>html`<option value=${id} ?selected=${id===selected}>${label}</option>`)}</select>
+      </label>
+      <div class="gallery-controls">
+        <button type="button" data-shift="left" aria-label="Move selected tile left">←</button>
+        <button type="button" data-shift="right" aria-label="Move selected tile right">→</button>
+        <button type="button" data-shift="up" aria-label="Move selected tile up">↑</button>
+        <button type="button" data-shift="down" aria-label="Move selected tile down">↓</button>
+        <button type="button" data-size="-1">Narrower</button>
+        <button type="button" data-size="1">Wider</button>
+      </div>
+      <output aria-live="polite"></output>
+    </section>`,
+  onAttach() { this.startGrid(); },
+  onRender() { if (this.isAttached()) this.startGrid(); },
+  startGrid() {
+    if (this.grid) return;
+    this.grid = GridStack.init({
+      float: true, cellHeight: 76, column: 4, animate: false, alwaysShowResizeHandle: true,
+      handle: '.tile-handle', resizable: { handles: 'e' },
+    }, this.getUI('grid')[0]);
+    this.grid.on('change', () => this.rememberLayout());
+    this.rememberLayout();
+  },
+  rememberLayout() {
+    this.layout = this.grid.save(false).map(({ id, x = 0, y = 0, w = 1, h = 1 }) => ({ id, x, y, w, h }));
+    const tile = this.layout.find(({ id }) => id === this.selected);
+    this.getUI('status')[0].textContent =
+      tiles[tile.id] + ': column ' + (tile.x + 1) + ', row ' + (tile.y + 1) + ', width ' + tile.w;
+  },
+  selectTile(event) { this.selected = event.target.value; this.rememberLayout(); },
+  selectedTile() { return this.grid.getGridItems().find(el => el.getAttribute('gs-id') === this.selected); },
+  moveTile(event) {
+    if (!this.grid) return;
+    const tile = this.selectedTile(), { x, y, w } = tile.gridstackNode;
+    const direction = event.delegateTarget.dataset.shift;
+    const dx = Number(direction === 'right') - Number(direction === 'left');
+    const dy = Number(direction === 'down') - Number(direction === 'up');
+    this.grid.update(tile, { x: Math.max(0, Math.min(4 - w, x + dx)), y: Math.max(0, y + dy) });
+    this.rememberLayout();
+  },
+  resizeTile(event) {
+    if (!this.grid) return;
+    const tile = this.selectedTile(), { x, w } = tile.gridstackNode;
+    this.grid.update(tile, { w: Math.max(1, Math.min(4 - x, w + Number(event.delegateTarget.dataset.size))) });
+    this.rememberLayout();
+  },
+  releaseGrid() {
+    const grid = this.grid;
+    if (!grid) return;
+    this.rememberLayout();
+    this.grid = undefined;
+    grid.off('change');
+    grid.destroy(false);
+  },
+  onBeforeRender() { this.releaseGrid(); },
+  onBeforeDetach() { this.releaseGrid(); },
+  onBeforeDestroy() { this.releaseGrid(); },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new Dashboard());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); });
+show();

@@ -1,0 +1,41 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import { animate } from 'motion';
+
+const Demo = View.extend({
+  template: () => html`<section class="card">
+    <div class="track"><div class="parcel">Parcel</div></div>
+    <div class="controls"><button class="play">Animate</button><button class="reset">Reset</button></div>
+  </section>`,
+  events: { 'click .play': 'play', 'click .reset': 'reset' },
+  play() {
+    this.reset();
+    const parcel = this.el.querySelector('.parcel');
+    const distance = Math.min(120, Math.max(0, this.el.querySelector('.track').clientWidth - parcel.offsetWidth));
+    this.animation = animate(parcel, { transform: ['translateX(0px)', 'translateX(' + distance + 'px)'] }, {
+      duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.8,
+      ease: 'linear',
+    });
+  },
+  reset() {
+    const animation = this.animation;
+    this.animation = undefined;
+    animation?.cancel();
+    const parcel = this.el.querySelector('.parcel');
+    if (parcel) parcel.style.transform = '';
+  },
+  onBeforeRender() { this.reset(); },
+  onBeforeDetach() { this.reset(); },
+  onBeforeDestroy() { this.reset(); },
+});
+const region = new Region({ el: document.querySelector('#owner') });
+const mountButton = document.querySelector('#mount');
+function destroy() { region.empty(); mountButton.focus(); }
+function mount() {
+  if (!region.hasView()) region.show(new Demo());
+}
+mountButton.addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+mount();

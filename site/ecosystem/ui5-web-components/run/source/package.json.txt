@@ -1,0 +1,17 @@
+{
+  "name": "marionette-ui5-checkbox",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base ./"
+  },
+  "dependencies": {
+    "marionette": "5.3.0",
+    "@mnjs/html": "2.0.0",
+    "@ui5/webcomponents": "2.29.0"
+  },
+  "devDependencies": {
+    "vite": "8.3.2"
+  }
+}

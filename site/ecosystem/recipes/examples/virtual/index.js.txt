@@ -1,0 +1,87 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import { repeat } from '@mnjs/html/directives/repeat.js';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { createVirtualController } from './virtual-controller.js';
+
+setDomApi(HtmlDomApi);
+
+const all = Array.from({ length: 320 }, (_, index) => ({ id: 'row-' + index, index }));
+
+const List = View.extend({
+  initialize() {
+    this.rows = all;
+    this.expanded = new Set();
+    this.layout = { rows: [], items: [], totalSize: 0 };
+  },
+  templateContext() {
+    return { ...this.layout, expanded: this.expanded };
+  },
+  template: ({ rows, items, totalSize, expanded }) => html`
+    <section>
+      <div id="viewport">
+        <div id="sizer" style=${'height:' + totalSize + 'px'}>
+          ${repeat(items, item => item.key, item => {
+            const row = rows[item.index];
+            const active = expanded.has(row.id);
+            return html`<div class="row" data-index=${item.index} data-row-id=${row.id}
+              style=${'height:' + (36 + 8 * (row.index % 3) + (active ? 56 : 0)) + 'px;transform:translateY(' + item.start + 'px)'}>
+                <button type="button" data-toggle aria-expanded=${String(active)}>${active ? '−' : '+'}</button>
+                <span>Row ${row.index + 1}</span>
+                ${active ? html`<p>Extra detail, measured by the virtualizer.</p>` : ''}
+              </div>`;
+          })}
+        </div>
+      </div>
+      <p>Rendered rows: ${items.length} of ${rows.length}</p>
+    </section>`,
+  events: {
+    'click [data-toggle]'(event) {
+      const id = event.target.closest('[data-row-id]').dataset.rowId;
+      this.expanded.has(id) ? this.expanded.delete(id) : this.expanded.add(id);
+      this.controller.update();
+    },
+  },
+  virtualOptions() {
+    return {
+      getScrollElement: () => this.el.querySelector('#viewport'),
+      getRows: () => this.rows,
+      key: row => row.id,
+      estimateSize: () => 48,
+      overscan: 2,
+      render: layout => {
+        this.layout = layout;
+        this.render();
+        return this.el.querySelectorAll('[data-row-id]');
+      },
+    };
+  },
+  onAttach() {
+    this.controller ??= createVirtualController(this.virtualOptions());
+    this.controller.start();
+  },
+  onBeforeDetach() { this.stopVirtual(); },
+  onBeforeDestroy() { this.stopVirtual(); },
+  stopVirtual() {
+    this.controller?.stop();
+    this.controller = undefined;
+  },
+  changeRows(rows) {
+    this.rows = rows;
+    this.controller?.update();
+  },
+});
+
+const region = new Region({ el: document.querySelector('#owner') });
+let view;
+function mount() {
+  if (region.hasView()) return;
+  view = new List();
+  region.show(view);
+}
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', () => { region.empty(); view = undefined; });
+document.querySelector('#reverse').addEventListener('click', () => view?.changeRows([...view.rows].reverse()));
+document.querySelector('#shorten').addEventListener('click', () => view?.changeRows(all.slice(0, 12)));
+document.querySelector('#reset').addEventListener('click', () => view?.changeRows(all));
+mount();

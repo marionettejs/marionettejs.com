@@ -1,0 +1,70 @@
+import UniversalRouter from 'universal-router';
+import { Region, View, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+const byId=id=>document.getElementById(id);
+const embedded=window.top!==window;
+let owner,previous,retired=0;
+class Screen extends View {
+  onDestroy(){byId('retired-count').textContent=String(++retired);}
+}
+function show(thisOwner,title){
+  if(owner!==thisOwner || thisOwner.current===title)return;
+  thisOwner.current=title;
+  thisOwner.region.show(new Screen({template:()=>html`<h2>${title}</h2>`}));
+}
+function mark(text){byId('status').textContent=text;}
+function on(id,fn){byId(id).addEventListener('click',fn);}
+window.demoProof={get owner(){return owner;},get previous(){return previous;},get retired(){return retired;},get embedded(){return embedded;}};
+
+byId('mode').textContent=embedded?'Local in-frame history; the full-size example uses actual browser history.':'Browser history with a hash route keeps this static file self-contained.';
+function mount(){
+  if(owner)return;
+  const o=owner={region:new Region({el:'#stage'}),rev:0,history:['/'],index:0,active:true,notifications:0};
+  o.router=new UniversalRouter([
+    {path:'/',action:()=> 'Home'},
+    {path:'/books',action:()=> 'Books'},
+    {path:'/slow',action:()=>new Promise(resolve=>{
+      o.release=()=>{o.release=undefined;resolve('Slow destination');};
+      mark('Waiting for slow route');
+    })}
+  ]);
+  o.display=async(pathname)=>{
+    if(owner!==o)return;
+    const current=++o.rev; ++o.notifications;
+    try {
+      const title=await o.router.resolve(pathname);
+      if(owner===o && current===o.rev){show(o,title);mark('Ready');}
+    } catch(error) {
+      if(owner===o && current===o.rev){show(o,error?.status===404?'Not found':'Unable to open page');mark('Ready');}
+    }
+  };
+  o.onPop=()=>o.display(location.hash.slice(1)||'/');
+  if (embedded) {
+    void o.display('/');
+  } else {
+    window.addEventListener('popstate', o.onPop);
+    o.listening = true;
+    o.onPop();
+  }
+}
+function go(target){
+  const o=owner;if(!o)return;
+  if(embedded){o.history.splice(o.index+1);o.history.push(target);o.index++;}
+  else if(location.hash!=='#'+target){history.pushState(null,'','#'+target);}
+  void o.display(target);
+}
+function traverse(delta){
+  const o=owner;if(!o)return;
+  if(!embedded){history.go(delta);return;}
+  const next=o.index+delta;if(next<0||next>=o.history.length)return;
+  o.index=next;void o.display(o.history[next]);
+}
+function retire(){
+  const o=owner;if(!o)return;
+  previous=o;owner=undefined;o.active=false;++o.rev;
+  if(o.listening){window.removeEventListener('popstate',o.onPop);o.listening=false;}
+  o.release?.();o.region.destroy();mark('Retired');
+}
+on('mount',mount);on('retire',retire);on('home',()=>go('/'));on('books',()=>go('/books'));on('slow',()=>go('/slow'));on('missing',()=>go('/unknown'));on('release',()=>owner?.release?.());on('back',()=>traverse(-1));on('forward',()=>traverse(1));mount();

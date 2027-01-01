@@ -1,0 +1,4 @@
+PDF.js logo — Mozilla Foundation, original unmodified SVG.
+Source: https://commons.wikimedia.org/wiki/File:Pdf-js_logo.svg (historical official source https://mozilla.github.io/pdf.js/images/logo.svg; vectorization commit https://github.com/mozilla/pdf.js/commit/60e2e36ff72db38d6d601b08775f8b84e213a376).
+Creative Commons Attribution-ShareAlike 2.5 Generic: https://creativecommons.org/licenses/by-sa/2.5/ — original bytes unchanged.
+Mozilla trademark policy: https://www.mozilla.org/en-US/foundation/trademarks/policy/ — factual identification of PDF.js only, not an endorsement or association.

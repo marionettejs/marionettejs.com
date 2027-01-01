@@ -1,0 +1,65 @@
+import { View, Region, setDomApi, setDataApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { Model, DataApi } from '@mnjs/data';
+setDomApi(HtmlDomApi);
+setDataApi(DataApi);
+import { html } from '@mnjs/html';
+import * as echarts from 'echarts';
+
+export const OrdersChart = View.extend({
+  ui: { chart: '.orders-chart', summary: '.orders-summary' },
+  template: () => html`
+    <div class="orders-chart" style="height:18rem"
+      role="img" aria-label="Monthly orders"></div>
+    <p class="orders-summary"></p>`,
+  modelEvents: { 'change:orders': 'updateChart' },
+  onAttach() { this.startChart(); },
+  onBeforeRender() { this.stopChart(); },
+  onRender() { if (this.isAttached()) this.startChart(); },
+  startChart() {
+    if (this.chart) return;
+    const host = this.getUI('chart')[0];
+    const chart = echarts.init(host);
+    this.chart = chart;
+    this.observer = new ResizeObserver(() => {
+      if (this.chart === chart) chart.resize();
+    });
+    this.observer.observe(host);
+    this.updateChart();
+  },
+  updateChart() {
+    if (!this.chart) return;
+    const rows = this.model.get('orders') || [];
+    this.chart.setOption({
+      animation: false,
+      xAxis: { type: 'category', data: rows.map(r => r.month) },
+      yAxis: { type: 'value' },
+      series: [{ type: 'bar', data: rows.map(r => r.count) }],
+    });
+    this.getUI('summary')[0].textContent =
+      rows.map(row => row.month + ': ' + row.count).join(', ');
+  },
+  onBeforeDetach() { this.stopChart(); },
+  onBeforeDestroy() { this.stopChart(); },
+  stopChart() {
+    const chart = this.chart;
+    this.chart = undefined;
+    this.observer?.disconnect();
+    this.observer = undefined;
+    chart?.dispose();
+  },
+});
+
+const model = new Model({ orders: [{"month":"Jan","count":12},{"month":"Feb","count":8}] });
+const region = new Region({ el: '#stage' });
+function mount() {
+  if (!region.hasView()) region.show(new OrdersChart({ model }));
+}
+function unmount() {
+  region.empty();
+}
+function replaceOrders() { model.set('orders', [{"month":"Jan","count":12},{"month":"Feb","count":24}]); }
+document.querySelector('#increase').addEventListener('click', replaceOrders);
+document.querySelector('#unmount').addEventListener('click', unmount);
+document.querySelector('#mount').addEventListener('click', mount);
+mount();

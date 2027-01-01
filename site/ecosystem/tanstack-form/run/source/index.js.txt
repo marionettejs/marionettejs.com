@@ -1,0 +1,66 @@
+import { Region,setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import { View } from 'marionette';
+import { html } from '@mnjs/html';
+import { FormApi, FieldApi } from '@tanstack/form-core';
+
+const TitleForm = View.extend({
+  template: () => html`<form>
+    <label>Title <input name="title"></label>
+    <button type="button">Save</button><output aria-live="polite"></output>
+  </form>`,
+  events: { 'input input': 'changeTitle', 'click button': 'submitTitle', 'submit form': 'submitTitle', 'keydown input': 'submitOnEnter' },
+  onAttach() { this.startForm(); },
+  onRender() { if (this.isAttached()) this.startForm(); },
+  startForm() {
+    if (this.form) return;
+    const owner = {};
+    this.owner = owner;
+    this.form = new FormApi({
+      defaultValues: { title: '' },
+      onSubmit: ({ value }) => {
+        if (this.owner === owner) this.show('Saved: ' + value.title);
+      },
+    });
+    this.unmountForm = this.form.mount();
+    this.field = new FieldApi({
+      form: this.form, name: 'title',
+      validators: { onSubmit: ({ value }) => value.trim() ? undefined : 'Enter a title' },
+    });
+    this.unmountField = this.field.mount();
+    this.el.querySelector('input').value = this.field.state.value;
+  },
+  show(text) { this.el.querySelector('output').textContent = text; },
+  changeTitle(event) { this.field?.handleChange(event.target.value); this.show(''); },
+  submitOnEnter(event) {
+    if (event.key === 'Enter' && !event.isComposing) this.submitTitle(event);
+  },
+  async submitTitle(event) {
+    event.preventDefault();
+    const form = this.form;
+    if (!form) return;
+    await form.handleSubmit();
+    if (this.form === form && this.field.state.meta.errors.length) {
+      this.show(this.field.state.meta.errors.join(', '));
+    }
+  },
+  stopForm() {
+    this.owner = undefined;
+    this.unmountField?.();
+    this.unmountForm?.();
+    this.unmountField = this.unmountForm = this.field = this.form = undefined;
+  },
+  onBeforeRender() { this.stopForm(); },
+  onBeforeDetach() { this.stopForm(); },
+  onBeforeDestroy() { this.stopForm(); },
+});
+
+const region=new Region({el:'#stage'});
+let active,prior;
+function mount(){if(active)return;active=new TitleForm();region.show(active);}
+function unmount(){if(!active)return;prior=active;region.empty();active=undefined;}
+document.querySelector('#mount').addEventListener('click',mount);
+document.querySelector('#unmount').addEventListener('click',unmount);
+window.demoProof={get active(){return active;},get prior(){return prior;},retired(){return !!prior&&(prior.form===undefined && prior.field===undefined && prior.unmountField===undefined && !prior.el.isConnected);}};
+mount();

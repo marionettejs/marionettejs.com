@@ -1,0 +1,98 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist';
+import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+GlobalWorkerOptions.workerSrc = workerUrl;
+function samplePdf() {
+  // Two vector-only pages, no external data or fonts.
+  const stream = content => '<< /Length ' + content.length + ' >>\nstream\n' + content + 'endstream';
+  const objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 180 220] /Resources << >> /Contents 5 0 R >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 180 220] /Resources << >> /Contents 6 0 R >>',
+    stream('0.14 0.33 0.72 rg 20 35 140 150 re f\n1 1 1 rg 45 65 90 90 re f\n'),
+    stream('0.10 0.58 0.36 rg 20 35 140 150 re f\n1 1 1 rg 60 65 60 90 re f\n'),
+  ];
+  let pdf = '%PDF-1.4\n'; const offsets = [0];
+  objects.forEach((body, index) => { offsets.push(pdf.length); pdf += (index+1) + ' 0 obj\n' + body + '\nendobj\n'; });
+  const xref = pdf.length;
+  pdf += 'xref\n0 ' + offsets.length + '\n0000000000 65535 f \n' +
+    offsets.slice(1).map(offset => String(offset).padStart(10,'0') + ' 00000 n \n').join('') +
+    'trailer\n<< /Size ' + offsets.length + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+  return new TextEncoder().encode(pdf);
+}
+const PdfViewer = View.extend({
+  ui: { status: '.pdf-status', canvas: 'canvas', previous: '.prev', next: '.next' },
+  template: () => html`<p class="pdf-status" aria-live="polite">Loading sample PDF…</p>
+    <canvas aria-label="Locally generated sample PDF page"></canvas>
+    <div class="controls"><button class="prev" type="button" disabled>Previous</button><button class="next" type="button" disabled>Next</button></div>`,
+  events: { 'click @ui.previous': 'previous', 'click @ui.next': 'next' },
+  onAttach() { this.open(); },
+  onBeforeRender() { this.closePdf(); },
+  onRender() { if (this.isAttached()) this.open(); },
+  async open() {
+    // Opaque sandbox documents cannot start the required same-origin worker.
+    if (self.origin === 'null') {
+      this.getUI('status')[0].textContent = 'Open the full-size example from the guide to render this PDF.';
+      this.getUI('canvas')[0].hidden = true;
+      return;
+    }
+    const owner = {};
+    this.owner = owner;
+    this.pageNumber = 1;
+    try {
+      this.loadingTask = getDocument({ data: samplePdf(), useWasm: false, disableWorkerRendering: true });
+      const pdf = await this.loadingTask.promise;
+      if (this.owner !== owner) return;
+      this.pdf = pdf;
+      await this.showPage();
+    } catch {
+      if (this.owner === owner) this.getUI('status')[0].textContent = 'PDF unavailable in this context';
+    }
+  },
+  async showPage() {
+    if (!this.pdf || this.rendering) return;
+    const owner = this.owner;
+    this.rendering = true;
+    const prev = this.getUI('previous')[0], next = this.getUI('next')[0];
+    prev.disabled = next.disabled = true;
+    try {
+      const page = await this.pdf.getPage(this.pageNumber);
+      if (this.owner !== owner) return;
+      const canvas = this.getUI('canvas')[0], viewport = page.getViewport({ scale: 1 });
+      canvas.width = viewport.width; canvas.height = viewport.height;
+      this.renderTask = page.render({ canvas, viewport });
+      await this.renderTask.promise;
+      if (this.owner !== owner) return;
+      this.getUI('status')[0].textContent = 'Page ' + this.pageNumber + ' of ' + this.pdf.numPages;
+    } catch {
+      if (this.owner === owner) this.getUI('status')[0].textContent = 'Page unavailable';
+    } finally {
+      if (this.owner === owner) {
+        this.rendering = false; this.renderTask = undefined;
+        prev.disabled = this.pageNumber <= 1; next.disabled = this.pageNumber >= this.pdf.numPages;
+      }
+    }
+  },
+  previous() { if (!this.rendering && this.pageNumber > 1) { this.pageNumber--; this.showPage(); } },
+  next() { if (!this.rendering && this.pdf && this.pageNumber < this.pdf.numPages) { this.pageNumber++; this.showPage(); } },
+  closePdf() {
+    this.owner = undefined;
+    this.renderTask?.cancel();
+    this.loadingTask?.destroy()?.catch(() => {});
+    this.renderTask = this.loadingTask = this.pdf = undefined;
+    this.rendering = false;
+  },
+  onBeforeDetach() { this.closePdf(); },
+  onBeforeDestroy() { this.closePdf(); },
+});
+const createView = () => new PdfViewer();
+const region = new Region({ el: '#owner' });
+function mount() { if (!region.hasView()) region.show(createView()); }
+function destroy() { region.empty(); }
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+mount();

@@ -1,0 +1,112 @@
+import { View, Region, setDomApi, setDataApi } from 'marionette';
+import { DataApi, Model } from '@mnjs/data';
+import { html } from '@mnjs/html';
+import { repeat } from '@mnjs/html/directives/repeat.js';
+import HtmlDomApi from '@mnjs/html/marionette';
+import * as combobox from '@zag-js/combobox';
+import { Port } from './zag-port.js';
+
+setDomApi(HtmlDomApi);
+setDataApi(DataApi);
+
+const choices = [
+  { label: 'Alpha', value: 'a' },
+  { label: 'Alpine', value: 'b' },
+  { label: 'Beta', value: 'c' },
+  { label: 'Blocked', value: 'd', disabled: true },
+  { label: '<b>Literal</b>', value: 'literal' },
+];
+let nextId = 0;
+
+const Picker = View.extend({
+  initialize() {
+    this.ownerId = 'project-' + (++nextId);
+    this.model = new Model({ selected: '' });
+    this.rows = choices;
+    const context = {
+      el: () => this.el,
+      // The downloadable helper retains the original fixture counters.
+      metrics: { starts: 0, liveMachines: 0, callbacks: 0, subscriptions: 0, boundElements: 0, stops: 0 },
+      link() {}, remember() {},
+    };
+    const part = (api, name, getter) => [this.el.querySelector('[data-picker-part="' + name + '"]'), api[getter]()];
+    const spec = {
+      id: this.ownerId,
+      machine: combobox.machine,
+      connect: combobox.connect,
+      props: () => ({
+        id: this.ownerId,
+        collection: combobox.collection({
+          items: this.rows,
+          itemToString: item => item.label,
+          itemToValue: item => item.value,
+          isItemDisabled: item => !!item.disabled,
+        }),
+        value: this.model.get('selected') ? [this.model.get('selected')] : [],
+        openOnClick: true,
+        selectionBehavior: 'replace',
+        onValueChange: ({ value }) => this.model.set('selected', value[0] || ''),
+        onInputValueChange: ({ inputValue, reason }) => {
+          if (reason !== 'input-change') return;
+          const machine = this.port.machine;
+          queueMicrotask(() => {
+            if (!machine || this.port.machine !== machine || this.isDestroyed()) return;
+            this.rows = choices.filter(item => item.label.toLowerCase().includes(inputValue.toLowerCase()));
+            this.render();
+            this.port.update();
+          });
+        },
+      }),
+      parts: api => [
+        part(api, 'root', 'getRootProps'),
+        part(api, 'control', 'getControlProps'),
+        part(api, 'label', 'getLabelProps'),
+        part(api, 'input', 'getInputProps'),
+        part(api, 'trigger', 'getTriggerProps'),
+        part(api, 'positioner', 'getPositionerProps'),
+        part(api, 'content', 'getContentProps'),
+        ...this.rows.map(row => [this.el.querySelector('[data-option="' + row.value + '"]'), api.getItemProps({ item: row })]),
+      ],
+    };
+    this.port = new Port(spec, context);
+    this.listenTo(this.model, 'change:selected', () => {
+      this.showSelection();
+      this.port.update();
+    });
+  },
+  templateContext() {
+    return { rows: this.rows };
+  },
+  template: ({ rows }) => html`
+    <section>
+      <div data-picker-part="root">
+        <label data-picker-part="label">Project</label>
+        <div data-picker-part="control" class="control">
+          <input data-picker-part="input" autocomplete="off" placeholder="Search projects">
+          <button data-picker-part="trigger" aria-label="Show projects">▾</button>
+        </div>
+        <div data-picker-part="positioner">
+          <div data-picker-part="content" class="popup">
+            ${repeat(rows, row => row.value, row => html`<div class="item" data-option=${row.value}>${row.label}</div>`)}
+          </div>
+        </div>
+      </div>
+      <div class="output">Selected: <strong data-selected>None</strong></div>
+    </section>`,
+  showSelection() {
+    const output = this.el.querySelector('[data-selected]');
+    if (output) output.textContent = choices.find(row => row.value === this.model.get('selected'))?.label || 'None';
+  },
+  onAttach() { this.port.start(); },
+  onRender() { this.port.refresh(); this.showSelection(); },
+  onBeforeDetach() { this.port.stop(); },
+  onBeforeDestroy() { this.port.stop(); this.model.destroy(); },
+});
+
+const region = new Region({ el: document.querySelector('#owner') });
+function mount() {
+  if (!region.hasView()) region.show(new Picker());
+}
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', () => region.empty());
+mount();

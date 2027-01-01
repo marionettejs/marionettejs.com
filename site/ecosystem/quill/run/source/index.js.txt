@@ -1,0 +1,54 @@
+import { Region, View, setDomApi, setDataApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { Model, DataApi } from '@mnjs/data';
+setDomApi(HtmlDomApi);
+setDataApi(DataApi);
+import { html } from '@mnjs/html';
+import Quill from 'quill';
+import 'quill/dist/quill.snow.css';
+
+export const NotesView = View.extend({
+  template: () => html`<div class="note-editor"></div>`,
+  ui: { editor: '.note-editor' },
+  onAttach() { this.startEditor(); },
+  startEditor() {
+    if (this.quill) { this.quill.enable(); return; }
+    const holder = document.createElement('div');
+    const editorHost = document.createElement('div');
+    holder.append(editorHost);
+    this.getUI('editor')[0].append(holder);
+    this.holder = holder;
+    const editor = new Quill(editorHost, {
+      theme: 'snow',
+      modules: { toolbar: [['bold', 'italic'], [{ list: 'bullet' }]] },
+    });
+    this.quill = editor;
+    editor.setContents(this.model.get('draft') || [{ insert: 'Hello\n' }]);
+    this.onDraftEdit = (_delta, _old, source) => {
+      if (this.quill === editor && source === 'user') {
+        this.model.set('draft', editor.getContents());
+      }
+    };
+    editor.on('text-change', this.onDraftEdit);
+  },
+  onBeforeDetach() { this.quill?.disable(); },
+  onBeforeRender() { this.releaseEditor(); },
+  onRender() { if (this.isAttached()) this.startEditor(); },
+  onBeforeDestroy() { this.releaseEditor(); },
+  releaseEditor() {
+    if (!this.quill) return;
+    this.quill.off('text-change', this.onDraftEdit);
+    this.quill.disable();
+    this.holder?.remove();
+    this.quill = this.onDraftEdit = this.holder = undefined;
+  },
+});
+const model = new Model({ draft:[{insert:'Hello\n'}] });
+const region = new Region({ el: '#stage' });
+function mount() {
+  if (!region.hasView()) region.show(new NotesView({ model }));
+}
+function unmount() { region.empty(); }
+document.querySelector('#unmount').addEventListener('click', unmount);
+document.querySelector('#mount').addEventListener('click', mount);
+mount();

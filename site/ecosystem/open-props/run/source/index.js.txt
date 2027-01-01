@@ -1,0 +1,33 @@
+import { View, Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { html } from '@mnjs/html';
+import './style.css';
+setDomApi(HtmlDomApi);
+
+import 'open-props/style';
+
+const DemoView = View.extend({
+  initialize() { this.spacious = false; },
+  templateContext() { return { spacious: this.spacious }; },
+  template: ({ spacious }) => html`<section class=${spacious ? 'reading-card spacious' : 'reading-card'}><h2>Reading notes</h2><p>Make room for ideas.</p><output>${spacious ? 'Spacious' : 'Compact'}</output><button class="density-toggle" type="button">${spacious ? 'Compact layout' : 'Spacious layout'}</button></section>`,
+  events: { 'click .density-toggle': 'toggleDensity' },
+  toggleDensity() { this.spacious = !this.spacious; this.render(); },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new DemoView());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); });
+show();

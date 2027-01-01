@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marionette + TanStack Virtual</title><link rel="stylesheet" href="./style.css"></head>
+<body><main><h1>Marionette + TanStack Virtual</h1><p>Scroll a list of 320 rows. Expand rows, reverse order or shorten the list; destroy and mount to reset the owner.</p><div class="controls"><button id="mount" type="button">Mount</button><button id="destroy" type="button">Destroy</button><button id="reverse" type="button">Reverse</button><button id="shorten" type="button">Show 12</button><button id="reset" type="button">Reset</button></div><div id="owner"></div></main><script type="module" src="./index.js"></script></body>
+</html>

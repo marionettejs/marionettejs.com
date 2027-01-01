@@ -1,0 +1,72 @@
+import { View, Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { html } from '@mnjs/html';
+import 'bulma/css/bulma.min.css';
+import './style.css';
+setDomApi(HtmlDomApi);
+
+const PickupMessage = View.extend({
+  tagName: 'article',
+  className: 'message is-info',
+  template: () => html`
+    <div class="message-header">
+      <p>Pickup ready</p>
+      <button class="delete" type="button" aria-label="Dismiss pickup notice"></button>
+    </div>
+    <div class="message-body">Your book is waiting at the front desk.</div>`,
+  ui: { dismiss: '.delete' },
+  triggers: { 'click @ui.dismiss': 'dismiss' },
+});
+
+const OrdersPanel = View.extend({
+  template: () => html`
+    <div class="columns is-variable is-2">
+      <div class="column">
+        <article class="card"><div class="card-content">
+          <h2 class="title is-5">Atlas of trees</h2>
+          <span class="tag is-success is-light">Ready</span>
+          <p class="mt-2">Pick up at the front desk.</p>
+        </div></article>
+      </div>
+      <div class="column">
+        <article class="card"><div class="card-content">
+          <h2 class="title is-5">Night trains</h2>
+          <span class="tag is-warning is-light">On hold</span>
+          <p class="mt-2">We'll let you know when it arrives.</p>
+        </div></article>
+      </div>
+    </div>
+    <div class="notice-region"></div>
+    <button class="button is-link is-light show-notice" type="button">Show pickup notice</button>`,
+  ui: { notice: '.notice-region', showNotice: '.show-notice' },
+  regions: { notice: '@ui.notice' },
+  events: { 'click @ui.showNotice': 'showNotice' },
+  childViewEvents: { dismiss: 'dismissNotice' },
+  onRender() { this.showChildView('notice', new PickupMessage()); },
+  dismissNotice() {
+    this.getRegion('notice').empty();
+    this.getUI('showNotice')[0].focus();
+  },
+  showNotice() {
+    if (!this.getChildView('notice')) this.showChildView('notice', new PickupMessage());
+    this.getChildView('notice').getUI('dismiss')[0].focus();
+  },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new OrdersPanel());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); mount.focus(); });
+show();

@@ -31,3 +31,24 @@
 /docs/:resource.json
   Content-Type: application/json; charset=utf-8
   X-Content-Type-Options: nosniff
+
+# One direct guide HTML route segment; nested runnable assets and source files
+# retain their existing static cache behavior.
+/ecosystem/:guide/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ecosystem/:guide/guide.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/ecosystem/index.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/ecosystem/recipes/recipes.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/ecosystem/:resource.json
+  Content-Type: application/json; charset=utf-8
+  X-Content-Type-Options: nosniff

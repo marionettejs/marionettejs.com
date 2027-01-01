@@ -1,0 +1,120 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { Collapse, Dropdown } from 'flowbite';
+import 'flowbite/dist/flowbite.min.css';
+import './style.css';
+
+setDomApi(HtmlDomApi);
+
+export const PickupView = View.extend({
+  initialize() { this.time = '10 am – noon'; },
+  templateContext() { return { id: this.cid, time: this.time }; },
+  template: ({ id, time }) => html`
+    <article class="pickup-card bg-white border border-gray-200 rounded-xl shadow-sm p-5">
+      <div class="flex flex-wrap justify-between items-start gap-2">
+        <div>
+          <p class="text-sm text-gray-500">Order #1042</p>
+          <h2 class="text-xl font-semibold text-gray-900">Saturday pastry box</h2>
+        </div>
+        <span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-1 rounded-full">Ready for pickup</span>
+      </div>
+      <p class="mt-3 text-sm text-gray-600">Six pastries, one excellent Saturday. <strong class="text-gray-900">$18.00</strong></p>
+      <div class="mt-4 border-t border-gray-200 pt-4">
+        <button type="button" class="time-toggle bg-blue-700 hover:bg-blue-800 text-white font-medium rounded-lg text-sm px-4 py-3"
+          aria-controls=${id + '-times'} aria-expanded="false">
+          Pickup time <span class="time-label">${time}</span> <span aria-hidden="true">▾</span>
+        </button>
+        <div class="time-options hidden z-10 bg-white divide-y divide-gray-100 rounded-lg shadow-lg border border-gray-200 w-48"
+          id=${id + '-times'} role="group" aria-label="Pickup times" aria-hidden="true">
+          ${['10 am – noon', 'Noon – 2 pm', '2 pm – 4 pm'].map(option => html`
+            <button type="button" class="time-option block w-full text-left px-4 py-3 text-sm text-gray-900 hover:bg-gray-100">${option}</button>`)}
+        </div>
+        <p class="mt-2 text-sm text-gray-600" aria-live="polite">Pickup: <strong class="pickup-time">${time}</strong></p>
+      </div>
+      <div class="mt-4 border-t border-gray-200 pt-4">
+        <button type="button" class="details-toggle flex w-full justify-between items-center text-sm font-medium text-blue-700 py-2"
+          aria-controls=${id + '-details'} aria-expanded="false">
+          Delivery details <span aria-hidden="true">⌄</span>
+        </button>
+        <div class="details-panel hidden bg-gray-50 rounded-lg p-3 mt-2 text-sm text-gray-700" id=${id + '-details'}>
+          <p><strong>Pickup at Lantern Bakery</strong></p>
+          <p>Bring your order confirmation. Your box will be waiting at the counter.</p>
+        </div>
+      </div>
+    </article>`,
+  ui: {
+    details: '.details-panel',
+    detailsToggle: '.details-toggle',
+    times: '.time-options',
+    timesToggle: '.time-toggle',
+    timeOption: '.time-option',
+  },
+  events: {
+    'click @ui.timeOption': 'chooseTime',
+    'keydown @ui.times': 'closeOnEscape',
+    'keydown @ui.timesToggle': 'closeOnEscape',
+  },
+  onAttach() { this.startComponents(); },
+  onBeforeRender() { this.stopComponents(); },
+  onRender() { if (this.isAttached()) this.startComponents(); },
+  onBeforeDetach() { this.stopComponents(); },
+  onBeforeDestroy() { this.stopComponents(); },
+
+  startComponents() {
+    if (this.collapse) return;
+    const trigger = this.getUI('timesToggle')[0];
+    this.collapse = new Collapse(
+      this.getUI('details')[0], this.getUI('detailsToggle')[0], {},
+      { id: this.cid + '-collapse', override: false },
+    );
+    this.dropdown = new Dropdown(this.getUI('times')[0], trigger, {
+      placement: 'bottom-start',
+      onShow: () => trigger.setAttribute('aria-expanded', 'true'),
+      onHide: () => trigger.setAttribute('aria-expanded', 'false'),
+    }, { id: this.cid + '-dropdown', override: false });
+  },
+  chooseTime(event) {
+    this.time = event.delegateTarget.textContent;
+    const detailsOpen = this.getUI('detailsToggle')[0].getAttribute('aria-expanded') === 'true';
+    this.render();
+    if (detailsOpen) this.collapse.expand();
+    this.getUI('timesToggle')[0].focus();
+  },
+  closeOnEscape(event) {
+    if (event.key === 'Escape' && this.dropdown?.isVisible()) {
+      event.preventDefault();
+      this.closeTimes();
+    }
+  },
+  closeTimes() {
+    this.dropdown?.hide();
+    this.getUI('timesToggle')[0].focus();
+  },
+  stopComponents() {
+    // Hide first: Dropdown removes its outside-click listener when hidden.
+    if (this.dropdown?.isVisible()) this.dropdown.hide();
+    this.dropdown?.destroyAndRemoveInstance();
+    this.collapse?.collapse();
+    this.collapse?.destroyAndRemoveInstance();
+    this.dropdown = this.collapse = undefined;
+  },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new PickupView());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); });
+show();

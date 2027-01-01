@@ -1,0 +1,37 @@
+import { View, Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { html } from '@mnjs/html';
+import './style.css';
+setDomApi(HtmlDomApi);
+
+import { createElement, BookOpen, Pause } from 'lucide';
+
+const DemoView = View.extend({
+  initialize() { this.reading = false; },
+  templateContext() { return { reading: this.reading }; },
+  template: ({ reading }) => html`<button type="button" class="read-toggle primary"><span class="icon-slot" aria-hidden="true"></span> ${reading ? 'Pause reading' : 'Start reading'}</button><output aria-live="polite">${reading ? 'Reading' : 'Paused'}</output>`,
+  events: { 'click button': 'toggleReading' },
+  onRender() {
+    const slot = this.el.querySelector('.icon-slot');
+    slot.replaceChildren(createElement(this.reading ? Pause : BookOpen));
+  },
+  toggleReading() { this.reading = !this.reading; this.render(); },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new DemoView());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); });
+show();

@@ -1,0 +1,68 @@
+import { Region, setDomApi, setDataApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { Model, DataApi } from '@mnjs/data';
+setDomApi(HtmlDomApi);
+setDataApi(DataApi);
+import { View } from 'marionette';
+import { html } from '@mnjs/html';
+import { TabulatorFull as Tabulator } from 'tabulator-tables';
+import 'tabulator-tables/dist/css/tabulator.min.css';
+
+export const StockView = View.extend({
+  template: () => html`<div class="stock-host"></div>`,
+  onAttach() { this.startTable(); },
+  onBeforeRender() { this.stopTable(); },
+  onRender() { if (this.isAttached()) this.startTable(); },
+  startTable() {
+    if (this.current) return;
+    const host = document.createElement('div');
+    this.el.querySelector('.stock-host').append(host);
+    const table = new Tabulator(host, {
+      height: 320,
+      data: (this.model.get('items') || []).map(row => ({ ...row })),
+      columns: [
+        { title: 'Item', field: 'name' },
+        { title: 'Stock', field: 'stock', sorter: 'number' },
+      ],
+    });
+    const current = { host, table, built: false };
+    this.current = current;
+    table.on('tableBuilt', () => {
+      current.built = true;
+      if (this.current !== current) table.destroy();
+    });
+  },
+  onBeforeDetach() { this.stopTable(); },
+  onBeforeDestroy() { this.stopTable(); },
+  stopTable() {
+    const current = this.current;
+    this.current = undefined;
+    if (!current) return;
+    if (current.built) current.table.destroy();
+    current.host.remove();
+  },
+});
+const model = new Model({items:[{id:1,name:'Pencils',stock:8},{id:2,name:'Folders',stock:3}]});
+const region = new Region({ el: '#stage' });
+let active, prior, oldEditor, oldTable;
+function mount() {
+  if (active) return;
+  active = new StockView({ model });
+  region.show(active);
+}
+function unmount() {
+  if (!active) return;
+  prior=active;
+  oldTable=active.current.table;
+  region.empty();
+  active=undefined;
+}
+document.querySelector('#unmount').addEventListener('click', unmount);
+document.querySelector('#mount').addEventListener('click', mount);
+window.demoProof = {
+  get active() { return active; },
+  get prior() { return prior; },
+  state() { if (!active) return; return {order:active.current.table.getRows('active').map(row=>row.getData().name), ready:active.current.built}; },
+  retired() { return !!prior && (prior.current === undefined && !prior.el.isConnected); },
+};
+mount();

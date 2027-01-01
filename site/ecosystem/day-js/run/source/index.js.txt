@@ -1,0 +1,32 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
+dayjs.extend(utc);
+dayjs.extend(timezone);
+const instant = '2026-06-05T14:00:00Z';
+function meetingLabel(timestamp, zone) {
+  const time = dayjs.utc(timestamp);
+  return time.isValid() ? time.tz(zone).format('YYYY-MM-DD HH:mm') : 'Date unavailable';
+}
+const Meeting = View.extend({
+  template: () => html`<p>Stored instant: <code>${instant}</code></p>
+    <label>Display time zone <select name="zone"><option value="Asia/Seoul">Seoul</option>
+      <option value="Europe/London">London</option><option value="America/New_York">New York</option></select></label>
+    <output aria-live="polite"></output>`,
+  events: { 'change select': 'showMeeting' },
+  onRender() { this.showMeeting(); },
+  showMeeting() {
+    this.el.querySelector('output').textContent = meetingLabel(instant, this.el.querySelector('select').value);
+  },
+});
+const createView = () => new Meeting();
+const region = new Region({ el: '#owner' });
+function mount() { if (!region.hasView()) region.show(createView()); }
+function destroy() { region.empty(); }
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+mount();

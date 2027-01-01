@@ -1,0 +1,42 @@
+import { View, Region, setDomApi, setDataApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { Model, DataApi } from '@mnjs/data';
+setDomApi(HtmlDomApi);
+setDataApi(DataApi);
+import { html } from '@mnjs/html';
+import { max, scaleLinear } from 'd3';
+
+const OrdersChart = View.extend({
+  modelEvents: { 'change:orders': 'render' },
+  template: ({ bars }) => html`
+    <h2>Orders by month</h2>
+    <ul>${bars.map(bar => html`
+      <li>
+        <span>${bar.name}: ${bar.count}</span>
+        <div aria-hidden="true" style="background:#dde5ec;height:12px">
+          <div style="background:#2575ac;height:12px;width:${bar.width}%"></div>
+        </div>
+      </li>`)}</ul>`,
+  templateContext() {
+    const orders = this.model.get('orders') || [];
+    const width = scaleLinear().domain([0, max(orders, item => item.count) || 1])
+      .range([0, 100]).clamp(true);
+    return {
+      bars: orders.map(item => ({ ...item, width: width(item.count) })),
+    };
+  },
+});
+
+const model = new Model({ orders: [{"name":"Jan","count":12},{"name":"Feb","count":8}] });
+const region = new Region({ el: '#stage' });
+function mount() {
+  if (!region.hasView()) region.show(new OrdersChart({ model }));
+}
+function unmount() {
+  region.empty();
+}
+function replaceOrders() { model.set('orders', [{"name":"Jan","count":12},{"name":"Feb","count":24}]); }
+document.querySelector('#increase').addEventListener('click', replaceOrders);
+document.querySelector('#unmount').addEventListener('click', unmount);
+document.querySelector('#mount').addEventListener('click', mount);
+mount();

@@ -1,0 +1,41 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import { animate, stagger } from 'animejs';
+const Demo = View.extend({
+  template: () => html`<section class="card">
+    <div class="tracks">
+      <div class="track"><div class="dot">A</div></div>
+      <div class="track"><div class="dot">B</div></div>
+      <div class="track"><div class="dot">C</div></div>
+    </div>
+    <div class="controls"><button class="play">Animate sequence</button><button class="reset">Reset</button></div>
+  </section>`,
+  events: { 'click .play': 'play', 'click .reset': 'reset' },
+  play() {
+    this.reset();
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.animation = animate(this.el.querySelectorAll('.dot'), {
+      x: '100px', delay: reduced ? 0 : stagger(160),
+      duration: reduced ? 0 : 600, ease: 'linear',
+    });
+  },
+  reset() {
+    const animation = this.animation;
+    this.animation = undefined;
+    animation?.revert();
+  },
+  onBeforeRender() { this.reset(); },
+  onBeforeDetach() { this.reset(); },
+  onBeforeDestroy() { this.reset(); },
+});
+const region = new Region({ el: document.querySelector('#owner') });
+const mountButton = document.querySelector('#mount');
+function destroy() { region.empty(); mountButton.focus(); }
+function mount() {
+  if (!region.hasView()) region.show(new Demo());
+}
+mountButton.addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+mount();

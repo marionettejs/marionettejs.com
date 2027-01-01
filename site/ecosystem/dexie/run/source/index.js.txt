@@ -1,0 +1,40 @@
+import { Region, View, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+import Dexie,{liveQuery} from 'dexie';
+setDomApi(HtmlDomApi);
+const db=new Dexie('ecosystem-books-demo-v1');
+db.version(1).stores({books:'++id,title'});
+const ReadingList=View.extend({
+  ui:{ add: '.add', clear: '.clear', books: '.books' },
+  template:()=>html`<h2>Reading list</h2><button type="button" class="add">Add Atlas</button><button type="button" class="clear">Clear books</button><p class="books" role="status">Loading…</p>`,
+  events:{'click @ui.add':'addBook','click @ui.clear':'clearBooks'},
+  onAttach(){this.startQuery();},onRender(){if(this.isAttached())this.startQuery();},
+  startQuery(){
+    if(this.subscription)return;
+    const output=this.getUI('books')[0],owner=this.queryOwner={};
+    this.subscription=liveQuery(()=>db.books.toArray()).subscribe({
+      next:books=>{if(this.queryOwner===owner)output.textContent=books.length?books.map(b=>b.title).join(', '):'No books';},
+      error:()=>{if(this.queryOwner===owner)output.textContent='Unable to load books';},
+    });
+  },
+  async addBook(){const owner=this.queryOwner,output=this.getUI('books')[0];try{await db.books.add({title:'Atlas'});}catch{if(this.queryOwner===owner)output.textContent='Unable to save';}},
+  async clearBooks(){const owner=this.queryOwner,output=this.getUI('books')[0];try{await db.books.clear();}catch{if(this.queryOwner===owner)output.textContent='Unable to clear';}},
+  stopQuery(){this.queryOwner=undefined;this.subscription?.unsubscribe();this.subscription=undefined;},
+  onBeforeRender(){this.stopQuery();},onBeforeDetach(){this.stopQuery();},onBeforeDestroy(){this.stopQuery();},
+});
+const region=new Region({el:'#app'});
+const mount=()=>{if(!region.hasView())region.show(new ReadingList());};
+async function initialize(){
+  try{await db.open();}catch{document.querySelector('#app').textContent='Storage unavailable here. Open the standalone example to use IndexedDB.';return;}
+  document.querySelector('#mount').disabled=false;document.querySelector('#unmount').disabled=false;
+  document.querySelector('#mount').addEventListener('click',mount);
+  document.querySelector('#unmount').addEventListener('click',()=>region.empty());
+  window.addEventListener('pagehide', ({ persisted }) => {
+    if (persisted) return;
+    region.empty();
+    db.close();
+  });
+  mount();
+}
+initialize();

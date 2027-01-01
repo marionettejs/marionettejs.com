@@ -1,0 +1,96 @@
+import { Region, View, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { setup, createActor, assign, fromPromise } from 'xstate';
+import './style.css';
+setDomApi(HtmlDomApi);
+
+const sendPostcard = fromPromise(({ input, signal }) => new Promise((resolve, reject) => {
+  if (signal.aborted) return reject(signal.reason);
+  const cancel = () => { clearTimeout(timer); reject(signal.reason); };
+  const timer = setTimeout(() => {
+    signal.removeEventListener('abort', cancel);
+    if (input) reject(new Error('Rocket offline'));
+    else resolve('Delivered');
+  }, 1600);
+  signal.addEventListener('abort', cancel, { once: true });
+}));
+
+const send = { target: 'sending', actions: 'chooseFault' };
+const postcard = setup({
+  actors: { sendPostcard },
+  actions: { chooseFault: assign({ fault: ({ event }) => event.fault }) },
+}).createMachine({
+  initial: 'idle',
+  context: { fault: false },
+  states: {
+    idle: { on: { SEND: send } },
+    sending: {
+      invoke: {
+        src: 'sendPostcard',
+        input: ({ context }) => context.fault,
+        onDone: 'sent',
+        onError: 'failed',
+      },
+      on: { CANCEL: 'cancelled' },
+    },
+    failed: { on: { SEND: send } },
+    cancelled: { on: { SEND: send } },
+    sent: { on: { RESET: 'idle' } },
+  },
+});
+
+const messages = {
+  idle: 'Ready to send', sending: 'Rocket en route…',
+  failed: 'Rocket offline. Clear the fault and retry.',
+  cancelled: 'Delivery cancelled', sent: 'Postcard delivered!',
+};
+
+const Postcard = View.extend({
+  ui: { fault: '.fault', send: '.send', cancel: '.cancel', reset: '.reset' },
+  events: {
+    'click @ui.send': 'send',
+    'click @ui.cancel': 'cancel',
+    'click @ui.reset': 'reset',
+  },
+  templateContext() {
+    const phase = this.actor?.getSnapshot().value ?? 'idle';
+    return { phase, message: messages[phase] };
+  },
+  template: ({ phase, message }) => html`
+    <section aria-label="Postcard dispatch">
+      <h2>🚀 Postcard dispatch</h2>
+      <label class="fault-option"><input class="fault" type="checkbox" ?disabled=${phase === 'sending'}> Simulate an engine fault</label>
+      <div class="dispatch-controls">
+        <button class="send primary" type="button" ?disabled=${phase === 'sending' || phase === 'sent'}>${phase === 'failed' ? 'Retry delivery' : 'Send postcard'}</button>
+        <button class="cancel" type="button" ?disabled=${phase !== 'sending'}>Cancel</button>
+        <button class="reset" type="button" ?disabled=${phase !== 'sent'}>New postcard</button>
+      </div>
+      <output aria-live="polite">${message}</output>
+    </section>`,
+  onAttach() {
+    if (this.actor) return;
+    const actor = this.actor = createActor(postcard);
+    this.subscription = actor.subscribe(() => this.render());
+    actor.start();
+  },
+  send() { this.actor?.send({ type: 'SEND', fault: this.getUI('fault')[0].checked }); },
+  cancel() { this.actor?.send({ type: 'CANCEL' }); },
+  reset() { this.actor?.send({ type: 'RESET' }); },
+  stopActor() {
+    this.subscription?.unsubscribe();
+    this.subscription = undefined;
+    this.actor?.stop();
+    this.actor = undefined;
+  },
+  onBeforeDetach() { this.stopActor(); },
+  onBeforeDestroy() { this.stopActor(); },
+});
+
+const region = new Region({ el: '#app' });
+let active;
+function mount() { if (!region.hasView()) { active = new Postcard(); region.show(active); } }
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#unmount').addEventListener('click', () => region.empty());
+mount();
+window.demo = { get active() { return active; } };

@@ -1,0 +1,35 @@
+import { Region, View, setDomApi } from 'marionette';
+import $ from 'jquery';
+import JQueryDomApi from '@mnjs/adapters/dom/jquery';
+setDomApi(JQueryDomApi);
+const byId=id=>document.getElementById(id);
+class Controls extends View {
+  constructor() {
+    super({template:()=>'<button class="add" type="button">Add one</button><output aria-live="polite">0</output>',ui:{add:'.add',count:'output'}});
+    this.count=0;
+    this.ownedHandler=()=>{this.count++;this.getUI('count').text(String(this.count));};
+  }
+  start(){if(this.$button)return;this.$button=this.getUI('add');this.$button.on('click.mnDemo',this.ownedHandler);this.getUI('count').text(String(this.count));}
+  stop(){this.$button?.off('click.mnDemo',this.ownedHandler);this.$button=undefined;}
+  onAttach(){this.start();}
+  onBeforeRender(){this.stop();}
+  onRender(){if(this.isAttached())this.start();}
+  onBeforeDetach(){this.stop();}
+  onBeforeDestroy(){this.stop();}
+}
+let region,active,previous,oldButton,unrelated=0;
+function mount(){if(active)return;region=new Region({el:'#stage'});active=new Controls();region.show(active);byId('status').textContent='Mounted';}
+function retire(){
+  if(!active)return;
+  previous=active;oldButton=active.getUI('add');
+  // A separate owner keeps its own namespaced callback; do not remove it.
+  oldButton.on('click.independent',()=>{unrelated++;byId('unrelated').textContent=String(unrelated);});
+  region.destroy();active=undefined;region=undefined;byId('status').textContent='Retired';
+}
+function stimulate(){if(oldButton){oldButton.trigger('click');}}
+byId('mount').addEventListener('click',mount);
+byId('retire').addEventListener('click',retire);
+byId('rerender').addEventListener('click',()=>active?.render());
+byId('old-click').addEventListener('click',stimulate);
+window.demoProof={get active(){return active;},get previous(){return previous;},get oldButton(){return oldButton;},get unrelated(){return unrelated;},get jquery(){return $.fn.jquery;}};
+mount();

@@ -1,0 +1,62 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import { createFocusTrap } from 'focus-trap';
+
+const Demo = View.extend({
+  ui: { panel: '.task', opener: '.open', label: 'input', status: '.status' },
+  template: () => html`<section class="card">
+    <button class="open" aria-expanded="false">Edit label</button>
+    <section class="task" hidden aria-label="Edit label keyboard task">
+      <label>Label <input value="Draft"></label>
+      <button class="done">Done</button>
+      <button class="retire">Destroy editing View</button>
+    </section>
+    <p class="status" aria-live="polite">Closed</p>
+  </section>`,
+  events: { 'click @ui.opener': 'open', 'click .done': 'close' },
+  triggers: { 'click .retire': 'retire' },
+  open() {
+    if (this.trap) return;
+    const panel = this.getUI('panel')[0];
+    const opener = this.getUI('opener')[0];
+    panel.hidden = false;
+    opener.setAttribute('aria-expanded','true');
+    const status = this.getUI('status')[0];
+    status.textContent = 'Editing';
+    this.trap = createFocusTrap(panel, {
+      initialFocus: this.getUI('label')[0],
+      delayInitialFocus: false,
+      delayReturnFocus: false,
+      returnFocusOnDeactivate: true,
+      onDeactivate: () => {
+        this.trap = undefined;
+        panel.hidden = true;
+        opener.setAttribute('aria-expanded','false');
+        status.textContent = 'Closed';
+      },
+    });
+    this.trap.activate();
+  },
+  close() { this.trap?.deactivate(); },
+  stopTrap() {
+    this.trap?.deactivate({ returnFocus: false });
+    this.trap = undefined;
+  },
+  onBeforeRender() { this.stopTrap(); },
+  onBeforeDetach() { this.stopTrap(); },
+  onBeforeDestroy() { this.stopTrap(); },
+});
+const region = new Region({ el: document.querySelector('#owner') });
+const mountButton = document.querySelector('#mount');
+function destroy() { region.empty(); mountButton.focus(); }
+function mount() {
+  if (region.hasView()) return;
+  const view = new Demo();
+  view.once('retire', destroy);
+  region.show(view);
+}
+mountButton.addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+mount();

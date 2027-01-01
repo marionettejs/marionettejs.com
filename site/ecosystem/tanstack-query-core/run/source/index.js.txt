@@ -1,0 +1,41 @@
+import { Region, View, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { QueryClient, QueryObserver } from '@tanstack/query-core';
+setDomApi(HtmlDomApi);
+const client=new QueryClient();
+let revision=1;
+const Orders=View.extend({
+  template:()=>html`<p class="status" role="status">Loading…</p><button type="button" class="primary">Refresh orders</button>`,
+  events:{'click button':'refresh'},
+  onAttach(){
+    const observer=this.observer=new QueryObserver(client,{
+      queryKey:['orders','workshop'],
+      queryFn:({signal})=>new Promise((resolve,reject)=>{
+        const abort=()=>{clearTimeout(timer);reject(new DOMException('Aborted','AbortError'));};
+        const timer=setTimeout(()=>{signal.removeEventListener('abort',abort);resolve(Array.from({length:revision},(_,i)=>({id:i+1})));},180);
+        signal.addEventListener('abort',abort,{once:true});
+      }),
+      staleTime:Infinity,retry:false,
+    });
+    this.unsubscribe=observer.subscribe(result=>this.showResult(result));
+    this.showResult(observer.getCurrentResult());
+  },
+  onRender(){if(this.observer)this.showResult(this.observer.getCurrentResult());},
+  showResult(result){
+    this.el.querySelector('.status').textContent=result.isError?'Could not load orders':result.isPaused?'Waiting for connection…':result.isFetching||result.isPending?'Loading orders…':result.data.length+(result.data.length===1?' order':' orders');
+  },
+  refresh(){revision++;this.observer?.refetch();},
+  stopObserving(){this.unsubscribe?.();this.unsubscribe=undefined;this.observer=undefined;},
+  onBeforeDetach(){this.stopObserving();},onBeforeDestroy(){this.stopObserving();},
+});
+const region=new Region({el:'#app'});
+const mount=()=>{if(!region.hasView())region.show(new Orders());};
+document.querySelector('#mount').addEventListener('click',mount);
+document.querySelector('#unmount').addEventListener('click',()=>region.empty());
+window.addEventListener('pagehide', ({ persisted }) => {
+  if (persisted) return;
+  region.empty();
+  client.clear();
+});
+mount();

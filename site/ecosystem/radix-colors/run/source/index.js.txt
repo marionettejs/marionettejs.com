@@ -1,0 +1,36 @@
+import { View, Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { html } from '@mnjs/html';
+import './style.css';
+setDomApi(HtmlDomApi);
+
+import '@radix-ui/colors/blue.css';
+import '@radix-ui/colors/blue-dark.css';
+import '@radix-ui/colors/gray.css';
+import '@radix-ui/colors/gray-dark.css';
+
+const DemoView = View.extend({
+  initialize() { this.dark = false; },
+  templateContext() { return { dark: this.dark }; },
+  template: ({ dark }) => html`<section class=${dark ? 'preview dark' : 'preview'}><h2>Reading notes</h2><p>A quiet place to save your ideas.</p><output>${dark ? 'Dark palette' : 'Light palette'}</output><button type="button" class="theme-toggle">${dark ? 'Light theme' : 'Dark theme'}</button></section>`,
+  events: { 'click .theme-toggle': 'toggleTheme' },
+  toggleTheme() { this.dark = !this.dark; this.render(); },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new DemoView());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); });
+show();

@@ -1,0 +1,63 @@
+import { View, Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { html } from '@mnjs/html';
+import './style.css';
+setDomApi(HtmlDomApi);
+
+import Swiper from 'swiper';
+import { Navigation, A11y } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+
+const DemoView = View.extend({
+  ui: { viewport: '.swiper', previous: '.previous', next: '.next' },
+  template: () => html`
+    <section aria-label="Museum exhibits">
+      <div class="swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><span aria-hidden="true">🌙</span><h2>A very small moon</h2></div>
+          <div class="swiper-slide"><span aria-hidden="true">🐤</span><h2>A serious rubber duck</h2></div>
+          <div class="swiper-slide"><span aria-hidden="true">✈️</span><h2>An ambitious paper plane</h2></div>
+        </div>
+      </div>
+      <div class="gallery-controls"><button type="button" class="previous">Previous</button><button type="button" class="next primary">Next</button></div>
+    </section>`,
+  onAttach() { this.startCarousel(); },
+  onRender() { if (this.isAttached()) this.startCarousel(); },
+  onBeforeRender() { this.stopCarousel(); },
+  onBeforeDetach() { this.stopCarousel(); },
+  onBeforeDestroy() { this.stopCarousel(); },
+  startCarousel() {
+    this.carousel ??= new Swiper(this.getUI('viewport')[0], {
+      modules: [Navigation, A11y],
+      loop: false,
+      speed: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300,
+      navigation: {
+        prevEl: this.getUI('previous')[0],
+        nextEl: this.getUI('next')[0],
+      },
+    });
+  },
+  stopCarousel() {
+    this.carousel?.destroy(true, true);
+    this.carousel = undefined;
+  },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new DemoView());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); });
+show();

@@ -1,0 +1,47 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+
+import { Application, setDataApi } from 'marionette';
+import { Model, DataApi } from '@mnjs/data';
+import ky from 'ky';
+setDataApi(DataApi);
+
+const projects={studio:'Studio',workshop:'Workshop'};
+let requests=0, canceled=0;
+const local = ky.create({retry:0, fetch: async request=>{
+  const id=new URL(request.url).pathname.split('/').at(-1);
+  requests++;
+  await new Promise((resolve,reject)=>{
+    const stop=()=>{clearTimeout(timer);canceled++;reject(request.signal.reason);};
+    const timer=setTimeout(()=>{request.signal.removeEventListener('abort',stop);resolve();},450);
+    request.signal.addEventListener('abort',stop,{once:true});
+    if(request.signal.aborted)stop();
+  });
+  return Response.json({title:projects[id]}, {status:projects[id]?200:404});
+}});
+const ProjectView=View.extend({template:({title})=>html`<h2>${title}</h2>`});
+const Project=Application.extend({
+  async prepareStart({id},{signal}) {
+    const result=await local.get('https://example.test/api/projects/'+encodeURIComponent(id),{signal}).json();
+    signal.throwIfAborted();
+    return result;
+  },
+  onStart(_app,_options,project) { this.showView(new ProjectView({model:new Model(project)})); },
+});
+let current,prior;
+let stage=document.querySelector('#stage');
+async function show(id) {
+  if(current){prior=current;current.destroy();}
+  const app=current=new Project({region:{el:stage}});
+  try{await app.start({id});}catch(error){if(current===app)console.error(error);}
+}
+function mount(){if(!current)show('studio');}
+function unmount(){if(current){prior=current;current.destroy();current=undefined;}}
+document.querySelector('#studio').addEventListener('click',()=>show('studio'));
+document.querySelector('#workshop').addEventListener('click',()=>show('workshop'));
+document.querySelector('#mount').addEventListener('click',mount);
+document.querySelector('#unmount').addEventListener('click',unmount);
+window.demoProof={get state(){return {requests,canceled};},retired(){return !!prior&&prior.isDestroyed();}};
+mount();

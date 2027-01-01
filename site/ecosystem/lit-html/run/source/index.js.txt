@@ -1,0 +1,31 @@
+import { View, Region, setDomApi } from 'marionette';
+import LitDomApi from '@mnjs/adapters/dom/lit-html';
+import { html } from 'lit-html';
+import './style.css';
+setDomApi(LitDomApi);
+
+const DemoView = View.extend({
+  initialize() { this.count = 0; },
+  templateContext() { return { count: this.count }; },
+  template: ({ count }) => html`<div class="tally"><button type="button" class="add primary">Add one</button><div><label for="count">Plot twists</label><output id="count" aria-live="polite">${count}</output></div></div>`,
+  events: { 'click button': 'increment' },
+  increment() { this.count++; this.render(); },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new DemoView());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); });
+show();

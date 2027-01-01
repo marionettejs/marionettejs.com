@@ -1,0 +1,1644 @@
+{
+  "marionette": {
+    "path": "/assets/mark.svg",
+    "surface": "dark",
+    "guide": "https://marionettejs.com/",
+    "source": "Existing Marionette site mark",
+    "usage": "First-party project",
+    "sha256": "df5c149c901655d5f07eda08011f3c5f200a1d09ba877ad8649746bbcb5ba114",
+    "carousel": false,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "excluded",
+      "reason": "User explicitly requested excluding Marionette and all M family variants from rotating header."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "tailwind-css": {
+    "path": "/assets/ecosystem-brands/tailwind.svg",
+    "surface": "dark",
+    "guide": "https://tailwindcss.com/brand",
+    "source": "https://tailwindcss.com/_next/static/media/tailwindcss-mark.0~s.iziag2xd..svg",
+    "usage": "Official compact mark; identify library, no affiliation or endorsement",
+    "sha256": "7c29d9706e21cb4dec8e2c19f7bcb7814df8c105ce28b684c88a5b3e2e98fb6d",
+    "carousel": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "bootstrap": {
+    "path": "/assets/ecosystem-brands/bootstrap.svg",
+    "surface": "dark",
+    "guide": "https://getbootstrap.com/docs/5.3/about/brand/",
+    "source": "https://getbootstrap.com/docs/5.3/assets/brand/bootstrap-logo.svg",
+    "usage": "Official mark for referencing Bootstrap; original proportions and bytes",
+    "sha256": "df11d37a123e36a768f2a6064973c4c6ab17d1e3c6501c8bf434ca5c0134c9a2",
+    "carousel": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "daisyui": {
+    "path": "/assets/ecosystem-brands/daisyui.svg",
+    "surface": "light",
+    "guide": "https://daisyui.com/brand/",
+    "source": "https://img.daisyui.com/images/daisyui/mark-mono-dark.svg",
+    "usage": "Official compact monochrome mark; no alteration or affiliation",
+    "sha256": "ac75e72b9af7d2f5b368a3185ba5db7ccac7620cf7c6649dbbc2ce8b942d60fd",
+    "cardDark": {
+      "path": "/assets/ecosystem-brands/daisyui-dark-card.svg",
+      "source": "https://img.daisyui.com/images/daisyui/mark-mono-light.svg",
+      "sha256": "932557d7cac5faba087c66531c5f74fd7be0d6c29ada74faf6187ce87642fd05",
+      "usage": "Official alternate high-contrast mark for dark card surface, unchanged source bytes; original mark retained in glass ring."
+    },
+    "carousel": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "tanstack": {
+    "path": "/assets/ecosystem-brands/tanstack.svg",
+    "surface": "dark",
+    "guide": "https://tanstack.com/brand-guide",
+    "source": "https://tanstack.com/favicon-dark.svg",
+    "usage": "Current compact dark browser-theme mark; original proportions, clear space",
+    "sha256": "2b301b3958e0013798fbbfe971238b80b351f4c6b34e03c786c56648da1b7737",
+    "carousel": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "web-awesome": {
+    "path": "/assets/ecosystem-brands/web-awesome.svg",
+    "surface": "light",
+    "guide": "https://fontawesome.com/icons/web-awesome?f=brands&s=solid",
+    "source": "https://github.com/FortAwesome/Font-Awesome/raw/refs/heads/7.x/svgs/brands/web-awesome.svg",
+    "usage": "Font Awesome Free brand SVG (CC BY 4.0); embedded original attribution; identify Web Awesome only",
+    "license": "https://fontawesome.com/license/free",
+    "sha256": "105aa075ba85d51dc4bc5d8d5bf866bf1ff14d7a549da32d12849cbe58958aa2",
+    "cardTone": "black",
+    "carousel": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "ajv": {
+    "path": "/assets/ecosystem-brands/ajv.svg",
+    "surface": "dark",
+    "guide": "https://github.com/ajv-validator/ajv/blob/95b15b683dfb60f63c5129b0426629b968d53af8/docs/.vuepress/public/img/ajv.svg",
+    "source": "https://github.com/ajv-validator/ajv/blob/95b15b683dfb60f63c5129b0426629b968d53af8/docs/.vuepress/public/img/ajv.svg",
+    "usage": "compact official docs mark; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/ajv-validator/ajv/blob/95b15b683dfb60f63c5129b0426629b968d53af8/LICENSE",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/ajv.txt",
+    "licenseSha256": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3",
+    "sourceSha256": "4cbbe14df28fdf625fa2e7db79fd49b6940313bcb1bb50cb3db1e2c9f9e0358c",
+    "sha256": "4cbbe14df28fdf625fa2e7db79fd49b6940313bcb1bb50cb3db1e2c9f9e0358c",
+    "carousel": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "interact-js": {
+    "path": "/assets/ecosystem-brands/interact-js.svg",
+    "surface": "dark",
+    "guide": "https://github.com/taye/interact.js/blob/603c34d4b34dece8a260381e2e5991b810d6d739/img/ijs-icon.svg",
+    "source": "https://github.com/taye/interact.js/blob/603c34d4b34dece8a260381e2e5991b810d6d739/img/ijs-icon.svg",
+    "usage": "compact icon; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/taye/interact.js/blob/603c34d4b34dece8a260381e2e5991b810d6d739/LICENSE",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/interact-js.txt",
+    "licenseSha256": "e805e2367aed149858263a4ae0a62168146af837a9ba3095aa01d02c8559e7fe",
+    "sourceSha256": "78df838b651f611890dee853ce1fb5054ca787be208b81941f205ba36808ca88",
+    "sha256": "78df838b651f611890dee853ce1fb5054ca787be208b81941f205ba36808ca88",
+    "carousel": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "chart-js": {
+    "path": "/assets/ecosystem-brands/chart-js.svg",
+    "surface": "dark",
+    "guide": "https://github.com/chartjs/Chart.js/blob/4680380dff552474c9ac4ef447ee4eeda8b91390/docs/.vuepress/public/logo.svg",
+    "source": "https://github.com/chartjs/Chart.js/blob/4680380dff552474c9ac4ef447ee4eeda8b91390/docs/.vuepress/public/logo.svg",
+    "usage": "official docs and author's license; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/chartjs/Chart.js/blob/4680380dff552474c9ac4ef447ee4eeda8b91390/LICENSE.md",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/chart-js.txt",
+    "licenseSha256": "41a84aa2caba645f966a18d9c2056b73e6d3a81d80bc0046bc0011a2634d4cce",
+    "sourceSha256": "c821a479ca1fcef18c19c3bdd36dbec2d36c7d03ff9b46ba1d6325ed1d2ff545",
+    "sha256": "0bb821c5494ef9c0a5877c2a1fdd64eedec819b6ea21c51fc8e944bf328fa05c",
+    "carousel": true,
+    "sanitization": "Removed the single inert legacy external W3C SVG 1.1 DOCTYPE declaration; no internal subset/entities or graphic changes.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "cytoscape-js": {
+    "path": "/assets/ecosystem-brands/cytoscape-js.svg",
+    "surface": "light",
+    "guide": "https://github.com/cytoscape/cytoscape.js/blob/97c27700feefe2f7b79fca248763049e9a0b38c6/documentation/img/cytoscape-logo.svg",
+    "source": "https://github.com/cytoscape/cytoscape.js/blob/97c27700feefe2f7b79fca248763049e9a0b38c6/documentation/img/cytoscape-logo.svg",
+    "usage": "consortium referenced descriptive use of Cytoscape in public forum https://groups.google.com/g/cytoscape-helpdesk/c/Yx27gJZo9O4; add reference/citation if appropriate; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/cytoscape/cytoscape.js/blob/97c27700feefe2f7b79fca248763049e9a0b38c6/LICENSE",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/cytoscape-js.txt",
+    "licenseSha256": "5c339c5285838cc3894e0c6c011f3cde7fc38e7e95453d169e3e803b35ac35bf",
+    "sourceSha256": "6f865f5919f1c1b1f4bb4d127a230921de90d45f1bb360056e89ab597b269700",
+    "sha256": "851af667ec5c6450e2d18ddd7768d8d88073767d04062f5f806fe45708fc5e18",
+    "carousel": true,
+    "sanitization": "Removed the single inert legacy external W3C SVG 1.1 DOCTYPE declaration; no internal subset/entities or graphic changes.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "mermaid": {
+    "path": "/assets/ecosystem-brands/mermaid.svg",
+    "surface": "dark",
+    "guide": "https://github.com/mermaid-js/mermaid/blob/f5bd1e08098fa688ef889e73c8b06696e75e62d8/docs/public/mermaid-logo.svg",
+    "source": "https://github.com/mermaid-js/mermaid/blob/f5bd1e08098fa688ef889e73c8b06696e75e62d8/docs/public/mermaid-logo.svg",
+    "usage": "older exact official logo; confirm current identity before use, no favicon scraping; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/mermaid-js/mermaid/blob/f5bd1e08098fa688ef889e73c8b06696e75e62d8/LICENSE",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/mermaid.txt",
+    "licenseSha256": "ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80",
+    "sourceSha256": "a46db574708cf03dff89628500175731874449700671d041b7e920871b831158",
+    "sha256": "98f94ba8c433434ed8977325b8409a5cab96f2f5e4d6df82ee3d81c14846151b",
+    "carousel": true,
+    "sanitization": "Removed the single inert legacy external W3C SVG 1.1 DOCTYPE declaration; no internal subset/entities or graphic changes.",
+    "cardTone": "white",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "msw": {
+    "path": "/assets/ecosystem-brands/msw.svg",
+    "surface": "light",
+    "guide": "https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/media/msw-logo.svg",
+    "source": "https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/media/msw-logo.svg",
+    "usage": "Current official full-color compact asset directly identified by upstream README; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/LICENSE.md",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/msw.txt",
+    "licenseSha256": "be7690d23425cbcf147da49a90e7c86009e614a51ba60127392546f75166e959",
+    "sourceSha256": "637bca3c5c327521da685a7bff4b9b27325da62e8300ea51c7b2bcedaecded57",
+    "sha256": "637bca3c5c327521da685a7bff4b9b27325da62e8300ea51c7b2bcedaecded57",
+    "carousel": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "floating-ui": {
+    "path": "/assets/ecosystem-brands/floating-ui.svg",
+    "surface": "light",
+    "guide": "https://github.com/floating-ui/floating-ui/blob/c29be70c675ed4f3ebed85c60499bee3c9a28bd5/website/assets/logo.svg",
+    "source": "https://github.com/floating-ui/floating-ui/blob/c29be70c675ed4f3ebed85c60499bee3c9a28bd5/website/assets/logo.svg",
+    "usage": "website source imports exact logo; not the wide banner; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/floating-ui/floating-ui/blob/c29be70c675ed4f3ebed85c60499bee3c9a28bd5/LICENSE",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/floating-ui.txt",
+    "licenseSha256": "46c97b198a78dc0befc1a823ba7bcdf993726a887d0215edcce575a61b947115",
+    "sourceSha256": "76e240c5c943a8aeeef5c67fecf84720542e99c5c6ec6d59e6b2b092fd9c4a75",
+    "sha256": "76e240c5c943a8aeeef5c67fecf84720542e99c5c6ec6d59e6b2b092fd9c4a75",
+    "carousel": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "embla-carousel": {
+    "path": "/assets/ecosystem-brands/embla-carousel.svg",
+    "surface": "light",
+    "guide": "https://github.com/davidjerleke/embla-carousel/blob/4d53e141109ce722c032da01a6f4aae162bb76f6/website/src/assets/icons/embla-logo-light-theme.svg",
+    "source": "https://github.com/davidjerleke/embla-carousel/blob/4d53e141109ce722c032da01a6f4aae162bb76f6/website/src/assets/icons/embla-logo-light-theme.svg",
+    "usage": "official theme-specific compact icon, internal gradients; verify passive asset; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/davidjerleke/embla-carousel/blob/4d53e141109ce722c032da01a6f4aae162bb76f6/LICENSE",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/embla-carousel.txt",
+    "licenseSha256": "992490064b90ec94c302fe5f29dcc14cb44145857064e46f9ffe6c8f511c1093",
+    "sourceSha256": "3e027faf5a24a80ed4fcd40872a49936b0efe7ba2875b151647684977b0c12aa",
+    "sha256": "3e027faf5a24a80ed4fcd40872a49936b0efe7ba2875b151647684977b0c12aa",
+    "carousel": true,
+    "cardDark": {
+      "path": "/assets/ecosystem-brands/embla-carousel-dark-card.svg",
+      "source": "https://github.com/davidjerleke/embla-carousel/blob/4d53e141109ce722c032da01a6f4aae162bb76f6/website/src/assets/icons/embla-logo-dark-theme.svg",
+      "sha256": "da33dfc302be0e05e53d3a5b6a4045406771c6304fc25b129f37b77ad2bf2d63",
+      "usage": "Official alternate high-contrast mark for dark card surface, unchanged source bytes; original mark retained in glass ring."
+    },
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "date-fns": {
+    "path": "/assets/ecosystem-brands/date-fns.svg",
+    "surface": "light",
+    "guide": "https://github.com/date-fns/date-fns/blob/a9739fb3e5384a810e90d7376446f6d84ecc5029/pkgs/core/docs/logo.svg",
+    "source": "https://github.com/date-fns/date-fns/blob/a9739fb3e5384a810e90d7376446f6d84ecc5029/pkgs/core/docs/logo.svg",
+    "usage": "official miniature logo from exact package directory under package license; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/date-fns/date-fns/blob/a9739fb3e5384a810e90d7376446f6d84ecc5029/pkgs/core/LICENSE.md",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/date-fns.txt",
+    "licenseSha256": "8d3951c38967b964b1fe259bfd200c2647cc04c858b55a4414e3122a60f1ef4b",
+    "sourceSha256": "8b8f0874dc693ceaef3414f6e8e14132dc4eda685acd4f147b47606cfbbf25e6",
+    "sha256": "8b8f0874dc693ceaef3414f6e8e14132dc4eda685acd4f147b47606cfbbf25e6",
+    "carousel": true,
+    "cardTone": "dark-mono",
+    "contrastTreatment": "Original single-color miniature Burgundy SVG (authored group White-logo) retained; CSS brightness(0) invert(1) on dark card/header only for white monochrome silhouette. Original colors retained in light fixture. No path/shape/asset modification.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "lucide": {
+    "path": "/assets/ecosystem-brands/lucide.svg",
+    "surface": "light",
+    "guide": "https://github.com/lucide-icons/lucide/blob/3a60c05e8923a2a8467d197a3d1d8ab0adc75ae1/docs/public/logo-icon.svg",
+    "source": "https://github.com/lucide-icons/lucide/blob/3a60c05e8923a2a8467d197a3d1d8ab0adc75ae1/docs/public/logo-icon.svg",
+    "usage": "Lucide brand-logo statement covers adding third-party logos to icon set, not own mark in factual directory. Retain full applicable licenses.; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/lucide-icons/lucide/blob/3a60c05e8923a2a8467d197a3d1d8ab0adc75ae1/LICENSE",
+    "licenseType": "ISC (with MIT notices for Feather-derived icons)",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/lucide.txt",
+    "licenseSha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "sourceSha256": "0a69607947d19ac6025524091016c4830148ed9ca4a69d4fcce4d848a35a3136",
+    "sha256": "0a69607947d19ac6025524091016c4830148ed9ca4a69d4fcce4d848a35a3136",
+    "carousel": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "zod": {
+    "path": "/assets/ecosystem-brands/zod.png",
+    "surface": "dark",
+    "guide": "https://github.com/colinhacks/zod/blob/43ef1883df72bf73116cd49c5f9e5be057a6ced1/packages/docs/public/logo/logo.png",
+    "source": "https://github.com/colinhacks/zod/blob/43ef1883df72bf73116cd49c5f9e5be057a6ced1/packages/docs/public/logo/logo.png",
+    "usage": "use official PNG (SVG includes external DTD; no need to edit/introduce external runtime dependency); identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/colinhacks/zod/blob/43ef1883df72bf73116cd49c5f9e5be057a6ced1/LICENSE",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/zod.txt",
+    "licenseSha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+    "sourceSha256": "29733a0b039784d6e9a569cda42793555cdc2bc38053c39871daa61deaacd521",
+    "sha256": "29733a0b039784d6e9a569cda42793555cdc2bc38053c39871daa61deaacd521",
+    "carousel": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "socket-io-client": {
+    "path": "/assets/ecosystem-brands/socket-io-client.svg",
+    "surface": "light",
+    "guide": "https://github.com/socketio/socket.io/discussions/4588",
+    "source": "https://github.com/socketio/socket.io-website/blob/2b4a2fb85ee2661cff8fc178e749292774aa71f6/static/images/logo.svg",
+    "usage": "Official artwork MIT confirmed by maintainer; exact source verified; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/socketio/socket.io/blob/14be6b2215da7c359cc3fd4cd7d5b8e0d1850f6f/LICENSE",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/socket-io-client.txt",
+    "licenseSha256": "70aebb46c7195354683546b0ffebd5989cb18e726e715d9ba71d964f929f0075",
+    "sourceSha256": "21513677f5470d9371dcb9e3e88e68145c7340a9a964581eb3290e5523eb1ee5",
+    "sha256": "21513677f5470d9371dcb9e3e88e68145c7340a9a964581eb3290e5523eb1ee5",
+    "carousel": true,
+    "cardTone": "black",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "testing-library": {
+    "path": "/assets/ecosystem-brands/testing-library.png",
+    "surface": "light",
+    "guide": "https://github.com/testing-library/testing-library-docs/blob/1f73e6ed196041116d5b924a375651c3c0344c5f/docusaurus.config.js",
+    "source": "https://github.com/testing-library/testing-library-docs/blob/1f73e6ed196041116d5b924a375651c3c0344c5f/static/img/octopus-32x32.png",
+    "usage": "Official docs configuration directly references exact compact octopus; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/testing-library/testing-library-docs/blob/1f73e6ed196041116d5b924a375651c3c0344c5f/LICENSE",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/testing-library.txt",
+    "licenseSha256": "7efae6de65458ab533300ec2ebcedd8d6930fdbb025f18bd89a22d70479ffa4f",
+    "sourceSha256": "72e5eeb8a3196c7c944a83f3f7dc64f4ee185cccc9925f9e3b1fdbb24e9da524",
+    "sha256": "72e5eeb8a3196c7c944a83f3f7dc64f4ee185cccc9925f9e3b1fdbb24e9da524",
+    "carousel": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "rxjs": {
+    "path": "/assets/ecosystem-brands/rxjs-favicon.png",
+    "surface": "light",
+    "guide": "https://rxjs.dev/",
+    "source": "https://rxjs.dev/assets/images/favicons/favicon-192x192.png",
+    "usage": "Original recognizable magenta RxJS official favicon; local factual reference only. Prior exact SVG and its Apache notice retained; favicon publication review required.",
+    "license": "https://github.com/ReactiveX/rxjs/blob/ee6ababb9fa75f068ac2122e956ff4e449604c59/LICENSE.txt",
+    "licenseType": "Apache-2.0",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/rxjs.txt",
+    "licenseSha256": "81c407ac717813b0e3795402960e04003c7bba8ba59b621624707028531c9ade",
+    "sourceSha256": "04c7fc415f7709d0a32fba1bd62e308de811c6cdb881405926b32db9a517b87f",
+    "sha256": "04c7fc415f7709d0a32fba1bd62e308de811c6cdb881405926b32db9a517b87f",
+    "carousel": true,
+    "previousOfficialMark": {
+      "path": "/assets/ecosystem-brands/rxjs.svg",
+      "source": "https://github.com/ReactiveX/rxjs/blob/ee6ababb9fa75f068ac2122e956ff4e449604c59/resources/CI-CD/logo/svg/RxJs_Logo_Basic.svg",
+      "sha256": "cf46375c9a7e1113e0dc2ef8a0ada936672434328456a97dfc4a379c00dde455",
+      "sourceSha256": "cf46375c9a7e1113e0dc2ef8a0ada936672434328456a97dfc4a379c00dde455",
+      "usage": "Official approved logo original. Ordinary descriptive use only.; identify the named library only, no endorsement or affiliation",
+      "license": "https://github.com/ReactiveX/rxjs/blob/ee6ababb9fa75f068ac2122e956ff4e449604c59/LICENSE.txt",
+      "licenseNotice": "/assets/ecosystem-brands/licenses/rxjs.txt",
+      "licenseSha256": "81c407ac717813b0e3795402960e04003c7bba8ba59b621624707028531c9ade"
+    },
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "licenseScope": "This pinned Apache notice belongs to the earlier SVG source and remains under previousOfficialMark; current official magenta PNG provenance is separately recorded and no specific artwork license transfer is asserted.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "three-js": {
+    "path": "/assets/ecosystem-brands/three-js.svg",
+    "surface": "light",
+    "guide": "https://threejs.org/",
+    "source": "https://github.com/mrdoob/three.js/blob/a567b810cfcb7f6a03e4faea99f03c53081da477/files/icon.svg",
+    "usage": "Official compact icon; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/mrdoob/three.js/blob/a567b810cfcb7f6a03e4faea99f03c53081da477/LICENSE",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/three-js.txt",
+    "licenseSha256": "b53cfcb10e8642d82814dc14de5b4ea363300aa6a2de35f0669b33cd7d3f5c39",
+    "sourceSha256": "fe160e715ebdbed862f4a3f3633320cd5081b8de4e95818d429b3d295a71a9e8",
+    "sha256": "fe160e715ebdbed862f4a3f3633320cd5081b8de4e95818d429b3d295a71a9e8",
+    "carousel": true,
+    "cardTone": "black",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "dnd-kit": {
+    "path": "/assets/ecosystem-brands/dnd-kit.png",
+    "surface": "light",
+    "guide": "https://github.com/clauderic/dnd-kit/blob/5fb553acf8c1b76812db82f595290903ebd56508/apps/docs/src/components/LogoContextMenu.ts",
+    "source": "https://github.com/clauderic/dnd-kit/blob/5fb553acf8c1b76812db82f595290903ebd56508/apps/docs/docs/favicon.png",
+    "usage": "Official explicit Download favicon asset, original passive PNG; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/clauderic/dnd-kit/blob/5fb553acf8c1b76812db82f595290903ebd56508/LICENSE",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/dnd-kit.txt",
+    "licenseSha256": "6fdf84a73d062925aa339ef281196dfee3bd73aa825739c7fdc349b360f46993",
+    "sourceSha256": "82c2e31956ccd1d594396a9ce6f9d41d30de2047d6edc68462f81f02da070020",
+    "sha256": "82c2e31956ccd1d594396a9ce6f9d41d30de2047d6edc68462f81f02da070020",
+    "carousel": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "choices-js": {
+    "path": "/assets/ecosystem-brands/choices-js.png",
+    "surface": "dark",
+    "guide": "https://github.com/Choices-js/Choices/blob/097ff6888f96fc62bfa1a24e00e1c86aae19908d/public/assets/images/mstile-150x150.png",
+    "source": "https://github.com/Choices-js/Choices/blob/097ff6888f96fc62bfa1a24e00e1c86aae19908d/public/assets/images/mstile-150x150.png",
+    "usage": "Official site compact platform icon declared by browserconfig; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/Choices-js/Choices/blob/097ff6888f96fc62bfa1a24e00e1c86aae19908d/LICENSE",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/choices-js.txt",
+    "licenseSha256": "38feb3fc5fcbca23433ffaf82140ced496e6a1503636392ac7d640faac18ec1b",
+    "sourceSha256": "27c9b49c7eeb66a0b86e317d1c4e8fa4962fa0a0ccc8fca3478a7bc0fb6504c7",
+    "sha256": "27c9b49c7eeb66a0b86e317d1c4e8fa4962fa0a0ccc8fca3478a7bc0fb6504c7",
+    "carousel": false,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "excluded",
+      "reason": "Exact official square favicon is a plain cyan block at real display size; not a recognizable non-generic decorative logo. Preserve factual named card."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "cropper-js": {
+    "path": "/assets/ecosystem-brands/cropper-js.svg",
+    "surface": "dark",
+    "guide": "https://github.com/fengyuanchen/cropperjs/blob/afa826f279ec01ed02bb9866cc69a68fa3ade404/docs/public/logo.svg",
+    "source": "https://github.com/fengyuanchen/cropperjs/blob/afa826f279ec01ed02bb9866cc69a68fa3ade404/docs/public/logo.svg",
+    "usage": "Official docs compact logo; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/fengyuanchen/cropperjs/blob/afa826f279ec01ed02bb9866cc69a68fa3ade404/LICENSE",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/cropper-js.txt",
+    "licenseSha256": "eb917650781dcf06a60b97cba9b05bf583931ec2d311d8a5548a8dca90a57e0f",
+    "sourceSha256": "1d03157543f729932b1ad7a0fdad10bf81fd94dd36de7d0a6560f9ea2f53336e",
+    "sha256": "1d03157543f729932b1ad7a0fdad10bf81fd94dd36de7d0a6560f9ea2f53336e",
+    "carousel": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "fuse-js": {
+    "path": "/assets/ecosystem-brands/fuse-js.png",
+    "surface": "light",
+    "guide": "https://github.com/krisk/Fuse/blob/298c83769bca10b5785f7f0ac377b2ff2cf72a69/docs/public/assets/img/logo.png",
+    "source": "https://github.com/krisk/Fuse/blob/298c83769bca10b5785f7f0ac377b2ff2cf72a69/docs/public/assets/img/logo.png",
+    "usage": "Official documentation navbar artwork, descriptive named card only; identify the named library only, no endorsement or affiliation",
+    "license": "https://github.com/krisk/Fuse/blob/298c83769bca10b5785f7f0ac377b2ff2cf72a69/LICENSE",
+    "licenseType": "Apache-2.0",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/fuse-js.txt",
+    "licenseSha256": "cc807e3caa26cdee316bab2ff6fdb508a2f619b74959fe59e513ef6e61635ebe",
+    "sourceSha256": "d007263ee6a350de544feeb09b52fd7a3617584bd0ce65b97f406ca92241f7d9",
+    "sha256": "d007263ee6a350de544feeb09b52fd7a3617584bd0ce65b97f406ca92241f7d9",
+    "carousel": false,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "excluded",
+      "reason": "Prior explicitly narrow Apache descriptive named-card scope; avoid unlabeled decorative use."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "xstate": {
+    "path": "/assets/ecosystem-brands/xstate.svg",
+    "surface": "dark",
+    "guide": "https://github.com/statelyai/public-assets/tree/2c2733109847b79a18e259d734bdc2fcae51b130",
+    "source": "https://raw.githubusercontent.com/statelyai/public-assets/2c2733109847b79a18e259d734bdc2fcae51b130/logos/xstate-logomark-black-nobg.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Current dedicated compact XState official mark. No asset-specific license, local factual preview only pending public review.",
+    "sha256": "b9feb817c2bb86be0260c8dae41c33a996ecb1cf0b92d9e2102ba38c24466435",
+    "sourceSha256": "b9feb817c2bb86be0260c8dae41c33a996ecb1cf0b92d9e2102ba38c24466435",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardDark": {
+      "path": "/assets/ecosystem-brands/xstate-dark-card.svg",
+      "source": "https://raw.githubusercontent.com/statelyai/public-assets/2c2733109847b79a18e259d734bdc2fcae51b130/logos/xstate-logomark-white-nobg.svg",
+      "sha256": "2f48cb58fbd174922eef4358377f690aca0495769c86906021eae61aa0605a43",
+      "usage": "Original official light variant for dark card, unmodified."
+    },
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "zustand-vanilla": {
+    "path": "/assets/ecosystem-brands/zustand-vanilla.svg",
+    "surface": "dark",
+    "guide": "https://github.com/devicons/devicon/pull/2358",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/zustand/zustand-original.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Reputable Devicon faithful third-party reproduction of official maintainer mascot from pmndrs/zustand discussion1623; local preview only, publication rights reviewed separately.",
+    "sha256": "1e0d385d0459cf0be81c9406112b927b57a1709cb2b53b1b342f3ab35c6df929",
+    "sourceSha256": "1e0d385d0459cf0be81c9406112b927b57a1709cb2b53b1b342f3ab35c6df929",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardLightSurface": true,
+    "contrastTreatment": "Small white circular card backing only against the dark directory surface; original colored artwork unchanged and not clipped.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "backbone": {
+    "path": "/assets/ecosystem-brands/backbone.ico",
+    "surface": "dark",
+    "guide": "https://raw.githubusercontent.com/jashkenas/backbone/79ce81ea7c55ab440fc201c964fe44706e5c57ac/favicon.ico",
+    "source": "https://raw.githubusercontent.com/jashkenas/backbone/79ce81ea7c55ab440fc201c964fe44706e5c57ac/favicon.ico",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Official standalone website favicon.",
+    "sha256": "97613026e116f54c5f1811335b9ba84b0a6132d0f95c66ca0e71a02dfa1af710",
+    "sourceSha256": "97613026e116f54c5f1811335b9ba84b0a6132d0f95c66ca0e71a02dfa1af710",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "license": "https://raw.githubusercontent.com/jashkenas/backbone/79ce81ea7c55ab440fc201c964fe44706e5c57ac/LICENSE",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/backbone.txt",
+    "licenseSha256": "3cb9fdb66ed78edc970137df86dd3764b55f0216a510f26fbb9369819e0aceac",
+    "cardLightSurface": true,
+    "contrastTreatment": "Small white circular card backing only against the dark directory surface; original colored artwork unchanged and not clipped.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "apollo-client": {
+    "path": "/assets/ecosystem-brands/apollo-client.png",
+    "surface": "dark",
+    "guide": "https://www.apollographql.com/trademarks",
+    "source": "https://www.datocms-assets.com/102461/1728074900-symbol.png",
+    "usage": "Original registered Apollo symbol from official trademark policy, unmodified; factual card-only, not partnership or endorsement. Local preview only; review before publication.",
+    "sha256": "603ecf5ca375f1ed78a8a46d8a1b91a6afb957dbc6a77a2e89e4f9931e7cfde5",
+    "sourceSha256": "603ecf5ca375f1ed78a8a46d8a1b91a6afb957dbc6a77a2e89e4f9931e7cfde5",
+    "carousel": false,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardLightSurface": true,
+    "publicationReview": {
+      "status": "conditional-current-layout",
+      "source": "https://www.apollographql.com/trademarks",
+      "condition": "Use exact unmodified factual symbol and maintain Apollo Graph Inc. non-affiliation disclaimer and attribution. Current card-only scope, existing visible disclaimer and policy link are retained; no carousel or partnership logo garden. Review public context before distribution."
+    },
+    "contrastTreatment": "Original dark colored mark retains exact source pixels and gains a compact white circular backing (no recolor, no crop).",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "excluded",
+      "reason": "Specific Apollo trademark policy / partnership logo-garden concern; preserve unmodified named factual card and existing disclaimer only."
+    },
+    "publicationDisposition": "Named factual unchanged mark, card-only with visible non-affiliation disclaimer; official Apollo trademark policy applies."
+  },
+  "sortablejs": {
+    "path": "/assets/ecosystem-brands/sortablejs.png",
+    "surface": "dark",
+    "guide": "https://raw.githubusercontent.com/SortableJS/Sortable/48b626bbc61afbb0f179730c1dd3cca3dcc8b788/st/og-image.png",
+    "source": "https://raw.githubusercontent.com/SortableJS/Sortable/48b626bbc61afbb0f179730c1dd3cca3dcc8b788/st/og-image.png",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Official heading and favicon image.",
+    "sha256": "ca8e9087fbc57f269dfa9532b03201113abcdf2de882d38fc117e292bb2e29a2",
+    "sourceSha256": "ca8e9087fbc57f269dfa9532b03201113abcdf2de882d38fc117e292bb2e29a2",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "license": "https://raw.githubusercontent.com/SortableJS/Sortable/48b626bbc61afbb0f179730c1dd3cca3dcc8b788/LICENSE",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/sortablejs.txt",
+    "licenseSha256": "199071e94a4d6ba6f634acd6020842efc55161b9fb639a432c50da687781219d",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "openlayers": {
+    "path": "/assets/ecosystem-brands/openlayers.svg",
+    "surface": "dark",
+    "guide": "https://raw.githubusercontent.com/openlayers/openlayers/6d37ad035d658861bc65f0b25100a10e8f1c9a84/site/src/theme/img/logo-light.svg",
+    "source": "https://raw.githubusercontent.com/openlayers/openlayers/6d37ad035d658861bc65f0b25100a10e8f1c9a84/site/src/theme/img/logo-light.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Official site logo-light variant.",
+    "sha256": "eba375253096a8d53cee7611ec789674321f182420491fbe4ead2a84133ccb55",
+    "sourceSha256": "89942ffc8014451dbfcc606b3316d6be89dad85108f72beb693976939ad62e4e",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "sanitization": "Removed only standard external W3C SVG DOCTYPE; artwork bytes unchanged.",
+    "license": "https://raw.githubusercontent.com/openlayers/openlayers/6d37ad035d658861bc65f0b25100a10e8f1c9a84/LICENSE.md",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/openlayers.txt",
+    "licenseSha256": "6c4347b83a8c9feef18d57b18e3b6c44cf901b3c344a4a1fbd837e421555ab8e",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "swiper": {
+    "path": "/assets/ecosystem-brands/swiper.svg",
+    "surface": "dark",
+    "guide": "https://github.com/nolimits4web/swiper-website/tree/eaf129fdac1621b26915b853651c19b5c80740b4",
+    "source": "https://raw.githubusercontent.com/nolimits4web/swiper-website/eaf129fdac1621b26915b853651c19b5c80740b4/public/images/favicon.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Official site favicon same exact blob as main logo. Website no dedicated asset license, local preview only pending publication review.",
+    "sha256": "5fb53cc105a556b404f55d2341f5ad08a33a70e50b7e8224a2101e0cd95def36",
+    "sourceSha256": "5fb53cc105a556b404f55d2341f5ad08a33a70e50b7e8224a2101e0cd95def36",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "yjs": {
+    "path": "/assets/ecosystem-brands/yjs.png",
+    "surface": "dark",
+    "guide": "https://github.com/yjs/website/blob/f1fb68d82fa732fdb458d473c1e404cf18cb5651/package.json",
+    "source": "https://raw.githubusercontent.com/yjs/website/f1fb68d82fa732fdb458d473c1e404cf18cb5651/images/logo/yjs-120x120.png",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Official site favicon/README; site package MIT metadata, dedicated asset licence not verified.",
+    "sha256": "4f4128eb7f810a6e75741003cc475b67cd340d8023681988dccee0f3ff000f60",
+    "sourceSha256": "4f4128eb7f810a6e75741003cc475b67cd340d8023681988dccee0f3ff000f60",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardLightSurface": true,
+    "contrastTreatment": "Small white circular card backing only against the dark directory surface; original colored artwork unchanged and not clipped.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "bulma": {
+    "path": "/assets/ecosystem-brands/bulma.svg",
+    "surface": "dark",
+    "guide": "https://bulma.io/brand/",
+    "source": "https://raw.githubusercontent.com/jgthms/bulma/7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6/docs/assets/brand/Bulma%20Icon.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Official downloadable icon; code MIT/docs CC BY-NC-SA scope review before any publication.",
+    "sha256": "631297751f4b9152e878b8dde40f857f10b6f70cc4739be457c8f45ee4e5a040",
+    "sourceSha256": "631297751f4b9152e878b8dde40f857f10b6f70cc4739be457c8f45ee4e5a040",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "publicationReview": {
+      "status": "license-scope-unresolved",
+      "source": "https://bulma.io/brand/",
+      "condition": "Official downloadable icon; code MIT and website documentation CC BY-NC-SA scope differ. Do not treat code license as standalone brand grant. Review applicable noncommercial terms before public distribution."
+    },
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "d3": {
+    "path": "/assets/ecosystem-brands/d3.svg",
+    "surface": "dark",
+    "guide": "https://github.com/d3/d3-logo/tree/6d9c471aa852033501d00ca63fe73d9f8be82d1d",
+    "source": "https://raw.githubusercontent.com/d3/d3-logo/6d9c471aa852033501d00ca63fe73d9f8be82d1d/d3.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Official logo-specific repository; no explicit asset license, unpublished factual preview only.",
+    "sha256": "e633d3d1aae911c04dd3e52c1e9946a054ac8875c3d3e07ccf85ce5716461935",
+    "sourceSha256": "e633d3d1aae911c04dd3e52c1e9946a054ac8875c3d3e07ccf85ce5716461935",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "maplibre-gl-js": {
+    "path": "/assets/ecosystem-brands/maplibre-gl-js.svg",
+    "surface": "dark",
+    "guide": "https://github.com/maplibre/maplibre-gl-js-docs/tree/e916a4cdd671890126f88b26b2b16c04220dc4b0",
+    "source": "https://raw.githubusercontent.com/maplibre/maplibre-gl-js-docs/e916a4cdd671890126f88b26b2b16c04220dc4b0/docs/pages/assets/favicon/maplibregl-favicon.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Official docs favicon; no adopted trademark policy established by this review. Local preview pending distribution review.",
+    "sha256": "098caade38c0b5e5c6c42855ccffdce70a84bdf77f5b9e238bfaab7ecf29a39a",
+    "sourceSha256": "098caade38c0b5e5c6c42855ccffdce70a84bdf77f5b9e238bfaab7ecf29a39a",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "license": "https://raw.githubusercontent.com/maplibre/maplibre-gl-js-docs/e916a4cdd671890126f88b26b2b16c04220dc4b0/LICENSE.txt",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/maplibre-gl-js.txt",
+    "licenseSha256": "d7bd3accb35c0238949a023736066f122276877fb63dd3ea3c06259f40643a74",
+    "licenseType": "BSD-3-Clause (exact MapLibre and Mapbox notices)",
+    "licenseScope": "Exact repository license from the same pinned revision as the artwork; retain its copyright and license text. Do not infer any standalone trademark or artwork grant.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "i18next": {
+    "path": "/assets/ecosystem-brands/i18next-compact.png",
+    "surface": "dark",
+    "guide": "https://github.com/i18next/i18next-resource-translator/blob/main/index.html",
+    "source": "https://raw.githubusercontent.com/i18next/i18next-resource-translator/main/i18next.png",
+    "usage": "Exact current original i18next project compact cow/flask PNG explicitly displayed in official i18next resource translator header next to i18next name/link; original color and shape. Previous wordmark and original DTD-only provenance preserved. Local preview, factual no endorsement; artwork license unresolved for public distribution.",
+    "sha256": "fa10053523e187b58ec84bb6557fc792cfa7f99b5e234b98fcdd3013be8fef23",
+    "sourceSha256": "fa10053523e187b58ec84bb6557fc792cfa7f99b5e234b98fcdd3013be8fef23",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "previousOfficialMark": {
+      "path": "/assets/ecosystem-brands/i18next.svg",
+      "source": "https://raw.githubusercontent.com/i18next/i18next-gitbook/32efcfd9c59ae55cc63a60e633dbc1651c7950ad/assets/img/logo.svg",
+      "sha256": "2ecd1d2d08ca6a5b0bb629340359178c136fb54029a4e366eb7866a4f054e46e",
+      "sourceSha256": "1200fab9f81e15231c28a07974f5cecf9f47d8a2ba9b5679bf0e3c242b05f260",
+      "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Official compact docs logo; asset license unresolved.",
+      "sanitization": "Removed only standard external W3C SVG DOCTYPE; artwork bytes unchanged.",
+      "cardWide": true
+    },
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "leaflet": {
+    "path": "/assets/ecosystem-brands/leaflet.svg",
+    "surface": "dark",
+    "guide": "https://github.com/Leaflet/Leaflet/blob/b6763b89881c3ae46ca3b00a022070558a897224/docs/_layouts/v2.html",
+    "source": "https://leafletjs.com/docs/images/favicon.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Canonical official project favicon as declared by current docs layout. Asset-specific license scope review before publication.",
+    "sha256": "cd8c631d671e043835d468d66791d68027b84515322ee886af9076aad3cc7734",
+    "sourceSha256": "cd8c631d671e043835d468d66791d68027b84515322ee886af9076aad3cc7734",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "quill": {
+    "path": "/assets/ecosystem-brands/quill.ico",
+    "surface": "dark",
+    "guide": "https://raw.githubusercontent.com/slab/quill/539cbffd0a13b18e9c65eb84dd35e6596e403158/packages/website/public/assets/images/favicon.ico",
+    "source": "https://raw.githubusercontent.com/slab/quill/539cbffd0a13b18e9c65eb84dd35e6596e403158/packages/website/public/assets/images/favicon.ico",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Official compact website favicon. Small white backing on this original dark full-color icon ensures legible contrast without recoloring artwork.",
+    "sha256": "477a66645c4a287e28437286cf9b38832abd681e0e1152e584de59bba24b089e",
+    "sourceSha256": "477a66645c4a287e28437286cf9b38832abd681e0e1152e584de59bba24b089e",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "license": "https://raw.githubusercontent.com/slab/quill/539cbffd0a13b18e9c65eb84dd35e6596e403158/LICENSE",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/quill.txt",
+    "licenseSha256": "395c12b616d6f58238b4be39284d4d9221b58dd6e1f1e34d9ab537e34abbb022",
+    "cardLightSurface": true,
+    "contrastTreatment": "Original dark colored mark retains exact source pixels and gains a compact white circular backing (no recolor, no crop).",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "vite-pwa": {
+    "path": "/assets/ecosystem-brands/vite-pwa.svg",
+    "surface": "dark",
+    "guide": "https://raw.githubusercontent.com/vite-pwa/docs/e31ece75414a0c0f7b920abc422ca537587047e9/public/favicon.svg",
+    "source": "https://raw.githubusercontent.com/vite-pwa/docs/e31ece75414a0c0f7b920abc422ca537587047e9/public/favicon.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Official docs favicon; hold if reproduces restricted Vite brand.",
+    "sha256": "43cd3c1d08bafce32ed1bd9374619c6af51934993fea91715c836be4fe754e33",
+    "sourceSha256": "43cd3c1d08bafce32ed1bd9374619c6af51934993fea91715c836be4fe754e33",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "license": "https://raw.githubusercontent.com/vite-pwa/docs/e31ece75414a0c0f7b920abc422ca537587047e9/LICENSE",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/vite-pwa.txt",
+    "licenseSha256": "b702fad0bff2bd12186b3ce2568284a27c617b0cd16264089b730e98ebd8afa0",
+    "cardLightSurface": true,
+    "contrastTreatment": "Small white circular card backing only against the dark directory surface; original colored artwork unchanged and not clipped.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "wayfinder": {
+    "path": "/assets/ecosystem-brands/wayfinder.svg",
+    "surface": "dark",
+    "guide": "https://raw.githubusercontent.com/helmuthdu/vielzeug/a5153fbbfaf7f6b4ceafe043c82f5c3410408dbb/docs/public/logo-wayfinder.svg",
+    "source": "https://raw.githubusercontent.com/helmuthdu/vielzeug/a5153fbbfaf7f6b4ceafe043c82f5c3410408dbb/docs/public/logo-wayfinder.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Official package-specific logo.",
+    "sha256": "364b513f26001dc20df5a359b2f3f9a3a8ce98087900b7ca536b5f393273c8d8",
+    "sourceSha256": "364b513f26001dc20df5a359b2f3f9a3a8ce98087900b7ca536b5f393273c8d8",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "license": "https://raw.githubusercontent.com/helmuthdu/vielzeug/a5153fbbfaf7f6b4ceafe043c82f5c3410408dbb/LICENSE",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/wayfinder.txt",
+    "licenseSha256": "46f3bfdd3c651bc0f38429a05b95edef63223fbc6eeb8106144d7d49eff78cc6",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "zag": {
+    "path": "/assets/ecosystem-brands/zag.png",
+    "surface": "dark",
+    "guide": "https://raw.githubusercontent.com/chakra-ui/zag/18cd20f1785188786068eae5119e8e9d2960ca76/website/public/favicon/android-chrome-192x192.png",
+    "source": "https://raw.githubusercontent.com/chakra-ui/zag/18cd20f1785188786068eae5119e8e9d2960ca76/website/public/favicon/android-chrome-192x192.png",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Official docs app icon.",
+    "sha256": "7a848d554f2445890788ecbc44943c1a83284fd94c14a9486f805a053e10ba39",
+    "sourceSha256": "7a848d554f2445890788ecbc44943c1a83284fd94c14a9486f805a053e10ba39",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "license": "https://raw.githubusercontent.com/chakra-ui/zag/18cd20f1785188786068eae5119e8e9d2960ca76/LICENSE",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/zag.txt",
+    "licenseSha256": "2e9d3d03c7f5bd727f8e53dda3795edc0873e6479d0cb32225b9390c1db72433",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "open-props": {
+    "path": "/assets/ecosystem-brands/open-props.svg",
+    "surface": "dark",
+    "guide": "https://raw.githubusercontent.com/argyleink/open-props/bf862e42689b389c6ad60f1cc93331e073196fb0/docsite/public/favicon.svg",
+    "source": "https://raw.githubusercontent.com/argyleink/open-props/bf862e42689b389c6ad60f1cc93331e073196fb0/docsite/public/favicon.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Official docs favicon.",
+    "sha256": "56ced8300880f6be7c0af85497c9ac20a3fcce980a4ed6fab2f3720cc690e30f",
+    "sourceSha256": "56ced8300880f6be7c0af85497c9ac20a3fcce980a4ed6fab2f3720cc690e30f",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "license": "https://raw.githubusercontent.com/argyleink/open-props/bf862e42689b389c6ad60f1cc93331e073196fb0/LICENSE",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/open-props.txt",
+    "licenseSha256": "fed3aa342094f6bb33701d09133c159a4c124e509ede255a889dd2c28ec3ab6e",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "day-js": {
+    "path": "/assets/ecosystem-brands/day-js.png",
+    "surface": "dark",
+    "guide": "https://raw.githubusercontent.com/dayjs/dayjs-website/6173a2825a608b3aed0d2a3ebc3261e5a04765a1/website/static/img/logo.png",
+    "source": "https://raw.githubusercontent.com/dayjs/dayjs-website/6173a2825a608b3aed0d2a3ebc3261e5a04765a1/website/static/img/logo.png",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Official site configured header icon.",
+    "sha256": "d5747e283915f3e4822941162057ffbb92b3f1d6ba743ee62bdcb3d21909b846",
+    "sourceSha256": "d5747e283915f3e4822941162057ffbb92b3f1d6ba743ee62bdcb3d21909b846",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "license": "https://raw.githubusercontent.com/dayjs/dayjs-website/6173a2825a608b3aed0d2a3ebc3261e5a04765a1/LICENSE",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/day-js.txt",
+    "licenseSha256": "cac75213d6d4881a34f9dd13858dd23cd4471c28f429bfb46a66776078cda0ff",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "dexie": {
+    "path": "/assets/ecosystem-brands/dexie.svg",
+    "surface": "dark",
+    "guide": "https://github.com/dexie/dexie-website-old/tree/d9b76dcace1b613fe83d1c2028ea30b7c61b3173",
+    "source": "https://raw.githubusercontent.com/dexie/dexie-website-old/d9b76dcace1b613fe83d1c2028ea30b7c61b3173/assets/images/dexie-logo-icon.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Original official website icon; current identity and publication rights review.",
+    "sha256": "4b8cc4aaa88be63fc5240b93a94896a6011abcc7a908552535b3fc3eff33bb78",
+    "sourceSha256": "04c8b39f7e1c6bf2d2fbbb1e7ca5c4082b152345a4e045483a02f7c90e5a68ce",
+    "carousel": false,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "sanitization": "Removed only standard external W3C SVG DOCTYPE; artwork bytes unchanged.",
+    "cardTone": "white",
+    "license": "https://raw.githubusercontent.com/dexie/dexie-website-old/d9b76dcace1b613fe83d1c2028ea30b7c61b3173/LICENSE",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/dexie.txt",
+    "licenseSha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+    "licenseType": "Apache-2.0",
+    "licenseScope": "Exact repository license from the same pinned revision as the artwork; retain its copyright and license text. Do not infer any standalone trademark or artwork grant.",
+    "noticeLookup": {
+      "result": "No separate NOTICE found at the three checked exact-revision root paths; this is not a claim that no notice exists elsewhere. Exact upstream LICENSE text retained.",
+      "checks": [
+        {
+          "url": "https://raw.githubusercontent.com/dexie/dexie-website-old/d9b76dcace1b613fe83d1c2028ea30b7c61b3173/NOTICE",
+          "status": 404
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dexie/dexie-website-old/d9b76dcace1b613fe83d1c2028ea30b7c61b3173/NOTICE.txt",
+          "status": 404
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dexie/dexie-website-old/d9b76dcace1b613fe83d1c2028ea30b7c61b3173/NOTICE.md",
+          "status": 404
+        }
+      ]
+    },
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "excluded",
+      "reason": "Retain named factual card only; no decorative carousel use under the reviewed origin/usage scope."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "hey-api": {
+    "path": "/assets/ecosystem-brands/hey-api.png",
+    "surface": "dark",
+    "guide": "https://github.com/hey-api/hey-api/blob/d6ba11fd9ae4f2b707454940121056fdb505235c/packages/nuxt/README.md",
+    "source": "https://heyapi.dev/assets/.gen/logo-astronaut-300w.png",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Official README's astronaut logo. Verify actual source response; local preview only.",
+    "sha256": "793e2db7c8a8a5cf3e016f2271e45d8797992db3a193c179f3f9c2ca07366ed8",
+    "sourceSha256": "793e2db7c8a8a5cf3e016f2271e45d8797992db3a193c179f3f9c2ca07366ed8",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "cypress": {
+    "path": "/assets/ecosystem-brands/cypress.svg",
+    "surface": "dark",
+    "guide": "https://www.cypress.io/press",
+    "source": "https://raw.githubusercontent.com/gilbarbara/logos/875d71c5a8e4aa90a33f8b3ea15b8945de9cc183/logos/cypress-icon.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Recognized SVG Logos reproduction of Cypress's publicly supplied mark; local factual preview; art-specific publication review.",
+    "sha256": "7a54fc1549fa85efb18a3da3aaa3c371a991f6d531febd633afc0143482fc9f0",
+    "sourceSha256": "7a54fc1549fa85efb18a3da3aaa3c371a991f6d531febd633afc0143482fc9f0",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardLightSurface": true,
+    "contrastTreatment": "Small white circular card backing only against the dark directory surface; original colored artwork unchanged and not clipped.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "gsap": {
+    "path": "/assets/ecosystem-brands/gsap-light-card.svg",
+    "surface": "dark",
+    "guide": "https://gsap.com/brand/",
+    "source": "https://raw.githubusercontent.com/gilbarbara/logos/875d71c5a8e4aa90a33f8b3ea15b8945de9cc183/logos/gsap.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Reputable SVG Logos actual dark theme wordmark variant; official brand assets offered. Original aspect.",
+    "sha256": "3b41a89009971509ce933ca2f66dbfbc6ac451f3a10a51d3b8c09fa3ee17880b",
+    "sourceSha256": "3b41a89009971509ce933ca2f66dbfbc6ac451f3a10a51d3b8c09fa3ee17880b",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardWide": true,
+    "cardDark": {
+      "path": "/assets/ecosystem-brands/gsap.svg",
+      "source": "https://raw.githubusercontent.com/gilbarbara/logos/875d71c5a8e4aa90a33f8b3ea15b8945de9cc183/logos/gsap-dark.svg",
+      "sha256": "1437d3bb2357f5ee9245e1faa2a0addf6282cb93193c61999b825d78be678680",
+      "sourceSha256": "1437d3bb2357f5ee9245e1faa2a0addf6282cb93193c61999b825d78be678680"
+    },
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "anime-js": {
+    "path": "/assets/ecosystem-brands/anime-js.svg",
+    "surface": "dark",
+    "guide": "https://github.com/simple-icons/simple-icons/blob/bdb4f106a53f2468024038146b41b590200caa87/DISCLAIMER.md",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/animedotjs.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Recognizable Simple Icons actual mark, source provenance PR13197; project CC0 not blanket brand license, review before publication.",
+    "sha256": "982a384490a8c4aae2488a546c2e63bd85c1013f78b657785cf6d0b0059c66cb",
+    "sourceSha256": "982a384490a8c4aae2488a546c2e63bd85c1013f78b657785cf6d0b0059c66cb",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardTone": "black",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "flowbite": {
+    "path": "/assets/ecosystem-brands/flowbite.svg",
+    "surface": "dark",
+    "guide": "https://flowbite.com/brand/",
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/69f2cee92685f6e933ac7b1d9c9ba81c56568ca2/static/library/flowbite.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Reputable SVGL recognized original mark and official brand domain. Local factual preview; official download returned429 earlier, no retry.",
+    "sha256": "dac0b7e269a3bf98b472508fb5adb1a38144dbd0a9854df8a36937ebb3ed9903",
+    "sourceSha256": "dac0b7e269a3bf98b472508fb5adb1a38144dbd0a9854df8a36937ebb3ed9903",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "motion": {
+    "path": "/assets/ecosystem-brands/motion-light-card.svg",
+    "surface": "dark",
+    "guide": "https://motion.dev/",
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/69f2cee92685f6e933ac7b1d9c9ba81c56568ca2/static/library/motion.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Reputable SVGL authentic Motion library dark theme logo, local preview pending publication review.",
+    "sha256": "ff0bf6947b386cb13f8ae5705a64f200d19a585af37209d4a0d337881565e174",
+    "sourceSha256": "ff0bf6947b386cb13f8ae5705a64f200d19a585af37209d4a0d337881565e174",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardWide": true,
+    "cardDark": {
+      "path": "/assets/ecosystem-brands/motion.svg",
+      "source": "https://raw.githubusercontent.com/pheralb/svgl/69f2cee92685f6e933ac7b1d9c9ba81c56568ca2/static/library/motion_dark.svg",
+      "sha256": "b564c3e99a9766d9eaf8ece7875ee021566d0cd108b5bba0bf24d0fefccceced",
+      "sourceSha256": "b564c3e99a9766d9eaf8ece7875ee021566d0cd108b5bba0bf24d0fefccceced"
+    },
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "fflate": {
+    "path": "/assets/ecosystem-brands/fflate.ico",
+    "surface": "dark",
+    "guide": "https://raw.githubusercontent.com/101arrowz/fflate/cdd3dcc97a2441145b8195fdf11119e9275e95c4/demo/favicon.ico",
+    "source": "https://raw.githubusercontent.com/101arrowz/fflate/cdd3dcc97a2441145b8195fdf11119e9275e95c4/demo/favicon.ico",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Authentic official demo favicon, exact original.",
+    "sha256": "d65e0b843a92bd616da1840ce14715a5a5fdc7c6ab02bb82fd08ca00afa9d87f",
+    "sourceSha256": "d65e0b843a92bd616da1840ce14715a5a5fdc7c6ab02bb82fd08ca00afa9d87f",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "license": "https://raw.githubusercontent.com/101arrowz/fflate/cdd3dcc97a2441145b8195fdf11119e9275e95c4/LICENSE",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/fflate.txt",
+    "licenseSha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551",
+    "cardTone": "black",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "sentry-browser": {
+    "path": "/assets/ecosystem-brands/sentry-browser.svg",
+    "surface": "dark",
+    "guide": "https://sentry.io/branding/",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/sentry.svg",
+    "usage": "Recognizable project mark for factual local directory identification only; no endorsement or affiliation. Review applicable artwork and trademark terms before publication. Reputable actual Sentry glyph; official download settings provide light/dark, transparent Glyph. Public page recommends this for press/partners but no explicit ban on factual local reference. Publication review required.",
+    "sha256": "8ba32902ffbac503784607374f57df5e3cbcf57a99d0adff03e735575500adc6",
+    "sourceSha256": "8ba32902ffbac503784607374f57df5e3cbcf57a99d0adff03e735575500adc6",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardTone": "black",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "vite": {
+    "path": "/assets/ecosystem-brands/vite.svg",
+    "source": "https://raw.githubusercontent.com/vitejs/vite/main/docs/public/logo.svg",
+    "sha256": "4494223d51e62bc6d14fb2399d12de4dae54740c6977ea66b7b6e914913d9367",
+    "sourceSha256": "4494223d51e62bc6d14fb2399d12de4dae54740c6977ea66b7b6e914913d9367",
+    "surface": "dark",
+    "guide": "https://github.com/voidzero-dev/community-design-resources",
+    "usage": "Exact official project docs public mark, actual source blob verified. Noncommercial factual local preview only; no affiliation or endorsement. VoidZero trademark conditions explicitly exclude commercial, promotional or misleading use; do not infer the design asset CC license grants trademark rights.",
+    "carousel": false,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "publicationReview": {
+      "status": "explicit-restriction-review",
+      "source": "https://github.com/voidzero-dev/community-design-resources/blob/55902097229cf01cf2a4ceb376f992f5cf306756/README.md",
+      "condition": "Non-commercial community use is welcome; trademarks may not be used commercially, promotionally or misleadingly, and are not included in the CC BY-NC-SA design asset grant. Resolve whether the eventual public directory use is permitted before public distribution; this local preview remains unchanged."
+    },
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "excluded",
+      "reason": "VoidZero trademark commercial/promotional/misleading-use restriction; keep named local preview card only pending public-use review."
+    },
+    "publicationDisposition": "Named factual noncommercial community reference only; no carousel. VoidZero trademark terms exclude commercial, promotional and misleading use; the design-asset licence does not grant trademark rights."
+  },
+  "vitest": {
+    "path": "/assets/ecosystem-brands/vitest.svg",
+    "source": "https://raw.githubusercontent.com/vitest-dev/vitest/main/docs/public/logo.svg",
+    "sha256": "b2f9ebd9aa52a5c35a91ea14198272602d4cec122030267b560335bcc8d11623",
+    "sourceSha256": "b2f9ebd9aa52a5c35a91ea14198272602d4cec122030267b560335bcc8d11623",
+    "surface": "dark",
+    "guide": "https://github.com/voidzero-dev/community-design-resources",
+    "usage": "Exact official project docs public mark, actual source blob verified. Noncommercial factual local preview only; no affiliation or endorsement. VoidZero trademark conditions explicitly exclude commercial, promotional or misleading use; do not infer the design asset CC license grants trademark rights.",
+    "carousel": false,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "publicationReview": {
+      "status": "explicit-restriction-review",
+      "source": "https://github.com/voidzero-dev/community-design-resources/blob/55902097229cf01cf2a4ceb376f992f5cf306756/README.md",
+      "condition": "Non-commercial community use is welcome; trademarks may not be used commercially, promotionally or misleadingly, and are not included in the CC BY-NC-SA design asset grant. Resolve whether the eventual public directory use is permitted before public distribution; this local preview remains unchanged."
+    },
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "excluded",
+      "reason": "VoidZero trademark commercial/promotional/misleading-use restriction; keep named local preview card only pending public-use review."
+    },
+    "publicationDisposition": "Named factual noncommercial community reference only; no carousel. VoidZero trademark terms exclude commercial, promotional and misleading use; the design-asset licence does not grant trademark rights."
+  },
+  "filepond": {
+    "path": "/assets/ecosystem-brands/filepond-compact.png",
+    "source": "https://pqina.nl/filepond/apple-touch-icon.png",
+    "sha256": "356090047e19a13067dbb51c5b75d1b817e572c584752a256f2d1a3c04374c2e",
+    "sourceSha256": "356090047e19a13067dbb51c5b75d1b817e572c584752a256f2d1a3c04374c2e",
+    "surface": "dark",
+    "guide": "https://pqina.nl/filepond/",
+    "usage": "Actual official FilePond compact 180px touch icon explicitly declared by current public FilePond homepage and docs. Original intrinsic artwork and background unchanged, no invented mark; previous wordmark assets/provenance preserved. Local preview pending public artwork review.",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "previousOfficialMark": {
+      "path": "/assets/ecosystem-brands/filepond.svg",
+      "source": "https://raw.githubusercontent.com/pqina/filepond-github-assets/master/logo.svg",
+      "sha256": "1d0aad4e45d83928a051c6ad9f12d479c555511a93186b1757284ba1530b28ee",
+      "sourceSha256": "9d4dfb419930f4fe90d799077a21cc1d3e138a82d7431d9c2c9702ddef7d9342",
+      "cardDark": {
+        "path": "/assets/ecosystem-brands/filepond-dark-card.svg",
+        "source": "https://raw.githubusercontent.com/pqina/filepond-github-assets/master/logo.svg",
+        "sha256": "8e8508f6da58d1a60d81891160a36f040d4f2ef52bfa51b54e9737d2b691fe51",
+        "sourceSha256": "9d4dfb419930f4fe90d799077a21cc1d3e138a82d7431d9c2c9702ddef7d9342",
+        "sanitization": "Extracted literal original authored standalone day/night SVG from foreignObject theme wrapper; removed only nonvisual night display:none; original paths/colors preserved."
+      },
+      "cardWide": true,
+      "sanitization": "Extracted literal original authored standalone day/night SVG from foreignObject theme wrapper; removed only nonvisual night display:none; original paths/colors preserved.",
+      "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Official project assets; local preview only. Exact inner authored day SVG extracted from original wrapper with same artwork; removed nonvisual display:none from night variant."
+    },
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "universal-router": {
+    "path": "/assets/ecosystem-brands/universal-router.svg",
+    "source": "https://raw.githubusercontent.com/kriasoft/universal-router/02779fb1fb807ee85f8c6b1a93113b95174e8a59/logo.svg",
+    "sha256": "f238f2f5fcd0204a5b8f349fccffa75511f5385a62f5d81e6d05ec8f13a6ffea",
+    "sourceSha256": "f238f2f5fcd0204a5b8f349fccffa75511f5385a62f5d81e6d05ec8f13a6ffea",
+    "surface": "dark",
+    "guide": "https://github.com/kriasoft/universal-router#license",
+    "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Official README logo; source MIT / docs CC BY-SA4; artwork scope pending distribution review.",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "tiptap": {
+    "path": "/assets/ecosystem-brands/tiptap.png",
+    "source": "https://cdn.prod.website-files.com/645a9acecda2e0594fac6126/657b062a9b2afac48c705261_favicon-32x32.png",
+    "sha256": "d1751d9dc28601e2224a320953bec9bbf3ecac28420b7849b4d02bae037951e9",
+    "sourceSha256": "d1751d9dc28601e2224a320953bec9bbf3ecac28420b7849b4d02bae037951e9",
+    "surface": "dark",
+    "guide": "https://tiptap.dev/",
+    "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Canonical Tiptap homepage HTML was fetched and explicitly contained this favicon URL before its exact 528-byte PNG was downloaded; source/served digest verified. Artwork-specific license still unresolved.",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "provenanceVerification": {
+      "method": "Actual official https://tiptap.dev/ homepage response contained the exact CDN favicon path before direct retrieval; fetch-more.py asserted the URL in the HTML and receipts.json recorded the successful 528-byte PNG.",
+      "sourceSha256": "d1751d9dc28601e2224a320953bec9bbf3ecac28420b7849b4d02bae037951e9"
+    },
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "pagefind": {
+    "path": "/assets/ecosystem-brands/pagefind.png",
+    "source": "https://raw.githubusercontent.com/Pagefind/pagefind/189c45f2c8544937d685aad71b0a5f3020f34f97/docs/static/meta/android-chrome-192x192.png",
+    "sha256": "1c792844bf3036724eb9c101036d61872a11c3cdfa76ef4a8310c8c6847a571d",
+    "sourceSha256": "1c792844bf3036724eb9c101036d61872a11c3cdfa76ef4a8310c8c6847a571d",
+    "surface": "dark",
+    "guide": "https://raw.githubusercontent.com/Pagefind/pagefind/189c45f2c8544937d685aad71b0a5f3020f34f97/docs/static/meta/android-chrome-192x192.png",
+    "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Official site app icon.",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardTone": "black",
+    "license": "https://raw.githubusercontent.com/Pagefind/pagefind/189c45f2c8544937d685aad71b0a5f3020f34f97/LICENSE",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/pagefind.txt",
+    "licenseSha256": "4736929bfded122bd969f0621a0d917484b126d981270d68a63ed42cb55503d5",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "ui5-web-components": {
+    "path": "/assets/ecosystem-brands/ui5-web-components.png",
+    "source": "https://raw.githubusercontent.com/UI5/webcomponents/8d4ef22476fb651250b98a37741bf0753c40e091/docs/images/UI5_logo_water.png",
+    "sha256": "5ac3bfb0e695670b9daca6e88981e38f161afb8ea468837570fa20e4ea57f50a",
+    "sourceSha256": "5ac3bfb0e695670b9daca6e88981e38f161afb8ea468837570fa20e4ea57f50a",
+    "surface": "dark",
+    "guide": "https://github.com/UI5/webcomponents/tree/8d4ef22476fb651250b98a37741bf0753c40e091",
+    "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Official UI5 Web Components project artwork, not SAP corporate logo; asset scope review before publication.",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "tabulator": {
+    "path": "/assets/ecosystem-brands/tabulator.png",
+    "source": "https://www.tabulator.info/images/logos/t_square_hollow.png",
+    "sha256": "4e04693e9cd1cf43bb94f3c11e16ee34d2f70b845e7217857ecbd12c82b41e4e",
+    "sourceSha256": "4e04693e9cd1cf43bb94f3c11e16ee34d2f70b845e7217857ecbd12c82b41e4e",
+    "surface": "dark",
+    "guide": "https://www.tabulator.info/images/logos/t_square_hollow.png",
+    "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Official project header square mark explicitly confirmed in actual public HTML",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardLightSurface": true,
+    "contrastTreatment": "Small white circular card backing only against the dark directory surface; original colored artwork unchanged and not clipped.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "media-chrome": {
+    "path": "/assets/ecosystem-brands/media-chrome.svg",
+    "source": "https://raw.githubusercontent.com/muxinc/media-chrome/fb04cf2db4d1fea49eacf52d4e4ebb4668309e68/docs/src/components/Header/AstroLogo.astro",
+    "sha256": "59e64524d814676e2b8faa2a8ec30ea1015d192e187a07d512b002f7b9e3dffe",
+    "sourceSha256": "f620d23973e4ae3c22451c167d7631704e3d863afbf0745d865fe1d22669bfcd",
+    "sanitization": "Standalone literal official 48x48 SVG component; resolved authored size parameter to 48 and currentColor to white, matching original official static logo glyph; exact geometry/colors preserved.",
+    "surface": "dark",
+    "guide": "https://raw.githubusercontent.com/muxinc/media-chrome/fb04cf2db4d1fea49eacf52d4e4ebb4668309e68/docs/src/components/Header/AstroLogo.astro",
+    "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Official project header logo component; inspect literal passive SVG and faithfully preserve original art.",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "license": "https://github.com/muxinc/media-chrome/blob/fb04cf2db4d1fea49eacf52d4e4ebb4668309e68/LICENSE",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/media-chrome.txt",
+    "licenseSha256": "13faec6cc4820429b213665a1fff88e1bcfad5a3aff10956f90dea08bf45e808",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "hls-js": {
+    "path": "/assets/ecosystem-brands/hls-js.svg",
+    "source": "https://github.com/video-dev/hls.js/blob/11ebb651a603b1b1c8c6ea27eb55ea2ca6d86564/docs/logo.svg",
+    "sha256": "dbd1e9e1367b86777bcc5452612fff0a6240b2aece058c4895b0d0e872d49c02",
+    "sourceSha256": "dbd1e9e1367b86777bcc5452612fff0a6240b2aece058c4895b0d0e872d49c02",
+    "surface": "dark",
+    "guide": "https://github.com/video-dev/hls.js/blob/11ebb651a603b1b1c8c6ea27eb55ea2ca6d86564/LICENSE",
+    "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Apache section 6 ordinary descriptive use only; display as named reference, retain NOTICE/copyright if applicable",
+    "carousel": false,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardWide": true,
+    "license": "https://github.com/video-dev/hls.js/blob/11ebb651a603b1b1c8c6ea27eb55ea2ca6d86564/LICENSE",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/hls-js.txt",
+    "licenseSha256": "ca8773cf798c7ed997d4dd7c8e23c348699f8d5b7462636694cc14de6cda12db",
+    "noticeLookup": {
+      "result": "No separate NOTICE found at the three checked exact-revision root paths; this is not a claim that no notice exists elsewhere. Exact upstream LICENSE text retained.",
+      "checks": [
+        {
+          "url": "https://raw.githubusercontent.com/video-dev/hls.js/11ebb651a603b1b1c8c6ea27eb55ea2ca6d86564/NOTICE",
+          "status": 404
+        },
+        {
+          "url": "https://raw.githubusercontent.com/video-dev/hls.js/11ebb651a603b1b1c8c6ea27eb55ea2ca6d86564/NOTICE.txt",
+          "status": 404
+        },
+        {
+          "url": "https://raw.githubusercontent.com/video-dev/hls.js/11ebb651a603b1b1c8c6ea27eb55ea2ca6d86564/NOTICE.md",
+          "status": 404
+        }
+      ]
+    },
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "excluded",
+      "reason": "Prior explicitly narrow Apache descriptive named-card scope; avoid unlabeled decorative use."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "fast-check": {
+    "path": "/assets/ecosystem-brands/fast-check.svg",
+    "source": "https://raw.githubusercontent.com/dubzzz/fast-check/c9cedc4152d56a189f2c941ee023d1b543fb2f99/website/static/img/mug.svg",
+    "sha256": "a36714a9a5bf86a57b0f8860d186a70e66aca9cb28b1c175f37bf1ef3bd7acd6",
+    "sourceSha256": "a36714a9a5bf86a57b0f8860d186a70e66aca9cb28b1c175f37bf1ef3bd7acd6",
+    "surface": "dark",
+    "guide": "https://github.com/dubzzz/fast-check/blob/c9cedc4152d56a189f2c941ee023d1b543fb2f99/website/docusaurus.config.ts",
+    "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Official exact site config explicitly labels 40px logo; compact mug mark.",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "license": "https://raw.githubusercontent.com/dubzzz/fast-check/c9cedc4152d56a189f2c941ee023d1b543fb2f99/LICENSE",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/fast-check.txt",
+    "licenseSha256": "b2bd24f5c975f659433271170b17e0a769b12ef8065bbca6dcd5511d57e94ce0",
+    "licenseType": "MIT",
+    "licenseScope": "Exact repository license from the same pinned revision as the artwork; retain its copyright and license text. Do not infer any standalone trademark or artwork grant.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "radix-colors": {
+    "path": "/assets/ecosystem-brands/radix-colors.svg",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/radixui.svg",
+    "sha256": "9e1ac441029b2e0412a4d39a16f944b393d8688bbf6cbaf8ffa8555fc03c51e5",
+    "sourceSha256": "9e1ac441029b2e0412a4d39a16f944b393d8688bbf6cbaf8ffa8555fc03c51e5",
+    "surface": "dark",
+    "guide": "https://www.radix-ui.com/colors",
+    "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Exact reputable Simple Icons Radix family symbol; Colors is named product in same brand, no claim package-specific logo.",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardTone": "black",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "instantsearch-js": {
+    "path": "/assets/ecosystem-brands/instantsearch-js.svg",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/bdb4f106a53f2468024038146b41b590200caa87/icons/algolia.svg",
+    "sha256": "e8e2ceeccecf49866ef4e7ac85018b54d4d0cbe3ccf2f63be407324bd2a59f40",
+    "sourceSha256": "e8e2ceeccecf49866ef4e7ac85018b54d4d0cbe3ccf2f63be407324bd2a59f40",
+    "surface": "dark",
+    "guide": "https://algolia.frontify.com/d/1AZwVNcFZiu7/style-guide#/basics/algolia-logo",
+    "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Exact reputable Simple Icons Algolia family glyph identifying Algolia InstantSearch.js, local preview only; public brand guideline review.",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardTone": "black",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "oidc-client-ts": {
+    "path": "/assets/ecosystem-brands/oidc-client-ts.png",
+    "source": "https://avatars.githubusercontent.com/u/91952704?v=4",
+    "sha256": "282d815b586a077e07e6e68006db1491a55343db64c83a7b4952eb90d0a64a95",
+    "sourceSha256": "282d815b586a077e07e6e68006db1491a55343db64c83a7b4952eb90d0a64a95",
+    "surface": "dark",
+    "guide": "https://github.com/authts",
+    "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Official project-family owner avatar authTS; only if recognizably actual logo.",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "gridstack": {
+    "path": "/assets/ecosystem-brands/gridstack.png",
+    "source": "https://avatars.githubusercontent.com/u/31674162?v=4",
+    "sha256": "1ed510f99dc10576b0cf91dd07d893377658310cf87f3e5f43787aeb61e083b8",
+    "sourceSha256": "1ed510f99dc10576b0cf91dd07d893377658310cf87f3e5f43787aeb61e083b8",
+    "surface": "dark",
+    "guide": "https://github.com/gridstack",
+    "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Official project organization avatar, use only if genuine recognizable project mark.",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "fullcalendar": {
+    "path": "/assets/ecosystem-brands/fullcalendar.png",
+    "source": "https://raw.githubusercontent.com/fullcalendar/fullcalendar-docs/7002b9f598136ac9477b67cfbb5b8d907b1d7bd7/src/styles/images/logo-64x64.png",
+    "sha256": "fd8762b3c5c43e1f4027b46884778b6ba840425f55bd2f2a4cfb499845ca1ee2",
+    "sourceSha256": "fd8762b3c5c43e1f4027b46884778b6ba840425f55bd2f2a4cfb499845ca1ee2",
+    "surface": "dark",
+    "guide": "https://github.com/fullcalendar/fullcalendar-docs",
+    "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Official docs topbar brand mark explicitly rendered 32px in source.",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "isorouter-core": {
+    "path": "/assets/ecosystem-brands/isorouter-core.svg",
+    "source": "https://raw.githubusercontent.com/pidkhvatylin-my/isorouter/b7a48e1ebc8bc32975ee0a1e177981f4fd4f72ef/public/logo-light.svg",
+    "sha256": "97c34d46785539199f4196924950521f54eef978894d6641164ed9788d31ad2f",
+    "sourceSha256": "97c34d46785539199f4196924950521f54eef978894d6641164ed9788d31ad2f",
+    "surface": "dark",
+    "guide": "https://github.com/pidkhvatylin-my/isorouter",
+    "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Official package alternate light-surface logo.",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardDark": {
+      "path": "/assets/ecosystem-brands/isorouter-core-dark-card.svg",
+      "source": "https://raw.githubusercontent.com/pidkhvatylin-my/isorouter/b7a48e1ebc8bc32975ee0a1e177981f4fd4f72ef/public/logo.svg",
+      "sha256": "7f44dc519cb62357b276bb8b0a9487df6a3034231df89d8261410d895f9e458e",
+      "sourceSha256": "7f44dc519cb62357b276bb8b0a9487df6a3034231df89d8261410d895f9e458e"
+    },
+    "license": "https://raw.githubusercontent.com/pidkhvatylin-my/isorouter/b7a48e1ebc8bc32975ee0a1e177981f4fd4f72ef/LICENSE",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/isorouter-core.txt",
+    "licenseSha256": "29bd16d9bcf02edf8f4785858f5c1bdc63f62c4aeae96731488c5ee991c2193d",
+    "licenseType": "MIT",
+    "licenseScope": "Exact repository license from the same pinned revision as the artwork; retain its copyright and license text. Do not infer any standalone trademark or artwork grant.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "form-io": {
+    "path": "/assets/ecosystem-brands/form-io.svg",
+    "source": "https://raw.githubusercontent.com/formio/formio/8b9fe9a29dfcd452f1ab7385b8921b06b70eb6dc/portal/public/icon-formio-small.svg",
+    "sha256": "bfed43fd02453683e9e454e0fe83ef99868a660899f964e8d82fdec1f8bef4ad",
+    "sourceSha256": "bfed43fd02453683e9e454e0fe83ef99868a660899f964e8d82fdec1f8bef4ad",
+    "surface": "dark",
+    "guide": "https://github.com/formio/formio",
+    "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Exact official portal compact icon original, local factual preview only.",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardLightSurface": true,
+    "contrastTreatment": "Small white circular card backing only against the dark directory surface; original colored artwork unchanged and not clipped.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "editor-js": {
+    "path": "/assets/ecosystem-brands/editor-js.png",
+    "source": "https://avatars.githubusercontent.com/u/27892231?v=4",
+    "sha256": "023892b0f06bc25fd319f936c2b69b48a16125a3a5311b8e340af5df453dc6f3",
+    "sourceSha256": "023892b0f06bc25fd319f936c2b69b48a16125a3a5311b8e340af5df453dc6f3",
+    "surface": "dark",
+    "guide": "https://github.com/editor-js",
+    "usage": "Actual project or explicitly identified product-family mark for factual local directory identification; no affiliation or endorsement. Publication rights review required. Official dedicated tools organization linked by Editor.js README; use only if genuinely distinct compact mark.",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "pdf-js": {
+    "path": "/assets/ecosystem-brands/pdf-js.svg",
+    "surface": "dark",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Pdf-js_logo.svg",
+    "guide": "https://commons.wikimedia.org/wiki/File:Pdf-js_logo.svg",
+    "sourceSha256": "f6d5f43b3a055eb08048cb9baffa706d7f5e6adb34c64b84b3ac10496626e7e3",
+    "sha256": "f6d5f43b3a055eb08048cb9baffa706d7f5e6adb34c64b84b3ac10496626e7e3",
+    "license": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "licenseType": "CC BY-SA 2.5 Generic",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/pdf-js.txt",
+    "licenseSha256": "e90148547c44ca5725e89e22c570f13c8821177321968ed709e0469487e5c8c1",
+    "licenseScope": "Wikimedia original logo file specifically attributed to Mozilla Foundation and CC BY-SA 2.5. Unmodified original; visible credit+license link and non-affiliation notice retained.",
+    "usage": "Actual PDF.js project mark identified by original source and attribution. Mozilla policy permits truthful visual reference to applicable Mozilla technology; card-only, non-affiliation, adequate spacing, no modifications or promotional brand garden. Local preview only pending public review.",
+    "carousel": false,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "publicationReview": {
+      "source": "https://www.mozilla.org/en-US/foundation/trademarks/policy/",
+      "status": "conditional-current-layout",
+      "condition": "Truthful factual PDF.js project reference, not Mozilla corporate mark; unchanged original, visible attribution and license link, no affiliation or endorsement, no carousel. Current direct official logo fetch timed out; original authentic attributed Wikimedia asset verified instead."
+    },
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "excluded",
+      "reason": "Existing Mozilla factual named-card scope with attribution/disclaimer; avoid unlabeled decorative use."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "skeletor": {
+    "path": "/assets/ecosystem-brands/skeletor.svg",
+    "source": "https://raw.githubusercontent.com/conversejs/skeletor/9cd4ef65b64c079ba21f2c08e2bcc3807c7a6e76/images/skeletor-logo.svg",
+    "sha256": "85aa06cc6b05bb65f20b62bff5668ab73864513e811e69bdff6b9441a1a66a51",
+    "sourceSha256": "85aa06cc6b05bb65f20b62bff5668ab73864513e811e69bdff6b9441a1a66a51",
+    "surface": "dark",
+    "guide": "https://github.com/conversejs/skeletor/blob/9cd4ef65b64c079ba21f2c08e2bcc3807c7a6e76/README.md",
+    "usage": "Original actual current repo-authored generic cream skull on purple tile, literal SVG geometry with named skull/eye/nose/teeth paths, not screenshot or external franchise character art. Exact MIT repository notice retained; possible name/franchise rights remain unresolved before publication. Card-only factual library identity, no affiliation.",
+    "carousel": false,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "license": "https://raw.githubusercontent.com/conversejs/skeletor/9cd4ef65b64c079ba21f2c08e2bcc3807c7a6e76/LICENSE",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/skeletor.txt",
+    "licenseSha256": "7326bd7c843c377809ed5e4e52384331bb0f0e257d5afc9be93da3a2c78ec438",
+    "licenseScope": "Exact repository license text retained; trademark and artwork rights reviewed separately.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "excluded",
+      "reason": "Retain named factual card only; no decorative carousel use under the reviewed origin/usage scope."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "playwright": {
+    "path": "/assets/ecosystem-brands/playwright.svg",
+    "source": "https://raw.githubusercontent.com/microsoft/playwright.dev/main/static/img/playwright-logo.svg",
+    "sha256": "6b0a4367bdeab10995bc239278f04c68c10e48adbec15e799e01909a0d66dcb9",
+    "sourceSha256": "6b0a4367bdeab10995bc239278f04c68c10e48adbec15e799e01909a0d66dcb9",
+    "surface": "dark",
+    "guide": "https://github.com/microsoft/playwright/issues/32888",
+    "usage": "Official Playwright project-specific paired masks, unmodified original SVG from exact docs asset cited by contributor Simon Knott (Oct 2024) in response to community docs/articles/badge use. Individual factual use differs from recoloring/third-party icon pack distribution; public context and Microsoft mark terms still review-required. Not corporate Microsoft logo, no endorsement. Card-only.",
+    "carousel": false,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "cardLightSurface": true,
+    "contrastTreatment": "Small white circular card backing only against the dark directory surface; original colored artwork unchanged and not clipped.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "excluded",
+      "reason": "Retain named factual card only; no decorative carousel use under the reviewed origin/usage scope."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  },
+  "storybook": {
+    "path": "/assets/ecosystem-brands/storybook.svg",
+    "source": "https://raw.githubusercontent.com/storybookjs/brand/6f4d67f65f8275c53c310a73a8da6c6e96c8488c/icon/icon-storybook-default.svg",
+    "sha256": "3ffa91f9c0d438f3754e56fcdc4f7a3b1d5b7eefaa89a573542eb1f92d8214b1",
+    "sourceSha256": "3ffa91f9c0d438f3754e56fcdc4f7a3b1d5b7eefaa89a573542eb1f92d8214b1",
+    "surface": "dark",
+    "guide": "https://github.com/storybookjs/brand/blob/6f4d67f65f8275c53c310a73a8da6c6e96c8488c/README.md",
+    "usage": "Official Storybook compact icon from brand repository explicitly offering assets for websites and articles; original exact mark identifying Storybook technology. Marionette maintained integration package/guide association and machine title preserved; no claim of Storybook ownership or affiliation.",
+    "carousel": true,
+    "previewOnly": true,
+    "distributionReviewNeeded": true,
+    "license": "https://raw.githubusercontent.com/storybookjs/brand/6f4d67f65f8275c53c310a73a8da6c6e96c8488c/LICENSE",
+    "licenseType": "MIT",
+    "licenseNotice": "/assets/ecosystem-brands/licenses/storybook.txt",
+    "licenseSha256": "9e6bd0d36df5bab977b665533151e0a6ddd81e6a64fb21a33213216d1e2d08ad",
+    "licenseScope": "Exact repository license text retained; trademark and artwork rights reviewed separately.",
+    "carouselReview": {
+      "scope": "factual-ecosystem-directory",
+      "status": "eligible",
+      "reason": "Verified recognizable authentic project or product-family mark; no specific decorative-use prohibition established by local review. Identifies ecosystem library, not endorsement. Public artwork/trademark conditions and preview flags unchanged."
+    },
+    "publicationDisposition": "Named factual project identification; no relationship or endorsement implied. Recorded source and artwork-specific terms remain authoritative."
+  }
+}

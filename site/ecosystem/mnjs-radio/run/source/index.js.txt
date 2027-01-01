@@ -1,0 +1,25 @@
+import { Region, View, setDomApi } from 'marionette';
+import { Radio } from '@mnjs/radio';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+const channel = Radio.channel('demo-preferences');
+const settings = { theme: 'Light', getTheme() { return this.theme; } };
+channel.reply('theme', settings.getTheme, settings);
+const Panel = View.extend({
+  initialize() {
+    this.theme = channel.request('theme');
+    this.listenTo(channel, 'theme:changed', this.changeTheme);
+  },
+  templateContext() { return { theme: this.theme }; },
+  template: ({ theme }) => html`<p role="status" class="theme-preview ${theme.toLowerCase()}">Theme: ${theme}</p>`,
+  changeTheme(theme) { this.theme = theme; this.render(); },
+});
+const region = new Region({ el: '#app' });
+document.querySelector('#change').addEventListener('click', () => {
+  settings.theme = settings.theme === 'Light' ? 'Dark' : 'Light';
+  channel.trigger('theme:changed', settings.theme);
+});
+document.querySelector('#show').addEventListener('click', () => region.show(new Panel()));
+document.querySelector('#empty').addEventListener('click', () => region.empty());
+region.show(new Panel());

@@ -1,0 +1,47 @@
+import {Virtualizer, elementScroll, observeElementRect, observeElementOffset} from '@tanstack/virtual-core';
+
+// Framework-independent direct recipe: one owner, one attached virtualizer.
+// The consumer commits markup and returns the measured, connected rows.
+export function createVirtualController({getScrollElement,getRows,key,estimateSize,horizontal=false,overscan=2,render,onStats=()=>{}}) {
+  let engine, dispose, frame=0, epoch=0, rows=[], getItemKey, renders=0, callbacks=0, staleCallbacks=0;
+  const diagnostics=()=>({active:!!engine,renders,callbacks,staleCallbacks,itemCount:rows.length,measuredElements:engine?.elementsCache.size??null,scrollOffset:engine?.scrollOffset??null});
+  function publish(){onStats(diagnostics());}
+  function schedule(){
+    if(!engine || frame) return;
+    const owner=epoch;
+    frame=requestAnimationFrame(()=>{
+      frame=0;
+      if(!engine || owner!==epoch) return;
+      commit();
+    });
+  }
+  function options(){
+    const owner=epoch;
+    return {count:rows.length,getScrollElement,getItemKey,estimateSize,horizontal,overscan,observeElementRect,observeElementOffset,scrollToFn:elementScroll,
+      onChange(){if(!engine || owner!==epoch){staleCallbacks++;return;} callbacks++;schedule();}};
+  }
+  function snapshot(){
+    const next=Array.from(getRows());
+    if(next.length!==rows.length||next.some((row,index)=>key(row)!==key(rows[index]))) {
+      const keys=next.map(key); getItemKey=index=>keys[index];
+    }
+    rows=next;
+  }
+  function commit(){
+    const current=engine;
+    if(!current) return;
+    renders++;
+    const nodes=render({rows,items:current.getVirtualItems(),totalSize:current.getTotalSize()});
+    if(engine!==current) return;
+    current.measureElement(null);
+    for(const node of nodes) current.measureElement(node);
+    current._willUpdate();
+    publish();
+  }
+  return {
+    start(){if(engine) return; if(!getScrollElement()?.isConnected) return; epoch++; snapshot(); getItemKey??=index=>key(rows[index]); engine=new Virtualizer(options());dispose=engine._didMount();engine._willUpdate();schedule();publish();},
+    update(){if(!engine)return;snapshot();engine.setOptions(options());schedule();},
+    stop(){if(!engine)return;epoch++;if(frame)cancelAnimationFrame(frame);frame=0;const old=engine;engine=undefined;dispose();dispose=undefined;old.measureElement(null);rows=[];getItemKey=undefined;publish();},
+    diagnostics,
+  };
+}

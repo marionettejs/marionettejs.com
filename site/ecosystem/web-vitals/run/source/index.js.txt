@@ -1,0 +1,40 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import { onLCP } from 'web-vitals';
+// Register the browser metric once for the page, not on every View mount.
+let observed;
+const observers = new Set();
+const supported = globalThis.PerformanceObserver?.supportedEntryTypes.includes('largest-contentful-paint');
+function formatMetric() {
+  return observed === undefined
+    ? supported ? 'Waiting for a browser LCP observation' : 'LCP is not exposed in this context'
+    : Math.round(observed) + ' ms (observed LCP)';
+}
+if (supported) {
+  onLCP(metric => {
+    observed = metric.value;
+    for (const update of observers) update();
+  }, { reportAllChanges: true });
+}
+const Metric = View.extend({
+  template: () => html`<h2>Largest Contentful Paint</h2>
+    <output aria-live="polite"></output><p>This sample is not a site performance score.</p>`,
+  onAttach() {
+    this.update = () => this.el.querySelector('output').textContent = formatMetric();
+    observers.add(this.update);
+    this.update();
+  },
+  onRender() { if (this.update) this.update(); },
+  stopObserving() { observers.delete(this.update); this.update = undefined; },
+  onBeforeDetach() { this.stopObserving(); },
+  onBeforeDestroy() { this.stopObserving(); },
+});
+const createView = () => new Metric();
+const region = new Region({ el: '#owner' });
+function mount() { if (!region.hasView()) region.show(createView()); }
+function destroy() { region.empty(); }
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+mount();
