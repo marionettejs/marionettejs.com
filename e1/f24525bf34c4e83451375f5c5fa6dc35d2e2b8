@@ -1,0 +1,20 @@
+content/examples.mjs
+  h_0f06c286dda36f 59
+site/assets/motion.js
+  h_0f06c286dda36f 6,114-117,123-126
+site/assets/night.css
+  h_0f06c286dda36f 286-287
+test/browser/hero.mjs
+  h_0f06c286dda36f 93-119,133-136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e1f24525bf34c4e83451375f5c5fa6dc35d2e2b8",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
