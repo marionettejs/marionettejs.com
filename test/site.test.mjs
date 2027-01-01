@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import { newsPosts } from '../content/news.mjs';
 import assert from 'node:assert/strict';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -33,19 +33,40 @@ const installedPackage=JSON.parse(await readFile(resolve(root,'node_modules/mari
 const catalog=JSON.parse(await readFile(resolve(out,'docs/diagnostics.json'),'utf8'));
 const routes=['news/index.html',...newsPosts.map(post => `${post.path.slice(1)}index.html`),'case-studies/index.html','case-studies/realworld/index.html','case-studies/roundingwell/index.html','case-studies/vikunja/index.html','demos/index.html','errors/index.html',...catalog.diagnostics.map(entry=>`errors/${entry.code}/index.html`),'thanks/index.html','index.html','why/index.html','404.html',...documentationPages.map(page=>`${page.route}/index.html`)];
 
-test('documentation embeds the branded Context7 widget without changing Markdown', async () => {
-  for (const page of documentationPages) {
-    const html = await readFile(resolve(out, `${page.route}/index.html`), 'utf8');
-    assert.equal((html.match(/src="https:\/\/context7.com\/widget.js"/g) || []).length, 1, page.route);
+test('shared pages include one branded Context7 widget; standalone and machine artifacts exclude it', async () => {
+  const widget = /src="https:\/\/context7.com\/widget.js"/g;
+  const representative = ['index.html','why/index.html','ecosystem/index.html','ecosystem/zag/index.html','demos/index.html','news/index.html','news/the-ecosystem-was-already-there/index.html','privacy/index.html','docs/index.html','404.html'];
+  const shared = new Set();
+  for (const route of await readdir(out,{ recursive:true })) {
+    if (!route.endsWith('.html')) continue;
+    const html = await readFile(resolve(out,route),'utf8');
+    const usesShell = html.includes('<header class="site-header">');
+    assert.equal((html.match(widget) || []).length, usesShell ? 1 : 0, route);
+    if (!usesShell) continue;
+    shared.add(route);
     assert.match(html, /<script async src="https:\/\/context7.com\/widget.js"/);
     assert.match(html, /data-library="\/marionettejs\/marionette"/);
     assert.match(html, /data-color="#b4232d" data-position="bottom-right"/);
     assert.match(html, /data-placeholder="Ask about Marionette v5…"/);
     assert.match(html, /Questions are sent to Context7\./);
+  }
+  for (const route of representative) assert.ok(shared.has(route),route);
+  for (const route of ['ecosystem/zag/run/index.html','zh-CN/news/react-show-your-work/index.html']) {
+    const html=await readFile(resolve(out,route),'utf8');
+    assert.ok(!html.includes('context7.com/widget.js'),route);
+  }
+  for (const page of documentationPages) {
+    assert.ok(shared.has(`${page.route}/index.html`),page.route);
     const markdownPath = page.route === 'docs' ? 'docs/index.md' : `${page.route}.md`;
     assert.ok(!(await readFile(resolve(out, markdownPath), 'utf8')).includes('context7.com/widget.js'));
   }
-  assert.ok(!(await readFile(resolve(out, 'index.html'), 'utf8')).includes('context7.com/widget.js'));
+  for(const path of ['llms.txt','docs/llms.txt','ecosystem/catalog.json','ecosystem/revision.json','ecosystem/zag/guide.md']) {
+    assert.ok(!(await readFile(resolve(out,path),'utf8')).includes('context7.com/widget.js'),path);
+  }
+  const privacy=await readFile(resolve(out,'privacy/index.html'),'utf8');
+  assert.ok(privacy.includes('available on ordinary pages using the shared site layout'));
+  assert.ok(privacy.includes('Messages you submit are sent to Context7'));
+  assert.ok(privacy.includes('The controls above apply to PostHog only.'));
 });
 
 test('every built page has valid local links, fragments, and asset references',async()=>{

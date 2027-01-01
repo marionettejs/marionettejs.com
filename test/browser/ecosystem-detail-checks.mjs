@@ -153,8 +153,8 @@ export async function checkEcosystemDetails({ browser, base, localOnly, screensh
   await dynamic.getByRole('button',{name:'Copy installation command',exact:true}).click();
   await dynamic.getByText('Select the code to copy manually.',{exact:true}).waitFor();
   assert.deepEqual(errors,[]);
-  // The existing shared page shell loads Context7 analytics; localOnly blocks it.
-  assert.ok(unsolicited.every(url=>url==='https://context7.com/docs7-analytics.js'),'no additional external requests before explicit launch');
+  // The shared shell loads Context7 analytics and chat; localOnly intercepts both without egress.
+  assert.ok(unsolicited.every(url=>['https://context7.com/docs7-analytics.js','https://context7.com/widget.js'].includes(url)),'no unrelated external requests before explicit launch');
   await dynamic.close();
 
   const noJS=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844},reducedMotion:'reduce'});

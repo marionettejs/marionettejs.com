@@ -132,16 +132,18 @@ The old owner-run benchmarks were [deprecated by Context7](https://github.com/up
 There is currently no documented public benchmark trigger. The API may return zero
 while the dashboard says no benchmark data; this is not a measured failure score.
 
-Documentation HTML also embeds the optional Context7 chat widget with Marionette's
+All ordinary pages using the shared site layout also embed the optional Context7 chat widget with Marionette's
 red, a bottom-right position and a short branded welcome. It uses the public library
 ID, never the CI API key. Enable it in the owner dashboard's Chat tab and allow
 `marionettejs.com` and the public aliases where it should work. Its current script
 sends chat messages to Context7 when visitors submit them; the welcome states this.
 The configured library follows the indexed default branch. Check answers against
 the docs version shown on the page, especially before a new release is published.
-Ordinary docs, Markdown and search work without the widget. The documentation
-browser suite checks this by blocking its script; verify the actual widget on the
-allowed deployed domain after merging. Chat billing is not specified in the widget
+The shared layout loads the widget script from Context7. Standalone demo runtimes,
+embedded previews, the separate localized article layout, Markdown and machine
+artifacts do not include the widget. Public pages, documentation and search remain
+usable without it. Browser checks intercept the script locally or block it; verify
+the actual widget on the allowed deployed domain after merging. Chat billing is not specified in the widget
 guide; do not infer it from API or private-parsing prices.
 
 All HTML pages include the deferred Docs7 analytics script for connected site
