@@ -17,6 +17,8 @@ export const home = {title:`Marionette — The frontend framework for coding age
 </section>
 ${invitation}
 </div>
+<p id="lifecycle" class="legacy-home-anchor">The Region lifecycle illustration is now on <a class="text-link" href="/why/#lifecycle">Why Marionette →</a></p>
+<p id="ownership" class="legacy-home-anchor">Explore application ownership on <a class="text-link" href="/why/#agents">Why Marionette →</a></p>
 <section class="night-honesty" aria-labelledby="honesty-title"><p class="eyebrow">REASONABLE SUPERVISION</p><h2 id="honesty-title">We’re optimistic<br>about agents.<br><em>We’ve also read<br>the diffs.</em></h2><div><p>An agent can write the next feature. You should be able to follow what changed.</p><p>Marionette makes ownership explicit, gives changes a place to belong, and keeps the structure visible to whoever reads the diff.</p><p>Our RealWorld case study follows an agent-built Conduit application through implementation, review, and a measured comparison with other examples.</p><a class="text-link" href="/case-studies/realworld/">Read the RealWorld case study →</a></div><span class="honesty-mark" aria-hidden="true">*</span></section>
 <section class="night-closing" aria-labelledby="v5-title"><div class="hero-ambient" aria-hidden="true"><div class="hero-ambient-light"></div><div class="hero-ambient-texture"></div></div><p class="eyebrow">Yes, That Marionette. Est 2011</p><h2 id="v5-title">A familiar name.<br><em>Fewer strings attached.</em></h2><p>No Backbone, jQuery, or Underscore required.</p><a class="text-link" href="/why/#integrations">Pick your tools <span aria-hidden="true">↗</span></a></section>
 ${demosInvitation}

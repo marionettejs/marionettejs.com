@@ -123,6 +123,8 @@ body { -webkit-font-smoothing:antialiased; }
  .story-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"controls" "scene" "status"; padding:16px; gap:12px; }
  .ownership-scene { max-width:340px; margin-inline:auto; }
 }
+.legacy-home-anchor { display:none; }
+.legacy-home-anchor:target { display:block; max-width:1200px; margin:0 auto; padding:24px 5%; border-top:1px solid var(--line); }
 .night-honesty { position:relative; overflow:hidden; padding:90px max(5%,calc((100vw - 1200px)/2)); background:#e24c40; color:#1c1414; display:grid; grid-template-columns:1.2fr 1fr; gap:30px 9%; }
 .night-honesty>.eyebrow { grid-column:1/-1; color:#55221e; }
 .night-honesty h2 { font-size:clamp(3.3rem,5.3vw,5.5rem); font-weight:600; line-height:1.02; position:relative; z-index:1; }

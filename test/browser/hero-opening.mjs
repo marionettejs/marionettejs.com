@@ -115,6 +115,20 @@ try {
     assert.equal(await code.evaluate(el => el === document.activeElement), true);
     assert.equal(await page.locator('body').evaluate(el => el.scrollWidth <= innerWidth), true);
     await page.screenshot({ path: `output/playwright/hero-opening-${javaScriptEnabled ? 'module-failure' : 'no-js'}.png` });
+    assert.equal(await page.locator('.legacy-home-anchor:visible').count(), 0);
+    if (javaScriptEnabled) await page.route('**/assets/site.js*', route => route.abort());
+    for (const [fragment, destination] of [['lifecycle', 'lifecycle'], ['ownership', 'agents']]) {
+      // A full navigation makes the broken site entry load independent of the
+      // preceding hero-code failure or the no-JS page.
+      await page.goto(base + '/why/');
+      await page.goto(base + '/#' + fragment);
+      const fallback = page.locator('#' + fragment + ':target');
+      await fallback.waitFor({ state: 'visible' });
+      assert.equal(await page.locator('.legacy-home-anchor:visible').count(), 1);
+      await fallback.getByRole('link').click();
+      await page.waitForURL('**/why/#' + destination);
+      assert.equal(await page.locator('#' + destination).isVisible(), true);
+    }
     await page.close();
   }
   console.log('PASS no-JS and failed code-module fallback: readable indented code, keyboard access and no horizontal overflow');
