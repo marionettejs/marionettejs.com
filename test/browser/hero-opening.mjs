@@ -125,6 +125,7 @@ try {
       const fallback = page.locator('#' + fragment + ':target');
       await fallback.waitFor({ state: 'visible' });
       assert.equal(await page.locator('.legacy-home-anchor:visible').count(), 1);
+      assert.equal(await fallback.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto', 'Legacy fragment navigation settles immediately');
       await fallback.getByRole('link').click();
       await page.waitForURL('**/why/#' + destination);
       assert.equal(await page.locator('#' + destination).isVisible(), true);
