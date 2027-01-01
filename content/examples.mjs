@@ -56,6 +56,7 @@ const playbill = `<svg class="home-playbill" viewBox="0 0 480 278" aria-hidden="
 
 export const demosInvitation = `
 <section class="home-demos" id="demos" aria-labelledby="home-demos-title">
+  <div class="hero-ambient" aria-hidden="true"><div class="hero-ambient-light"></div><div class="hero-ambient-texture"></div></div>
   <a class="home-demos-copy" href="/demos/prompt-desk/">
     <div><p class="eyebrow">FEATURED DEMO</p><h2 id="home-demos-title">Prompt <em>Desk</em></h2>
       <p>Run the show for <em>No Strings Attached</em>. See how an agent added shift handover, then ask yours for an <strong>Unclaimed</strong> tab to find notes nobody’s taken.</p>

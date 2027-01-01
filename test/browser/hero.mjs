@@ -90,6 +90,33 @@ try {
   assert.match(await source().textContent(), /prepareStart\(_options, \{ signal \}\)/);
   await page.locator('.motion-toggle:visible').waitFor();
   assert.equal(await page.locator('[data-story], .structure-map').count(), 0);
+  const sharedAmbient = () => page.evaluate(() => {
+    const style = selector => {
+      const ambient = document.querySelector(selector + ' .hero-ambient');
+      const light = ambient.querySelector('.hero-ambient-light');
+      const texture = ambient.querySelector('.hero-ambient-texture');
+      const lightStyle = getComputedStyle(light);
+      const glowStyle = getComputedStyle(light, '::after');
+      const textureStyle = getComputedStyle(texture);
+      const bounds = light.getBoundingClientRect();
+      return {
+        light: lightStyle.backgroundImage,
+        glow: glowStyle.backgroundImage,
+        mask: glowStyle.maskImage,
+        scale: glowStyle.maskSize,
+        texture: textureStyle.maskImage,
+        texturePosition: textureStyle.maskPosition,
+        textureOpacity: textureStyle.opacity,
+        position: lightStyle.position,
+        fade: getComputedStyle(ambient).maskImage,
+        bounds: [bounds.x, bounds.y, bounds.width, bounds.height],
+      };
+    };
+    return { hero: style('[data-home-hero]'), demos: style('#demos') };
+  });
+  const initialAmbient = await sharedAmbient();
+  assert.deepEqual(initialAmbient.demos, initialAmbient.hero, 'Hero and demos share one visual field');
+  assert.equal(initialAmbient.hero.position, 'fixed');
   const mark = page.locator('.hero-live-code .rig-control img');
   const markBefore = await mark.evaluate(el => getComputedStyle(el).transform);
   await page.locator('.hero-live-code').hover({ position: { x: 30, y: 30 } });
@@ -103,6 +130,10 @@ try {
   await page.screenshot({ path: 'output/playwright/hero-interactive-desktop.png' });
   await page.locator('.agent-invitation').evaluate(el => scrollTo(0, el.getBoundingClientRect().top + scrollY - 550));
   await page.screenshot({ path: 'output/playwright/hero-transition-desktop.png' });
+  const scrolledAmbient = await sharedAmbient();
+  assert.deepEqual(scrolledAmbient.demos, scrolledAmbient.hero, 'Both sections share the same glow position while scrolling');
+  assert.deepEqual(scrolledAmbient.hero.bounds, initialAmbient.hero.bounds, 'Marks stay fixed to the viewport');
+  assert.equal(scrolledAmbient.hero.texturePosition, initialAmbient.hero.texturePosition);
   const clearance = await page.locator('.hero-live-code').evaluate(el => {
     const caption = el.getBoundingClientRect();
     const next = document.querySelector('.agent-invitation').getBoundingClientRect();

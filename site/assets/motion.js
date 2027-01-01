@@ -3,8 +3,7 @@ import { View, Region, html } from './demo-setup.js';
 let rig;
 let rigLifetime;
 const hero = document.querySelector('[data-home-hero]');
-const ambientSections = [hero].filter(Boolean);
-const ambientLightPositions = new WeakMap();
+let ambientLightPosition;
 const scene = document.querySelector('.ownership-scene');
 const description = document.querySelector('#phase-description');
 const command = document.querySelector('#story-command');
@@ -112,18 +111,19 @@ function render() {
   if (opening?.classList.contains('interactive-opening')) connectThread();
   const off = paused || reduced.matches || document.hidden;
   document.documentElement.classList.toggle('motion-off', off);
-  for (const section of ambientSections) {
-    // Reuse the existing event-driven frame; no autonomous animation loop.
-    const box = off ? null : section.getBoundingClientRect();
+  if (hero) {
+    // The hero and demos share the same viewport field and scroll position.
+    // Reuse the existing event-driven frame; no second animation or reset.
+    const box = off ? null : hero.getBoundingClientRect();
     const travel = off ? 0 : (80 - box.top) / Math.max(box.height, 1);
     const progress = Math.max(0, Math.min(1, travel));
     const x = (32 + progress * 40).toFixed(2);
     const y = (68 - progress * 24).toFixed(2);
     const position = `${x},${y}`;
-    if (position !== ambientLightPositions.get(section)) {
-      section.style.setProperty('--hero-light-x', `${x}%`);
-      section.style.setProperty('--hero-light-y', `${y}%`);
-      ambientLightPositions.set(section, position);
+    if (position !== ambientLightPosition) {
+      document.documentElement.style.setProperty('--hero-light-x', `${x}%`);
+      document.documentElement.style.setProperty('--hero-light-y', `${y}%`);
+      ambientLightPosition = position;
     }
   }
   rig?.style.setProperty('--rig-tilt', `${off ? 0 : pointerX * 10}deg`);
