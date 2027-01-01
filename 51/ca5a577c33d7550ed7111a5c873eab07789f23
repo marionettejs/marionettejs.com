@@ -1,0 +1,24 @@
+content/news.mjs
+  h_0f06c286dda36f 36-37
+content/news/ecosystem-was-already-there/article.md
+  h_0f06c286dda36f 1-78
+content/news/ecosystem-was-already-there/index.mjs
+  h_0f06c286dda36f 1-42
+scripts/build.mjs
+  h_0f06c286dda36f 27,126
+site/assets/news/ecosystem-was-already-there/article.css
+  h_0f06c286dda36f 1-53
+test/news.test.mjs
+  h_0f06c286dda36f 165-179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "51ca5a577c33d7550ed7111a5c873eab07789f23",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
