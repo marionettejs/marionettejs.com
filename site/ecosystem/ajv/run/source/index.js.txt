@@ -1,0 +1,34 @@
+import { Region,setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import { View } from 'marionette';
+import { html } from '@mnjs/html';
+import validate from './validate.js';
+
+const Preferences = View.extend({
+  ui: { form: 'form', input: 'textarea', output: 'output', checkButton: 'button' },
+  template: () => html`<form>
+    <label>Preferences <textarea>{"theme":"dark","compact":false}</textarea></label>
+    <button type="button">Check</button><output aria-live="polite"></output>
+  </form>`,
+  events: { 'click @ui.checkButton': 'check', 'submit @ui.form': 'check' },
+  check(event) {
+    event.preventDefault();
+    const output = this.getUI('output')[0];
+    let value;
+    try { value = JSON.parse(this.getUI('input')[0].value); }
+    catch { output.textContent = 'Enter valid JSON'; return; }
+    output.textContent = validate(value)
+      ? 'Valid preferences'
+      : (validate.errors || []).map(error => error.message).join('; ');
+  },
+});
+
+const region=new Region({el:'#stage'});
+let active,prior;
+function mount(){if(active)return;active=new Preferences();region.show(active);}
+function unmount(){if(!active)return;prior=active;region.empty();active=undefined;}
+document.querySelector('#mount').addEventListener('click',mount);
+document.querySelector('#unmount').addEventListener('click',unmount);
+window.demoProof={get active(){return active;},get prior(){return prior;},retired(){return !!prior&&(!prior.el.isConnected&&prior.isDestroyed());}};
+mount();

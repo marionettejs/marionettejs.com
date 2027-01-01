@@ -1,0 +1,50 @@
+import DOMPurify from 'dompurify';
+import { View, Region, setDataApi, setDomApi } from 'marionette';
+import { DataApi, Model } from '@mnjs/data';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+import './style.css';
+
+setDataApi(DataApi);
+setDomApi(HtmlDomApi);
+
+const RichNote = View.extend({
+  template: () => html`<article class="formatted-note"></article>`,
+  modelEvents: { 'change:formattedBody': 'render' },
+  onRender() {
+    const content = this.model.get('formattedBody') ?? '';
+    const formatted = DOMPurify.sanitize(content, {
+      ALLOWED_TAGS: ['p', 'strong', 'em', 'ul', 'li'],
+      ALLOWED_ATTR: [],
+      ALLOW_DATA_ATTR: false,
+      ALLOW_ARIA_ATTR: false,
+    });
+    this.el.querySelector('.formatted-note').innerHTML = formatted;
+  },
+});
+
+const notes = {
+  paragraph: '<p>A <strong>project</strong> with a short <em>description</em>.</p>',
+  list: '<ul><li>Read the brief</li><li>Sketch an idea</li></ul>',
+  heading: '<h3>Draft title</h3><p>Draft paragraph.</p>',
+};
+const note = new Model({ formattedBody: notes.paragraph });
+const region = new Region({ el: '#owner' });
+const status = document.querySelector('#status');
+function mount() {
+  if (!region.hasView()) region.show(new RichNote({ model: note }));
+  status.textContent = 'Preview mounted';
+}
+function destroy() {
+  region.empty();
+  status.textContent = 'Preview destroyed';
+}
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+document.querySelector('#format').addEventListener('change', event => {
+  const source = notes[event.target.value];
+  document.querySelector('#source').textContent = source;
+  note.set('formattedBody', source);
+});
+document.querySelector('#source').textContent = notes.paragraph;
+mount();

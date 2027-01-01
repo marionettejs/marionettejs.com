@@ -1,0 +1,51 @@
+import { createCoreRouter } from '@isorouter/core';
+import { Region, View, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+const byId=id=>document.getElementById(id);
+const embedded=window.top!==window;
+let owner,previous,retired=0;
+class Screen extends View {
+  onDestroy(){byId('retired-count').textContent=String(++retired);}
+}
+function show(thisOwner,title){
+  if(owner!==thisOwner || thisOwner.current===title)return;
+  thisOwner.current=title;
+  thisOwner.region.show(new Screen({template:()=>html`<h2>${title}</h2>`}));
+}
+function mark(text){byId('status').textContent=text;}
+function on(id,fn){byId(id).addEventListener('click',fn);}
+window.demoProof={get owner(){return owner;},get previous(){return previous;},get retired(){return retired;},get embedded(){return embedded;}};
+
+const base=new URL('.',location.href).pathname;
+const paths={home:base,books:base+'books',slow:base+'slow',missing:base+'unknown'};
+const supported=!embedded && !!window.navigation;
+byId('mode').textContent=supported?'Direct native Navigation API; route changes stay inside this page.':'This example uses native, same-origin Navigation API interception. Open the full-size example in a supported browser.';
+if(!supported){for(const button of document.querySelectorAll('button'))button.disabled=true;mark('Open full-size example');}
+function mount(){
+  if(owner||!supported)return;
+  const o=owner={region:new Region({el:'#stage'}),notifications:0,active:true};
+  o.router=createCoreRouter([
+    {path:paths.home,component:'Home'},
+    {path:paths.books,component:'Books'},
+    {path:paths.slow,component:'Slow destination',beforeLoad:({signal})=>new Promise(resolve=>{
+      o.guardSignal=signal;mark('Waiting for slow route');o.release=()=>{o.release=undefined;resolve(true);};
+    })}
+  ]);
+  o.unsubscribe=o.router.subscribe(snapshot=>{
+    if(owner!==o)return;
+    o.notifications++;
+    if(snapshot.status==='navigating')return;
+    const title=snapshot.status==='not-found'?'Not found':snapshot.status==='error'?'Unable to open page':snapshot.components[0];
+    if(title!==undefined){show(o,title);mark('Ready');}
+  });
+  o.router.start();
+  if(location.pathname!==paths.home)o.router.navigate(paths.home,{replace:true});
+}
+function go(key){if(owner&&supported)owner.router.navigate(paths[key]);}
+function retire(){
+  const o=owner;if(!o)return;previous=o;owner=undefined;o.active=false;
+  o.unsubscribe();o.unsubscribe=undefined;o.router.stop();o.release?.();o.region.destroy();mark('Retired');
+}
+on('mount',mount);on('retire',retire);on('home',()=>go('home'));on('books',()=>go('books'));on('slow',()=>go('slow'));on('missing',()=>go('missing'));on('release',()=>owner?.release?.());on('back',()=>owner?.router.back());on('forward',()=>owner?.router.forward());mount();

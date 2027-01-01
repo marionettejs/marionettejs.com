@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="isorouter">
+  <defs>
+    <linearGradient id="iso-line-l" x1="22" y1="80" x2="78" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0891B2"></stop>
+      <stop offset="1" stop-color="#4F46E5"></stop>
+    </linearGradient>
+  </defs>
+  <polyline points="22,80 22,50 78,50 78,38" fill="none" stroke="url(#iso-line-l)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+  <circle cx="22" cy="80" r="6" fill="#0891B2"></circle>
+  <circle cx="50" cy="50" r="8" fill="#DB2777"></circle>
+  <circle cx="78" cy="22" r="6.5" fill="#BE185D"></circle>
+</svg>

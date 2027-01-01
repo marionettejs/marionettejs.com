@@ -1,0 +1,47 @@
+import { Region, View, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import { html } from '@mnjs/html';
+import mermaid from 'mermaid';
+
+mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
+const diagrams = ['flowchart LR\n A --> B', 'flowchart LR\n A --> C'];
+let nextId = 0;
+
+const Diagram = View.extend({
+  template: () => html`
+    <button>Switch diagram</button><div class="diagram"></div>`,
+  events: { 'click button': 'switchDiagram' },
+  onAttach() { this.index = 0; this.draw(); },
+  onRender() { if (this.isAttached()) this.draw(); },
+  switchDiagram() { this.index = 1 - this.index; this.draw(); },
+  async draw() {
+    const host = this.el.querySelector('.diagram');
+    const request = {};
+    this.request = request;
+    try {
+      const { svg } = await mermaid.render('local-diagram-' + (++nextId), diagrams[this.index]);
+      if (this.request === request) host.innerHTML = svg;
+    } catch {
+      if (this.request === request) host.textContent = 'Unable to render diagram';
+    }
+  },
+  retire() { this.request = undefined; },
+  onBeforeRender() { this.retire(); },
+  onBeforeDetach() { this.retire(); },
+  onBeforeDestroy() { this.retire(); },
+});
+
+const region = new Region({el:'#stage'});
+let active, prior;
+function mount(){ if(active)return; active=new Diagram();region.show(active); }
+function unmount(){ if(!active)return;prior=active;region.empty();active=undefined; }
+document.querySelector('#mount').addEventListener('click',mount);
+document.querySelector('#unmount').addEventListener('click',unmount);
+
+window.demoProof={
+ get active(){return active;},get prior(){return prior;},
+ state(){if(!active)return;return {text:active.el.querySelector('.diagram').textContent, svg:active.el.querySelector('svg')?.id};},
+ retired(){return !!prior&&(prior.request===undefined && !prior.el.isConnected);},
+};
+mount();

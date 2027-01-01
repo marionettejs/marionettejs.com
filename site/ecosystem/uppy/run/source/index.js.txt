@@ -1,0 +1,86 @@
+import { Region, View, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { html } from '@mnjs/html';
+import Uppy from '@uppy/core';
+import Dashboard from '@uppy/dashboard';
+import '@uppy/core/css/style.min.css';
+import '@uppy/dashboard/css/style.min.css';
+setDomApi(HtmlDomApi);
+
+const FileQueue = View.extend({
+  ui: { dashboard: '.dashboard', sample: '.sample', clear: '.clear', feedback: '.feedback', count: 'output' },
+  events: { 'click @ui.sample': 'addSample', 'click @ui.clear': 'clearFiles' },
+  template: () => html`
+    <div class="task-actions"><button class="sample primary" type="button">Add sample file</button>
+      <button class="clear" type="button" disabled>Remove files</button></div>
+    <p class="feedback" role="status"></p>
+    <div class="dashboard"></div><output aria-live="polite"></output>`,
+  onAttach() { this.startQueue(); },
+  onRender() { if (this.isAttached()) this.startQueue(); },
+  startQueue() {
+    if (this.uppy) return;
+    const uppy = this.uppy = new Uppy({
+      autoProceed: false,
+      restrictions: { maxNumberOfFiles: 3, maxFileSize: 64 * 1024, allowedFileTypes: ['.txt', 'text/plain'] },
+    });
+    uppy.use(Dashboard, {
+      target: this.getUI('dashboard')[0], inline: true, height: 275,
+      note: 'Up to three text files, 64 KB each. This queue stays on your device.',
+      hideUploadButton: true,
+    });
+    this.updateCount = () => {
+      if (this.uppy !== uppy) return;
+      const count = uppy.getFiles().length;
+      this.getUI('count')[0].textContent = count + ' selected';
+      this.getUI('clear')[0].disabled = !count;
+    };
+    uppy.on('file-added', this.updateCount);
+    uppy.on('file-removed', this.updateCount);
+    this.updateCount();
+  },
+  addSample() {
+    const uppy = this.uppy;
+    if (!uppy) return;
+    const status = this.getUI('feedback')[0];
+    if (uppy.getFiles().some(file => file.name === 'sample.txt')) {
+      status.textContent = 'Sample file is already queued.';
+      return;
+    }
+    if (uppy.getFiles().length >= 3) {
+      status.textContent = 'The queue is full. Remove a file first.';
+      return;
+    }
+    uppy.addFile({ name: 'sample.txt', type: 'text/plain', data: new Blob(['Demo file'], { type: 'text/plain' }) });
+    status.textContent = 'Sample file added.';
+  },
+  clearFiles() {
+    if (!this.uppy) return;
+    for (const file of this.uppy.getFiles()) this.uppy.removeFile(file.id);
+    this.getUI('feedback')[0].textContent = 'Files removed.';
+  },
+  stopQueue() {
+    const uppy = this.uppy;
+    this.uppy = undefined;
+    uppy?.off('file-added', this.updateCount);
+    uppy?.off('file-removed', this.updateCount);
+    uppy?.destroy();
+    this.updateCount = undefined;
+  },
+  onBeforeRender() { this.stopQueue(); },
+  onBeforeDetach() { this.stopQueue(); },
+  onBeforeDestroy() { this.stopQueue(); },
+});
+
+const region = new Region({ el: '#stage' });
+let prior;
+function mount() { if (!region.hasView()) region.show(new FileQueue()); }
+function unmount() { if (!region.hasView()) return; prior = region.currentView; region.empty(); }
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#unmount').addEventListener('click', unmount);
+window.demoProof = {
+  get active() { return region.currentView; },
+  get prior() { return prior; },
+  state() { return region.currentView?.uppy?.getFiles().map(file => file.name); },
+  retired() { return !!prior && prior.uppy === undefined && prior.updateCount === undefined && !prior.el.isConnected; },
+};
+mount();

@@ -1,0 +1,63 @@
+import { createRouter, createMemoryHistory, createHashHistory } from '@vielzeug/wayfinder';
+import { Region, View, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+const byId=id=>document.getElementById(id);
+const embedded=window.top!==window;
+let owner,previous,retired=0;
+class Screen extends View {
+  onDestroy(){byId('retired-count').textContent=String(++retired);}
+}
+function show(thisOwner,title){
+  if(owner!==thisOwner || thisOwner.current===title)return;
+  thisOwner.current=title;
+  thisOwner.region.show(new Screen({template:()=>html`<h2>${title}</h2>`}));
+}
+function mark(text){byId('status').textContent=text;}
+function on(id,fn){byId(id).addEventListener('click',fn);}
+window.demoProof={get owner(){return owner;},get previous(){return previous;},get retired(){return retired;},get embedded(){return embedded;}};
+
+const base=new URL('.',location.href).pathname;
+byId('mode').textContent=embedded?'Wayfinder memory history; Forward is available in the full-size browser history example.':'Wayfinder hash history; actual browser Back/Forward.';
+if(embedded)byId('forward').disabled=true;
+function mount(){
+  if(owner)return;
+  const o=owner={region:new Region({el:'#stage'}),notifications:0,active:true};
+  o.driver=embedded?createMemoryHistory('/'):createHashHistory({base});
+  o.router=createRouter({
+    ...(embedded?{}:{base}),
+    history:o.driver,
+    routes:{
+      home:{path:'/',data:()=> 'Home'},
+      books:{path:'/books',data:()=> 'Books'},
+      slow:{path:'/slow',data:({signal})=>new Promise(resolve=>{
+        o.guardSignal=signal;mark('Waiting for slow route');o.release=()=>{o.release=undefined;resolve('Slow destination');};
+      })}
+    },
+    notFound:{data:()=> 'Not found'}
+  });
+  const render=state=>{
+    if(owner!==o)return;
+    o.notifications++;
+    if(state.status==='loading')return;
+    if(state.status==='error'){show(o,'Unable to open page');mark('Ready');return;}
+    const title=state.matches.at(-1)?.data??'Not found';
+    show(o,title);mark('Ready');
+  };
+  o.unsubscribe=o.router.subscribe(render);
+  o.router.ready.then(()=>render(o.router.getSnapshot())).catch(error=>{
+    if(owner===o){show(o,'Unable to open page');mark('Error');console.error(error);}
+  });
+}
+function go(target){
+  const o=owner;if(!o)return;
+  void o.router.navigate(target).catch(error=>{
+    if(owner===o && o.router.getSnapshot().status==='error'){show(o,'Unable to open page');mark('Error');console.error(error);}
+  });
+}
+function retire(){
+  const o=owner;if(!o)return;previous=o;owner=undefined;o.active=false;
+  o.unsubscribe();o.unsubscribe=undefined;o.router.dispose();o.release?.();o.region.destroy();mark('Retired');
+}
+on('mount',mount);on('retire',retire);on('home',()=>go({name:'home'}));on('books',()=>go({name:'books'}));on('slow',()=>go({name:'slow'}));on('missing',()=>go({path:'/unknown'}));on('release',()=>owner?.release?.());on('back',()=>owner?.driver.back());on('forward',()=>{if(owner&&!embedded)history.forward();});mount();

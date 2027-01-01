@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mission control for the moon · Marionette</title>
+  <meta name="robots" content="noindex, follow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+</head>
+<body><main>
+  <nav aria-label="Example navigation"><a href="https://marionettejs.com/ecosystem/gridstack/">Back to the guide</a> · <a href="https://marionettejs.com/ecosystem/gridstack/run/licenses.txt">Third-party notices</a></nav>
+  <noscript><p>Enable JavaScript to interact. The guide contains the source and instructions.</p></noscript>
+  <h1>Mission control for the moon</h1><p>Drag a dashboard tile or resize its right edge. Select any tile to move or resize it with the buttons below.</p>
+  <div class="controls"><button id="mount" type="button" disabled>Mount</button><button id="destroy" type="button" disabled>Destroy</button></div>
+  <p id="status" role="status">View not mounted</p><div id="owner"></div>
+</main><script type="module" src="./index.js"></script></body></html>

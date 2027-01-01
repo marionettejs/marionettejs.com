@@ -1,0 +1,32 @@
+import { View, Region, setDomApi, setDataApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { Model, DataApi } from '@mnjs/data';
+setDataApi(DataApi);
+import './style.css';
+setDomApi(HtmlDomApi);
+import 'cally';
+const DateChoice = View.extend({
+  ui: { calendar: 'calendar-date', output: 'output' },
+ template: () => html`<calendar-date aria-label="Choose a project date" min="2027-01-01" max="2027-01-31"><calendar-month></calendar-month></calendar-date><output aria-live="polite"></output>`,
+ events: { 'change @ui.calendar': 'choose' },
+ modelEvents: { 'change:date': 'updateDate' },
+ onRender() { this.updateDate(); },
+ choose(event) { this.model.set('date', event.delegateTarget.value); },
+ updateDate() {
+   if (!this.isRendered()) return;
+  const date = this.model.get('date');
+  const calendar = this.getUI('calendar')[0];
+  if(calendar.value !== date) calendar.value = date;
+  this.getUI('output')[0].textContent = date;
+ },
+});
+const model = new Model({ date: '2027-01-15' });
+const createView = () => new DateChoice({ model });
+document.querySelector('#set-date').addEventListener('click', () => model.set('date','2027-01-21'));
+const region = new Region({ el: '#owner' });
+function mount() { if (!region.hasView()) region.show(createView()); }
+function destroy() { region.empty(); }
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+mount();

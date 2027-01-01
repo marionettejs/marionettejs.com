@@ -1,0 +1,21 @@
+{
+  "name": "marionette-tanstack-virtual",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite --host 0.0.0.0",
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "marionette": "5.3.0",
+    "@mnjs/html": "2.0.0",
+    "@tanstack/virtual-core": "3.22.2"
+  },
+  "devDependencies": {
+    "vite": "8.3.2"
+  },
+  "engines": {
+    "node": "^22.22.2 || >=24.15.0"
+  }
+}

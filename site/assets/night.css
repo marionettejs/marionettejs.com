@@ -676,3 +676,15 @@ html:has(.legacy-home-anchor:target) { scroll-behavior:auto; }
 @media(forced-colors:active) {
  .hero-code-source span[class^="syntax-"],.docs-prose pre span[class^="syntax-"] { color:CanvasText; }
 }
+
+/* Keep navigation labels and the external arrow whole at intermediate widths.
+ * On compact screens use a full-width wrapping link row, with no hidden links. */
+.site-header .brand { flex: 0 0 auto; white-space: nowrap; }
+.site-header nav { flex: 0 1 auto; min-width: 0; gap: clamp(12px, 2vw, 28px); }
+.site-header nav a { white-space: nowrap; flex: 0 0 auto; }
+.site-header .nav-example { display: inline-flex; align-items: center; gap: 5px; }
+.site-header .nav-example svg { flex: 0 0 auto; }
+@media (max-width: 760px) {
+  .site-header { flex-wrap: wrap; gap: 12px; }
+  .site-header nav { flex: 1 1 100%; flex-wrap: wrap; justify-content: flex-start; gap: 8px 17px; }
+}

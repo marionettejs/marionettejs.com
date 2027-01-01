@@ -1,0 +1,81 @@
+import { View, Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { html } from '@mnjs/html';
+import Tab from 'bootstrap/js/dist/tab';
+import Tooltip from 'bootstrap/js/dist/tooltip';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import './style.css';
+setDomApi(HtmlDomApi);
+
+const BookCard = View.extend({
+  tagName: 'article',
+  className: 'card h-100',
+  initialize({ title, pickup }) { this.title = title; this.pickup = pickup; },
+  templateContext() { return { prefix: this.cid, title: this.title, pickup: this.pickup }; },
+  template: ({ prefix, title, pickup }) => html`
+    <div class="card-body">
+      <h2 class="card-title h5">${title}</h2>
+      <span class="badge text-bg-success mb-2">Reserved</span>
+      <div class="nav nav-tabs" role="tablist" aria-label=${title + ' details'}>
+        <button class="nav-link active" id=${prefix + '-overview-tab'} data-bs-target=${'#' + prefix + '-overview'} type="button" role="tab" aria-selected="true" aria-controls=${prefix + '-overview'}>Overview</button>
+        <button class="nav-link" id=${prefix + '-pickup-tab'} data-bs-target=${'#' + prefix + '-pickup'} type="button" role="tab" aria-selected="false" aria-controls=${prefix + '-pickup'}>Pickup</button>
+      </div>
+      <div class="tab-content pt-3">
+        <div class="tab-pane show active" id=${prefix + '-overview'} role="tabpanel" aria-labelledby=${prefix + '-overview-tab'} tabindex="0">Your reservation is confirmed.</div>
+        <div class="tab-pane" id=${prefix + '-pickup'} role="tabpanel" aria-labelledby=${prefix + '-pickup-tab'} tabindex="0">${pickup}</div>
+      </div>
+      <button class="btn btn-outline-secondary btn-sm mt-3 help" type="button" title="Bring your library card">Pickup help</button>
+      <p class="small text-body-secondary mt-2 mb-0">Bring your library card.</p>
+    </div>`,
+  ui: { tabs: '[role="tab"]', help: '.help' },
+  events: { 'click @ui.tabs': 'selectTab' },
+  selectTab(event) { Tab.getInstance(event.target.closest('[role="tab"]'))?.show(); },
+  onAttach() { this.startComponents(); },
+  onBeforeRender() { this.stopComponents(); },
+  onRender() { if (this.isAttached()) this.startComponents(); },
+  startComponents() {
+    if (this.tabs) return;
+    this.tabs = [...this.getUI('tabs')].map(button => new Tab(button));
+    this.tooltip = new Tooltip(this.getUI('help')[0], {
+      animation: false, trigger: 'hover focus', placement: 'bottom',
+    });
+  },
+  stopComponents() {
+    this.tabs?.forEach(tab => tab.dispose());
+    this.tooltip?.dispose();
+    this.tabs = this.tooltip = undefined;
+  },
+  onBeforeDetach() { this.stopComponents(); },
+  onBeforeDestroy() { this.stopComponents(); },
+});
+
+const ReadingDesk = View.extend({
+  template: () => html`
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+      <div class="col first-book"></div>
+      <div class="col second-book"></div>
+    </div>`,
+  regions: { first: '.first-book', second: '.second-book' },
+  onRender() {
+    this.showChildView('first', new BookCard({ title: 'Atlas of trees', pickup: 'Front desk, shelf A.' }));
+    this.showChildView('second', new BookCard({ title: 'Night trains', pickup: 'Collection desk, shelf B.' }));
+  },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new ReadingDesk());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); mount.focus(); });
+show();

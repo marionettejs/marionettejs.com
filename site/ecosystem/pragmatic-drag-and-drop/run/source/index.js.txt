@@ -1,0 +1,64 @@
+import { Region, View, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import { html } from '@mnjs/html';
+import { draggable, dropTargetForElements } from
+  '@atlaskit/pragmatic-drag-and-drop/element/adapter';
+
+const Board = View.extend({
+  initialize() { this.done = false; },
+  templateContext() { return { done: this.done }; },
+  template: ({ done }) => html`
+    <div class="inbox"><h3>Inbox</h3>
+      ${done ? 'Empty' : html`<article class="card">Draft
+        <span class="handle" aria-hidden="true">↕</span></article>`}
+    </div>
+    <div class="done"><h3>Done</h3>${done ? 'Draft' : 'Empty'}</div>
+    <button type="button" class="move">${done ? 'Move to Inbox' : 'Move to Done'}</button>
+    <p role="status">${done ? 'Draft in Done' : 'Draft in Inbox'}</p>`,
+  events: { 'click .move': 'toggle' },
+  toggle() { this.done = !this.done; this.render(); },
+  onAttach() { this.startDrag(); },
+  onRender() { if (this.isAttached()) this.startDrag(); },
+  onBeforeRender() { this.stopDrag(); },
+  onBeforeDetach() { this.stopDrag(); },
+  onBeforeDestroy() { this.stopDrag(); },
+  startDrag() {
+    if (this.cleanupDrag || this.done) return;
+    const card = this.el.querySelector('.card');
+    const target = this.el.querySelector('.done');
+    const owner = {};
+    const unbindSource = draggable({
+      element: card, dragHandle: card.querySelector('.handle'),
+      getInitialData: () => ({ owner }),
+    });
+    const unbindTarget = dropTargetForElements({
+      element: target,
+      canDrop: ({ source }) => source.data.owner === owner,
+      onDrop: ({ source, location }) => {
+        if (source.data.owner !== owner ||
+            !location.current.dropTargets.some(item => item.element === target)) return;
+        queueMicrotask(() => {
+          if (this.cleanupDrag !== cleanup || this.done) return;
+          this.done = true;
+          this.render();
+        });
+      },
+    });
+    const cleanup = this.cleanupDrag = () => { unbindTarget(); unbindSource(); };
+  },
+  stopDrag() {
+    const cleanup = this.cleanupDrag;
+    this.cleanupDrag = undefined;
+    cleanup?.();
+  },
+});
+const region=new Region({el:'#stage'});
+let active,prior;
+function mount(){if(active)return;active=new Board();region.show(active);}
+function unmount(){if(!active)return;prior=active;region.empty();active=undefined;}
+document.querySelector('#mount').addEventListener('click',mount);
+document.querySelector('#unmount').addEventListener('click',unmount);
+
+window.demoProof={get active(){return active;},get prior(){return prior;},state(){if(!active)return;return {done:active.done,cleanup:!!active.cleanupDrag};},retired(){return !!prior&&(prior.cleanupDrag===undefined&&!prior.el.isConnected);}};
+mount();

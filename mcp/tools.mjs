@@ -6,6 +6,7 @@ import { memorySkillFiles, SkillsExtension } from '@modelcontextprotocol/server/
 import * as z from 'zod/v4';
 import { findSymbols, validateSymbolIndex } from '../content/library-docs/skills/marionette/scripts/symbols.mjs';
 import { tokenize } from './search.mjs';
+import { createEcosystemSupport } from './ecosystem.mjs';
 const versionInput = z.string().min(1).max(64).describe('Exact installed package version. Read this value from the installed package, then compare with marionette://catalog. No latest aliases.');
 const sourceRevisionInput = z.string().regex(/^[a-f0-9]{40}$/).optional().describe('Exact installed source revision. Required for local candidate snapshots; read marionette://catalog and compare with installed docs before every request.');
 const offsetInput = z.number().int().min(0).max(10_000_000).default(0).describe('UTF-16 code-unit offset returned as nextOffset by the previous call.');
@@ -25,6 +26,11 @@ const exampleInput = z.object({ name: z.string().min(1).max(100), version: versi
 // Prepare immutable corpus lookups once; each request still owns a fresh MCP server.
 export function createDocsServerFactory(snapshot) {
   const { provenance } = snapshot;
+  let ecosystem;
+  if (snapshot.ecosystem) {
+    try { ecosystem = createEcosystemSupport(snapshot.ecosystem); }
+    catch { /* Keep verified package docs available; omit invalid ecosystem. Publication builds fail independently. */ }
+  }
   if (isCandidatePublication(provenance.publication) && provenance.sourceDirty !== false) throw new Error('Local candidate documentation requires a clean source snapshot; a source revision does not identify uncommitted changes.');
   const sections = new Map(snapshot.sections.map(section => [section.id, section]));
   const preparedSearch = prepareSectionSearch(snapshot.sectionIndex.sections,
@@ -46,6 +52,7 @@ export function createDocsServerFactory(snapshot) {
   const metadata = ({ id, title, section, kind, url, markdownUrl, sourceUrl, sourceSha256, sha256, sourceRevision, sourceSupplements }) =>
     ({ id, title, section, kind, url, markdownUrl, sourceUrl, sourceSha256, sha256, sourceRevision, sourceSupplements });
   const catalog = JSON.stringify({ provenance, documentCount: documents.size,
+    ...(ecosystem ? { ecosystem: { resource: 'marionette://ecosystem', corpusSha256: ecosystem.summary.provenance.corpusSha256 } } : {}),
     companions: snapshot.companions.map(guide => guide.metadata),
     examples: snapshot.examples.map(({ id, title, summary }) => ({ id, title, summary })),
     search: 'search_docs ranks matching words in titles and Markdown, ignoring common function words. Its results report matchedTerms and are paginated across all matching documents.',
@@ -80,7 +87,7 @@ export function createDocsServerFactory(snapshot) {
     skillCatalog ??= SkillsExtension.load(memorySkillFiles({ 'marionette/SKILL.md': snapshot.skillMarkdown }), { strict: true });
     const skills = await skillCatalog;
     const server = new McpServer({ name: 'marionette-docs', version: '1.0.0' }, {
-      instructions: 'Read marionette://catalog first. Select the exact installed Marionette version and compare its source revision. Supply sourceRevision on every local candidate request; a version label alone cannot identify candidate code. Use search_sections and get_sections for focused reading, including related lifecycle and ownership contracts. Check omitted sections; the content budget excludes metadata and is not a token limit. Use get_doc with nextOffset when a full document is needed; search snippets are not complete contracts. Example checks are expected behavior, not evidence that a user app has passed. Check independently versioned @mnjs/html and @mnjs/router against their own installed docs. The core 5.3.0 tools describe HTML 1. For companion guides, match packageName and packageVersion in catalog.companions and read the exact resource URI. All operations read the verified package artifact; website reading-copy edits and supplemental guides are excluded; none run examples or fetch URLs.',
+      instructions: 'Read marionette://catalog first. Select the exact installed Marionette version and compare its source revision. Supply sourceRevision on every local candidate package-document request; a version label alone cannot identify candidate code. Use search_sections and get_sections for focused reading, including related lifecycle and ownership contracts. Check omitted sections; the content budget excludes metadata and is not a token limit. Use get_doc with nextOffset when a full document is needed; search snippets are not complete contracts. Example checks are expected behavior, not evidence that a user app has passed. Check independently versioned @mnjs/html and @mnjs/router against their own installed docs. The core 5.3.0 tools describe HTML 1. For companion guides, match packageName and packageVersion in catalog.companions and read the exact resource URI. Package-document tools read the verified package artifact; website reading-copy edits and supplemental guides are excluded. No tool runs examples or fetches URLs.' + (ecosystem ? ' The separate marionette://ecosystem resource and search_ecosystem/get_ecosystem_guide tools read website-authored integration guides with independent provenance. They take no package version and work for discovery even when installed package identity differs. Follow expectedCorpusSha256 and exact guide.id; check installed/upstream documentation for contracts.' : ' Ecosystem snapshot unavailable; use the website directory when accessible.'),
     });
     server.registerResource('catalog', 'marionette://catalog', { title: 'Available Marionette documentation and examples', mimeType: 'application/json' }, async uri => ({
       contents: [{ uri: uri.href, mimeType: 'application/json', text: catalog }],
@@ -167,6 +174,7 @@ export function createDocsServerFactory(snapshot) {
       const text = example.text;
       return { name, format: 'application/json', sha256: example.sha256, ...slice(text, offset, limit) };
     }));
+    ecosystem?.register(server);
     skills.attach(server);
     return server;
   };

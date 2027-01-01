@@ -1,0 +1,66 @@
+import { Region, View, setDomApi, setDataApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { Model, DataApi } from '@mnjs/data';
+setDomApi(HtmlDomApi);
+setDataApi(DataApi);
+import { html } from '@mnjs/html';
+import * as L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+
+const trail = [[0, 0], [0.006, 0.004], [0.012, 0.015]];
+const MarkerMap = View.extend({
+  template: () => html`
+    <div class="map" aria-label="Local vector trail, start and lookout" style="height:240px"></div>
+    <button class="fit-route" type="button">Fit route</button><output aria-live="polite"></output>`,
+  ui: { map: '.map', coordinates: 'output', fit: '.fit-route' },
+  events: { 'click @ui.fit': 'fitRoute' },
+  modelEvents: { 'change:location': 'updateMarker' },
+  onRender() { if (this.isAttached()) this.start(); },
+  onAttach() { this.start(); },
+  onBeforeRender() { this.stop(); },
+  onBeforeDetach() { this.stop(); },
+  onBeforeDestroy() { this.stop(); },
+  start() {
+    if (this.map) return;
+    const host = this.getUI('map')[0];
+    const location = this.model.get('location') || [0, 0];
+    this.map = L.map(host, { zoomAnimation: false });
+    this.route = L.polyline(trail, { color: '#526b87', weight: 4, dashArray: '8 5' }).addTo(this.map);
+    L.circleMarker(trail[0], { radius: 6, color: '#526b87' }).addTo(this.map)
+      .bindTooltip('Trailhead', { permanent: true, direction: 'right' });
+    L.circleMarker(trail.at(-1), { radius: 6, color: '#526b87' }).addTo(this.map)
+      .bindTooltip('Lookout', { permanent: true, direction: 'left' });
+    this.marker = L.circleMarker(location, { radius: 9, color: '#a33c43', fillColor: '#d76b75', fillOpacity: 0.8 }).addTo(this.map);
+    this.fitRoute();
+    this.showCoordinates(location);
+  },
+  updateMarker() {
+    const location = this.model.get('location') || [0, 0];
+    this.marker?.setLatLng(location);
+    this.map?.panTo(location, { animate: false });
+    this.showCoordinates(location);
+  },
+  fitRoute() { this.map?.fitBounds(this.route.getBounds(), { padding: [45, 35], animate: false }); },
+  showCoordinates([latitude, longitude]) {
+    this.getUI('coordinates')[0].textContent = `Latitude: ${latitude}° · Longitude: ${longitude}°`;
+  },
+  stop() {
+    this.map?.remove();
+    this.map = this.marker = this.route = undefined;
+  },
+});
+
+const model = new Model({location:[0,0]});
+const region = new Region({el:'#stage'});
+function mount() {
+  if (!region.hasView()) region.show(new MarkerMap({ model }));
+}
+function unmount() {
+  region.empty();
+}
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#unmount').addEventListener('click', unmount);
+document.querySelector('#action').addEventListener('click', () => {
+  model.set('location', trail.at(-1));
+});
+mount();

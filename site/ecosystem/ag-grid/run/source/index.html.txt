@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rearrange the library shelf · Marionette</title>
+  <meta name="robots" content="noindex, follow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+</head>
+<body><main>
+  <nav aria-label="Example navigation"><a href="https://marionettejs.com/ecosystem/ag-grid/">Back to the guide</a><span aria-hidden="true">·</span><a href="https://marionettejs.com/ecosystem/ag-grid/run/licenses.txt">Third-party notices</a></nav>
+  <noscript><p>Enable JavaScript to interact. The guide contains the source and instructions.</p></noscript>
+  <p class="eyebrow">AG Grid Community · Interactive example</p>
+  <h1>Rearrange the library shelf</h1>
+  <p class="prompt">Click Pages or Title to sort the books. Click again to reverse the order.</p>
+  <section class="stage" aria-label="Interactive example"><div id="owner"></div></section>
+  <section class="lifecycle" aria-label="View lifecycle">
+    <div class="lifecycle-label">Try the lifecycle</div>
+    <div class="controls"><button id="mount" type="button" disabled>Mount</button><button id="destroy" type="button" disabled>Destroy</button></div>
+    <p id="status" role="status">View not mounted</p>
+  </section>
+</main><script type="module" src="./index.js"></script></body></html>

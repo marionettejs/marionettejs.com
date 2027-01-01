@@ -1,0 +1,17 @@
+{
+  "name": "marionette-choices-js",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base ./"
+  },
+  "dependencies": {
+    "marionette": "5.3.0",
+    "@mnjs/html": "2.0.0",
+    "choices.js": "11.2.4"
+  },
+  "devDependencies": {
+    "vite": "8.3.2"
+  }
+}

@@ -1,0 +1,25 @@
+import { Events, bindEvents, unbindEvents, getOption, triggerMethod } from '@mnjs/utils';
+const source = { ...Events };
+const output = document.querySelector('#output');
+const panel = {
+  ...Events, bindEvents, unbindEvents, getOption, triggerMethod,
+  options: { title: 'Draft' },
+  onChanged(title) { this.options.title = title; this.show(); },
+  onOpen() { return this.getOption('title'); },
+  show() { output.textContent = 'Panel: ' + this.triggerMethod('open'); },
+};
+let title = 'Draft';
+let active = true;
+panel.bindEvents(source, { changed: 'onChanged' });
+panel.show();
+document.querySelector('#change').addEventListener('click', () => {
+  title = title === 'Draft' ? 'Review' : 'Draft';
+  source.trigger('changed', title);
+  document.querySelector('#source').textContent = 'Source: ' + title;
+});
+document.querySelector('#toggle').addEventListener('click', event => {
+  if (active) panel.unbindEvents(source);
+  else { panel.bindEvents(source, { changed: 'onChanged' }); panel.onChanged(title); }
+  active = !active;
+  event.target.textContent = active ? 'Disconnect panel' : 'Reconnect panel';
+});

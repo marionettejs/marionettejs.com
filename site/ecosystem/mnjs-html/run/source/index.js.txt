@@ -1,0 +1,21 @@
+import { Region, View, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import { repeat } from '@mnjs/html/directives/repeat.js';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+const List = View.extend({
+  initialize() { this.items = [{id:'a', title:'Draft'}, {id:'b', title:'Review'}, {id:'c', title:'Publish'}]; },
+  templateContext() { return { items: this.items }; },
+  template: ({ items }) => html`<h2>Project checklist</h2>
+    <ol>${repeat(items, item => item.id, item => html`<li data-id=${item.id}>
+      <label><input type="checkbox"> ${item.title}</label></li>`)}</ol>
+    <button type="button" class="reverse primary">Reverse list</button>
+    <button type="button" class="remove">Remove first</button>`,
+  events: { 'click .reverse': 'reverse', 'click .remove': 'removeFirst' },
+  reverse() { this.items = [...this.items].reverse(); this.render(); },
+  removeFirst() { this.items = this.items.slice(1); this.render(); },
+});
+const region = new Region({ el: '#app' });
+document.querySelector('#reset').addEventListener('click', () => region.show(new List()));
+document.querySelector('#empty').addEventListener('click', () => region.empty());
+region.show(new List());

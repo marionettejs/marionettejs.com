@@ -33,7 +33,8 @@ export const announcement = {
   image: { src: '/assets/news/introducing-marionette-5.png', displaySrc: '/assets/news/introducing-marionette-5.webp', width: 1672, height: 941, alt: 'Fry under “You” and Bender holding tokens under “Your Agent”: “Take my tokens!” Marionette v5 available now.' }
 };
 export { storeStory, storeStoryPage, maintenanceResearch, maintenanceResearchPage };
-export const newsPosts = [anniversary, introduceFormKit, irreconcilableDiffs, reactShowYourWork, aiCost, announcement, storeStory, maintenanceResearch, ...(release510Post ? [release510Post] : []), release520Post, release530Post];
+import { ecosystemWasAlreadyThere } from "./news/ecosystem-was-already-there/index.mjs";
+export const newsPosts = [ecosystemWasAlreadyThere, anniversary, introduceFormKit, irreconcilableDiffs, reactShowYourWork, aiCost, announcement, storeStory, maintenanceResearch, ...(release510Post ? [release510Post] : []), release520Post, release530Post];
 // Change this path to make an editorial selection; publication dates do not choose it.
 export const featuredNewsPath = anniversary.path;
 export const sortNewsItems = entries => [...entries].sort((a, b) => (b.date || '').localeCompare(a.date || ''));

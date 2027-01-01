@@ -1,0 +1,45 @@
+import { View, Region, setDomApi, setDataApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { Model, DataApi } from '@mnjs/data';
+setDataApi(DataApi);
+import './style.css';
+setDomApi(HtmlDomApi);
+import TomSelect from 'tom-select';
+import 'tom-select/dist/css/tom-select.css';
+const BookChoice = View.extend({
+  ui: { select: 'select', output: 'output' },
+ template: () => html`<label>Book <select><option value="">Choose</option><option value="atlas">Atlas</option><option value="birds">Birds</option></select></label><output></output>`,
+ modelEvents: { 'change:book': 'updateChoice' },
+ events: { 'change @ui.select': 'choose' },
+ onAttach() { this.startChoice(); },
+ onRender() { if (this.isAttached()) this.startChoice(); },
+ startChoice() {
+  if (this.control) return;
+  const select = this.getUI('select')[0];
+  select.value = this.model.get('book') || '';
+  this.control = new TomSelect(select, { create: false });
+  this.updateChoice();
+ },
+ choose(event) { this.model.set('book', event.delegateTarget.value); },
+ updateChoice() {
+   if (!this.isRendered()) return;
+  const value = this.model.get('book') || '';
+  if(this.control && this.control.getValue() !== value) this.control.setValue(value, true);
+  this.getUI('output')[0].textContent = value || 'No book selected';
+ },
+ stopChoice() { this.control?.destroy(); this.control = undefined; },
+ onBeforeRender() { this.stopChoice(); },
+ onBeforeDetach() { this.stopChoice(); },
+ onBeforeDestroy() { this.stopChoice(); },
+});
+const model = new Model({ book: '' });
+const createView = () => new BookChoice({ model });
+document.querySelector('#set-birds').addEventListener('click', () => model.set('book','birds'));
+document.querySelector('#clear').addEventListener('click', () => model.set('book',''));
+const region = new Region({ el: '#owner' });
+function mount() { if (!region.hasView()) region.show(createView()); }
+function destroy() { region.empty(); }
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+mount();

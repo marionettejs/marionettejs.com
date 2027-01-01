@@ -1,0 +1,49 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import { createInstance } from 'i18next';
+const i18n = createInstance();
+const ProjectHeading = View.extend({
+  templateContext() {
+    return { heading: i18n.t('heading'), count: i18n.t('projects', { count: 2 }) };
+  },
+  template: ({ heading, count }) => html`<h2>${heading}</h2><p class="count">${count}</p>`,
+  onAttach() {
+    this.languageChanged = () => this.render();
+    i18n.on('languageChanged', this.languageChanged);
+    this.render();
+  },
+  stopObserving() {
+    if (this.languageChanged) i18n.off('languageChanged', this.languageChanged);
+    this.languageChanged = undefined;
+  },
+  onBeforeDetach() { this.stopObserving(); },
+  onBeforeDestroy() { this.stopObserving(); },
+});
+const createView = () => new ProjectHeading();
+async function initialize() {
+  await i18n.init({
+    lng: 'en', fallbackLng: 'en',
+    resources: {
+      en: { translation: { heading: 'Projects', projects_one: '{{count}} project', projects_other: '{{count}} projects' } },
+      fr: { translation: { heading: 'Projets', projects_one: '{{count}} projet', projects_other: '{{count}} projets' } },
+    },
+  });
+  for (const button of document.querySelectorAll('[data-language]')) {
+    button.disabled = false;
+    button.addEventListener('click', async () => {
+      await i18n.changeLanguage(button.dataset.language);
+      document.documentElement.lang = i18n.language;
+    });
+  }
+  document.querySelector('#mount').disabled = false;
+  mount();
+}
+
+const region = new Region({ el: '#owner' });
+function mount() { if (!region.hasView()) region.show(createView()); }
+function destroy() { region.empty(); }
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+initialize();

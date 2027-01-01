@@ -1,0 +1,49 @@
+import { Region,setDomApi,setDataApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { Model,DataApi } from '@mnjs/data';
+setDomApi(HtmlDomApi);
+setDataApi(DataApi);
+import { View } from 'marionette';
+import { html } from '@mnjs/html';
+import { Editor } from '@tiptap/core';
+import StarterKit from '@tiptap/starter-kit';
+
+const DraftEditor = View.extend({
+  template: () => html`
+    <button type="button" class="bold">Bold</button>
+    <div class="document-editor"></div>`,
+  events: { 'click .bold': 'toggleBold' },
+  onAttach() { this.startEditor(); },
+  startEditor() {
+    this.editor = new Editor({
+      element: this.el.querySelector('.document-editor'),
+      extensions: [StarterKit],
+      content: this.model.get('document'),
+      onUpdate: ({ editor }) => {
+        this.model.set('document', editor.getJSON());
+      },
+    });
+  },
+  toggleBold() {
+    this.editor?.chain().focus().toggleBold().run();
+  },
+  onBeforeRender() { this.stopEditor(); },
+  onRender() {
+    if (this.isAttached()) this.startEditor();
+  },
+  onBeforeDetach() { this.stopEditor(); },
+  onBeforeDestroy() { this.stopEditor(); },
+  stopEditor() {
+    this.editor?.destroy();
+    this.editor = undefined;
+  },
+});
+const model=new Model({document:'<p>Make useful things.</p>'}),region=new Region({el:'#stage'});
+let active,prior;
+function mount(){if(active)return;active=new DraftEditor({model});region.show(active);}
+function unmount(){if(!active)return;prior=active;region.empty();active=undefined;}
+document.querySelector('#mount').addEventListener('click',mount);
+document.querySelector('#unmount').addEventListener('click',unmount);
+
+window.demoProof={get active(){return active;},get prior(){return prior;},state(){if(!active)return;return {document:model.get('document'),editor:!!active.editor};},retired(){return !!prior&&(prior.editor===undefined&&!prior.el.isConnected);}};
+mount();

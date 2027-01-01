@@ -1,0 +1,43 @@
+import { View, Region } from 'marionette';
+import { attachFormKit } from '@mnjs/formkit';
+import './style.css';
+
+const DemoView = View.extend({
+  tagName: 'form',
+  attributes: { novalidate: '' },
+  template: () => '<div class="mission-name"></div><button class="save" type="button">Save mission</button><output role="status"></output>',
+  regions: { name: '.mission-name' },
+  events: { submit: 'save', 'click .save': 'save', 'keydown input': 'saveOnEnter' },
+  initialize() {
+    this.form = attachFormKit(this, {
+      values: { name: '' },
+      onSubmit: values => { this.el.querySelector('output').textContent = 'Mission saved: ' + values.name; },
+    });
+  },
+  onRender() {
+    this.showChildView('name', this.form.field({ name: 'name', type: 'text', label: 'Mission name', validation: 'required' }));
+  },
+  // Local demo validation, with no native request or navigation.
+  save(event) { return this.form.submit(event); },
+  saveOnEnter(event) {
+    if (event.key === 'Enter' && !event.isComposing) return this.save(event);
+  },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new DemoView());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); });
+show();

@@ -1,0 +1,73 @@
+import { Application, View } from 'marionette';
+import { RouteApplication, Router, memoryDriver } from '@mnjs/router';
+
+const state = document.querySelector('#state');
+const retired = document.querySelector('#retired');
+let destroyed = 0;
+let current;
+
+const Screen = View.extend({
+  templateContext() { return { title: this.getOption('title') }; },
+  template({ title }) { return '<h2>' + title + '</h2>'; },
+  onDestroy() { retired.textContent = String(++destroyed); },
+});
+
+const Shop = RouteApplication.extend({
+  routes: {
+    '/shop': { name: 'shop', handler: 'showShop' },
+    '/cart': { name: 'cart', handler: 'showCart' },
+  },
+  showShop() { this.showView(new Screen({ title: 'Shop' })); },
+  showCart() { this.showView(new Screen({ title: 'Cart' })); },
+});
+
+async function start() {
+  if (current) return;
+  const frame = new Application();
+  // Memory routing is intentional: a static iframe never changes the host URL.
+  const router = frame.addChildApp('navigation', new Router({
+    driver: memoryDriver({ url: 'https://example.test/shop' }),
+  }));
+  const shop = frame.addChildApp('shop', new Shop({ region: { el: '#app' } }));
+  const run = current = { frame, router };
+  try {
+    shop.mountRoutes(router);
+    if (!await frame.start() || current !== run ||
+        !await shop.start() || current !== run ||
+        !await router.start() || current !== run) {
+      if (current === run) stop();
+      return;
+    }
+    const initial = await router.getInitialDispatch();
+    if (current !== run) return;
+    if (initial.status === 'failed') throw initial.error;
+    state.textContent = 'Running';
+  } catch (error) {
+    if (current !== run) return;
+    stop();
+    report(error);
+  }
+}
+async function navigate(name) {
+  const run = current;
+  if (!run || !run.router.isRunning()) return;
+  try {
+    await run.router.navigate(name).finished;
+  } catch (error) {
+    if (current === run) report(error);
+  }
+}
+function stop() {
+  const run = current;
+  if (!run) return;
+  current = undefined;
+  run.frame.destroy();
+  state.textContent = 'Stopped';
+}
+function report(error) { state.textContent = 'Unable to route'; console.error(error); }
+
+document.querySelector('#shop').addEventListener('click', () => navigate('shop').catch(report));
+document.querySelector('#cart').addEventListener('click', () => navigate('cart').catch(report));
+document.querySelector('#start').addEventListener('click', () => start().catch(report));
+document.querySelector('#stop').addEventListener('click', stop);
+start().catch(report);

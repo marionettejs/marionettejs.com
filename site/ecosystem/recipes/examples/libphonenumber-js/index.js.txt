@@ -1,0 +1,23 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+import './style.css';
+setDomApi(HtmlDomApi);
+import parsePhoneNumber from 'libphonenumber-js/max';
+const Phone = View.extend({
+ template: () => html`<form novalidate><label>Fictional international number <input type="tel" value="+1 202 555 0123"></label><button type="submit">Check</button><output aria-live="polite"></output></form>`,
+ events: { 'submit form': 'check' },
+ check(event) {
+  event.preventDefault();
+  const input = event.target.querySelector('input').value;
+  const phone = parsePhoneNumber(input, { extract: false });
+  this.el.querySelector('output').textContent = phone?.isValid() ? phone.formatInternational() : 'Enter a valid international number';
+ },
+});
+const createView = () => new Phone();
+const region = new Region({ el: '#owner' });
+function mount() { if (!region.hasView()) region.show(createView()); }
+function destroy() { region.empty(); }
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+mount();

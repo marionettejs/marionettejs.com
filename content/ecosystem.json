@@ -1,0 +1,2821 @@
+[
+  {
+    "id": "marionette",
+    "name": "Marionette",
+    "category": "core",
+    "mode": "companion",
+    "description": "Views, Regions and Applications for explicit interface ownership.",
+    "url": "/docs/quick-start/",
+    "source": "https://github.com/marionettejs/marionette",
+    "license": "MIT",
+    "evidence": {
+      "url": "/docs/architecture/",
+      "label": "Marionette architecture guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "install": "npm install marionette",
+    "cleanup": "Let Regions and Applications own their child lifetimes.",
+    "ownership": "marionette",
+    "terms": "https://github.com/marionettejs/marionette/blob/master/license.txt"
+  },
+  {
+    "id": "mnjs-html",
+    "name": "@mnjs/html",
+    "category": "rendering",
+    "mode": "companion",
+    "description": "Incremental HTML templates and View-owned events with a native renderer.",
+    "url": "/docs/packages/html/",
+    "source": "https://github.com/marionettejs/marionette",
+    "license": "BSD-3-Clause AND MIT",
+    "evidence": {
+      "url": "/docs/packages/html/",
+      "label": "HTML package guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "install": "npm install @mnjs/html",
+    "ownership": "marionette",
+    "terms": "https://github.com/marionettejs/marionette/blob/49d1463399088af07495dd2b9ade9616fb008ebf/packages/html/THIRD_PARTY_NOTICES.md",
+    "keywords": [
+      "HTML templates",
+      "native renderer",
+      "keyed rendering"
+    ]
+  },
+  {
+    "id": "mnjs-data",
+    "name": "@mnjs/data",
+    "category": "data",
+    "mode": "companion",
+    "description": "Observable Models, Collections and local state for Marionette and standalone JavaScript.",
+    "url": "/docs/packages/data/",
+    "source": "https://github.com/marionettejs/marionette",
+    "license": "MIT",
+    "evidence": {
+      "url": "/docs/packages/data/",
+      "label": "Data package guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "install": "npm install @mnjs/data",
+    "ownership": "marionette",
+    "terms": "https://github.com/marionettejs/marionette/blob/master/license.txt"
+  },
+  {
+    "id": "mnjs-radio",
+    "name": "@mnjs/radio",
+    "category": "data",
+    "mode": "companion",
+    "description": "Named channels for events and request/reply messaging.",
+    "url": "/docs/packages/radio/",
+    "source": "https://github.com/marionettejs/marionette",
+    "license": "MIT",
+    "evidence": {
+      "url": "/docs/packages/radio/",
+      "label": "Radio package guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "install": "npm install @mnjs/radio",
+    "cleanup": "Release the subscriptions and reply handlers owned by a finished component.",
+    "ownership": "marionette",
+    "terms": "https://github.com/marionettejs/marionette/blob/master/license.txt"
+  },
+  {
+    "id": "mnjs-utils",
+    "name": "@mnjs/utils",
+    "category": "utilities",
+    "mode": "companion",
+    "description": "Shared events, options, binding helpers and component conventions.",
+    "url": "/docs/packages/utils/",
+    "source": "https://github.com/marionettejs/marionette",
+    "license": "MIT",
+    "evidence": {
+      "url": "/docs/packages/utils/",
+      "label": "Utilities package guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "install": "npm install @mnjs/utils",
+    "cleanup": "Plain components release their own subscriptions and replies.",
+    "ownership": "marionette",
+    "terms": "https://github.com/marionettejs/marionette/blob/master/license.txt"
+  },
+  {
+    "id": "mnjs-adapters",
+    "name": "@mnjs/adapters",
+    "category": "core",
+    "mode": "companion",
+    "description": "Optional adapters for alternative data, state and DOM libraries, including existing Backbone and jQuery applications.",
+    "url": "/docs/packages/adapters/",
+    "source": "https://github.com/marionettejs/marionette",
+    "license": "MIT",
+    "evidence": {
+      "url": "/docs/packages/adapters/",
+      "label": "Adapter package guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "install": "npm install @mnjs/adapters",
+    "keywords": [
+      "Backbone",
+      "Lit HTML",
+      "Morphdom",
+      "Skeletor",
+      "XState",
+      "jQuery",
+      "Backbone migration",
+      "jQuery migration",
+      "compatibility",
+      "alternative DOM API",
+      "alternative Data API"
+    ],
+    "ownership": "marionette",
+    "terms": "https://github.com/marionettejs/marionette/blob/master/license.txt",
+    "integration": "Choose the documented adapter subpath and configure one owner before constructing Views; see the compatibility paths for existing apps.",
+    "cleanup": "Keep one renderer/data owner; dispose adapter subscriptions using the matching guide."
+  },
+  {
+    "id": "mnjs-router",
+    "name": "@mnjs/router",
+    "category": "routing",
+    "mode": "companion",
+    "description": "Optional routing for Applications with explicit navigation drivers.",
+    "url": "/docs/packages/router/",
+    "source": "https://github.com/marionettejs/marionette",
+    "license": "MIT",
+    "evidence": {
+      "url": "/docs/packages/router/",
+      "label": "Router package guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "install": "npm install @mnjs/router",
+    "example": {
+      "url": "/docs/guides/routing/",
+      "label": "Routing guide"
+    },
+    "ownership": "marionette",
+    "terms": "https://github.com/marionettejs/marionette/blob/master/license.txt"
+  },
+  {
+    "id": "mnjs-formkit",
+    "name": "@mnjs/formkit",
+    "category": "forms",
+    "mode": "companion",
+    "description": "Validated, reactive forms and schema-backed field Views using FormKit core.",
+    "url": "/docs/packages/formkit/",
+    "source": "https://github.com/marionettejs/marionette",
+    "license": "MIT; FormKit Pro separate",
+    "evidence": {
+      "url": "/docs/packages/formkit/",
+      "label": "FormKit package guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "install": "npm install @mnjs/formkit",
+    "ownership": "marionette",
+    "terms": "https://github.com/marionettejs/marionette/blob/master/license.txt",
+    "integration": "Use the companion guide for attachFormKit, updateField and schema fragments; the package declares its matching FormKit dependencies.",
+    "cleanup": "Release the owned FormKit session and pending field edits with the View.",
+    "caveat": "FormKit core and the Marionette companion are MIT; premium FormKit inputs are separate and not universally qualified.",
+    "keywords": [
+      "FormKit",
+      "@formkit/core",
+      "validation",
+      "schema",
+      "field views",
+      "form state"
+    ]
+  },
+  {
+    "id": "mnjs-test",
+    "name": "@mnjs/test",
+    "category": "testing",
+    "mode": "companion",
+    "description": "Runner-independent helpers for testing Views and Applications.",
+    "url": "/docs/packages/test/",
+    "source": "https://github.com/marionettejs/marionette",
+    "license": "MIT",
+    "evidence": {
+      "url": "/docs/packages/test/guide/",
+      "label": "Test package guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "install": "npm install -D @mnjs/test",
+    "keywords": [
+      "Cypress",
+      "Mocha",
+      "Playwright",
+      "Testing Library",
+      "Vitest"
+    ],
+    "ownership": "marionette",
+    "terms": "https://github.com/marionettejs/marionette/blob/master/license.txt"
+  },
+  {
+    "id": "web-awesome",
+    "name": "Web Awesome",
+    "category": "ui",
+    "mode": "web-component",
+    "description": "Ready-made customizable elements for dialogs, dropdowns, select, tabs, toast, accordion, layout and tokens.",
+    "url": "https://webawesome.com/docs/components/",
+    "source": "https://github.com/shoelace-style/webawesome",
+    "license": "MIT free; Pro separate",
+    "terms": "https://github.com/shoelace-style/webawesome",
+    "evidence": {
+      "url": "https://webawesome.com/docs/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Import component JS/CSS; render wa-* custom elements; bind DOM properties/events.",
+    "caveat": "Combobox, date, file input, data grid, rich text and charts are Pro; not all components stable.",
+    "keywords": [
+      "UI kits",
+      "modal"
+    ],
+    "install": "npm install @awesome.me/webawesome",
+    "cleanup": "Use standard custom-element DOM ownership; destroy owning View and remove DOM listeners. Preserve stable custom elements across benign rerenders.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "ui5-web-components",
+    "name": "UI5 Web Components",
+    "category": "ui",
+    "mode": "web-component",
+    "description": "SAP Fiori enterprise widgets, including keyboard-aware combobox and date picker.",
+    "url": "https://ui5.github.io/webcomponents/",
+    "source": "https://github.com/UI5/webcomponents",
+    "license": "Apache-2.0",
+    "terms": "https://github.com/UI5/webcomponents",
+    "evidence": {
+      "url": "https://ui5.github.io/webcomponents/components/ComboBox/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Import element modules and use ui5-* attributes, properties, events.",
+    "caveat": "Visual system is Fiori rather than arbitrary shadcn clone; cross-browser accessibility still test.",
+    "keywords": [
+      "UI kits",
+      "autocomplete",
+      "calendar",
+      "datepicker",
+      "typeahead"
+    ],
+    "install": "npm install @ui5/webcomponents",
+    "cleanup": "Use component-defined DOM events/properties; remove custom event handlers when owning View detaches/destroys.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "spectrum-web-components",
+    "name": "Spectrum Web Components",
+    "category": "ui",
+    "mode": "web-component",
+    "description": "Adobe design system elements, including combobox, action menu, dialog, overlay, tabs, table.",
+    "url": "https://opensource.adobe.com/spectrum-web-components/index.html",
+    "source": "https://github.com/adobe/spectrum-web-components",
+    "license": "Apache-2.0",
+    "terms": "https://github.com/adobe/spectrum-web-components",
+    "evidence": {
+      "url": "https://opensource.adobe.com/spectrum-web-components/components/combobox/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Import the theme wrapper and selected component modules (button is an example); render sp-* elements and slots.",
+    "caveat": "Adobe visual language; calendar not established by catalog; table not necessarily full grid.",
+    "keywords": [
+      "UI kits",
+      "autocomplete",
+      "modal",
+      "typeahead"
+    ],
+    "cleanup": "Keep theme/overlay owner stable, remove custom event subscriptions and release view subtree; verify portal cleanup.",
+    "ownership": "upstream",
+    "install": "npm install @spectrum-web-components/theme @spectrum-web-components/button"
+  },
+  {
+    "id": "vaadin-web-components",
+    "name": "Vaadin web components",
+    "category": "ui",
+    "mode": "web-component",
+    "description": "Enterprise web components including core grid, combobox, date picker, dialog, form layout, navigation.",
+    "url": "https://github.com/vaadin/web-components",
+    "source": "https://github.com/vaadin/web-components",
+    "license": "Apache-2.0 core; commercial add-ons",
+    "terms": "https://origin.vaadin.com/docs/latest/building-apps/architecture/licensing-and-maintenance",
+    "evidence": {
+      "url": "https://vaadin.com/docs/latest/components/combo-box",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Install selected @vaadin/* JavaScript components (button is an example); use their DOM properties, events and renderer APIs independently of Flow.",
+    "caveat": "Some advanced components are commercially licensed; separate core from commercial.",
+    "keywords": [
+      "UI kits",
+      "autocomplete",
+      "calendar",
+      "datepicker",
+      "modal",
+      "typeahead"
+    ],
+    "cleanup": "Remove property/event subscriptions and grid renderers in owned view; close overlays and release subtree.",
+    "ownership": "upstream",
+    "install": "npm install @vaadin/button"
+  },
+  {
+    "id": "bootstrap",
+    "name": "Bootstrap",
+    "category": "ui",
+    "mode": "imperative",
+    "description": "Styled layout, navigation, modal, dropdown, offcanvas, tabs, toast, forms.",
+    "url": "https://getbootstrap.com/docs/5.3/components/modal/",
+    "source": "https://github.com/twbs/bootstrap",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/twbs/bootstrap/main/package.json",
+    "evidence": {
+      "url": "https://getbootstrap.com/docs/5.3/components/dropdowns/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Render class-based markup; instantiate a JS plugin in View-owned DOM.",
+    "caveat": "Not a complete combobox/date picker/data grid or full ARIA-menu behavior; verify keyboard.",
+    "keywords": [
+      "UI kits",
+      "dialog"
+    ],
+    "install": "npm install bootstrap",
+    "cleanup": "Dispose the plugin before replacing or destroying its owned element.",
+    "ownership": "upstream",
+    "categories": [
+      "ui",
+      "styling"
+    ]
+  },
+  {
+    "id": "flowbite",
+    "name": "Flowbite",
+    "category": "ui",
+    "mode": "imperative",
+    "description": "Tailwind-oriented components and imperative JavaScript; app blocks/forms/navigation.",
+    "url": "https://flowbite.com/docs/getting-started/introduction/",
+    "source": "https://github.com/themesberg/flowbite",
+    "license": "MIT free library; Pro terms separate",
+    "terms": "https://flowbite.com/docs/getting-started/license/",
+    "evidence": {
+      "url": "https://flowbite.com/docs/getting-started/introduction/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Render the necessary markup and Tailwind classes; initialize the instance against the owned nodes.",
+    "caveat": "Some examples/templates are paid or React-specific; select vanilla JS docs.",
+    "keywords": [
+      "UI kits"
+    ],
+    "cleanup": "Destroy the View-owned JavaScript instance on teardown.",
+    "ownership": "upstream",
+    "install": "npm install flowbite",
+    "categories": [
+      "ui",
+      "styling"
+    ]
+  },
+  {
+    "id": "daisyui",
+    "name": "daisyUI",
+    "category": "styling",
+    "mode": "css",
+    "description": "Tailwind component classes and themes for buttons, navbar, layout, controls, cards.",
+    "url": "https://daisyui.com/components/",
+    "source": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/saadeghi/daisyui/master/packages/daisyui/package.json",
+    "evidence": {
+      "url": "https://daisyui.com/components/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Compile classes into CSS, apply in templates; many native patterns require no runtime JS.",
+    "caveat": "CSS does not supply all accessibility behavior or dynamic keyboard/focus state.",
+    "keywords": [
+      "CSS and tokens"
+    ],
+    "install": "npm install daisyui",
+    "ownership": "upstream",
+    "categories": [
+      "styling",
+      "ui"
+    ]
+  },
+  {
+    "id": "zag",
+    "name": "Zag",
+    "category": "headless-ui",
+    "mode": "headless",
+    "description": "State-machine widget behavior: dialog/menu/popover/select/combobox/date/tabs/slider/toast etc.",
+    "url": "https://zagjs.com/guides/framework-adapters",
+    "source": "https://github.com/chakra-ui/zag",
+    "license": "MIT",
+    "terms": "https://github.com/chakra-ui/zag/blob/main/LICENSE",
+    "evidence": {
+      "url": "https://zagjs.com/guides/framework-adapters",
+      "label": "Framework adapter guide",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Use VanillaMachine with connect, normalizeProps and spreadProps. Keep template markers separate from generated machine attributes.",
+    "caveat": "Recipe pins the tested 1.50.0 packages. Behavior only, not a styled kit; nested menu Escape limitation in the tested subset.",
+    "keywords": [
+      "Headless UI",
+      "autocomplete",
+      "modal",
+      "typeahead",
+      "combobox",
+      "menu",
+      "dialog",
+      "ownership",
+      "keyboard"
+    ],
+    "install": "npm install @zag-js/vanilla@1.50.0 @zag-js/combobox@1.50.0",
+    "cleanup": "Start on attach; refresh bindings on render; unsubscribe, release element bindings and stop on detach/destroy. Cancel app-owned async work.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "floating-ui",
+    "name": "Floating UI",
+    "category": "headless-ui",
+    "mode": "headless",
+    "description": "Position anchored overlays with collision/placement middleware.",
+    "url": "https://floating-ui.com/docs/getting-started",
+    "source": "https://github.com/floating-ui/floating-ui",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/floating-ui/floating-ui/master/packages/dom/package.json",
+    "evidence": {
+      "url": "https://floating-ui.com/docs/autoupdate",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Position the floating element with computePosition while open.",
+    "caveat": "Positioning only: no menu/combobox behavior, focus or accessibility by itself.",
+    "keywords": [
+      "Headless UI"
+    ],
+    "install": "npm install @floating-ui/dom",
+    "cleanup": "Retain the cleanup returned by autoUpdate and invoke it before removing the floating element.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "focus-trap",
+    "name": "focus-trap",
+    "category": "headless-ui",
+    "mode": "headless",
+    "description": "Focus containment for modal-style experiences.",
+    "url": "https://github.com/focus-trap/focus-trap",
+    "source": "https://github.com/focus-trap/focus-trap",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/focus-trap/focus-trap/master/package.json",
+    "evidence": {
+      "url": "https://github.com/focus-trap/focus-trap",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Create a trap on the View-owned node and activate it while visible.",
+    "caveat": "Not a dialog, portal, dismissal or screen-reader implementation.",
+    "keywords": [
+      "Headless UI",
+      "dialog"
+    ],
+    "cleanup": "Deactivate before detaching or destroying the owner.",
+    "ownership": "upstream",
+    "install": "npm install focus-trap"
+  },
+  {
+    "id": "a11y-dialog",
+    "name": "a11y-dialog",
+    "category": "headless-ui",
+    "mode": "imperative",
+    "description": "Focused accessible-dialog script atop authored markup.",
+    "url": "https://github.com/KittyGiraudel/a11y-dialog",
+    "source": "https://github.com/KittyGiraudel/a11y-dialog",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/KittyGiraudel/a11y-dialog/main/package.json",
+    "evidence": {
+      "url": "https://github.com/KittyGiraudel/a11y-dialog",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Construct an instance against the owned dialog node.",
+    "caveat": "Only dialogs; test modal/dismissal/focus in app.",
+    "keywords": [
+      "Headless UI",
+      "modal"
+    ],
+    "cleanup": "Destroy the dialog instance on teardown.",
+    "ownership": "upstream",
+    "install": "npm install a11y-dialog"
+  },
+  {
+    "id": "lit",
+    "name": "Lit",
+    "category": "ui",
+    "mode": "web-component",
+    "description": "Author reusable custom elements, templates, shadow DOM and reactive properties.",
+    "url": "https://lit.dev/docs/",
+    "source": "https://github.com/lit/lit",
+    "license": "BSD-3-Clause",
+    "terms": "https://raw.githubusercontent.com/lit/lit/main/packages/lit/package.json",
+    "evidence": {
+      "url": "https://lit.dev/docs/components/overview/",
+      "label": "Component documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Use custom tags in Marionette; or existing Lit rendering adapter as separately documented.",
+    "caveat": "A component authoring library, not an out-of-box UI kit; do not mix DOM ownership.",
+    "keywords": [
+      "Web component authoring"
+    ],
+    "install": "npm install lit",
+    "cleanup": "Custom elements run connected/disconnected callbacks; don't rerender their internal DOM. Remove external subscriptions when host view dies.",
+    "ownership": "upstream",
+    "categories": [
+      "ui",
+      "rendering"
+    ]
+  },
+  {
+    "id": "tailwind-css",
+    "name": "Tailwind CSS",
+    "category": "styling",
+    "mode": "css",
+    "description": "Utility CSS layout/theming/variants; Vite compilation.",
+    "url": "https://tailwindcss.com/docs/installation/using-vite",
+    "source": "https://github.com/tailwindlabs/tailwindcss",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/tailwindlabs/tailwindcss/main/packages/tailwindcss/package.json",
+    "evidence": {
+      "url": "https://tailwindcss.com/docs/installation/using-vite",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Use classes directly in any Marionette template; ensure build scans templates.",
+    "caveat": "No behavior, markup, ARIA or component state engine.",
+    "keywords": [
+      "CSS and tokens"
+    ],
+    "install": "npm install tailwindcss @tailwindcss/vite",
+    "ownership": "upstream"
+  },
+  {
+    "id": "open-props",
+    "name": "Open Props",
+    "category": "styling",
+    "mode": "css",
+    "description": "Design tokens as CSS custom properties.",
+    "url": "https://open-props.style/",
+    "source": "https://github.com/argyleink/open-props",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/argyleink/open-props/main/package.json",
+    "evidence": {
+      "url": "https://open-props.style/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Use variables in app-authored styles; no JS adapters.",
+    "caveat": "Not a widget component library.",
+    "keywords": [
+      "CSS and tokens"
+    ],
+    "ownership": "upstream",
+    "install": "npm install open-props"
+  },
+  {
+    "id": "radix-colors",
+    "name": "Radix Colors",
+    "category": "styling",
+    "mode": "css",
+    "description": "Theme color scales available as CSS.",
+    "url": "https://www.radix-ui.com/colors/docs/overview/usage",
+    "source": "https://github.com/radix-ui/colors",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/radix-ui/colors/main/package.json",
+    "evidence": {
+      "url": "https://www.radix-ui.com/colors/docs/overview/usage",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Import only selected scales and use CSS variables.",
+    "caveat": "Unlike Radix Primitives or Themes, no React runtime needed; no component behavior.",
+    "keywords": [
+      "CSS and tokens"
+    ],
+    "ownership": "upstream",
+    "install": "npm install @radix-ui/colors"
+  },
+  {
+    "id": "bulma",
+    "name": "Bulma",
+    "category": "styling",
+    "mode": "css",
+    "description": "Responsive CSS classes for layout, content and controls.",
+    "url": "https://bulma.io/documentation/",
+    "source": "https://github.com/jgthms/bulma",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/jgthms/bulma/main/package.json",
+    "evidence": {
+      "url": "https://bulma.io/documentation/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Use class-defined markup in templates.",
+    "caveat": "No JS widget behaviors; author accessible overlays and keyboard.",
+    "keywords": [
+      "CSS and tokens"
+    ],
+    "ownership": "upstream",
+    "install": "npm install bulma",
+    "categories": [
+      "styling",
+      "ui"
+    ]
+  },
+  {
+    "id": "lucide",
+    "name": "Lucide",
+    "category": "styling",
+    "mode": "imperative",
+    "description": "SVG icon set for vanilla JavaScript and multiple frameworks.",
+    "url": "https://lucide.dev/guide/lucide",
+    "source": "https://github.com/lucide-icons/lucide",
+    "license": "ISC; inherited icons MIT",
+    "terms": "https://raw.githubusercontent.com/lucide-icons/lucide/main/LICENSE",
+    "evidence": {
+      "url": "https://lucide.dev/guide/lucide",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Import SVG icons or replace icon markers in the owned subtree.",
+    "caveat": "Icons need accessible labels or decorative marking in app context.",
+    "keywords": [
+      "Icons"
+    ],
+    "cleanup": "Keep generated SVG ownership inside the View; do not rewrite another renderer’s subtree.",
+    "ownership": "upstream",
+    "install": "npm install lucide"
+  },
+  {
+    "id": "cally",
+    "name": "Cally",
+    "category": "forms",
+    "mode": "web-component",
+    "description": "Framework-independent custom-element calendar selection.",
+    "url": "https://wicky.nillia.ms/cally/",
+    "source": "https://github.com/WickyNilliams/cally",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/WickyNilliams/cally/main/package.json",
+    "evidence": {
+      "url": "https://wicky.nillia.ms/cally/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Use calendar elements and change events; compose popover/input separately.",
+    "caveat": "Calendar grid, not complete text-entry date chooser or schedule calendar.",
+    "keywords": [
+      "Date and calendar"
+    ],
+    "cleanup": "Remove change listeners and detach calendar element when owner is destroyed.",
+    "ownership": "upstream",
+    "install": "npm install cally"
+  },
+  {
+    "id": "fullcalendar",
+    "name": "FullCalendar",
+    "category": "forms",
+    "mode": "imperative",
+    "description": "Event/scheduling calendar with direct browser API.",
+    "url": "https://fullcalendar.io/docs/vanilla-js",
+    "source": "https://github.com/fullcalendar/fullcalendar",
+    "license": "MIT Standard; Premium separate",
+    "terms": "https://fullcalendar.io/license",
+    "evidence": {
+      "url": "https://fullcalendar.io/docs/vanilla-js",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Use the v7 Calendar API with the chosen theme, stylesheet and view plugin.",
+    "caveat": "This install and vanilla guide target v7; v6 uses different modular imports. Scheduler/Premium separate; not a small form-date field.",
+    "keywords": [
+      "Date and calendar",
+      "scheduler",
+      "event calendar",
+      "scheduling"
+    ],
+    "install": "npm install fullcalendar temporal-polyfill",
+    "cleanup": "Destroy the calendar before removing its owning element.",
+    "ownership": "upstream",
+    "categories": [
+      "forms",
+      "ui"
+    ]
+  },
+  {
+    "id": "tom-select",
+    "name": "Tom Select",
+    "category": "forms",
+    "mode": "imperative",
+    "description": "Searchable select, token/multi-select, async load options.",
+    "url": "https://tom-select.js.org/docs/",
+    "source": "https://github.com/orchidjs/tom-select",
+    "license": "Apache-2.0",
+    "terms": "https://raw.githubusercontent.com/orchidjs/tom-select/master/package.json",
+    "evidence": {
+      "url": "https://tom-select.js.org/docs/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Enhance a View-owned input or select using the imperative API.",
+    "caveat": "Keyboard/accessibility behaviors must be validated in app.",
+    "keywords": [
+      "Forms and inputs"
+    ],
+    "install": "npm install tom-select",
+    "cleanup": "Destroy the enhancer before removing the input or select.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "choices-js",
+    "name": "Choices.js",
+    "category": "forms",
+    "mode": "imperative",
+    "description": "Vanilla select, searchable options and text tag input.",
+    "url": "https://choices-js.github.io/Choices/",
+    "source": "https://github.com/Choices-js/Choices",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/Choices-js/Choices/main/package.json",
+    "evidence": {
+      "url": "https://choices-js.github.io/Choices/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Construct Choices on the owned input or select.",
+    "caveat": "Quality of ARIA semantics not inferred from appearance.",
+    "keywords": [
+      "Forms and inputs"
+    ],
+    "install": "npm install choices.js",
+    "cleanup": "Destroy the instance before replacing or removing that element.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "tanstack-form",
+    "name": "TanStack Form",
+    "category": "forms",
+    "mode": "headless",
+    "description": "FormApi and FieldApi headless reactive validation and state.",
+    "url": "https://tanstack.com/form/latest/docs/reference",
+    "source": "https://github.com/TanStack/form",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/TanStack/form/main/packages/form-core/package.json",
+    "evidence": {
+      "url": "https://tanstack.com/form/latest/docs/reference/classes/FormApi",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Create field state with the store API and render the markup yourself.",
+    "caveat": "Overlaps existing FormKit; alternate only if user need demonstrates gap.",
+    "keywords": [
+      "Forms and inputs"
+    ],
+    "install": "npm install @tanstack/form-core",
+    "cleanup": "Release View-owned field lifetimes and store subscriptions.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "form-io",
+    "name": "Form.io",
+    "category": "forms",
+    "mode": "imperative",
+    "description": "JSON-form renderer and builder; supports direct browser embed.",
+    "url": "https://formio.github.io/formio.js/",
+    "source": "https://github.com/formio/formio.js",
+    "license": "MIT JavaScript SDK; service terms separate",
+    "terms": "https://raw.githubusercontent.com/formio/formio.js/master/package.json",
+    "evidence": {
+      "url": "https://help.form.io/developers/form-development/form-renderer",
+      "label": "Form renderer guide",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Embed a form in an owned element using form SDK.",
+    "caveat": "Edition/license and builder/server dependency verify; large scope; existing app may use old versions.",
+    "keywords": [
+      "Forms and inputs"
+    ],
+    "cleanup": "Retain the created form instance, remove application listeners and destroy the renderer on owner disposal; retire late creation results.",
+    "ownership": "upstream",
+    "install": "npm install @formio/js"
+  },
+  {
+    "id": "zod",
+    "name": "Zod",
+    "category": "forms",
+    "mode": "library",
+    "description": "Schema validation and type inference.",
+    "url": "https://github.com/colinhacks/zod",
+    "source": "https://github.com/colinhacks/zod",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/colinhacks/zod/main/packages/zod/package.json",
+    "evidence": {
+      "url": "https://github.com/colinhacks/zod",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Validate model/submit data directly, map issues into form UI.",
+    "caveat": "No UI or form graph.",
+    "keywords": [
+      "Forms and inputs"
+    ],
+    "install": "npm install zod",
+    "ownership": "upstream",
+    "categories": [
+      "forms",
+      "utilities"
+    ]
+  },
+  {
+    "id": "ajv",
+    "name": "Ajv",
+    "category": "forms",
+    "mode": "library",
+    "description": "JSON Schema validation.",
+    "url": "https://ajv.js.org/guide/getting-started.html",
+    "source": "https://github.com/ajv-validator/ajv",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/ajv-validator/ajv/master/package.json",
+    "evidence": {
+      "url": "https://ajv.js.org/guide/getting-started.html",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Compile schema, validate payloads, render errors via Marionette.",
+    "caveat": "No UI or field lifecycle.",
+    "keywords": [
+      "Forms and inputs"
+    ],
+    "install": "npm install ajv",
+    "ownership": "upstream",
+    "categories": [
+      "forms",
+      "utilities"
+    ]
+  },
+  {
+    "id": "quill",
+    "name": "Quill",
+    "category": "editors",
+    "mode": "imperative",
+    "description": "Rich text editor with Delta model and toolbar.",
+    "url": "https://quilljs.com/docs/quickstart",
+    "source": "https://github.com/slab/quill",
+    "license": "BSD-3-Clause",
+    "terms": "https://raw.githubusercontent.com/slab/quill/main/packages/quill/package.json",
+    "evidence": {
+      "url": "https://quilljs.com/docs/quickstart",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Create the editor against the mounted DOM and register change handlers.",
+    "caveat": "Verify instance teardown and untrusted rich-text sanitization.",
+    "keywords": [
+      "Editors"
+    ],
+    "install": "npm install quill",
+    "cleanup": "Remove View-owned change handlers and release the owned editor subtree.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "tiptap",
+    "name": "Tiptap",
+    "category": "editors",
+    "mode": "imperative",
+    "description": "Headless extensible editor on ProseMirror.",
+    "url": "https://github.com/ueberdosis/tiptap",
+    "source": "https://github.com/ueberdosis/tiptap",
+    "license": "MIT core; paid extensions/services separate",
+    "terms": "https://raw.githubusercontent.com/ueberdosis/tiptap/main/packages/core/package.json",
+    "evidence": {
+      "url": "https://github.com/ueberdosis/tiptap",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Create an editor against an owned host and connect commands and change callbacks.",
+    "caveat": "Build toolbar and control UI; premium features separate.",
+    "keywords": [
+      "Editors"
+    ],
+    "cleanup": "Destroy the owned editor before removing or replacing its host.",
+    "ownership": "upstream",
+    "install": "npm install @tiptap/core @tiptap/pm @tiptap/starter-kit"
+  },
+  {
+    "id": "editor-js",
+    "name": "Editor.js",
+    "category": "editors",
+    "mode": "imperative",
+    "description": "Block-oriented rich content editor.",
+    "url": "https://editorjs.io/getting-started/",
+    "source": "https://github.com/codex-team/editor.js",
+    "license": "Apache-2.0",
+    "terms": "https://raw.githubusercontent.com/codex-team/editor.js/next/package.json",
+    "evidence": {
+      "url": "https://editorjs.io/getting-started/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Mount with a configured holder and tools; save structured data.",
+    "caveat": "Plugin maintenance/HTML policy varies.",
+    "keywords": [
+      "Editors"
+    ],
+    "cleanup": "Dispose the owned editor on teardown.",
+    "ownership": "upstream",
+    "install": "npm install @editorjs/editorjs"
+  },
+  {
+    "id": "monaco-editor",
+    "name": "Monaco Editor",
+    "category": "editors",
+    "mode": "imperative",
+    "description": "Browser code editor with diagnostics/model APIs.",
+    "url": "https://github.com/microsoft/monaco-editor",
+    "source": "https://github.com/microsoft/monaco-editor",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/microsoft/monaco-editor/main/package.json",
+    "evidence": {
+      "url": "https://microsoft.github.io/monaco-editor/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Create the editor against a mounted node.",
+    "caveat": "Worker/bundler setup and keyboard semantics require test.",
+    "keywords": [
+      "Editors"
+    ],
+    "cleanup": "Dispose the editor and only the models and workers owned by the View; do not destroy borrowed models.",
+    "ownership": "upstream",
+    "install": "npm install monaco-editor"
+  },
+  {
+    "id": "ag-grid",
+    "name": "AG Grid",
+    "category": "tables",
+    "mode": "imperative",
+    "description": "Ready-made JavaScript datagrid with direct API.",
+    "url": "https://www.ag-grid.com/javascript-data-grid/getting-started/",
+    "source": "https://github.com/ag-grid/ag-grid",
+    "license": "MIT Community; Enterprise separate",
+    "terms": "https://www.ag-grid.com/license-pricing/",
+    "evidence": {
+      "url": "https://www.ag-grid.com/javascript-data-grid/getting-started/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Create the grid in an owned element and provide column and data configuration.",
+    "caveat": "Community vs enterprise features/license must be labeled; not headless.",
+    "keywords": [
+      "Tables and virtualization",
+      "data grid"
+    ],
+    "install": "npm install ag-grid-community",
+    "cleanup": "Destroy the grid when its owner is removed.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "tabulator",
+    "name": "Tabulator",
+    "category": "tables",
+    "mode": "imperative",
+    "description": "Ready-made JS data table with formatting, pagination and interactive rows.",
+    "url": "https://www.tabulator.info/docs/6.x/quickstart/",
+    "source": "https://github.com/olifolkerd/tabulator",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/olifolkerd/tabulator/master/package.json",
+    "evidence": {
+      "url": "https://www.tabulator.info/docs/6.x/quickstart/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Construct the table in the View-owned element.",
+    "caveat": "Keyboard/screen-reader and version-specific advanced behavior independently test.",
+    "keywords": [
+      "Tables and virtualization"
+    ],
+    "install": "npm install tabulator-tables",
+    "cleanup": "Destroy the table before replacing its host.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "tanstack-table",
+    "name": "TanStack Table",
+    "category": "tables",
+    "mode": "headless",
+    "description": "Core row/column models, sorting, filters, grouping, selection and pagination.",
+    "url": "https://tanstack.com/table/latest/docs/framework/vanilla/quick-start",
+    "source": "https://github.com/TanStack/table",
+    "license": "MIT",
+    "terms": "https://github.com/TanStack/table/blob/main/LICENSE",
+    "evidence": {
+      "url": "https://tanstack.com/table/latest/docs/framework/vanilla/guide/table-state",
+      "label": "Vanilla table state guide",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Use the v9 vanilla quickstart with storeReactivityBindings; Marionette renders the rows and controls.",
+    "caveat": "The current vanilla guide uses v9; check installed major and its compatibility guide (v8 differs). Not a styled grid or keyboard UI.",
+    "keywords": [
+      "Tables and virtualization"
+    ],
+    "install": "npm install @tanstack/table-core",
+    "cleanup": "Release View-owned table store subscriptions at teardown.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "tanstack-virtual",
+    "name": "TanStack Virtual",
+    "category": "tables",
+    "mode": "headless",
+    "description": "Headless viewport virtualization with measurements and onChange.",
+    "url": "https://tanstack.com/virtual/latest/docs/api/virtualizer",
+    "source": "https://github.com/TanStack/virtual",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/TanStack/virtual/main/packages/virtual-core/package.json",
+    "evidence": {
+      "url": "https://tanstack.com/virtual/latest/docs/api/virtualizer",
+      "label": "Core without a framework",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Mount Virtualizer with the documented DOM observers and scroll function; render visible rows, measure the connected nodes and use stable logical IDs as getItemKey.",
+    "caveat": "Recipe pins the tested core 3.22.2. Headless; preserve focus, stable record IDs for getItemKey, and current positional data-index for measurement.",
+    "keywords": [
+      "Tables and virtualization",
+      "virtual scrolling",
+      "variable-height rows",
+      "stable row identity",
+      "reorder",
+      "measurement"
+    ],
+    "install": "npm install @tanstack/virtual-core@3.22.2",
+    "cleanup": "Retain and invoke the cleanup returned by _didMount(); _willUpdate() attaches/reattaches the current scroll element. Stop before detaching/destroying the View.",
+    "ownership": "upstream",
+    "categories": [
+      "tables",
+      "rendering"
+    ]
+  },
+  {
+    "id": "chart-js",
+    "name": "Chart.js",
+    "category": "visualization",
+    "mode": "imperative",
+    "description": "Canvas chart component API.",
+    "url": "https://www.chartjs.org/docs/latest/getting-started/",
+    "source": "https://github.com/chartjs/Chart.js",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/chartjs/Chart.js/master/package.json",
+    "evidence": {
+      "url": "https://www.chartjs.org/docs/latest/getting-started/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Construct Chart on the owned canvas and update its data.",
+    "caveat": "Canvas accessibility alternatives and labels authored by app.",
+    "keywords": [
+      "Charts"
+    ],
+    "install": "npm install chart.js",
+    "cleanup": "Destroy the chart instance before its canvas is replaced or removed.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "apache-echarts",
+    "name": "Apache ECharts",
+    "category": "visualization",
+    "mode": "imperative",
+    "description": "Feature-rich browser charts, dashboards and visualization interaction.",
+    "url": "https://echarts.apache.org/handbook/en/get-started/",
+    "source": "https://github.com/apache/echarts",
+    "license": "Apache-2.0",
+    "terms": "https://raw.githubusercontent.com/apache/echarts/master/package.json",
+    "evidence": {
+      "url": "https://echarts.apache.org/handbook/en/get-started/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Initialize the chart on the View-owned node and update with setOption.",
+    "caveat": "A11y/text alternative, resize lifecycle; advanced options complexity.",
+    "keywords": [
+      "Charts"
+    ],
+    "install": "npm install echarts",
+    "cleanup": "Dispose the instance before replacing or removing the node.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "d3",
+    "name": "D3",
+    "category": "visualization",
+    "mode": "library",
+    "description": "Low-level scales, layout and visualization utilities.",
+    "url": "https://d3js.org/getting-started",
+    "source": "https://github.com/d3/d3",
+    "license": "ISC",
+    "terms": "https://raw.githubusercontent.com/d3/d3/main/package.json",
+    "evidence": {
+      "url": "https://d3js.org/getting-started",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Use pure functions, or assign one DOM subtree to D3.",
+    "caveat": "Not ready-made chart; prevent conflicting renderer ownership.",
+    "keywords": [
+      "Charts"
+    ],
+    "ownership": "upstream",
+    "install": "npm install d3"
+  },
+  {
+    "id": "leaflet",
+    "name": "Leaflet",
+    "category": "visualization",
+    "mode": "imperative",
+    "description": "Interactive raster maps and layers.",
+    "url": "https://leafletjs.com/examples/quick-start/",
+    "source": "https://github.com/Leaflet/Leaflet",
+    "license": "BSD-2-Clause",
+    "terms": "https://raw.githubusercontent.com/Leaflet/Leaflet/main/package.json",
+    "evidence": {
+      "url": "https://leafletjs.com/examples/quick-start/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Initialize the map in an owned container and add necessary layers.",
+    "caveat": "Tile provider terms/network/attribution separate.",
+    "keywords": [
+      "Maps"
+    ],
+    "install": "npm install leaflet",
+    "cleanup": "Remove the owned map on teardown.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "maplibre-gl-js",
+    "name": "MapLibre GL JS",
+    "category": "visualization",
+    "mode": "imperative",
+    "description": "WebGL vector maps based on style specification.",
+    "url": "https://maplibre.org/maplibre-gl-js/docs/",
+    "source": "https://github.com/maplibre/maplibre-gl-js",
+    "license": "BSD-3-Clause",
+    "terms": "https://raw.githubusercontent.com/maplibre/maplibre-gl-js/main/package.json",
+    "evidence": {
+      "url": "https://maplibre.org/maplibre-gl-js/docs/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Create Map in an owned container and update its sources.",
+    "caveat": "Map/font/data provider terms separate, WebGL availability.",
+    "keywords": [
+      "Maps"
+    ],
+    "install": "npm install maplibre-gl",
+    "cleanup": "Remove the Map instance before the owner is destroyed.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "openlayers",
+    "name": "OpenLayers",
+    "category": "visualization",
+    "mode": "imperative",
+    "description": "Browser mapping tools and GIS-style layers.",
+    "url": "https://openlayers.org/doc/quickstart.html",
+    "source": "https://github.com/openlayers/openlayers",
+    "license": "BSD-2-Clause",
+    "terms": "https://raw.githubusercontent.com/openlayers/openlayers/main/package.json",
+    "evidence": {
+      "url": "https://openlayers.org/doc/quickstart.html",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Mount the map in the View target and configure its layers.",
+    "caveat": "Source provider terms and projection/rendering integration.",
+    "keywords": [
+      "Maps"
+    ],
+    "install": "npm install ol",
+    "cleanup": "Clear the map target at disposal.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "dnd-kit",
+    "name": "dnd kit",
+    "category": "interaction",
+    "mode": "headless",
+    "description": "Modern framework-neutral drag/drop classes, manager, keyboard/touch sensors.",
+    "url": "https://dndkit.com/quickstart/",
+    "source": "https://github.com/clauderic/dnd-kit",
+    "license": "MIT DOM and abstract",
+    "terms": "https://raw.githubusercontent.com/clauderic/dnd-kit/main/packages/dom/package.json",
+    "evidence": {
+      "url": "https://dndkit.com/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Own manager and element registration in View/Behavior; clean registrations lifecycle.",
+    "caveat": "Use modern vanilla API, not legacy React @dnd-kit/core example; test keyboard and announcements.",
+    "keywords": [
+      "Drag and drop"
+    ],
+    "install": "npm install @dnd-kit/dom @dnd-kit/abstract",
+    "cleanup": "Dispose the drag manager and registered draggable/droppable ownership on unmount; verify exact installed version.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "pragmatic-drag-and-drop",
+    "name": "Pragmatic drag and drop",
+    "category": "interaction",
+    "mode": "headless",
+    "description": "Low-level DOM draggable/drop targets and monitor registration.",
+    "url": "https://atlassian.design/components/pragmatic-drag-and-drop/core-package",
+    "source": "https://github.com/atlassian/pragmatic-drag-and-drop",
+    "license": "Apache-2.0",
+    "terms": "https://raw.githubusercontent.com/atlassian/pragmatic-drag-and-drop/main/packages/core/package.json",
+    "evidence": {
+      "url": "https://atlassian.design/components/pragmatic-drag-and-drop/accessibility-guidelines",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Register element adapter functions in the owning View or Behavior.",
+    "caveat": "Core does not supply accessible move alternatives automatically; some opt-in packages React-only.",
+    "keywords": [
+      "Drag and drop"
+    ],
+    "install": "npm install @atlaskit/pragmatic-drag-and-drop",
+    "cleanup": "Retain and invoke the returned cleanup callbacks at teardown.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "sortablejs",
+    "name": "SortableJS",
+    "category": "interaction",
+    "mode": "imperative",
+    "description": "Simple reorderable lists without framework.",
+    "url": "https://github.com/SortableJS/Sortable",
+    "source": "https://github.com/SortableJS/Sortable",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/SortableJS/Sortable/master/package.json",
+    "evidence": {
+      "url": "https://github.com/SortableJS/Sortable",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Create on the list container and translate drag output to collection order.",
+    "caveat": "Keyboard/assistive technology reorder alternatives must be authored.",
+    "keywords": [
+      "Drag and drop"
+    ],
+    "install": "npm install sortablejs",
+    "cleanup": "Destroy the instance when its container is replaced or removed.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "interact-js",
+    "name": "interact.js",
+    "category": "interaction",
+    "mode": "headless",
+    "description": "Low-level drag, resize and touch gestures.",
+    "url": "https://interactjs.io/docs/",
+    "source": "https://github.com/taye/interact.js",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/taye/interact.js/main/packages/interactjs/package.json",
+    "evidence": {
+      "url": "https://interactjs.io/docs/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Register interaction handlers for a View-owned element.",
+    "caveat": "Not a semantic sortable list/accessible keyboard controls.",
+    "keywords": [
+      "Drag and drop"
+    ],
+    "install": "npm install interactjs",
+    "cleanup": "Unset the interaction registration before removing the node.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "motion",
+    "name": "Motion",
+    "category": "interaction",
+    "mode": "headless",
+    "description": "Browser DOM and value animation primitives.",
+    "url": "https://motion.dev/docs/quick-start",
+    "source": "https://github.com/motiondivision/motion",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/motiondivision/motion/main/packages/motion/package.json",
+    "evidence": {
+      "url": "https://motion.dev/docs/quick-start",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Animate View-owned elements and account for reduced motion.",
+    "caveat": "Do not confuse with React-only component bindings.",
+    "keywords": [
+      "Animation"
+    ],
+    "install": "npm install motion",
+    "cleanup": "Cancel the owned animation controls when the View detaches or is destroyed.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "anime-js",
+    "name": "Anime.js",
+    "category": "interaction",
+    "mode": "headless",
+    "description": "DOM animation timelines, controls and scopes.",
+    "url": "https://animejs.com/documentation/",
+    "source": "https://github.com/juliangarnier/anime",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/juliangarnier/anime/master/package.json",
+    "evidence": {
+      "url": "https://animejs.com/documentation/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Create animations scoped to View-owned elements.",
+    "caveat": "Check reduced-motion preference, preserve app ownership.",
+    "keywords": [
+      "Animation"
+    ],
+    "install": "npm install animejs",
+    "cleanup": "Revert or cancel the owned animations on teardown.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "gsap",
+    "name": "GSAP",
+    "category": "interaction",
+    "mode": "headless",
+    "description": "Advanced JS animation and timelines.",
+    "url": "https://gsap.com/docs/v3/Installation/",
+    "source": "https://github.com/greensock/GSAP",
+    "license": "GSAP Standard License (commercial use with restrictions)",
+    "terms": "https://gsap.com/standard-license/",
+    "evidence": {
+      "url": "https://gsap.com/docs/v3/Installation/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Scope animations to the View using context.",
+    "caveat": "Commercial projects generally permitted at no charge, but the Standard License restricts competing visual animation-building products; review its terms. Not an OSI license.",
+    "keywords": [
+      "Animation"
+    ],
+    "install": "npm install gsap",
+    "cleanup": "Revert the owned context at teardown.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "swiper",
+    "name": "Swiper",
+    "category": "interaction",
+    "mode": "imperative",
+    "description": "Full slider/carousel API.",
+    "url": "https://swiperjs.com/swiper-api",
+    "source": "https://github.com/nolimits4web/swiper",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/nolimits4web/swiper/master/LICENSE",
+    "evidence": {
+      "url": "https://swiperjs.com/swiper-api",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Initialize the slider against the owned element.",
+    "caveat": "Confirm A11y module and chosen carousel behavior.",
+    "keywords": [
+      "Carousel and media"
+    ],
+    "install": "npm install swiper",
+    "cleanup": "Destroy the slider on teardown.",
+    "ownership": "upstream",
+    "categories": [
+      "interaction",
+      "ui"
+    ]
+  },
+  {
+    "id": "embla-carousel",
+    "name": "Embla Carousel",
+    "category": "interaction",
+    "mode": "headless",
+    "description": "Unstyled carousel engine.",
+    "url": "https://github.com/davidjerleke/embla-carousel",
+    "source": "https://github.com/davidjerleke/embla-carousel",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/davidjerleke/embla-carousel/master/packages/embla-carousel/package.json",
+    "evidence": {
+      "url": "https://github.com/davidjerleke/embla-carousel",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Instantiate against the container; wire buttons and status.",
+    "caveat": "Author UI and accessibility controls yourself.",
+    "keywords": [
+      "Carousel and media"
+    ],
+    "cleanup": "Destroy the carousel and remove View-owned controls and listeners.",
+    "ownership": "upstream",
+    "install": "npm install embla-carousel"
+  },
+  {
+    "id": "uppy",
+    "name": "Uppy",
+    "category": "forms",
+    "mode": "imperative",
+    "description": "File upload core, Dashboard, validation/progress and plugins.",
+    "url": "https://uppy.io/docs/",
+    "source": "https://github.com/transloadit/uppy",
+    "license": "MIT core/dashboard; service terms separate",
+    "terms": "https://raw.githubusercontent.com/transloadit/uppy/main/packages/@uppy/core/package.json",
+    "evidence": {
+      "url": "https://uppy.io/docs/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Attach Dashboard to owned element and destroy/Uppy plugin cleanup.",
+    "caveat": "Processing/storage/backend and credentials are external.",
+    "keywords": [
+      "Uploads"
+    ],
+    "install": "npm install @uppy/core @uppy/dashboard",
+    "cleanup": "Destroy the owned Uppy instance and remove View-owned listeners; avoid destroying an instance borrowed from another owner.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "filepond",
+    "name": "FilePond",
+    "category": "forms",
+    "mode": "imperative",
+    "description": "File input enhancement and upload UI.",
+    "url": "https://github.com/pqina/filepond",
+    "source": "https://github.com/pqina/filepond",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/pqina/filepond/master/package.json",
+    "evidence": {
+      "url": "https://github.com/pqina/filepond",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Create FilePond on the owned input and configure the upload server.",
+    "caveat": "Server authority, file limits and security policy app-owned.",
+    "keywords": [
+      "Uploads"
+    ],
+    "cleanup": "Destroy the instance before removing the input.",
+    "ownership": "upstream",
+    "install": "npm install filepond"
+  },
+  {
+    "id": "xstate",
+    "name": "XState",
+    "category": "data",
+    "mode": "bridge",
+    "description": "Statecharts, activities and actors with start/stop/subscribe.",
+    "url": "https://stately.ai/docs/xstate/v5/actors",
+    "source": "https://github.com/statelyai/xstate",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/statelyai/xstate/main/packages/core/package.json",
+    "evidence": {
+      "url": "/docs/packages/adapters/#xstate-actors",
+      "label": "Marionette adapter guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "integration": "Existing Marionette adapter docs reference XState; subscribe under declared owner.",
+    "caveat": "Use the version-matched Marionette adapter guide and XState v5; v6 alpha is not a drop-in upgrade.",
+    "keywords": [
+      "State and workflows"
+    ],
+    "install": "npm install xstate@5 @mnjs/adapters",
+    "cleanup": "Use the documented adapter to unsubscribe under the owning View or actor lifecycle.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "zustand-vanilla",
+    "name": "Zustand vanilla",
+    "category": "data",
+    "mode": "headless",
+    "description": "Plain store get/set/subscribe without React.",
+    "url": "https://github.com/pmndrs/zustand/blob/main/docs/reference/apis/create-store.md",
+    "source": "https://github.com/pmndrs/zustand",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/pmndrs/zustand/main/package.json",
+    "evidence": {
+      "url": "https://github.com/pmndrs/zustand/blob/main/README.md",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Import createStore from zustand/vanilla and subscribe from the View; the npm package is zustand.",
+    "caveat": "Not Marionette Model/Collection facade; not UI or server data cache.",
+    "keywords": [
+      "State and workflows"
+    ],
+    "install": "npm install zustand",
+    "ownership": "upstream",
+    "cleanup": "Retain unsubscribe for View-owned store subscriptions and invoke on destroy."
+  },
+  {
+    "id": "rxjs",
+    "name": "RxJS",
+    "category": "data",
+    "mode": "headless",
+    "description": "Observable streams for asynchronous compositions.",
+    "url": "https://rxjs.dev/guide/overview",
+    "source": "https://github.com/ReactiveX/rxjs",
+    "license": "Apache-2.0",
+    "terms": "https://raw.githubusercontent.com/ReactiveX/rxjs/master/packages/rxjs/package.json",
+    "evidence": {
+      "url": "https://rxjs.dev/guide/overview",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Subscribe/unsubscribe within app or view lifetime.",
+    "caveat": "Not a widget or persistent normalized store.",
+    "keywords": [
+      "State and workflows"
+    ],
+    "ownership": "upstream",
+    "cleanup": "Unsubscribe View-owned streams when destroyed; do not dispose shared streams.",
+    "install": "npm install rxjs"
+  },
+  {
+    "id": "dexie",
+    "name": "Dexie",
+    "category": "data",
+    "mode": "library",
+    "description": "IndexedDB database and observable query features.",
+    "url": "https://dexie.org/docs/Tutorial/Getting-started",
+    "source": "https://github.com/dexie/Dexie.js",
+    "license": "Apache-2.0 core; Cloud service separate",
+    "terms": "https://raw.githubusercontent.com/dexie/Dexie.js/master/package.json",
+    "evidence": {
+      "url": "https://dexie.org/docs/Tutorial/Getting-started",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Open DB/table APIs and own live query subscriptions.",
+    "caveat": "Offline database only; sync/conflict/auth scope are distinct concerns.",
+    "keywords": [
+      "Data and persistence"
+    ],
+    "install": "npm install dexie",
+    "ownership": "upstream"
+  },
+  {
+    "id": "idb",
+    "name": "idb",
+    "category": "data",
+    "mode": "library",
+    "description": "Promise-based IndexedDB wrapper.",
+    "url": "https://github.com/jakearchibald/idb",
+    "source": "https://github.com/jakearchibald/idb",
+    "license": "ISC",
+    "terms": "https://raw.githubusercontent.com/jakearchibald/idb/main/package.json",
+    "evidence": {
+      "url": "https://github.com/jakearchibald/idb",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Use openDB and explicit transactions from app data layer.",
+    "caveat": "No automatic query cache, sync, retry or offline write queue.",
+    "keywords": [
+      "Data and persistence"
+    ],
+    "install": "npm install idb",
+    "ownership": "upstream"
+  },
+  {
+    "id": "i18next",
+    "name": "i18next",
+    "category": "utilities",
+    "mode": "headless",
+    "description": "Framework-neutral translations and locale initialization.",
+    "url": "https://www.i18next.com/overview/getting-started",
+    "source": "https://github.com/i18next/i18next",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/i18next/i18next/master/package.json",
+    "evidence": {
+      "url": "https://www.i18next.com/overview/getting-started",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Call t() in template context; listen to language changes and release listeners.",
+    "caveat": "No UI kit or local date/number format policy.",
+    "keywords": [
+      "Internationalization"
+    ],
+    "install": "npm install i18next",
+    "ownership": "upstream",
+    "cleanup": "Release View-specific language/event subscriptions. Keep shared i18n instance alive."
+  },
+  {
+    "id": "day-js",
+    "name": "Day.js",
+    "category": "utilities",
+    "mode": "library",
+    "description": "Date parsing, formatting and plugins.",
+    "url": "https://day.js.org/docs/en/installation/installation",
+    "source": "https://github.com/iamkun/dayjs",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/iamkun/dayjs/dev/package.json",
+    "evidence": {
+      "url": "https://day.js.org/docs/en/installation/installation",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Pure view/domain use with explicit timezone configuration.",
+    "caveat": "Not calendar picker; plugin behavior and locale test.",
+    "keywords": [
+      "Dates and formatting"
+    ],
+    "install": "npm install dayjs",
+    "ownership": "upstream"
+  },
+  {
+    "id": "date-fns",
+    "name": "date-fns",
+    "category": "utilities",
+    "mode": "library",
+    "description": "Functional JS date utilities.",
+    "url": "https://github.com/date-fns/date-fns",
+    "source": "https://github.com/date-fns/date-fns",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/date-fns/date-fns/v4.1.0/package.json",
+    "evidence": {
+      "url": "https://github.com/date-fns/date-fns",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Import functions; use with app date/timezone semantics.",
+    "caveat": "Not UI/date picker.",
+    "keywords": [
+      "Dates and formatting"
+    ],
+    "ownership": "upstream",
+    "install": "npm install date-fns"
+  },
+  {
+    "id": "fuse-js",
+    "name": "Fuse.js",
+    "category": "data",
+    "mode": "library",
+    "description": "Local fuzzy search and ranking.",
+    "url": "https://www.fusejs.io/",
+    "source": "https://github.com/krisk/Fuse",
+    "license": "Apache-2.0",
+    "terms": "https://raw.githubusercontent.com/krisk/Fuse/main/package.json",
+    "evidence": {
+      "url": "https://www.fusejs.io/",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Index collection snapshot and produce IDs/results for rendering.",
+    "caveat": "Not hosted search or accessible combobox.",
+    "keywords": [
+      "Search"
+    ],
+    "ownership": "upstream",
+    "install": "npm install fuse.js"
+  },
+  {
+    "id": "instantsearch-js",
+    "name": "InstantSearch.js",
+    "category": "data",
+    "mode": "imperative",
+    "description": "Search result/filter/instant UI widgets for Algolia.",
+    "url": "https://www.algolia.com/doc/guides/building-search-ui/getting-started/js",
+    "source": "https://github.com/algolia/instantsearch",
+    "license": "MIT client; search service separate",
+    "terms": "https://raw.githubusercontent.com/algolia/instantsearch/master/packages/instantsearch.js/package.json",
+    "evidence": {
+      "url": "https://www.algolia.com/doc/guides/building-search-ui/getting-started/js",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Configure the search client and install widgets owned by the application View.",
+    "caveat": "Hosted provider service costs/API credentials separate.",
+    "keywords": [
+      "Search"
+    ],
+    "cleanup": "Dispose the View’s widgets on teardown; keep borrowed shared clients alive.",
+    "ownership": "upstream",
+    "install": "npm install instantsearch.js",
+    "categories": [
+      "data",
+      "ui"
+    ]
+  },
+  {
+    "id": "axe-core",
+    "name": "axe-core",
+    "category": "testing",
+    "mode": "tooling",
+    "description": "Automated browser accessibility audit engine.",
+    "url": "https://github.com/dequelabs/axe-core",
+    "source": "https://github.com/dequelabs/axe-core",
+    "license": "MPL-2.0",
+    "terms": "https://raw.githubusercontent.com/dequelabs/axe-core/develop/package.json",
+    "evidence": {
+      "url": "https://github.com/dequelabs/axe-core",
+      "label": "Upstream docs",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Run against rendered components as test stage.",
+    "caveat": "Automated checks do not establish complete accessibility; manual keyboard/AT tests still required.",
+    "keywords": [
+      "Testing and accessibility"
+    ],
+    "ownership": "upstream",
+    "install": "npm install -D axe-core"
+  },
+  {
+    "id": "vite",
+    "name": "Vite",
+    "category": "testing",
+    "mode": "tooling",
+    "description": "Build/dev server and bundling.",
+    "url": "https://vite.dev/guide/",
+    "source": "https://github.com/vitejs/vite",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/vitejs/vite/main/packages/vite/package.json",
+    "evidence": {
+      "url": "https://vite.dev/guide/static-deploy.html",
+      "label": "Static deployment guide",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "integration": "Use the starter configuration and verify production assets, deployment base path and router deep-link fallback.",
+    "caveat": "Not a component library.",
+    "keywords": [
+      "Tooling",
+      "deploy",
+      "hosting",
+      "SPA fallback",
+      "build",
+      "deep links",
+      "bundler"
+    ],
+    "install": "npm install -D vite",
+    "ownership": "upstream"
+  },
+  {
+    "id": "morphdom",
+    "name": "morphdom",
+    "category": "rendering",
+    "mode": "bridge",
+    "description": "Incremental DOM tree patching with an optional Marionette DOM adapter.",
+    "url": "https://github.com/patrick-steele-idem/morphdom",
+    "source": "https://github.com/patrick-steele-idem/morphdom",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/patrick-steele-idem/morphdom/master/package.json",
+    "evidence": {
+      "url": "/docs/packages/adapters/#dom-contents",
+      "label": "Marionette integration guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "cleanup": "Keep one renderer in control of each subtree.",
+    "install": "npm install morphdom @mnjs/adapters",
+    "caveat": "Adapter documents morphdom 2.7.8 peer range.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "lit-html",
+    "name": "lit-html",
+    "category": "rendering",
+    "mode": "bridge",
+    "description": "Standalone template rendering using tagged HTML literals.",
+    "url": "https://lit.dev/docs/libraries/standalone-templates/",
+    "source": "https://github.com/lit/lit",
+    "license": "BSD-3-Clause",
+    "terms": "https://raw.githubusercontent.com/lit/lit/main/packages/lit-html/package.json",
+    "evidence": {
+      "url": "/docs/packages/adapters/#dom-contents",
+      "label": "Marionette integration guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "cleanup": "Use the documented DOM adapter and keep template ownership with the View.",
+    "install": "npm install lit-html @mnjs/adapters",
+    "caveat": "Prefer @mnjs/html for its Marionette-specific conventions; this is the direct adapter path.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "skeletor",
+    "name": "@converse/skeletor",
+    "category": "data",
+    "mode": "bridge",
+    "description": "Typed observable models and collections with an optional Marionette data adapter.",
+    "url": "https://github.com/conversejs/skeletor",
+    "source": "https://github.com/conversejs/skeletor",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/conversejs/skeletor/master/package.json",
+    "evidence": {
+      "url": "/docs/packages/adapters/#skeletor",
+      "label": "Marionette integration guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "cleanup": "Configure the adapter before constructing Views and release owned subscriptions.",
+    "install": "npm install @converse/skeletor@4.0.3 @mnjs/adapters",
+    "caveat": "The current Marionette guide documents Skeletor 4.0.3 specifically.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "storybook",
+    "name": "Storybook for Marionette",
+    "category": "testing",
+    "mode": "tooling",
+    "description": "Develop, document and test Marionette Views in Storybook with Vite.",
+    "url": "https://github.com/marionettejs/storybook",
+    "source": "https://github.com/marionettejs/storybook",
+    "license": "MIT",
+    "terms": "https://github.com/marionettejs/storybook/blob/main/LICENSE",
+    "evidence": {
+      "url": "https://github.com/marionettejs/storybook#readme",
+      "label": "Marionette integration guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "caveat": "Beta framework package; follow its version-matched starter and compatibility guide for peer packages and configuration.",
+    "example": {
+      "url": "https://marionettejs.github.io/storybook/",
+      "label": "Live demo"
+    },
+    "ownership": "marionette",
+    "install": "npm install -D storybook-marionette-vite@next"
+  },
+  {
+    "id": "cypress",
+    "name": "Cypress",
+    "category": "testing",
+    "mode": "tooling",
+    "description": "Browser component and end-to-end tests with the documented Marionette mount helper.",
+    "url": "https://docs.cypress.io/app/component-testing/get-started",
+    "source": "https://github.com/cypress-io/cypress",
+    "license": "MIT runner; Cloud service separate",
+    "terms": "https://raw.githubusercontent.com/cypress-io/cypress/develop/LICENSE",
+    "evidence": {
+      "url": "/docs/packages/test/guide/",
+      "label": "Marionette integration guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "ownership": "upstream",
+    "install": "npm install -D cypress"
+  },
+  {
+    "id": "playwright",
+    "name": "Playwright",
+    "category": "testing",
+    "mode": "tooling",
+    "description": "Browser automation and interaction tests for mounted Marionette stories.",
+    "url": "https://playwright.dev/docs/intro",
+    "source": "https://github.com/microsoft/playwright",
+    "license": "Apache-2.0",
+    "terms": "https://raw.githubusercontent.com/microsoft/playwright/main/packages/playwright/package.json",
+    "evidence": {
+      "url": "/docs/packages/test/guide/",
+      "label": "Marionette integration guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "ownership": "upstream",
+    "install": "npm install -D @playwright/test",
+    "caveat": "Install the matching browser binaries and configure the runner as documented."
+  },
+  {
+    "id": "vitest",
+    "name": "Vitest",
+    "category": "testing",
+    "mode": "tooling",
+    "description": "Unit and DOM tests with explicit Marionette test lifetimes.",
+    "url": "https://vitest.dev/guide/",
+    "source": "https://github.com/vitest-dev/vitest",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/vitest-dev/vitest/main/packages/vitest/package.json",
+    "evidence": {
+      "url": "/docs/packages/test/guide/",
+      "label": "Marionette integration guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "ownership": "upstream",
+    "install": "npm install -D vitest"
+  },
+  {
+    "id": "testing-library",
+    "name": "Testing Library",
+    "category": "testing",
+    "mode": "tooling",
+    "description": "User-centric DOM queries for testing existing Marionette mounts.",
+    "url": "https://testing-library.com/docs/dom-testing-library/intro/",
+    "source": "https://github.com/testing-library/dom-testing-library",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/testing-library/dom-testing-library/main/package.json",
+    "evidence": {
+      "url": "/docs/packages/test/guide/",
+      "label": "Marionette integration guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "ownership": "upstream",
+    "install": "npm install -D @testing-library/dom"
+  },
+  {
+    "id": "tanstack-query-core",
+    "name": "TanStack Query Core",
+    "category": "data",
+    "mode": "headless",
+    "description": "Shared server-data cache, request deduplication and invalidation without a UI framework.",
+    "url": "https://tanstack.com/query",
+    "source": "https://github.com/TanStack/query",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/TanStack/query/main/packages/query-core/package.json",
+    "evidence": {
+      "url": "https://raw.githubusercontent.com/TanStack/query/main/packages/query-core/src/index.ts",
+      "label": "Framework-neutral core exports",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install @tanstack/query-core",
+    "integration": "Use QueryClient and QueryObserver from the core package, with a query function that consumes the provided signal.",
+    "cleanup": "The application/session owns the client and cache; the View owns its observer subscription. Unsubscribe on teardown and reset private scope data at session retirement.",
+    "caveat": "The API reference is hosted under React docs, but the separately published core exposes these APIs without React. No Marionette wrapper or runtime example is claimed.",
+    "keywords": [
+      "server data",
+      "query cache",
+      "REST",
+      "API",
+      "fetch",
+      "invalidation",
+      "request deduplication",
+      "cancel",
+      "prefetch"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "msw",
+    "name": "Mock Service Worker",
+    "category": "testing",
+    "mode": "tooling",
+    "description": "Reusable API request mocks for browser development and Node.js tests.",
+    "url": "https://mswjs.io/docs/",
+    "source": "https://github.com/mswjs/msw",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/mswjs/msw/main/package.json",
+    "evidence": {
+      "url": "https://mswjs.io/docs/quick-start",
+      "label": "Upstream quick start",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install -D msw",
+    "integration": "Define shared request handlers for development, component tests, Storybook and Node tests.",
+    "cleanup": "Test harness owns setup; reset handlers per test and close the server or stop the worker after use.",
+    "caveat": "Only enable mocking in the appropriate development/test environment; verify the exact version and chosen runner.",
+    "keywords": [
+      "MSW",
+      "mock API",
+      "network errors",
+      "fixtures",
+      "testing",
+      "Storybook",
+      "REST",
+      "GraphQL"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "dompurify",
+    "name": "DOMPurify",
+    "category": "utilities",
+    "mode": "library",
+    "description": "Sanitize rich HTML, SVG or MathML when an application intentionally renders it.",
+    "url": "https://github.com/cure53/DOMPurify",
+    "source": "https://github.com/cure53/DOMPurify",
+    "license": "MPL-2.0 OR Apache-2.0",
+    "terms": "https://raw.githubusercontent.com/cure53/DOMPurify/main/package.json",
+    "evidence": {
+      "url": "https://github.com/cure53/DOMPurify",
+      "label": "Upstream sanitizer guide",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install dompurify",
+    "integration": "Prefer ordinary escaped text. For supported rich content, sanitize using an explicit policy immediately before the intended insertion; do not subsequently mutate output unsafely.",
+    "cleanup": "Keep rendering in the owner’s subtree; avoid View-level global hooks and dispose any hooks you own.",
+    "caveat": "Choose and test the policy for the specific rendering sink and runtime; no blanket safety claim for arbitrary HTML.",
+    "keywords": [
+      "sanitize",
+      "rich text",
+      "HTML security",
+      "XSS",
+      "unsafeHTML",
+      "editor"
+    ],
+    "ownership": "upstream",
+    "categories": [
+      "utilities",
+      "rendering"
+    ]
+  },
+  {
+    "id": "hey-api",
+    "name": "Hey API",
+    "category": "data",
+    "mode": "tooling",
+    "description": "Generate typed Fetch clients and SDKs from OpenAPI contracts.",
+    "url": "https://heyapi.dev/docs/openapi/typescript/clients/fetch",
+    "source": "https://github.com/hey-api/hey-api",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/hey-api/hey-api/main/packages/openapi-ts/package.json",
+    "evidence": {
+      "url": "https://heyapi.dev/docs/openapi/typescript/clients/fetch",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install -D -E @hey-api/openapi-ts",
+    "integration": "Generate during development/build with the Fetch and SDK plugins. Configure a client in the application, use the generated request functions from services.",
+    "cleanup": "A View or service owns each request's AbortController and stale-result guard; do not recreate the shared client per render.",
+    "caveat": "No schema-independent request guarantee; generation is not runtime authorization or validation. Do not replace working generated clients on assumptions. Upstream recommends exact generator version pins.",
+    "keywords": [
+      "OpenAPI",
+      "REST",
+      "typed clients",
+      "code generation"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "vite-pwa",
+    "name": "Vite PWA",
+    "category": "testing",
+    "mode": "tooling",
+    "description": "Installable web applications and service-worker generation for Vite builds.",
+    "url": "https://vite-pwa-org.netlify.app/guide/",
+    "source": "https://github.com/vite-pwa/vite-plugin-pwa",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/vite-pwa/vite-plugin-pwa/main/package.json",
+    "evidence": {
+      "url": "https://vite-pwa-org.netlify.app/guide/",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install -D vite-plugin-pwa",
+    "integration": "Add VitePWA to the existing build; register once from the application entry point and prompt before activating an update.",
+    "cleanup": "Application owns worker registration and prompts; resolve unsaved drafts before activation, do not register a worker per View.",
+    "caveat": "Start with public app-shell precaching only; do not cache authenticated requests, promise offline writes, or infer replay.",
+    "keywords": [
+      "PWA",
+      "service worker",
+      "offline",
+      "deploy",
+      "manifest"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "gridstack",
+    "name": "GridStack",
+    "category": "interaction",
+    "mode": "imperative",
+    "description": "Drag, resize and arrange dashboard widgets in a grid.",
+    "url": "https://gridstackjs.com/doc/html/classes/GridStack.html",
+    "source": "https://github.com/gridstack/gridstack.js",
+    "license": "MIT",
+    "terms": "https://github.com/gridstack/gridstack.js/blob/master/package.json",
+    "evidence": {
+      "url": "https://gridstackjs.com/doc/html/classes/GridStack.html",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install gridstack",
+    "integration": "Initialize GridStack on one stable View-owned grid element, import its stylesheet, and let its layout engine own widget placement.",
+    "cleanup": "Stop on detach or destroy with destroy(false) when Marionette owns the markup; when reattaching, reinitialize against existing widgets.",
+    "caveat": "Agree on one DOM owner; route reentry, widget removal, keyboard access and nested region behavior need explicit checks.",
+    "keywords": [
+      "dashboard",
+      "widgets",
+      "drag",
+      "resize",
+      "layout"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "oidc-client-ts",
+    "name": "oidc-client-ts",
+    "category": "utilities",
+    "mode": "library",
+    "description": "Browser OpenID Connect client for provider-backed login and session management.",
+    "url": "https://authts.github.io/oidc-client-ts/",
+    "source": "https://github.com/authts/oidc-client-ts",
+    "license": "Apache-2.0",
+    "terms": "https://raw.githubusercontent.com/authts/oidc-client-ts/main/package.json",
+    "evidence": {
+      "url": "https://authts.github.io/oidc-client-ts/",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install oidc-client-ts",
+    "integration": "Configure UserManager at Application/session scope, handle redirect callbacks on the registered route, project session state to Views.",
+    "cleanup": "Remove the exact event handlers and stop any app-owned renewal on retirement; unsubscribe Views and cancel private work.",
+    "caveat": "Identity-provider settings, token storage and provider terms need separate review; server authorizes protected actions.",
+    "keywords": [
+      "OIDC",
+      "OAuth",
+      "authentication",
+      "session"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "media-chrome",
+    "name": "Media Chrome",
+    "category": "ui",
+    "mode": "web-component",
+    "description": "Composable custom-element controls for audio and video players.",
+    "url": "https://www.media-chrome.org/docs/en/get-started",
+    "source": "https://github.com/muxinc/media-chrome",
+    "license": "MIT",
+    "terms": "https://github.com/muxinc/media-chrome/blob/main/package.json",
+    "evidence": {
+      "url": "https://www.media-chrome.org/docs/en/get-started",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install media-chrome",
+    "integration": "Import the package once, render a media-controller with a native audio/video element in its media slot and the needed control elements.",
+    "cleanup": "Let each custom element own its internals; detach app event handlers and release any app-owned media transport/object URLs.",
+    "caveat": "UI controls are not playback transport; test captions, focus and keyboard interaction for chosen controls.",
+    "keywords": [
+      "media",
+      "video",
+      "audio",
+      "captions",
+      "player"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "apollo-client",
+    "name": "Apollo Client Core",
+    "category": "data",
+    "mode": "library",
+    "description": "GraphQL requests, normalized caching and observable query results without React hooks.",
+    "url": "https://www.apollographql.com/docs/react/api/core/ApolloClient",
+    "source": "https://github.com/apollographql/apollo-client",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/apollographql/apollo-client/main/package.json",
+    "evidence": {
+      "url": "https://www.apollographql.com/docs/react/api/core/ApolloClient",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install @apollo/client graphql rxjs",
+    "integration": "Use the Apollo Client 4 root imports ApolloClient, HttpLink, InMemoryCache and gql from @apollo/client; configure one client per application/session scope.",
+    "cleanup": "Views subscribe to watchQuery and unsubscribe on detach/destroy; retire private cache and stop only the owned client when session ends.",
+    "caveat": "GraphQL schema and server authorization required; no Marionette bridge or React hooks needed. Apollo 3 core entry is not the Apollo 4 recommendation.",
+    "keywords": [
+      "GraphQL",
+      "normalized cache",
+      "observables",
+      "watchQuery"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "fast-check",
+    "name": "fast-check",
+    "category": "testing",
+    "mode": "tooling",
+    "description": "Property-based tests with generated inputs, reproducible seeds and shrinking.",
+    "url": "https://fast-check.dev/docs/get-started/",
+    "source": "https://github.com/dubzzz/fast-check",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/dubzzz/fast-check/main/packages/fast-check/package.json",
+    "evidence": {
+      "url": "https://fast-check.dev/docs/get-started/",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install -D fast-check",
+    "integration": "Use in unit/component tests to express invariants of collections, reducers, model updates or ownership sequences.",
+    "cleanup": "Destroy each mounted fixture per generated run, retain seed and counterexample on failure.",
+    "caveat": "Choose meaningful invariants; no coverage or quality claim merely from generating many inputs.",
+    "keywords": [
+      "property-based testing",
+      "generators",
+      "shrinking",
+      "seed"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "yjs",
+    "name": "Yjs",
+    "category": "data",
+    "mode": "library",
+    "description": "CRDT documents for collaborative editing and shared data.",
+    "url": "https://docs.yjs.dev/api/y.doc",
+    "source": "https://github.com/yjs/yjs",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/yjs/yjs/v13.6.33/package.json",
+    "evidence": {
+      "url": "https://docs.yjs.dev/api/y.doc",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install yjs@13",
+    "integration": "Own a Y.Doc and chosen provider at document/session scope; bind its shared types to your editor or View projection.",
+    "cleanup": "Release each View observer and editor binding; destroy the provider and document only when their owner retires.",
+    "caveat": "Provider, persistence and editor-binding compatibility are separate. This terms reference is Yjs 13, not a Yjs 14 compatibility claim.",
+    "keywords": [
+      "CRDT",
+      "collaboration",
+      "shared document",
+      "realtime"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "sentry-browser",
+    "name": "Sentry Browser",
+    "category": "utilities",
+    "mode": "library",
+    "description": "Browser error reporting and application observability.",
+    "url": "https://docs.sentry.io/platforms/javascript/",
+    "source": "https://github.com/getsentry/sentry-javascript",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/getsentry/sentry-javascript/develop/packages/browser/package.json",
+    "evidence": {
+      "url": "https://docs.sentry.io/platforms/javascript/",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install @sentry/browser",
+    "integration": "Initialize once at the application entry point, configure approved telemetry scope and use application context deliberately.",
+    "cleanup": "Clear session/user context at sign-out and release app-owned integrations; avoid initializing SDK instances in each View.",
+    "caveat": "SDK is MIT; hosted service pricing and terms are separate. Avoid sensitive payloads, unnecessary recording or unapproved telemetry.",
+    "keywords": [
+      "errors",
+      "observability",
+      "telemetry",
+      "monitoring"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "three-js",
+    "name": "Three.js",
+    "category": "visualization",
+    "mode": "imperative",
+    "description": "3D scenes and interactive WebGL rendering.",
+    "url": "https://threejs.org/manual/pages/cleanup.html",
+    "source": "https://github.com/mrdoob/three.js",
+    "license": "MIT",
+    "terms": "https://github.com/mrdoob/three.js/blob/dev/package.json",
+    "evidence": {
+      "url": "https://threejs.org/manual/pages/cleanup.html",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install three",
+    "integration": "Mount one renderer/canvas inside a stable View region, keep scene and animation local and handle viewport resizing.",
+    "cleanup": "Stop animation and remove event/resize handlers on detach; dispose owned textures, materials, geometries and renderer when no longer used.",
+    "caveat": "Shared GPU resources need explicit ownership; removing DOM alone does not free GPU memory.",
+    "keywords": [
+      "3D",
+      "WebGL",
+      "scene",
+      "canvas"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "hls-js",
+    "name": "HLS.js",
+    "category": "utilities",
+    "mode": "imperative",
+    "description": "Play HLS streams through an HTML video element using Media Source Extensions.",
+    "url": "https://github.com/video-dev/hls.js",
+    "source": "https://github.com/video-dev/hls.js",
+    "license": "Apache-2.0",
+    "terms": "https://github.com/video-dev/hls.js/blob/master/package.json",
+    "evidence": {
+      "url": "https://github.com/video-dev/hls.js",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install hls.js",
+    "integration": "Use native HLS when supported; otherwise create Hls, loadSource and attachMedia to a stable View-owned video element.",
+    "cleanup": "Destroy the owned Hls instance and detach app listeners before removing the video; release any app-owned object URLs.",
+    "caveat": "Browser, codecs, streaming source/CORS and licensing of media are separate; not a UI controls library.",
+    "keywords": [
+      "HLS",
+      "video",
+      "streaming",
+      "Media Source Extensions"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "pagefind",
+    "name": "Pagefind",
+    "category": "testing",
+    "mode": "tooling",
+    "description": "Build-time search indexing and a browser search API for static public sites.",
+    "url": "https://pagefind.app/docs/api/",
+    "source": "https://github.com/Pagefind/pagefind",
+    "license": "MIT",
+    "terms": "https://github.com/Pagefind/pagefind",
+    "evidence": {
+      "url": "https://pagefind.app/docs/api/",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install -D pagefind",
+    "integration": "Index the built public HTML with Pagefind; use its generated browser API from a search View.",
+    "cleanup": "Guard search results by latest query/route and discard late results after detach; build owns the index.",
+    "caveat": "Not a private-data search service; exclude nonpublic content from the deployed index.",
+    "keywords": [
+      "search",
+      "static site",
+      "index",
+      "docs",
+      "content"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "cytoscape-js",
+    "name": "Cytoscape.js",
+    "category": "visualization",
+    "mode": "imperative",
+    "description": "Interactive graphs and network diagrams with layout and graph operations.",
+    "url": "https://js.cytoscape.org/",
+    "source": "https://github.com/cytoscape/cytoscape.js",
+    "license": "MIT",
+    "terms": "https://github.com/cytoscape/cytoscape.js/blob/unstable/package.json",
+    "evidence": {
+      "url": "https://js.cytoscape.org/",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install cytoscape",
+    "integration": "Mount a graph instance into a stable View-owned container, feed graph elements and apply layout updates explicitly.",
+    "cleanup": "Destroy the graph and app-owned listeners before replacing the container; do not let template rendering compete with graph internals.",
+    "caveat": "Verify chosen extensions, graph sizes and focus behavior separately. Default-branch manifest is unstable, not a release pin.",
+    "keywords": [
+      "graphs",
+      "network diagrams",
+      "nodes",
+      "edges"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "web-vitals",
+    "name": "web-vitals",
+    "category": "utilities",
+    "mode": "library",
+    "description": "Collect browser field performance metrics such as LCP, INP and CLS.",
+    "url": "https://github.com/GoogleChrome/web-vitals",
+    "source": "https://github.com/GoogleChrome/web-vitals",
+    "license": "Apache-2.0",
+    "terms": "https://raw.githubusercontent.com/GoogleChrome/web-vitals/main/package.json",
+    "evidence": {
+      "url": "https://github.com/GoogleChrome/web-vitals",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install web-vitals",
+    "integration": "Register supported metric callbacks once per document at application startup and report through an approved telemetry sink.",
+    "cleanup": "Do not register per route/View; keep app-specific tracking listeners scoped and telemetry payload minimal.",
+    "caveat": "Field data are not causal framework speed rankings; SPA-specific navigation measurement needs its own strategy.",
+    "keywords": [
+      "performance",
+      "Core Web Vitals",
+      "LCP",
+      "INP",
+      "CLS"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "socket-io-client",
+    "name": "Socket.IO client",
+    "category": "data",
+    "mode": "library",
+    "description": "Event transport with reconnection and acknowledgements for Socket.IO servers.",
+    "url": "https://socket.io/docs/v4/client-api/",
+    "source": "https://github.com/socketio/socket.io",
+    "license": "MIT",
+    "terms": "https://raw.githubusercontent.com/socketio/socket.io/main/packages/socket.io-client/package.json",
+    "evidence": {
+      "url": "https://socket.io/docs/v4/client-api/",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install socket.io-client",
+    "integration": "Own the connection in an Application/session service; Views subscribe to the specific events they need.",
+    "cleanup": "Remove each View's exact handler on detach/destroy and disconnect only the owned connection on session retirement.",
+    "caveat": "Requires a compatible Socket.IO server; not wire-compatible with native WebSocket and does not promise durable replay.",
+    "keywords": [
+      "realtime",
+      "sockets",
+      "events",
+      "reconnect",
+      "acknowledgements"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "cropper-js",
+    "name": "Cropper.js",
+    "category": "forms",
+    "mode": "web-component",
+    "description": "Image cropping, selection and transforms using v2 custom elements.",
+    "url": "https://fengyuanchen.github.io/cropperjs/guide.html",
+    "source": "https://github.com/fengyuanchen/cropperjs",
+    "license": "MIT",
+    "terms": "https://github.com/fengyuanchen/cropperjs/blob/main/packages/cropperjs/package.json",
+    "evidence": {
+      "url": "https://fengyuanchen.github.io/cropperjs/guide.html",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install cropperjs@2",
+    "integration": "Use v2 Cropper or its custom elements in an image-editing View; render one stable crop host and obtain the selected canvas on save.",
+    "cleanup": "Remove the View-owned generated cropper elements according to v2 migration guidance; release owned object URLs and app event listeners.",
+    "caveat": "v2 differs from old jQuery/v1 API; cross-origin images and image dimensions need validation before export.",
+    "keywords": [
+      "image crop",
+      "canvas",
+      "image editor",
+      "custom elements"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "pdf-js",
+    "name": "PDF.js",
+    "category": "rendering",
+    "mode": "imperative",
+    "description": "Render PDFs in a browser, including document previews and page navigation.",
+    "url": "https://mozilla.github.io/pdf.js/examples/",
+    "source": "https://github.com/mozilla/pdf.js",
+    "license": "Apache-2.0",
+    "terms": "https://github.com/mozilla/pdf.js/blob/master/LICENSE",
+    "evidence": {
+      "url": "https://mozilla.github.io/pdf.js/examples/",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install pdfjs-dist",
+    "integration": "Load an explicitly configured PDF worker and document; render each page into a stable View-owned canvas.",
+    "cleanup": "Cancel outstanding render tasks and destroy the document loading task before replacing the owner. Ignore stale page completions.",
+    "caveat": "Canvas rendering alone does not provide the accessible text and annotation layers of a full PDF viewer.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "mermaid",
+    "name": "Mermaid",
+    "category": "visualization",
+    "mode": "imperative",
+    "description": "Generate flowcharts, sequence diagrams and other diagrams from text.",
+    "url": "https://mermaid.js.org/config/usage.html",
+    "source": "https://github.com/mermaid-js/mermaid",
+    "license": "MIT",
+    "terms": "https://github.com/mermaid-js/mermaid/blob/develop/LICENSE",
+    "evidence": {
+      "url": "https://mermaid.js.org/config/usage.html",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install mermaid",
+    "integration": "Initialize site-wide settings once; render the current diagram into a View-owned container using the documented JavaScript API.",
+    "cleanup": "Keep generated output within that container; guard asynchronous renders against replacement or destruction.",
+    "caveat": "Use appropriate security settings for user-authored diagrams; diagram syntax is not arbitrary trusted HTML.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "ky",
+    "name": "Ky",
+    "category": "data",
+    "mode": "library",
+    "description": "A Fetch-based HTTP client with request hooks, timeout and retry controls.",
+    "url": "https://github.com/sindresorhus/ky",
+    "source": "https://github.com/sindresorhus/ky",
+    "license": "MIT",
+    "terms": "https://github.com/sindresorhus/ky/blob/main/license",
+    "evidence": {
+      "url": "https://github.com/sindresorhus/ky",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install ky",
+    "integration": "Create a service-owned client with shared request configuration and explicit per-operation retry policy.",
+    "cleanup": "Pass an owned AbortSignal to cancellable requests and retire scoped results after navigation.",
+    "caveat": "A transport client is not a canonical data cache; cancellation does not establish that a dispatched write was rolled back.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "fflate",
+    "name": "fflate",
+    "category": "utilities",
+    "mode": "library",
+    "description": "Compress data and create or read ZIP archives in the browser.",
+    "url": "https://github.com/101arrowz/fflate",
+    "source": "https://github.com/101arrowz/fflate",
+    "license": "MIT",
+    "terms": "https://github.com/101arrowz/fflate/blob/master/LICENSE",
+    "evidence": {
+      "url": "https://github.com/101arrowz/fflate",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install fflate",
+    "integration": "Use ZIP APIs in an export or import service; prefer asynchronous or streaming work for larger files.",
+    "cleanup": "Call the returned termination function for an unwanted asynchronous job, ignore stale completions and release owned download URLs.",
+    "caveat": "Apply size limits and validate archive entries before importing untrusted files.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "libphonenumber-js",
+    "name": "libphonenumber-js",
+    "category": "forms",
+    "mode": "library",
+    "description": "Parse, format and check international telephone numbers.",
+    "url": "https://github.com/catamphetamine/libphonenumber-js#readme",
+    "source": "https://gitlab.com/catamphetamine/libphonenumber-js",
+    "license": "MIT",
+    "terms": "https://github.com/catamphetamine/libphonenumber-js/blob/master/LICENSE",
+    "evidence": {
+      "url": "https://github.com/catamphetamine/libphonenumber-js#readme",
+      "label": "Upstream documentation",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install libphonenumber-js",
+    "integration": "Use AsYouType for a telephone input and normalize with the default parse function before submitting valid form values.",
+    "cleanup": "Keep the formatter local to its input; reset or replace it when the input context changes.",
+    "caveat": "Numbering-plan validity does not verify that a number exists or belongs to the person entering it.",
+    "ownership": "upstream"
+  },
+  {
+    "id": "backbone",
+    "name": "Backbone.js",
+    "category": "data",
+    "mode": "bridge",
+    "description": "Observable models, collections and routing for existing Backbone apps.",
+    "url": "https://backbonejs.org/",
+    "source": "https://github.com/jashkenas/backbone",
+    "license": "MIT",
+    "terms": "https://github.com/jashkenas/backbone/blob/master/LICENSE",
+    "evidence": {
+      "url": "/docs/packages/adapters/#backbone",
+      "label": "Marionette adapter guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "install": "npm install backbone @mnjs/adapters @mnjs/html",
+    "cleanup": "Destroying a consumer removes its subscription; the model and collection remain with the existing data layer.",
+    "caveat": "For existing Backbone applications; use the adapter’s documented reorder-only collection.set notification when relevant.",
+    "keywords": [
+      "Backbone",
+      "legacy compatibility",
+      "Models Collections",
+      "DataApi"
+    ],
+    "ownership": "upstream",
+    "categories": [
+      "data",
+      "routing"
+    ]
+  },
+  {
+    "id": "jquery",
+    "name": "jQuery",
+    "category": "rendering",
+    "mode": "bridge",
+    "description": "DOM selection, manipulation and event APIs for existing jQuery integrations.",
+    "url": "https://api.jquery.com/",
+    "source": "https://github.com/jquery/jquery",
+    "license": "MIT",
+    "terms": "https://jquery.com/license/",
+    "evidence": {
+      "url": "/docs/packages/adapters/#jquery",
+      "label": "Marionette adapter guide",
+      "checked": "2027-01-01",
+      "kind": "marionette-docs"
+    },
+    "install": "npm install jquery@4 @mnjs/adapters",
+    "cleanup": "Marionette owns the View root and lifecycle; the application owns any standalone jQuery plugin teardown.",
+    "caveat": "The adapter uses jQuery 4, does not create $el and does not supply automatic plugin destruction.",
+    "keywords": [
+      "DOM",
+      "jQuery",
+      "DOM API",
+      "legacy compatibility"
+    ],
+    "ownership": "upstream",
+    "categories": [
+      "rendering",
+      "utilities",
+      "interaction"
+    ]
+  },
+  {
+    "id": "universal-router",
+    "name": "Universal Router",
+    "category": "routing",
+    "mode": "headless",
+    "description": "Async path-to-result resolution for client and server applications.",
+    "url": "https://kriasoft.com/universal-router/",
+    "source": "https://github.com/kriasoft/universal-router",
+    "license": "MIT",
+    "terms": "https://github.com/kriasoft/universal-router/blob/main/LICENSE.txt",
+    "evidence": {
+      "url": "https://github.com/kriasoft/universal-router/blob/main/docs/api.md",
+      "label": "Official router API",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install universal-router",
+    "integration": "Resolve a path to a destination, then show the appropriate View under Region ownership.",
+    "cleanup": "Remove the application's popstate listener, reject obsolete resolution results, and destroy the destination Region.",
+    "caveat": "Universal Router resolves paths; it does not itself install a browser-history driver.",
+    "keywords": [
+      "router",
+      "routing",
+      "navigation",
+      "path matching",
+      "SSR",
+      "isomorphic",
+      "async",
+      "History API"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "isorouter-core",
+    "name": "Isorouter Core",
+    "category": "routing",
+    "mode": "headless",
+    "description": "Framework-neutral routing based on the browser Navigation API and immutable snapshots.",
+    "url": "https://github.com/pidkhvatylin-my/isorouter/tree/master/packages/core",
+    "source": "https://github.com/pidkhvatylin-my/isorouter",
+    "license": "MIT",
+    "terms": "https://github.com/pidkhvatylin-my/isorouter/blob/master/LICENSE",
+    "evidence": {
+      "url": "https://www.npmjs.com/package/@isorouter/core",
+      "label": "Official router API",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install @isorouter/core",
+    "integration": "Map committed route snapshots to destination Views in a Region; one app-owned router publishes the route state.",
+    "cleanup": "Unsubscribe first, stop the router to abort in-flight commits, then destroy the Region.",
+    "caveat": "Requires browser Navigation API; no built-in History fallback. Early package: evaluate target support and exact release behavior.",
+    "keywords": [
+      "router",
+      "routing",
+      "Navigation API",
+      "navigation",
+      "snapshots",
+      "guards",
+      "lazy routes"
+    ],
+    "ownership": "upstream"
+  },
+  {
+    "id": "wayfinder",
+    "name": "Wayfinder",
+    "category": "routing",
+    "mode": "headless",
+    "description": "Typed named routes, middleware and explicit browser, hash or memory history drivers.",
+    "url": "https://vielzeug.dev/wayfinder/",
+    "source": "https://github.com/helmuthdu/vielzeug",
+    "license": "MIT",
+    "terms": "https://github.com/helmuthdu/vielzeug/blob/main/packages/wayfinder/LICENSE",
+    "evidence": {
+      "url": "https://vielzeug.dev/wayfinder/api.html",
+      "label": "Official router API",
+      "checked": "2027-01-01",
+      "kind": "upstream-docs"
+    },
+    "install": "npm install @vielzeug/wayfinder",
+    "integration": "Map a committed named route state to an application-owned Region, using a single explicit history driver.",
+    "cleanup": "Unsubscribe before disposing the router and destroying the Region.",
+    "caveat": "Check the installed release's API. Choose browser, hash or memory history to match the hosting and testing environment.",
+    "keywords": [
+      "router",
+      "routing",
+      "navigation",
+      "typed routes",
+      "History API",
+      "memory history",
+      "middleware",
+      "guards"
+    ],
+    "ownership": "upstream"
+  }
+]

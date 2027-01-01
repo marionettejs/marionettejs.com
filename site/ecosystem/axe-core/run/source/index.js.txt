@@ -1,0 +1,75 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import axe from 'axe-core';
+// axe has one active run per document. Serialize checks across replacement Views.
+let checks = Promise.resolve();
+function checkLabel(sample, isCurrent) {
+  const result = checks.then(() => isCurrent() ? axe.run(sample, {
+    runOnly: { type: 'rule', values: ['label'] }, iframes: false,
+  }) : undefined);
+  checks = result.catch(() => {});
+  return result;
+}
+const LabelCheck = View.extend({
+  ui: { sample: '.sample', labelToggle: '.label-toggle', checkButton: '.check', output: 'output' },
+  initialize() { this.labeled = false; },
+  templateContext() { return { labeled: this.labeled }; },
+  template: ({ labeled }) => html`
+    <section class="sample">
+      <p>Sample field</p>
+      ${labeled ? html`<label for="sample-field">Project title</label>` : ''}
+      <input id="sample-field" type="text">
+    </section>
+    <div class="controls">
+      <button class="label-toggle" type="button">${labeled ? 'Remove label' : 'Add label'}</button>
+      <button class="check" type="button">Check label</button>
+    </div><output aria-live="polite">Not checked</output>`,
+  events: { 'click @ui.labelToggle': 'toggleLabel', 'click @ui.checkButton': 'check' },
+  toggleLabel() { this.labeled = !this.labeled; this.render(); },
+  async check() {
+    if (this.pending) return;
+    const owner = {};
+    this.pending = owner;
+    const isCurrent = () => this.pending === owner && !owner.invalidated && !this.isDestroyed();
+    this.updateCheckButton();
+    const output = this.getUI('output')[0];
+    output.textContent = 'Checking…';
+    try {
+      const result = await checkLabel(this.getUI('sample')[0], isCurrent);
+      if (!isCurrent()) return;
+      output.textContent = result.violations.length
+        ? 'Label rule: ' + result.violations.length + ' violation'
+        : 'Label rule: no violations';
+    } catch {
+      if (isCurrent()) output.textContent = 'Check unavailable';
+    } finally {
+      if (this.pending === owner) {
+        this.pending = undefined;
+        if (!this.isDestroyed()) this.updateCheckButton();
+      }
+    }
+  },
+  updateCheckButton() {
+    const button = this.getUI('checkButton')[0];
+    if (button) button.disabled = Boolean(this.pending);
+  },
+  retireCheck() {
+    if (this.pending) this.pending.invalidated = true;
+    if (!this.isRendered()) return;
+    const output = this.getUI('output')[0];
+    if (output) output.textContent = 'Not checked';
+  },
+  onRender() { this.updateCheckButton(); },
+  onBeforeRender() { this.retireCheck(); },
+  onBeforeDetach() { this.retireCheck(); },
+  onBeforeDestroy() { this.retireCheck(); },
+});
+const createView = () => new LabelCheck();
+const region = new Region({ el: '#owner' });
+function mount() { if (!region.hasView()) region.show(createView()); }
+function destroy() { region.empty(); }
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+mount();

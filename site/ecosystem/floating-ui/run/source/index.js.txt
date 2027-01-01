@@ -1,0 +1,89 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { autoUpdate, computePosition, offset, flip, shift, hide } from '@floating-ui/dom';
+
+setDomApi(HtmlDomApi);
+
+let nextId = 0;
+
+const ShippingHelp = View.extend({
+  ui: { anchor: '.anchor', panel: '.panel', status: '.status' },
+  initialize() { this.panelId = 'shipping-help-' + (++nextId); },
+  templateContext() { return { panelId: this.panelId }; },
+  template: ({ panelId }) => html`
+    <section class="stage">
+      <div class="scroll" tabindex="0" aria-label="Scrollable shipping card">
+        <div class="scroll-content">
+          <h2>Local book order</h2>
+          <p>2 books · ready to pack</p>
+          <button type="button" class="anchor" aria-expanded="false" aria-controls=${panelId}>Shipping details</button>
+          <dl class="order-details">
+            <dt>Items</dt><dd>The Little Bookshop · one copy</dd><dd>A Map of Nowhere · one copy</dd>
+            <dt>Delivery</dt><dd>Standard delivery · tracked parcel</dd>
+            <dt>Next steps</dt><dd>We’ll send a note when your order leaves the shop.</dd>
+            <dt>Need to change something?</dt><dd>Contact the bookshop before packing begins.</dd>
+          </dl>
+        </div>
+      </div>
+      <div id=${panelId} class="panel" hidden>Ships in two days.</div>
+      <p class="status" aria-live="polite">Position tracking inactive</p>
+    </section>`,
+  events: { 'click @ui.anchor': 'toggle', 'keydown': 'onKey' },
+
+  toggle() {
+    if (this.stopPosition) return this.close();
+    const anchor = this.getUI('anchor')[0];
+    const panel = this.getUI('panel')[0];
+    panel.style.visibility = 'hidden';
+    panel.hidden = false;
+    anchor.setAttribute('aria-expanded', 'true');
+    const status = this.getUI('status')[0];
+    status.textContent = 'Position tracking active';
+    const owner = { anchor, panel, status };
+    this.positionOwner = owner;
+    let sequence = 0;
+    this.stopPosition = autoUpdate(anchor, panel, async () => {
+      const current = ++sequence;
+      try {
+        const { x, y, middlewareData } = await computePosition(anchor, panel, {
+          middleware: [offset(8), flip(), shift({ padding: 8 }), hide()],
+        });
+        if (this.positionOwner !== owner || current !== sequence) return;
+        Object.assign(panel.style, {
+          left: x + 'px', top: y + 'px',
+          visibility: middlewareData.hide.referenceHidden ? 'hidden' : 'visible',
+        });
+      } catch {
+        if (this.positionOwner === owner && current === sequence) this.close();
+      }
+    });
+  },
+  onKey(event) {
+    if (event.key !== 'Escape' || !this.stopPosition) return;
+    event.preventDefault();
+    this.close();
+    this.getUI('anchor')[0]?.focus();
+  },
+  close() {
+    const owner = this.positionOwner;
+    this.positionOwner = undefined;
+    this.stopPosition?.();
+    this.stopPosition = undefined;
+    if (!owner) return;
+    owner.panel.hidden = true;
+    owner.anchor.setAttribute('aria-expanded', 'false');
+    owner.status.textContent = 'Position tracking inactive';
+  },
+  onBeforeRender() { this.close(); },
+  onBeforeDetach() { this.close(); },
+  onBeforeDestroy() { this.close(); },
+});
+
+const region = new Region({ el: document.querySelector('#owner') });
+function mount() {
+  if (!region.hasView()) region.show(new ShippingHelp());
+}
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', () => region.empty());
+mount();

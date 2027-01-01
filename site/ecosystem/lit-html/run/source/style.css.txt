@@ -1,0 +1,26 @@
+* { box-sizing:border-box; }
+:root { color-scheme:light; font-family:system-ui,sans-serif; line-height:1.45; color:#212832; background:#fff; }
+body { margin:0; }
+main { max-width:46rem; margin:auto; padding:1rem clamp(.9rem,3vw,1.65rem) 1.5rem; }
+nav { display:flex; flex-wrap:wrap; gap:.5rem; font-size:.78rem; color:#526171; }
+nav a { color:#526171; text-decoration-thickness:.07em; text-underline-offset:2px; }
+.eyebrow { text-transform:uppercase; letter-spacing:.075em; font-weight:750; font-size:.68rem; color:#a33c43; margin:1.15rem 0 .25rem; }
+h1 { margin:0; font-size:clamp(1.48rem,4vw,2rem); line-height:1.16; letter-spacing:-.035em; }
+.prompt { margin:.5rem 0 .85rem; color:#485564; font-size:.96rem; max-width:56ch; }
+.stage { border:1px solid #dce2e9; border-radius:1rem; background:#f6f8fa; padding:clamp(.8rem,3vw,1.3rem); min-height:4.3rem; }
+button { font:inherit; border:1px solid #aebac7; background:white; color:#253140; padding:.55rem .8rem; border-radius:.5rem; cursor:pointer; min-height:2.5rem; font-weight:650; }
+button:hover:not(:disabled) { background:#edf2f7; }
+button:disabled { cursor:default; opacity:.55; }
+button:focus-visible,a:focus-visible { outline:3px solid #2577aa; outline-offset:3px; }
+.stage .primary { color:white; background:#a33c43; border-color:#a33c43; }
+.stage .primary:hover:not(:disabled) { background:#7e2833; }
+output { display:block; color:#263544; background:#fff; border:1px solid #dce2e9; border-radius:.55rem; padding:.65rem .8rem; margin-top:.7rem; font-weight:650; white-space:normal; overflow-wrap:anywhere; }
+.lifecycle { display:flex; gap:.55rem; flex-wrap:wrap; align-items:center; border-top:1px solid #dce2e9; margin-top:1rem; padding-top:.75rem; }
+.lifecycle-label { font-size:.7rem; font-weight:750; letter-spacing:.045em; text-transform:uppercase; color:#526171; flex:1 1 100%; }
+.controls { display:flex; gap:.4rem; flex-wrap:wrap; }
+.controls button { font-size:.8rem; min-height:2.2rem; padding:.33rem .65rem; font-weight:550; }
+#status { font-size:.8rem; color:#526171; margin:0; }
+
+.tally { display:flex; align-items:center; justify-content:space-between; gap:.7rem; flex-wrap:wrap; }
+.tally output { margin:0; min-width:5rem; text-align:center; font-weight:750; font-size:2rem; letter-spacing:-.06em; font-variant-numeric:tabular-nums; }
+.tally label { display:block; font-size:.75rem; color:#526171; margin-bottom:.25rem; }

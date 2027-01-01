@@ -1,0 +1,20 @@
+import { Region, View, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+let destroyed = 0;
+const Counter = View.extend({
+  initialize() { this.count = 0; },
+  templateContext() { return { count: this.count }; },
+  template: ({ count }) => html`<h2>Reading list</h2><p role="status">Books read: ${count}</p>
+    <button type="button">Mark a book read</button>`,
+  events: { 'click button': 'markRead' },
+  markRead() { this.count++; this.render(); },
+  onDestroy() { destroyed++; document.querySelector('#retired').textContent = 'Views retired: ' + destroyed; },
+});
+const Finished = View.extend({ template: () => html`<h2>Reading break</h2><p>A different View now owns this Region.</p>` });
+const region = new Region({ el: '#app' });
+document.querySelector('#counter').addEventListener('click', () => region.show(new Counter()));
+document.querySelector('#break').addEventListener('click', () => region.show(new Finished()));
+document.querySelector('#empty').addEventListener('click', () => region.empty());
+region.show(new Counter());

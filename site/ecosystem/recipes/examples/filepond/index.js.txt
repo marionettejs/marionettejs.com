@@ -1,0 +1,37 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+import './style.css';
+setDomApi(HtmlDomApi);
+import { defineFilePond } from 'filepond';
+import { locale } from 'filepond/locales/en-gb.js';
+defineFilePond({ locale });
+const FilePicker = View.extend({
+ template: () => html`<label for="attachments">Attachments</label><file-pond max-files="3"><input id="attachments" type="file" multiple></file-pond><output aria-live="polite">0 selected</output>`,
+ onAttach() { this.observeEntries(); },
+ onRender() { if (this.isAttached()) this.observeEntries(); },
+ observeEntries() {
+  if (this.pond) return;
+  this.pond = this.el.querySelector('file-pond');
+  this.entriesChanged = event => {
+   this.el.querySelector('output').textContent = event.detail.length + ' selected';
+  };
+  this.pond.addEventListener('entrieschange', this.entriesChanged);
+  this.el.querySelector('output').textContent = this.pond.currentEntries.length + ' selected';
+ },
+ stopObserving() {
+  this.pond?.removeEventListener('entrieschange', this.entriesChanged);
+  this.pond = undefined;
+  this.entriesChanged = undefined;
+ },
+ onBeforeRender() { this.stopObserving(); },
+ onBeforeDetach() { this.stopObserving(); },
+ onBeforeDestroy() { this.stopObserving(); },
+});
+const createView = () => new FilePicker();
+const region = new Region({ el: '#owner' });
+function mount() { if (!region.hasView()) region.show(createView()); }
+function destroy() { region.empty(); }
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+mount();

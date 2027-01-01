@@ -1,0 +1,27 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+import './style.css';
+setDomApi(HtmlDomApi);
+import { z } from 'zod';
+const order = z.object({
+ title: z.string().trim().min(1,'Enter a title'),
+ quantity: z.number().int().min(1,'Choose at least one'),
+});
+const OrderForm = View.extend({
+ template: () => html`<form novalidate><label>Title <input name="title" placeholder="Sketchbook"></label><label>Quantity <input name="quantity" type="number" placeholder="2"></label><button type="submit">Validate</button><output aria-live="polite"></output></form>`,
+ events: { 'submit form': 'validateOrder' },
+ validateOrder(event) {
+  event.preventDefault();
+  const form = event.target;
+  const result = order.safeParse({ title: form.elements.title.value, quantity: form.elements.quantity.valueAsNumber });
+  this.el.querySelector('output').textContent = result.success ? 'Valid order: ' + result.data.title : result.error.issues.map(issue => issue.message).join('; ');
+ },
+});
+const createView = () => new OrderForm();
+const region = new Region({ el: '#owner' });
+function mount() { if (!region.hasView()) region.show(createView()); }
+function destroy() { region.empty(); }
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+mount();

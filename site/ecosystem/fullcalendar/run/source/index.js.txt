@@ -1,0 +1,61 @@
+import { Region,setDomApi,setDataApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { Model,DataApi } from '@mnjs/data';
+setDomApi(HtmlDomApi);
+setDataApi(DataApi);
+import { View } from 'marionette';
+import { html } from '@mnjs/html';
+import { Calendar } from 'fullcalendar';
+import theme from 'fullcalendar/themes/monarch';
+import dayGrid from 'fullcalendar/daygrid';
+import 'fullcalendar/skeleton.css';
+import 'fullcalendar/themes/monarch/theme.css';
+import 'fullcalendar/themes/monarch/palettes/purple.css';
+
+const Schedule = View.extend({
+  template: () => html`<div class="calendar"></div>`,
+  modelEvents: { 'change:events': 'updateEvents' },
+  onAttach() { this.startCalendar(); },
+  onRender() { if (this.isAttached()) this.startCalendar(); },
+  startCalendar() {
+    if (this.calendar) return;
+    this.calendar = new Calendar(this.el.querySelector('.calendar'), {
+      plugins: [theme, dayGrid],
+      initialView: 'dayGridMonth',
+      initialDate: '2027-01-01',
+      eventTitleClass: 'demo-event-title',
+      height: 'auto',
+      events: this.model.get('events'),
+    });
+    this.calendar.render();
+  },
+  updateEvents() {
+    if (!this.calendar) return;
+    this.calendar.removeAllEvents();
+    for (const event of this.model.get('events')) this.calendar.addEvent(event);
+  },
+  stopCalendar() { this.calendar?.destroy(); this.calendar = undefined; },
+  onBeforeRender() { this.stopCalendar(); },
+  onBeforeDetach() { this.stopCalendar(); },
+  onBeforeDestroy() { this.stopCalendar(); },
+});
+const model=new Model({events:[{id:'opening',title:'Gallery opening',start:'2027-01-05'}]}),region=new Region({el:'#stage'});
+let active,prior;
+function mount(){if(active)return;active=new Schedule({model});region.show(active);}
+function unmount(){if(!active)return;prior=active;region.empty();active=undefined;}
+document.querySelector('#mount').addEventListener('click',mount);
+document.querySelector('#unmount').addEventListener('click',unmount);
+document.querySelector('#action').addEventListener('click',()=>{
+  const events=model.get('events');
+  if(!active)return;
+  const status=document.querySelector('#action-status');
+  if(events.some(event=>event.id==='rehearsal')){
+    status.textContent='Rehearsal is already on the calendar.';
+    return;
+  }
+  model.set('events',[...events,{id:'rehearsal',title:'Rehearsal',start:'2027-01-12'}]);
+  status.textContent='Rehearsal added.';
+});
+
+window.demoProof={get active(){return active;},get prior(){return prior;},state(){if(!active)return;return active.calendar?.getEvents().map(event=>event.title);},retired(){return !!prior&&(prior.calendar===undefined && !prior.el.isConnected);}};
+mount();

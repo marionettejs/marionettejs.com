@@ -1,4 +1,5 @@
 import { newsPosts } from '../content/news.mjs';
+import { ecosystemDetailRoutes } from '../content/ecosystem-details.mjs';
 import { studies } from '../content/case-studies.mjs';
 import { deriveMarkdown, markdownUrl } from '../scripts/library-docs.mjs';
 import { publishedMarkdown } from '../scripts/published-docs.mjs';
@@ -144,10 +145,11 @@ test('published pages keep a validator and the sitemap only dates recorded page 
   const manifest = JSON.parse(await read('content/library-docs/manifest.json'));
   const catalog = JSON.parse(await read('dist/docs/diagnostics.json'));
   const supplemental = JSON.parse(await read('dist/docs/supplemental-manifest.json'));
-  const standaloneRoutes = ['/news/', '/case-studies/', ...studies.map(study => study.path), '/privacy/', '/', '/why/', '/thanks/', '/demos/', '/demos/prompt-desk/', '/errors/', '/docs/agent-start/', '/docs/coverage/', '/docs/mcp/'];
+  const standaloneRoutes = ['/news/', '/case-studies/', ...studies.map(study => study.path), '/privacy/', '/', '/why/', '/thanks/', '/demos/', '/ecosystem/', ...ecosystemDetailRoutes, '/demos/prompt-desk/', '/errors/', '/docs/agent-start/', '/docs/coverage/', '/docs/mcp/'];
   assert.equal(entries.length, manifest.pages.length + supplemental.pages.length + catalog.diagnostics.length + standaloneRoutes.length + newsPosts.length);
   for (const page of supplemental.pages) assert.ok(sitemap.includes(`<loc>https://marionettejs.com/${page.route}/</loc>`));
   for (const post of newsPosts) assert.ok(sitemap.includes(`<loc>https://marionettejs.com${post.path}</loc>`));
+  assert.ok(!sitemap.includes('<loc>https://marionettejs.com/ecosystem/recipes/</loc>'));
   for (const route of standaloneRoutes) {
     assert.ok(sitemap.includes(`<loc>https://marionettejs.com${route}</loc>`), route);
   }

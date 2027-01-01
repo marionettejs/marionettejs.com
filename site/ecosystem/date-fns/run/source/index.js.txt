@@ -1,0 +1,39 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import { parseISO, isValid, differenceInCalendarDays, format } from 'date-fns';
+function calendarDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const date = parseISO(value);
+  return isValid(date) ? date : null;
+}
+function projectRange(startValue, endValue) {
+  const start = calendarDate(startValue);
+  const end = calendarDate(endValue);
+  if (!start || !end || end < start) return null;
+  return {
+    label: format(start, 'MMM d') + ' – ' + format(end, 'MMM d, yyyy'),
+    days: differenceInCalendarDays(end, start) + 1,
+  };
+}
+const ProjectDates = View.extend({
+  template: () => html`<label>First date <input type="date" name="start" value="2027-03-13"></label>
+    <label>Last date <input type="date" name="end" value="2027-03-15"></label>
+    <output aria-live="polite"></output>`,
+  events: { 'change input': 'showRange' },
+  onRender() { this.showRange(); },
+  showRange() {
+    const range = projectRange(this.el.querySelector('[name=start]').value, this.el.querySelector('[name=end]').value);
+    this.el.querySelector('output').textContent = range
+      ? range.label + ' · ' + range.days + (range.days === 1 ? ' date' : ' dates')
+      : 'Choose a valid ordered range';
+  },
+});
+const createView = () => new ProjectDates();
+const region = new Region({ el: '#owner' });
+function mount() { if (!region.hasView()) region.show(createView()); }
+function destroy() { region.empty(); }
+document.querySelector('#mount').addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+mount();

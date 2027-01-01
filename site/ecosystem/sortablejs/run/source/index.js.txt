@@ -1,0 +1,83 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import Sortable from 'sortablejs';
+
+const books = ['Atlas','Birds','Clouds'];
+const Demo = View.extend({
+  ui: { list: '.books', status: '.status' },
+  initialize() { this.order = books.slice(); },
+  // The renderer owns the shell; Sortable and the View own the list contents.
+  template: () => html`<section class="card">
+    <ol class="books"></ol>
+    <p class="status" aria-live="polite"></p>
+  </section>`,
+  events: { 'click .up': 'moveUp' },
+  onAttach() { this.startSort(); },
+  onRender() {
+    const rows = this.order.map(title => {
+      const row = document.createElement('li');
+      row.dataset.id = title;
+      const handle = document.createElement('span');
+      handle.className = 'handle';
+      handle.setAttribute('aria-hidden', 'true');
+      handle.textContent = '⠿';
+      const name = document.createElement('strong');
+      name.textContent = title;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'up';
+      button.setAttribute('aria-label', 'Move ' + title + ' up');
+      button.textContent = 'Move up';
+      row.append(handle, name, button);
+      return row;
+    });
+    this.getUI('list')[0].replaceChildren(...rows);
+    this.getUI('status')[0].textContent = this.order.join(' → ');
+    if (this.isAttached()) this.startSort();
+  },
+  startSort() {
+    if (this.sortable) return;
+    this.sortable = Sortable.create(this.getUI('list')[0], {
+      handle: '.handle', animation: 0, forceFallback: true,
+      fallbackTolerance: 4,
+      onEnd: () => { if (this.sortable) this.commitOrder(); },
+    });
+    this.commitOrder();
+  },
+  commitOrder() {
+    this.order = this.sortable.toArray();
+    this.getUI('status')[0].textContent = this.order.join(' → ');
+  },
+  moveUp(event) {
+    if (!this.sortable) return;
+    const button = event.delegateTarget;
+    const id = button.closest('li').dataset.id;
+    const next = this.order.slice();
+    const at = next.indexOf(id);
+    if (at < 1) return;
+    [next[at-1],next[at]] = [next[at],next[at-1]];
+    this.sortable.sort(next);
+    this.commitOrder();
+    button.focus();
+  },
+  stopSort() {
+    const sortable = this.sortable;
+    this.sortable = undefined;
+    sortable?.destroy();
+  },
+  onBeforeRender() { this.stopSort(); },
+  onBeforeDetach() { this.stopSort(); },
+  onBeforeDestroy() { this.stopSort(); },
+});
+const region = new Region({ el: document.querySelector('#owner') });
+const mountButton = document.querySelector('#mount');
+function destroy() { region.empty(); mountButton.focus(); }
+function mount() {
+  if (region.hasView()) return;
+  region.show(new Demo());
+}
+mountButton.addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+mount();

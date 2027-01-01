@@ -1,0 +1,23 @@
+import { CollectionView, Region, View, setDataApi, setDomApi } from 'marionette';
+import { DataApi, Model, Collection } from '@mnjs/data';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDataApi(DataApi);
+setDomApi(HtmlDomApi);
+const Item = View.extend({
+  tagName: 'li',
+  template: ({ title, done }) => html`<span>${title} — ${done ? 'Read' : 'Unread'}</span>
+    <button type="button" class="toggle">Toggle reading status</button>`,
+  modelEvents: { 'change': 'render' },
+  events: { 'click .toggle': 'toggle' },
+  toggle() { this.model.set('done', !this.model.get('done')); },
+});
+const ReadingList = CollectionView.extend({ tagName: 'ul', childView: Item });
+const books = new Collection([new Model({ id: 'a', title: 'Notebook', done: false })]);
+const region = new Region({ el: '#app' });
+let next = 1;
+document.querySelector('#add').addEventListener('click', () => books.add({ id: String(next), title: 'Sketchbook ' + next++, done: false }));
+document.querySelector('#remove').addEventListener('click', () => { const first = books.at(0); if (first) books.remove(first); });
+document.querySelector('#show').addEventListener('click', () => region.show(new ReadingList({ collection: books })));
+document.querySelector('#empty').addEventListener('click', () => region.empty());
+region.show(new ReadingList({ collection: books }));

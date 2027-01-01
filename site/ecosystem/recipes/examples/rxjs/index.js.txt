@@ -1,0 +1,69 @@
+import { View, Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import './style.css';
+import { html } from '@mnjs/html';
+import { fromEvent, map, debounceTime, distinctUntilChanged } from 'rxjs';
+
+const books = ['Atlas', 'Birds', 'Clouds'];
+const BookSearch = View.extend({
+  template: () => html`<label>Find books <input></label><output></output>`,
+  onAttach() { this.startSearch(); },
+  onRender() { if (this.isAttached()) this.startSearch(); },
+  startSearch() {
+    if (this.subscription) return;
+    const input = this.el.querySelector('input');
+    const show = value => {
+      this.el.querySelector('output').textContent =
+        books.filter(book => book.toLowerCase().includes(value.toLowerCase())).join(', ');
+    };
+    show(input.value);
+    this.subscription = fromEvent(input, 'input').pipe(
+      map(event => event.target.value),
+      debounceTime(150),
+      distinctUntilChanged(),
+    ).subscribe(show);
+  },
+  stopSearch() {
+    this.subscription?.unsubscribe();
+    this.subscription = undefined;
+  },
+  onBeforeRender() { this.stopSearch(); },
+  onBeforeDetach() { this.stopSearch(); },
+  onBeforeDestroy() { this.stopSearch(); },
+});
+
+setDomApi(HtmlDomApi);
+const region = new Region({ el: '#owner' });
+const status = document.querySelector('#status');
+let detached;
+const button = id => document.querySelector('#' + id);
+function showStatus() {
+  const attached = region.hasView();
+  button('mount').disabled = attached;
+  button('detach').disabled = !attached;
+  button('destroy').disabled = !attached && !detached;
+  status.textContent = attached ? 'Search mounted' : detached ? 'Search detached' : 'Search destroyed';
+}
+function mount() {
+  if (!region.hasView()) {
+    region.show(detached ?? new BookSearch());
+    detached = undefined;
+    showStatus();
+  }
+}
+function detach() {
+  if (region.hasView()) {
+    detached = region.detachView();
+    showStatus();
+  }
+}
+function destroy() {
+  region.empty();
+  detached?.destroy();
+  detached = undefined;
+  showStatus();
+}
+button('mount').addEventListener('click', mount);
+button('detach').addEventListener('click', detach);
+button('destroy').addEventListener('click', destroy);
+mount();

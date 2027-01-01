@@ -1,0 +1,74 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import interact from 'interactjs';
+const Demo = View.extend({
+  ui: { track: '.track', tile: '.tile', status: '.status' },
+  initialize() { this.x = 0; this.y = 0; },
+  template: () => html`<section class="card">
+    <div class="track" aria-label="Dragging area"><div class="tile">Book</div></div>
+    <div class="controls">
+      <button class="left" aria-label="Move left">←</button>
+      <button class="right" aria-label="Move right">→</button>
+      <button class="up" aria-label="Move up">↑</button>
+      <button class="down" aria-label="Move down">↓</button>
+      <button class="reset">Reset</button>
+    </div><p class="status" aria-live="polite"></p>
+  </section>`,
+  events: {
+    'click .left': 'left', 'click .right': 'right',
+    'click .up': 'up', 'click .down': 'down', 'click .reset': 'reset',
+  },
+  onAttach() { this.startDrag(); },
+  onRender() { if (this.isAttached()) this.startDrag(); },
+  startDrag() {
+    if (this.drag) return;
+    const tile = this.getUI('tile')[0];
+    const owner = {};
+    this.dragOwner = owner;
+    this.drag = interact(tile).draggable({
+      inertia: false,
+      listeners: {
+        move: event => {
+          if (this.dragOwner === owner) this.move(event.dx,event.dy);
+        },
+      },
+    });
+    this.resize = new ResizeObserver(() => {
+      if (this.dragOwner === owner) this.move(0,0);
+    });
+    this.resize.observe(this.getUI('track')[0]);
+    this.move(0,0);
+  },
+  move(dx,dy) {
+    const box = this.getUI('track')[0];
+    const tile = this.getUI('tile')[0];
+    this.x = Math.max(0, Math.min(this.x + dx, box.clientWidth - tile.offsetWidth));
+    this.y = Math.max(0, Math.min(this.y + dy, box.clientHeight - tile.offsetHeight));
+    tile.style.transform = 'translate(' + this.x + 'px,' + this.y + 'px)';
+    this.getUI('status')[0].textContent = Math.round(this.x) + ', ' + Math.round(this.y);
+  },
+  left() { this.move(-20,0); }, right() { this.move(20,0); },
+  up() { this.move(0,-20); }, down() { this.move(0,20); },
+  reset() { this.x = this.y = 0; this.move(0,0); },
+  stopDrag() {
+    this.dragOwner = undefined;
+    this.resize?.disconnect();
+    this.resize = undefined;
+    this.drag?.unset();
+    this.drag = undefined;
+  },
+  onBeforeRender() { this.stopDrag(); },
+  onBeforeDetach() { this.stopDrag(); },
+  onBeforeDestroy() { this.stopDrag(); },
+});
+const region = new Region({ el: document.querySelector('#owner') });
+const mountButton = document.querySelector('#mount');
+function destroy() { region.empty(); mountButton.focus(); }
+function mount() {
+  if (!region.hasView()) region.show(new Demo());
+}
+mountButton.addEventListener('click', mount);
+document.querySelector('#destroy').addEventListener('click', destroy);
+mount();

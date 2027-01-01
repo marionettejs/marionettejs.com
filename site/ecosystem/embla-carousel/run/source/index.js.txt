@@ -1,0 +1,73 @@
+import { View, Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { html } from '@mnjs/html';
+import './style.css';
+setDomApi(HtmlDomApi);
+
+import EmblaCarousel from 'embla-carousel';
+
+const DemoView = View.extend({
+  ui: { viewport: '.embla__viewport', previous: '.previous', next: '.next', status: 'output' },
+  template: () => html`
+    <section aria-label="Imaginary postcards">
+      <div class="embla__viewport">
+        <div class="embla__container">
+          <div class="embla__slide"><span aria-hidden="true">🏝️</span><h2>Island of lost socks</h2></div>
+          <div class="embla__slide"><span aria-hidden="true">🏔️</span><h2>Mount Almost There</h2></div>
+          <div class="embla__slide"><span aria-hidden="true">🌌</span><h2>Midnight on Mars</h2></div>
+        </div>
+      </div>
+      <div class="gallery-controls"><button type="button" class="previous">Previous</button><button type="button" class="next">Next</button></div>
+      <output aria-live="polite"></output>
+    </section>`,
+  events: { 'click @ui.previous': 'previous', 'click @ui.next': 'next' },
+  previous() { this.carousel?.scrollPrev(matchMedia('(prefers-reduced-motion: reduce)').matches); },
+  next() { this.carousel?.scrollNext(matchMedia('(prefers-reduced-motion: reduce)').matches); },
+  onAttach() { this.startCarousel(); },
+  onRender() { if (this.isAttached()) this.startCarousel(); },
+  onBeforeRender() { this.stopCarousel(); },
+  onBeforeDetach() { this.stopCarousel(); },
+  onBeforeDestroy() { this.stopCarousel(); },
+  startCarousel() {
+    if (this.carousel) return;
+    const carousel = this.carousel = EmblaCarousel(this.getUI('viewport')[0]);
+    const previous = this.getUI('previous')[0], next = this.getUI('next')[0];
+    const status = this.getUI('status')[0];
+    this.updateControls = () => {
+      if (this.carousel !== carousel) return;
+      previous.disabled = !carousel.canScrollPrev();
+      next.disabled = !carousel.canScrollNext();
+      status.textContent =
+        'Postcard ' + (carousel.selectedScrollSnap() + 1) + ' of ' + carousel.scrollSnapList().length;
+    };
+    carousel.on('select', this.updateControls);
+    carousel.on('reInit', this.updateControls);
+    this.updateControls();
+  },
+  stopCarousel() {
+    if (!this.carousel) return;
+    this.carousel.off('select', this.updateControls);
+    this.carousel.off('reInit', this.updateControls);
+    this.carousel.destroy();
+    this.carousel = undefined;
+    this.updateControls = undefined;
+  },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new DemoView());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); });
+show();

@@ -1,0 +1,76 @@
+import { Region, View, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { openDB } from 'idb';
+setDomApi(HtmlDomApi);
+async function openDrafts(){
+  const db=await openDB('ecosystem-drafts-demo-v1',1,{upgrade(database){database.createObjectStore('drafts',{keyPath:'id'});}});
+  return {read:id=>db.get('drafts',id),write:draft=>db.put('drafts',draft),close:()=>db.close()};
+}
+const Draft=View.extend({
+  ui: { draft: 'textarea', saveButton: '.save', status: '[role=status]' },
+  initialize({drafts}){this.drafts=drafts;},
+  template:()=>html`<h2>Travel note</h2><label>Note <textarea></textarea></label><button type="button" class="save" disabled>Save draft</button><p role="status">Loading…</p>`,
+  events: { 'input @ui.draft': 'markEdited', 'click @ui.saveButton': 'save' },
+  async onAttach() {
+    const owner = this.owner = {};
+    const revision = this.editRevision = 0;
+    this.saveRequest = undefined;
+    const status = this.getUI('status')[0];
+    const save = this.getUI('saveButton')[0];
+    const textarea = this.getUI('draft')[0];
+    save.disabled = true;
+    status.textContent = 'Loading…';
+    try {
+      const draft = await this.drafts.read('travel');
+      if (this.owner !== owner) return;
+      if (this.editRevision === revision) {
+        textarea.value = draft?.text ?? '';
+        status.textContent = 'Draft loaded';
+      } else {
+        status.textContent = 'Unsaved changes';
+      }
+      save.disabled = false;
+    } catch {
+      if (this.owner === owner) status.textContent = 'Unable to load draft';
+    }
+  },
+  markEdited() {
+    this.editRevision++;
+    this.getUI('status')[0].textContent = 'Unsaved changes';
+  },
+  async save() {
+    const owner = this.owner;
+    const revision = this.editRevision;
+    const request = this.saveRequest = {};
+    const text = this.getUI('draft')[0].value;
+    const status = this.getUI('status')[0];
+    const current = () => this.owner === owner &&
+      this.editRevision === revision && this.saveRequest === request;
+    status.textContent = 'Saving draft…';
+    try {
+      await this.drafts.write({ id: 'travel', text });
+      if (current()) status.textContent = 'Draft saved';
+    } catch {
+      if (current()) status.textContent = 'Unable to save draft';
+    }
+  },
+  onBeforeDetach() { this.owner = undefined; },
+  onBeforeDestroy() { this.owner = undefined; },
+});
+const region=new Region({el:'#app'});
+async function initialize(){
+  let drafts;try{drafts=await openDrafts();}catch{document.querySelector('#app').textContent='Storage unavailable here. Open the standalone example to use IndexedDB.';return;}
+  const mount=()=>{if(!region.hasView())region.show(new Draft({drafts}));};
+  document.querySelector('#mount').disabled=false;document.querySelector('#unmount').disabled=false;
+  document.querySelector('#mount').addEventListener('click',mount);
+  document.querySelector('#unmount').addEventListener('click',()=>region.empty());
+  window.addEventListener('pagehide', ({ persisted }) => {
+    // A cached document can return with this View and database still usable.
+    if (persisted) return;
+    region.empty();
+    drafts.close();
+  });
+  mount();
+}
+initialize();

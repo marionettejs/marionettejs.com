@@ -1,0 +1,68 @@
+import { Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import { View } from 'marionette';
+import { html } from '@mnjs/html';
+import * as THREE from 'three';
+
+const CubeView = View.extend({
+  template: () => html`
+    <button type="button">Rotate cube</button>
+    <div class="scene" style="height:240px"></div>`,
+  events: { 'click button': 'rotate' },
+  onAttach() { this.start(); },
+  onRender() { if (this.isAttached()) this.start(); },
+  onBeforeRender() { this.stop(); },
+  onBeforeDetach() { this.stop(); },
+  onBeforeDestroy() { this.stop(); },
+  start() {
+    if (this.current) return;
+    const host = this.el.querySelector('.scene');
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, 1, .1, 30);
+    camera.position.z = 3;
+    const geometry = new THREE.BoxGeometry();
+    const material = new THREE.MeshNormalMaterial();
+    const cube = new THREE.Mesh(geometry, material);
+    scene.add(cube);
+    host.append(renderer.domElement);
+    renderer.domElement.setAttribute('aria-label', 'Rotating 3D cube');
+    const current = { renderer, scene, camera, geometry, material, cube };
+    this.current = current;
+    current.draw = () => {
+      if (this.current !== current || !host.clientWidth || !host.clientHeight) return;
+      camera.aspect = host.clientWidth / host.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(host.clientWidth, host.clientHeight);
+      renderer.render(scene, camera);
+    };
+    current.resize = new ResizeObserver(current.draw);
+    current.resize.observe(host);
+    current.draw();
+  },
+  rotate() {
+    if (!this.current) return;
+    this.current.cube.rotation.y += Math.PI / 8;
+    this.current.draw();
+  },
+  stop() {
+    const current = this.current;
+    if (!current) return;
+    this.current = undefined;
+    current.resize.disconnect();
+    current.geometry.dispose();
+    current.material.dispose();
+    current.renderer.dispose();
+    current.renderer.domElement.remove();
+  },
+});
+
+const region = new Region({ el: '#app' });
+let active;
+const start = () => { active = new CubeView(); region.show(active); };
+const stop = () => region.empty();
+document.querySelector('#mount').addEventListener('click', start);
+document.querySelector('#unmount').addEventListener('click', stop);
+start();
+window.demo = { get active() { return active; }, stop };

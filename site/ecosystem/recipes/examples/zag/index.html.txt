@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marionette + Zag</title><link rel="stylesheet" href="./style.css"></head>
+<body><main><h1>Marionette + Zag</h1><p>Choose a project with the keyboard or mouse. Destroy and mount the View to see the machine follow its lifecycle.</p><div class="controls"><button id="mount" type="button">Mount</button><button id="destroy" type="button">Destroy</button></div><div id="owner"></div></main><script type="module" src="./index.js"></script></body>
+</html>

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { tokenize } from './search.mjs';
 const hash = value => createHash('sha256').update(value).digest('hex');
-export async function loadSnapshot({ onCompanionUnavailable } = {}) {
+export async function loadSnapshot({ onCompanionUnavailable, onEcosystemUnavailable, requireEcosystem = false } = {}) {
   const { readSnapshot, validateDiagnostics } = await import('../scripts/library-docs.mjs');
   const { manifest, assets, pages } = await readSnapshot(fileURLToPath(new URL('../content/library-docs/', import.meta.url)));
   const sourceUrl = source => `${manifest.sourceRepository}/blob/${manifest.sourceRevision}/${source}`;
@@ -64,7 +64,15 @@ export async function loadSnapshot({ onCompanionUnavailable } = {}) {
   const text = JSON.stringify(recipe, null, 2);
   const skillMarkdown = await readFile(new URL('./skills/marionette/SKILL.md', import.meta.url), 'utf8');
   const companions = await loadCompanions({ onUnavailable: onCompanionUnavailable });
-  return { provenance, companions, skillMarkdown, symbols, diagnostics, lookupSections, documents: [...documents.values()], index,
+  let ecosystem;
+  try {
+    const { loadEcosystemSnapshot } = await import('./ecosystem-load.mjs');
+    ecosystem = loadEcosystemSnapshot();
+  } catch (error) {
+    if (requireEcosystem) throw error;
+    onEcosystemUnavailable?.();
+  }
+  return { provenance, ...(ecosystem ? { ecosystem } : {}), companions, skillMarkdown, symbols, diagnostics, lookupSections, documents: [...documents.values()], index,
     sections, sectionIndex: indexSections(sections, [...documents.values()]),
     examples: [{ id: recipe.id, title: recipe.title, summary: recipe.summary, text, sha256: hash(text) }] };
 }

@@ -1,0 +1,41 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+
+import { ApolloClient, InMemoryCache, gql } from '@apollo/client';
+import { MockLink } from '@apollo/client/testing';
+const PROJECTS=gql`query Projects($workspaceId: ID!){projects(workspaceId:$workspaceId){id name}}`;
+const mock=(workspaceId,name)=>({
+ request:{query:PROJECTS,variables:{workspaceId}},
+ result:{data:{projects:[{__typename:'Project',id:workspaceId,name}]}},
+ delay:40,maxUsageCount:Infinity,
+});
+function makeClient(){return new ApolloClient({
+ link:new MockLink([mock('studio','Sketchbook'),mock('workshop','Woodwork')]),
+ cache:new InMemoryCache(),
+});}
+const ProjectsView=View.extend({
+ initialize({client,workspaceId}){Object.assign(this,{client,workspaceId});this.result={loading:true};},
+ templateContext(){return this.result;},
+ template:({data,loading,error})=>html`<p role="status">${error?'Could not load projects.':loading?'Loading…':''}</p><ul>${(data?.projects??[]).map(p=>html`<li>${p.name}</li>`)}</ul>`,
+ onAttach(){
+  const query=this.client.watchQuery({query:PROJECTS,variables:{workspaceId:this.workspaceId},fetchPolicy:'cache-and-network'});
+  const subscription=query.subscribe(result=>{this.result=result;this.render();});
+  if(this.isAttached()&&!this.isDestroyed())this.subscription=subscription;else subscription.unsubscribe();
+ },
+ release(){this.subscription?.unsubscribe();this.subscription=undefined;},
+ onBeforeDetach(){this.release();},
+ onBeforeDestroy(){this.release();},
+});
+const region=new Region({el:'#stage'});
+let client,active,prior,retiredClient;
+function show(workspaceId){if(!client)return;prior=active;active=new ProjectsView({client,workspaceId});region.show(active);}
+function mount(){if(client)return;client=makeClient();retiredClient=false;show('studio');}
+function unmount(){if(!client)return;prior=active;region.empty();active=undefined;client.stop();client=undefined;retiredClient=true;}
+document.querySelector('#studio').addEventListener('click',()=>show('studio'));
+document.querySelector('#workshop').addEventListener('click',()=>show('workshop'));
+document.querySelector('#mount').addEventListener('click',mount);
+document.querySelector('#unmount').addEventListener('click',unmount);
+window.demoProof={previousReleased(){return !!prior&&!prior.subscription;},retired(){return retiredClient&&!!prior&&!prior.subscription;}};
+mount();

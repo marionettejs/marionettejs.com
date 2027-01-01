@@ -1,0 +1,23 @@
+import { Region, View, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { createStore } from 'zustand/vanilla';
+setDomApi(HtmlDomApi);
+const preferences=createStore(set=>({dense:false,toggle:()=>set(state=>({dense:!state.dense}))}));
+const DensityToggle=View.extend({
+  templateContext(){return {dense:preferences.getState().dense};},
+  template:({dense})=>html`<h2>Project board</h2><button type="button" aria-pressed=${String(dense)}>Compact display</button>
+    <ul class=${dense?'compact':'comfortable'}><li>Draft</li><li>Review</li><li>Publish</li></ul>
+    <p role="status">${dense?'Compact':'Comfortable'}</p>`,
+  events:{'click button':'toggleDensity'},
+  onAttach(){this.unsubscribe=preferences.subscribe((state,previous)=>{if(state.dense!==previous.dense)this.render();});this.render();},
+  toggleDensity(){preferences.getState().toggle();},
+  stopObserving(){this.unsubscribe?.();this.unsubscribe=undefined;},
+  onBeforeDetach(){this.stopObserving();},onBeforeDestroy(){this.stopObserving();},
+});
+const region=new Region({el:'#app'});
+const mount=()=>{if(!region.hasView())region.show(new DensityToggle());};
+document.querySelector('#mount').addEventListener('click',mount);
+document.querySelector('#unmount').addEventListener('click',()=>region.empty());
+document.querySelector('#external').addEventListener('click',()=>preferences.getState().toggle());
+mount();

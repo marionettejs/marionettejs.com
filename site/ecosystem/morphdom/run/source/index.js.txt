@@ -1,0 +1,32 @@
+import { View, Region, setDomApi } from 'marionette';
+import MorphdomDomApi from '@mnjs/adapters/dom/morphdom';
+import './style.css';
+setDomApi(MorphdomDomApi);
+
+const DemoView = View.extend({
+  initialize() { this.archive = false; },
+  templateContext() { return { archive: this.archive }; },
+  template: ({ archive }) => archive
+    ? '<button id="message-toggle" class="primary" type="button">Show inbox</button><output aria-live="polite">Archive</output>'
+    : '<button id="message-toggle" class="primary" type="button">Show archive</button><output aria-live="polite">Inbox</output>',
+  events: { 'click button': 'toggleMessage' },
+  toggleMessage() { this.archive = !this.archive; this.render(); },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new DemoView());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); });
+show();

@@ -1,0 +1,65 @@
+import { View, Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { html } from '@mnjs/html';
+import '@awesome.me/webawesome/dist/styles/webawesome.css';
+import '@awesome.me/webawesome/dist/components/card/card.js';
+import '@awesome.me/webawesome/dist/components/radio-group/radio-group.js';
+import '@awesome.me/webawesome/dist/components/radio/radio.js';
+import '@awesome.me/webawesome/dist/components/switch/switch.js';
+import './style.css';
+
+setDomApi(HtmlDomApi);
+
+export const DemoView = View.extend({
+  template: () => html`
+    <wa-card with-header>
+      <strong slot="header">Book club preferences</strong>
+      <div class="preference-fields">
+        <wa-radio-group label="Reading session" value="evening" orientation="vertical">
+          <wa-radio value="morning" appearance="button">Morning</wa-radio>
+          <wa-radio value="evening" appearance="button">Evening</wa-radio>
+          <wa-radio value="weekend" appearance="button">Weekend</wa-radio>
+        </wa-radio-group>
+        <wa-switch size="l">Reading reminders</wa-switch>
+      </div>
+      <output class="reminder-status" aria-live="polite">Reminders off</output>
+      <p class="session-summary" aria-live="polite">Evening session selected</p>
+    </wa-card>`,
+  ui: {
+    session: 'wa-radio-group',
+    reminder: 'wa-switch',
+    reminderStatus: '.reminder-status',
+    sessionSummary: '.session-summary',
+  },
+  events: {
+    'change @ui.session': 'updateSession',
+    'change @ui.reminder': 'updatePreference',
+  },
+  updateSession() {
+    const session = this.getUI('session')[0].value;
+    const labels = { morning: 'Morning', evening: 'Evening', weekend: 'Weekend' };
+    this.getUI('sessionSummary')[0].textContent = labels[session] + ' session selected';
+  },
+  updatePreference() {
+    const checked = this.getUI('reminder')[0].checked;
+    this.getUI('reminderStatus')[0].textContent = checked ? 'Reminders on' : 'Reminders off';
+  },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new DemoView());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); });
+show();

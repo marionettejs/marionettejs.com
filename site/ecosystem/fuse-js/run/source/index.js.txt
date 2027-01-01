@@ -1,0 +1,21 @@
+import { Region, View, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import { repeat } from '@mnjs/html/directives/repeat.js';
+import HtmlDomApi from '@mnjs/html/marionette';
+import Fuse from 'fuse.js';
+setDomApi(HtmlDomApi);
+const books=[{id:'a',title:'Atlas',author:'Mina'},{id:'b',title:'Birds',author:'Jules'},{id:'c',title:'Clouds',author:'Mina'}];
+const FindBooks=View.extend({
+  initialize(){this.index=new Fuse(books,{keys:['title','author']});this.query='';},
+  templateContext(){return {results:this.query?this.index.search(this.query).map(result=>result.item):books};},
+  template:({results})=>html`<h2>Reading list</h2><label>Find a book <input type="search"></label>
+    <p role="status">${results.length} ${results.length===1?'book':'books'}</p>
+    <ul>${repeat(results,book=>book.id,book=>html`<li>${book.title} — ${book.author}</li>`)}</ul>`,
+  events:{'input input'(event){this.query=event.target.value.trim();this.render();}},
+  onDestroy(){this.index=undefined;},
+});
+const region=new Region({el:'#app'});
+const mount=()=>{if(!region.hasView())region.show(new FindBooks());};
+document.querySelector('#mount').addEventListener('click',mount);
+document.querySelector('#unmount').addEventListener('click',()=>region.empty());
+mount();

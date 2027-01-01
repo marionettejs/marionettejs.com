@@ -1,0 +1,47 @@
+import { View, Region, setDomApi } from 'marionette';
+import { html } from '@mnjs/html';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+
+import { Doc, applyUpdate, encodeStateAsUpdate } from 'yjs';
+
+const Choice=View.extend({
+  initialize({settings,label}){this.settings=settings;this.label=label;},
+  templateContext(){return {label:this.label};},
+  template:({label})=>html`<h2>${label}</h2><button data-layout="compact">Compact</button><button data-layout="comfortable">Comfortable</button><output aria-live="polite"></output>`,
+  events:{'click [data-layout]':'select'},
+  select(event){this.settings.set('layout',event.target.dataset.layout);},
+  onAttach(){this.changed=()=>this.show();this.settings.observe(this.changed);this.show();},
+  onRender(){this.show();},
+  show(){this.el.querySelector('output').textContent=this.settings.get('layout')??'';},
+  release(){if(this.changed)this.settings.unobserve(this.changed);this.changed=undefined;},
+  onBeforeDetach(){this.release();},
+  onBeforeDestroy(){this.release();},
+});
+let owner,prior;
+function mount(){
+ if(owner)return;
+ const a=new Doc(),b=new Doc(),origin={};
+ const left=a.getMap('settings'),right=b.getMap('settings');
+ left.set('layout','comfortable');
+ applyUpdate(b,encodeStateAsUpdate(a),origin);
+ const toB=(update,source)=>{if(source!==origin)applyUpdate(b,update,origin);};
+ const toA=(update,source)=>{if(source!==origin)applyUpdate(a,update,origin);};
+ a.on('update',toB);b.on('update',toA);
+ const r1=new Region({el:'#left'}),r2=new Region({el:'#right'});
+ const v1=new Choice({settings:left,label:'Design'}),v2=new Choice({settings:right,label:'Review'});
+ r1.show(v1);r2.show(v2);
+ owner={a,b,toA,toB,r1,r2,v1,v2,retired:false};
+}
+function unmount(){
+ if(!owner)return;
+ prior=owner;owner=undefined;
+ prior.r1.empty();prior.r2.empty();
+ prior.a.off('update',prior.toB);prior.b.off('update',prior.toA);
+ prior.a.destroy();prior.b.destroy();
+ prior.retired=true;
+}
+document.querySelector('#mount').addEventListener('click',mount);
+document.querySelector('#unmount').addEventListener('click',unmount);
+window.demoProof={retired(){return !!prior&&prior.retired&&!prior.v1.changed&&!prior.v2.changed;}};
+mount();

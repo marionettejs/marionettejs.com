@@ -1,0 +1,31 @@
+import { View, Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { html } from '@mnjs/html';
+import './style.css';
+setDomApi(HtmlDomApi);
+
+const DemoView = View.extend({
+  initialize() { this.unreadOnly = false; },
+  templateContext() { return { unreadOnly: this.unreadOnly }; },
+  template: ({ unreadOnly }) => html`<button class="filter-toggle rounded-lg bg-indigo-600 text-white px-4 py-2" type="button" aria-pressed=${String(unreadOnly)}>${unreadOnly ? 'Show all' : 'Show unread'}</button><output>${unreadOnly ? 'Unread books' : 'All books'}</output><div class="reading-grid grid grid-cols-1 gap-3 md:grid-cols-2 mt-3"><article class="rounded-lg bg-slate-100 p-4">Atlas <span>Unread</span></article>${unreadOnly ? '' : html`<article class="rounded-lg bg-slate-100 p-4">Clouds <span>Finished</span></article>`}</div>`,
+  events: { 'click .filter-toggle': 'toggleFilter' },
+  toggleFilter() { this.unreadOnly = !this.unreadOnly; this.render(); },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new DemoView());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); });
+show();

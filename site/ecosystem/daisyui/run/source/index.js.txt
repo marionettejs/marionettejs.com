@@ -1,0 +1,63 @@
+import { View, Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { html } from '@mnjs/html';
+import './style.css';
+setDomApi(HtmlDomApi);
+
+const PackingCard = View.extend({
+  createState() { return { theme: 'light', packed: false }; },
+  templateContext() { return this.getState(); },
+  template: ({ theme, packed }) => html`
+    <section data-theme=${theme} class="bg-base-200 text-base-content rounded-box p-4">
+      <article class="card bg-base-100 shadow-sm">
+        <div class="card-body">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h2 class="card-title">Weekend trip</h2>
+            <span class=${packed ? 'badge badge-success' : 'badge badge-warning'}>${packed ? 'Ready' : 'Packing'}</span>
+          </div>
+          <p>One more thing before you leave.</p>
+          <label class="flex items-center gap-3">
+            <input class="checkbox checkbox-primary pack-item" type="checkbox" ?checked=${packed}>
+            Pack the charger
+          </label>
+          <progress class="progress progress-primary w-full" value=${packed ? 100 : 50} max="100" aria-label="Packing progress"></progress>
+          <output aria-live="polite">${packed ? '2 of 2 packed' : '1 of 2 packed'}</output>
+          <div class="card-actions">
+            <button type="button" class="btn btn-outline theme-toggle" aria-pressed=${String(theme === 'night')}>Night theme</button>
+          </div>
+        </div>
+      </article>
+    </section>`,
+  ui: { packed: '.pack-item', theme: '.theme-toggle' },
+  events: {
+    'change @ui.packed': 'changePacked',
+    'click @ui.theme': 'toggleTheme',
+  },
+  changePacked() {
+    this.getState().packed = this.getUI('packed')[0].checked;
+    this.render();
+  },
+  toggleTheme() {
+    const state = this.getState();
+    state.theme = state.theme === 'light' ? 'night' : 'light';
+    this.render();
+  },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new PackingCard());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); mount.focus(); });
+show();

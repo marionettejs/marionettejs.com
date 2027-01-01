@@ -1,0 +1,67 @@
+import { View, Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { html } from '@mnjs/html';
+import '@ui5/webcomponents/dist/Select.js';
+import '@ui5/webcomponents/dist/Option.js';
+import '@ui5/webcomponents/dist/CheckBox.js';
+import '@ui5/webcomponents/dist/Button.js';
+import './style.css';
+
+setDomApi(HtmlDomApi);
+
+export const DemoView = View.extend({
+  template: () => html`
+    <section class="trip-plan" aria-label="Picnic packing plan">
+      <h2>Plan the expedition</h2>
+      <ui5-select accessible-name="Picnic destination" value="garden">
+        <ui5-option value="garden">Garden</ui5-option>
+        <ui5-option value="river">River</ui5-option>
+        <ui5-option value="library">Library</ui5-option>
+      </ui5-select>
+      <ui5-checkbox text="Pack the emergency cookie"></ui5-checkbox>
+      <output class="packing-status" aria-live="polite">Cookie still on the counter</output>
+      <ui5-button design="Emphasized" disabled>Confirm packing plan</ui5-button>
+      <p class="trip-summary" aria-live="polite">Choose a destination and pack your snack.</p>
+    </section>`,
+  ui: {
+    destination: 'ui5-select',
+    cookie: 'ui5-checkbox',
+    packingStatus: '.packing-status',
+    confirm: 'ui5-button',
+    summary: '.trip-summary',
+  },
+  events: {
+    'change @ui.destination': 'updatePackingList',
+    'change @ui.cookie': 'updatePackingList',
+    'click @ui.confirm': 'confirmPlan',
+  },
+  updatePackingList() {
+    const packed = this.getUI('cookie')[0].checked;
+    this.getUI('packingStatus')[0].textContent = packed ? 'Cookie packed' : 'Cookie still on the counter';
+    this.getUI('confirm')[0].disabled = !packed;
+    this.getUI('summary')[0].textContent = packed ? 'Ready to confirm your plan.' : 'Choose a destination and pack your snack.';
+  },
+  confirmPlan() {
+    if (!this.getUI('cookie')[0].checked) return;
+    const labels = { garden: 'Garden', river: 'River', library: 'Library' };
+    this.getUI('summary')[0].textContent = labels[this.getUI('destination')[0].value] + ' picnic plan confirmed.';
+  },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new DemoView());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); });
+show();

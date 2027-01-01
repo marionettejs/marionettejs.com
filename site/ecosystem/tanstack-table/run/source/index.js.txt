@@ -1,0 +1,70 @@
+import { Region, View, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+setDomApi(HtmlDomApi);
+import { html } from '@mnjs/html';
+import {
+  constructTable, tableFeatures, rowSortingFeature,
+  createSortedRowModel, sortFns,
+} from '@tanstack/table-core';
+import { storeReactivityBindings } from '@tanstack/table-core/store-reactivity-bindings';
+
+export const StockTable = View.extend({
+  initialize() {
+    this.table = constructTable({
+      features: tableFeatures({
+        coreReactivityFeature: storeReactivityBindings(),
+        rowSortingFeature, sortedRowModel: createSortedRowModel(), sortFns,
+      }),
+      columns: [{ accessorKey: 'name' }, { accessorKey: 'stock' }],
+      data: [{ name: 'Pencils', stock: 8 }, { name: 'Folders', stock: 3 }],
+    });
+  },
+  templateContext() {
+    const direction = this.table.getColumn('stock').getIsSorted();
+    return {
+      rows: this.table.getRowModel().rows,
+      direction: direction === 'asc' ? 'ascending' :
+        direction === 'desc' ? 'descending' : 'none',
+    };
+  },
+  template: ({ rows, direction }) => html`
+    <table><thead><tr><th scope="col">Item</th>
+      <th scope="col" aria-sort=${direction}>
+        <button class="sort-stock" type="button">Stock</button>
+      </th>
+    </tr></thead><tbody>
+      ${rows.map(row => html`<tr>
+        <td>${row.getValue('name')}</td>
+        <td>${row.getValue('stock')}</td>
+      </tr>`)}
+    </tbody></table>`,
+  events: { 'click .sort-stock': 'sortStock' },
+  sortStock(event) {
+    this.table.getColumn('stock').getToggleSortingHandler()?.(event);
+    this.render();
+  },
+  onBeforeDestroy() { this.table = undefined; },
+});
+const region = new Region({ el: '#stage' });
+let active, prior;
+function mount() {
+  if (active) return;
+  active = new StockTable();
+  region.show(active);
+}
+function unmount() {
+  if (!active) return;
+  prior=active;
+  
+  region.empty();
+  active=undefined;
+}
+document.querySelector('#unmount').addEventListener('click', unmount);
+document.querySelector('#mount').addEventListener('click', mount);
+window.demoProof = {
+  get active() { return active; },
+  get prior() { return prior; },
+  state() { if (!active) return; return {order:active.table.getRowModel().rows.map(row=>row.getValue('name')), direction:active.table.getColumn('stock').getIsSorted()}; },
+  retired() { return !!prior && (prior.table === undefined && !prior.el.isConnected); },
+};
+mount();

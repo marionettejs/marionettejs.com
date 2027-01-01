@@ -1,0 +1,50 @@
+import { View, Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { html } from '@mnjs/html';
+import './style.css';
+setDomApi(HtmlDomApi);
+
+import { Model } from '@mnjs/data';
+import { LitElement, html as litHtml, css } from 'lit';
+
+class QuantityChip extends LitElement {
+  static properties = { quantity: { type: Number } };
+  static styles = css`button { font:inherit; font-weight:650; padding:.6rem .85rem; border:1px solid #a33c43; border-radius:.5rem; background:#a33c43; color:white; cursor:pointer; min-height:44px; } button:focus-visible {outline:3px solid #2577aa;outline-offset:3px;}`;
+  constructor() { super(); this.quantity = 0; }
+  render() {
+    return litHtml`<button @click=${() => this.dispatchEvent(new CustomEvent('increment', {
+      bubbles: true, composed: true,
+    }))}>Quantity: ${this.quantity}</button>`;
+  }
+}
+customElements.define('quantity-chip', QuantityChip);
+const DemoView = View.extend({
+  template: () => html`<quantity-chip></quantity-chip><output aria-live="polite"></output>`,
+  events: { 'increment quantity-chip': 'increment' },
+  modelEvents: { 'change:quantity': 'updateChip' },
+  onRender() { this.updateChip(); },
+  updateChip() {
+    const quantity = this.model.get('quantity');
+    this.el.querySelector('quantity-chip').quantity = quantity;
+    this.el.querySelector('output').textContent = quantity === 1 ? '1 book' : quantity + ' books';
+  },
+  increment() { this.model.set('quantity', this.model.get('quantity') + 1); },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new DemoView({ model: new Model({ quantity: 0 }) }));
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); });
+show();

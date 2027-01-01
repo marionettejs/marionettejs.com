@@ -1,0 +1,54 @@
+import { View, Region, setDomApi } from 'marionette';
+import HtmlDomApi from '@mnjs/html/marionette';
+import { html } from '@mnjs/html';
+import './style.css';
+setDomApi(HtmlDomApi);
+
+import { createGrid, ModuleRegistry, ClientSideRowModelModule, ClientSideRowModelApiModule, RenderApiModule, staticCssTheme } from 'ag-grid-community';
+import 'ag-grid-community/css/ag-grid.css';
+ModuleRegistry.registerModules([ClientSideRowModelModule, ClientSideRowModelApiModule, RenderApiModule]);
+
+const DemoView = View.extend({
+  ui: { shelf: '.shelf', status: 'output' },
+  template: () => html`<p class="grid-caption">Try the column headings ↕</p><div class="shelf"></div><output aria-live="polite">Three books</output>`,
+  onAttach() {
+    if (this.grid) return;
+    this.grid = createGrid(this.getUI('shelf')[0], {
+      theme: staticCssTheme(),
+      ensureDomOrder: true,
+      columnDefs: [{ field: 'title', flex: 2 }, { field: 'pages', flex: 1 }],
+      defaultColDef: { sortable: true, resizable: false, suppressMovable: true, minWidth: 70 },
+      rowData: [{ title: 'Atlas', pages: 180 }, { title: 'Comet', pages: 74 }, { title: 'Fern', pages: 126 }],
+      onSortChanged: ({ api }) => {
+        const titles = [];
+        api.forEachNodeAfterFilterAndSort(node => titles.push(node.data.title));
+        this.getUI('status')[0].textContent = titles.join(', ');
+      },
+    });
+    this.grid.setGridAriaProperty('label', 'Library shelf');
+  },
+  onBeforeDetach() { this.stopGrid(); },
+  onBeforeDestroy() { this.stopGrid(); },
+  stopGrid() {
+    this.grid?.destroy();
+    this.grid = undefined;
+  },
+});
+
+const region = new Region({ el: '#owner' });
+const mount = document.querySelector('#mount');
+const destroy = document.querySelector('#destroy');
+const status = document.querySelector('#status');
+function updateControls() {
+  const attached = region.hasView();
+  mount.disabled = attached;
+  destroy.disabled = !attached;
+  status.textContent = attached ? 'View mounted' : 'View destroyed';
+}
+function show() {
+  if (!region.hasView()) region.show(new DemoView());
+  updateControls();
+}
+mount.addEventListener('click', show);
+destroy.addEventListener('click', () => { region.empty(); updateControls(); });
+show();
