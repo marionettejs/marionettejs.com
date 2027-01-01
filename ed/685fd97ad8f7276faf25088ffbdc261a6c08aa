@@ -1,0 +1,30 @@
+content/adoption.mjs
+  h_0f06c286dda36f 45
+content/hero-code.mjs
+  h_0f06c286dda36f 3,5
+content/why.mjs
+  h_0f06c286dda36f 29
+scripts/code-colors.mjs
+  h_0f06c286dda36f 1-58
+scripts/library-docs.mjs
+  h_0f06c286dda36f 123,127,179-181,188,230,233,292,313,319
+site/assets/code-colors.js
+  h_0f06c286dda36f 1-38
+site/assets/hero.js
+  h_0f06c286dda36f 3,10-12
+site/assets/night.css
+  h_0f06c286dda36f 737-747
+test/code-colors.test.mjs
+  h_0f06c286dda36f 1-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ed685fd97ad8f7276faf25088ffbdc261a6c08aa",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
