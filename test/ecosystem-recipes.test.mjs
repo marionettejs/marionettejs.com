@@ -9,7 +9,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { runnableEvidence } from '../content/ecosystem-runnable-evidence.mjs';
 import receipts from '../content/ecosystem-runnable-evidence.json' with {type:'json'};
 import receiptRecords from '../content/ecosystem-runnable-receipts.json' with {type:'json'};
-import { verifyReceiptClaim, receiptRecordDigest } from '../content/ecosystem-receipt-contract.mjs';
+import { verifyReceiptClaim, receiptRecordDigest, isPublicReceiptExcerpt } from '../content/ecosystem-receipt-contract.mjs';
 import { createHash } from 'node:crypto';
 import entries from '../content/ecosystem.json' with { type: 'json' };
 import { ecosystem, catalogJson } from '../content/ecosystem.mjs';
@@ -171,7 +171,15 @@ test('normalized historical receipt binds each scope and exact artifact claim, w
 test('receipt normalization uses actual hash-matching inputs, filters private paths, and is deterministic',async t=>{
   const dir=await mkdtemp(join(tmpdir(),'receipt-normalization-'));t.after(()=>rm(dir,{recursive:true,force:true}));
   // Synthetic unit fixture only: test the normalization contract, not browser coverage.
-  const payload='PASS sample actual control\nPASS local path /tmp/example-folder/result.log\n';
+  const rejected = [
+    'PASS ftp://example.invalid/test', 'PASS //example.invalid/test',
+    'PASS [2001:db8::1]', 'PASS 2001:db8::2', 'PASS ::1', 'PASS /opt/example/result',
+    'PASS C:/example/result.log', String.raw`PASS C:\example\result.log`, String.raw`PASS \\example\share\result.log`,
+    'PASS local path /tmp/example-folder/result.log',
+  ];
+  for (const line of rejected) assert.equal(isPublicReceiptExcerpt(line),false,line);
+  assert.equal(isPublicReceiptExcerpt('PASS sample actual control'),true);
+  const payload=['PASS sample actual control',...rejected,''].join('\n');
   const receipt={receiptSha256:sha(payload),recordedChecks:'PASS sample actual control',sourceSetSha256:'a'.repeat(64),runTreeSha256:'b'.repeat(64)};
   const file=join(dir,receipt.receiptSha256+'.txt');await writeFile(file,payload);
   const records=await normalizeReceipts({sample:receipt},dir);

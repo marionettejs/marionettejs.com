@@ -1,5 +1,5 @@
 import { isCandidatePublication } from './publication-status.mjs';
-import { verifyEcosystemPublication } from './verify-ecosystem.mjs';
+import { verifyEcosystemPublication, validatePublicationOrigin } from './verify-ecosystem.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +7,8 @@ import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/cli
 import { SkillsClient } from '@modelcontextprotocol/client/ext/skills';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 
-export async function verifyMcp(endpoint, expectedRevision, { verifyWebsiteEcosystem = false } = {}) {
+export async function verifyMcp(endpoint, expectedRevision, { verifyWebsiteEcosystem = false, siteOrigin } = {}) {
+  const publicationOrigin = verifyWebsiteEcosystem ? validatePublicationOrigin(siteOrigin) : undefined;
   const { loadSnapshot } = await import('../mcp/load.mjs');
   const snapshot = await loadSnapshot({ requireEcosystem: true });
   const corpus = { ...snapshot.provenance, documents: snapshot.documents };
@@ -103,7 +104,7 @@ export async function verifyMcp(endpoint, expectedRevision, { verifyWebsiteEcosy
     const knownGuide = snapshot.ecosystem.guides.find(guide => guide.url === '/ecosystem/zag/guide.md');
     assert.equal(ecosystemGuide.markdown, knownGuide.body);
     assert.equal(ecosystemGuide.sha256, knownGuide.sha256);
-    const websiteEcosystem = verifyWebsiteEcosystem ? await verifyEcosystemPublication(snapshot.ecosystem, ecosystem, ecosystemGuide) : undefined;
+    const websiteEcosystem = verifyWebsiteEcosystem ? await verifyEcosystemPublication(snapshot.ecosystem, ecosystem, ecosystemGuide, undefined, { siteOrigin: publicationOrigin }) : undefined;
     for (const { metadata, markdown } of snapshot.companions) {
       for (const client of clients) {
         const resource = await client.readResource({ uri: metadata.uri });
@@ -234,7 +235,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (!(args.length === 1 || (args.length === 3 && args[1] === '--revision' && /^[a-f0-9]{40}$/.test(args[2])))) {
     throw new Error('Usage: node scripts/verify-mcp.mjs <MCP endpoint URL> [--revision SHA] [--verify-website-ecosystem]');
   }
-  const result = await verifyMcp(args[0], args[2], { verifyWebsiteEcosystem });
+  const result = await verifyMcp(args[0], args[2], { verifyWebsiteEcosystem, siteOrigin: process.env.SITE_ORIGIN });
   await mkdir(new URL('../output/', import.meta.url), { recursive: true });
   await writeFile(new URL('../output/mcp-verification.json', import.meta.url), JSON.stringify(result, null, 2)+'\n');
   console.log(JSON.stringify(result, null, 2));

@@ -7,7 +7,7 @@ const digest = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value
 
 // Public excerpts may not contain URLs, machine-local paths or addresses.
 export const isPublicReceiptExcerpt = line=>typeof line==='string'&&/^(PASS |GREEN )/.test(line)&&line.length<=500&&
-  !/(?:https?:|file:|\/Users\/|\/workspace\/|\/home\/|\/tmp\/|[A-Za-z]:\\|\b(?:\d{1,3}\.){3}\d{1,3}\b|@[^\s]+\.[A-Za-z]{2,}\b)/i.test(line);
+  !/(?:\b[a-z][a-z0-9+.-]*:\/\/|\b(?:https?|ftp|file):|\/\/|(?:^|[\s"\x27(=\[])\/(?=\S)|[A-Za-z]:[\\/]|\\\\|\b(?:\d{1,3}\.){3}\d{1,3}\b|(?:[0-9a-f]{0,4}:){2,}[0-9a-f:]*|@[^\s]+\.[A-Za-z]{2,}\b)/i.test(line);
 
 export function receiptClaimDigest(id, receipt) {
   return hash(JSON.stringify([id, receipt.receiptSha256, receipt.sourceSetSha256, receipt.runTreeSha256, receipt.recordedChecks]));

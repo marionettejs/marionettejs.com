@@ -1,15 +1,23 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-const origin = 'https://marionettejs.com';
+const canonicalOrigin = 'https://marionettejs.com';
+export function validatePublicationOrigin(value = canonicalOrigin) {
+  const url = new URL(value);
+  assert.ok(url.protocol === 'https:' && !url.username && !url.password &&
+    url.pathname === '/' && !url.search && !url.hash &&
+    (value === url.origin || value === url.origin + '/'), 'Expected a plain HTTPS site origin');
+  return url.origin;
+}
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const maxBytes = 1_000_000;
 const perReadTimeout = 15_000;
 const publicationTimeout = 120_000;
 const guideConcurrency = 8;
 
-export async function readCanonical(path, { signal, timeout = perReadTimeout, fetcher = fetch } = {}) {
+export async function readCanonical(path, { signal, timeout = perReadTimeout, fetcher = fetch, siteOrigin = canonicalOrigin } = {}) {
   // Verification is an explicit release operation, not a tool handler. Only the
-  // fixed site origin and generated paths are used; MCP-returned URLs never direct fetch.
+  // validated configured site origin and generated paths are used; MCP-returned URLs never direct fetch.
+  const origin = validatePublicationOrigin(siteOrigin);
   const expectedType = path.endsWith('.md') ? 'text/markdown' : 'application/json';
   const deadline = AbortSignal.timeout(timeout);
   const response = await fetcher(origin + path, { redirect:'error', cache:'no-store', signal:signal ? AbortSignal.any([signal, deadline]) : deadline });
@@ -30,10 +38,11 @@ export async function readCanonical(path, { signal, timeout = perReadTimeout, fe
   return Buffer.concat(chunks);
 }
 
-export async function verifyEcosystemPublication(snapshot, mcpResource, mcpGuide, read = readCanonical) {
+export async function verifyEcosystemPublication(snapshot, mcpResource, mcpGuide, read = readCanonical, { siteOrigin } = {}) {
+  const publicationOrigin = validatePublicationOrigin(siteOrigin);
   const expected = snapshot.provenance;
   const signal = AbortSignal.timeout(publicationTimeout);
-  const get = path => read(path, { signal });
+  const get = path => read(path, { signal, siteOrigin: publicationOrigin });
   const site = JSON.parse(await get('/ecosystem/revision.json'));
   assert.deepEqual(site, expected, 'Pages ecosystem revision differs from intended build');
   assert.deepEqual(mcpResource.provenance, site, 'Pages/Worker ecosystem revision mismatch; deployment is not atomic');
@@ -51,7 +60,7 @@ export async function verifyEcosystemPublication(snapshot, mcpResource, mcpGuide
       const body = await get(guide.url);
       assert.equal(hash(body), guide.sha256, 'Deployed canonical guide bytes differ: ' + guide.url);
       if (guide.url === knownGuide) {
-        assert.equal(mcpGuide.markdownUrl, origin + original.url);
+        assert.equal(mcpGuide.markdownUrl, canonicalOrigin + original.url);
         assert.equal(mcpGuide.sha256, original.sha256, 'MCP guide digest differs from deployed guide');
         assert.equal(mcpGuide.markdown, body.toString(), 'MCP guide body differs from deployed guide');
       }

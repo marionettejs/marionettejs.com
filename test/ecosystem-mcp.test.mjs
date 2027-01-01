@@ -11,7 +11,7 @@ import { createEcosystemIndex } from '../content/ecosystem-index.mjs';
 import { loadEcosystemSnapshot } from '../mcp/ecosystem-load.mjs';
 import { createEcosystemSnapshot, verifyEcosystemSnapshot } from '../mcp/ecosystem-integrity.mjs';
 import { createEcosystemSupport } from '../mcp/ecosystem.mjs';
-import { verifyEcosystemPublication, readCanonical } from '../scripts/verify-ecosystem.mjs';
+import { verifyEcosystemPublication, readCanonical, validatePublicationOrigin } from '../scripts/verify-ecosystem.mjs';
 import { writeEcosystemArtifacts } from '../scripts/write-ecosystem-artifacts.mjs';
 const hash=value=>createHash('sha256').update(value).digest('hex'),copy=obj=>JSON.parse(JSON.stringify(obj));
 const snapshot=loadEcosystemSnapshot(),index=verifyEcosystemSnapshot(snapshot);
@@ -190,6 +190,16 @@ test('fixed-reader postdeploy proof distinguishes stale Pages, stale Worker and 
  const published=await verifyEcosystemPublication(snapshot,mcpResource,mcpGuide,read);
  assert.equal(published.corpusSha256,revision);assert.equal(published.guidesVerified,snapshot.guides.length);
  assert.deepEqual([...visited].sort(),[...fixed.keys()].sort());assert.ok(peak<=8&&peak>1);
+ const alternateOrigin='https://publication.example.invalid';
+ const alternateVisited=new Set();
+ await verifyEcosystemPublication(snapshot,mcpResource,mcpGuide,async (path,options)=>{
+   assert.equal(options.siteOrigin,alternateOrigin);alternateVisited.add(path);return read(path);
+ },{siteOrigin:alternateOrigin+'/'});
+ assert.deepEqual([...alternateVisited].sort(),[...fixed.keys()].sort());
+ assert.equal(validatePublicationOrigin(), 'https://marionettejs.com');
+ for(const invalid of ['http://publication.example.invalid','https://user@publication.example.invalid','https://publication.example.invalid/path','https://publication.example.invalid?x=1','https://publication.example.invalid/#x']) {
+   assert.throws(()=>validatePublicationOrigin(invalid),/Expected a plain HTTPS site origin/);
+ }
  const different=snapshot.guides.find(x=>x.url!=='/ecosystem/zag/guide.md').url;
  await assert.rejects(verifyEcosystemPublication(snapshot,mcpResource,mcpGuide,async path=>path===different?'stale guide':read(path)),/Deployed canonical guide bytes differ/);
  const changed=copy(catalogJson);changed.entries[0].description+='Updated';
@@ -206,6 +216,12 @@ test('canonical publication reader requires the served MIME type and has a bound
   const bytes=Buffer.from('Example guide 내용\n');
   const correct=async (url,options)=>{assert.equal(url,'https://marionettejs.com/ecosystem/zag/guide.md');assert.equal(options.redirect,'error');return new Response(bytes,{headers:{'content-type':'text/markdown; charset=utf-8'}});};
   assert.deepEqual(await readCanonical('/ecosystem/zag/guide.md',{fetcher:correct}),bytes);
+  assert.deepEqual(await readCanonical('/ecosystem/zag/guide.md',{
+    siteOrigin:'https://publication.example.invalid',fetcher:async(url,options)=>{
+      assert.equal(url,'https://publication.example.invalid/ecosystem/zag/guide.md');
+      assert.equal(options.redirect,'error');
+      return new Response(bytes,{headers:{'content-type':'text/markdown'}});
+    }}),bytes);
   await assert.rejects(readCanonical('/ecosystem/zag/guide.md',{fetcher:async()=>new Response(bytes,{headers:{'content-type':'text/plain'}})}),/Deployed content type differs/);
   await assert.rejects(readCanonical('/ecosystem/catalog.json',{fetcher:async()=>new Response('{}',{headers:{'content-type':'text/html'}})}),/Deployed content type differs/);
   // An ordinary unavailable response honors the same signal as native fetch.

@@ -66,6 +66,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --no-install wrangler deploy --message "$GITHUB_SHA"
       - name: Verify the published MCP
+        env:
+          SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://marionettejs.com' }}
         run: |
           for attempt in 1 2 3; do
             if node scripts/verify-mcp.mjs https://mcp.marionettejs.com/mcp --revision "$GITHUB_SHA" --verify-website-ecosystem; then exit 0; fi
