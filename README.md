@@ -535,6 +535,17 @@ belonging to the corresponding runnable example; the build generates its
 catalog, reading corpus, guide pages and MCP discovery artifacts. Recorded
 runnable evidence describes the specific example and dependency versions.
 
+The browser-tested claims bind the exact source and runnable tree to retained
+qualification receipts. The public normalized records contain bounded, selected
+success excerpts and claim digests; they are not a full transcript or an
+attestation that tests ran during every build. Keep original raw logs privately.
+When a runnable changes, requalify the actual bytes, update only its evidence
+record, and regenerate the normalized records using
+`node scripts/normalize-ecosystem-receipts.mjs <private-raw-receipt-directory>`.
+The directory must contain the exact actual qualification payloads named by
+their SHA-256 digest. Do not copy private raw logs into the website repository.
+
+
 Run `npm run check` for the normal build and source checks. The full optional
 ecosystem browser suite also verifies lifecycle teardown and deliberate negative
 controls against the actual example libraries. Restore the separately locked

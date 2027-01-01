@@ -3,6 +3,8 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import receipts from './ecosystem-runnable-evidence.json' with { type: 'json' };
+import receiptRecords from './ecosystem-runnable-receipts.json' with { type: 'json' };
+import { verifyReceiptClaim } from './ecosystem-receipt-contract.mjs';
 
 const siteRoot = new URL('../site/', import.meta.url);
 const sha256 = value => createHash('sha256').update(value).digest('hex');
@@ -42,6 +44,7 @@ export function runnableEvidence(id, example, sources, readFile = readFileSync) 
       typeof receipt.recordedChecks !== 'string' || !receipt.recordedChecks.startsWith('PASS ')) {
     throw new Error('Missing actual runnable browser receipt for ' + id);
   }
+  const qualificationRecordSha256 = verifyReceiptClaim(id, receipt, receiptRecords);
   const runUrl=example.run;
   if (!/^\/ecosystem\/[a-z0-9-]+\/run\/$/.test(runUrl)) throw new Error('Invalid runnable route');
   const sourceFiles=Object.entries(sources).map(([name,url])=>fileRecord(name,url,readFile));
@@ -69,7 +72,9 @@ export function runnableEvidence(id, example, sources, readFile = readFileSync) 
       ...(example.build?{buildText:example.build}:{}),
       scopeText:example.description,
       recordedChecks:receipt.recordedChecks,
+      // Historical raw receipt reference; the public normalized record is checked above.
       qualificationReceiptSha256:receipt.receiptSha256,
+      qualificationRecordSha256,
       sourceSetSha256,
       runTreeSha256,
       limit:'Verification applies only to the linked runnable example, not the guide excerpt, other package versions, every browser or general compatibility.',

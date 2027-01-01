@@ -34,3 +34,5 @@ output { display:block; color:#263544; background:#fff; border:1px solid #dce2e9
 .stage .result-box { font-weight:650; }
 .resources { margin-top:1rem; }
 .stage cropper-canvas{max-width:100%;display:block;border-radius:.5rem;overflow:hidden;} .stage #stage button{margin-top:.7rem;background:#a33c43;color:white;border-color:#a33c43;} .preview{margin-top:.5rem;} .preview canvas{max-width:100%;height:auto;}
+
+.crop-controls{display:flex;gap:.35rem;flex-wrap:wrap;margin:.65rem 0}.crop-controls button{min-height:40px}.crop-result{color:#526171;font-size:.85rem}

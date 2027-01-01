@@ -27,7 +27,7 @@
     "description": "Incremental HTML templates and View-owned events with a native renderer.",
     "url": "/docs/packages/html/",
     "source": "https://github.com/marionettejs/marionette",
-    "license": "MIT",
+    "license": "BSD-3-Clause AND MIT",
     "evidence": {
       "url": "/docs/packages/html/",
       "label": "HTML package guide",
@@ -36,7 +36,7 @@
     },
     "install": "npm install @mnjs/html",
     "ownership": "marionette",
-    "terms": "https://github.com/marionettejs/marionette/blob/master/license.txt",
+    "terms": "https://github.com/marionettejs/marionette/blob/49d1463399088af07495dd2b9ade9616fb008ebf/packages/html/THIRD_PARTY_NOTICES.md",
     "keywords": [
       "HTML templates",
       "native renderer",

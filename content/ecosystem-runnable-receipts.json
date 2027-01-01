@@ -1,0 +1,892 @@
+{
+  "01e3b5faa72f03653caab35f13415241310f45bfe33a8d43e9546dd7c917515c": {
+    "sourceReceiptSha256": "01e3b5faa72f03653caab35f13415241310f45bfe33a8d43e9546dd7c917515c",
+    "excerpts": [
+      "PASS mnjs-router actual hosted initial UI, exact source and notices, no runtime errors or external requests; source ee856c6a8385f787c47dfbe3c6032db2382fc0594c6f79202724d4f58a60c79f run 93f0b557c01436fe6092687631282713e6b9812501fd5dbdc2f3cd67223f8d8a",
+      "PASS mnjs-router actual guide direct+iframe, fresh reentry, cleanup, 320px responsive, exact downloads/notices, noJS"
+    ],
+    "claims": {
+      "mnjs-router": "4bc5d550eea897cfdba6e9fff6ed0ce4083c07bfe35bbd7026658c89eb9af960"
+    },
+    "recordSha256": "05ed1560510c04d58dcc22739a8e9eaf8b395c9b3c5fe0cf8f9a404e31e230df"
+  },
+  "06337731f8f3da6cebd1acf895e101f80519859744045fd150aff1aa74dad24e": {
+    "sourceReceiptSha256": "06337731f8f3da6cebd1acf895e101f80519859744045fd150aff1aa74dad24e",
+    "excerpts": [
+      "PASS motion actual hosted initial UI, exact source and notices, no runtime errors or external requests; source e2268d4e9f529776815fb725601e0841dc50eb45db111a15d04cc556163f16b9 run c74af04a4a0761f334e9694a7325a7751f125b30b8b34fb800bde7af6804a378",
+      "PASS motion actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "motion": "8b2bd645586c90f0630c1549acf66f66866bac067906dd6a9b508313c902cc10"
+    },
+    "recordSha256": "91a4ff3ea9e84e989a293af31db9343061a5f405a991d4d353fb3d12ce99514f"
+  },
+  "0658a60a86375331cadcbd6d8e9cd3c36eef349fed68dc95ff22b88adf3c1a1b": {
+    "sourceReceiptSha256": "0658a60a86375331cadcbd6d8e9cd3c36eef349fed68dc95ff22b88adf3c1a1b",
+    "excerpts": [
+      "PASS chart-js actual hosted initial UI, exact source and notices, no runtime errors or external requests; source f53ec22e4373ca9e182cffcc0f2e7b6b91d20713e903d3de26140769bcdb843a run 22e3de46872af9552efc343154be5b6017b1b2538af75991f11afcd3a95de021",
+      "PASS chart-js test-only exact-source lifecycle guide iframe"
+    ],
+    "claims": {
+      "chart-js": "1ab4403db7e76f2b38a08072e4e1eba8b567ff5caaef2daaed03532b6ba401f5"
+    },
+    "recordSha256": "1f8a8eb0570674bb3ec9eb90782ec1c1556accb24d254742f0bfde561fae8c72"
+  },
+  "0e8f4d6bda9bb09de5fe68850595b9a56d0f7e99223a111b26099735fe9686ef": {
+    "sourceReceiptSha256": "0e8f4d6bda9bb09de5fe68850595b9a56d0f7e99223a111b26099735fe9686ef",
+    "excerpts": [
+      "PASS lit-html actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 8b9f9c23cbff62772619b42ad0d68f2e1ec58a70645b8a76e1e2ef9bed4aed64 run 9813ab716f776ba29e33b5213c829b2c883458f1da1279829173f3a7807c2de0",
+      "PASS lit-html actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "lit-html": "e995b37e77ce102d9649118c2873ee4eacd4827975ce6bab06baa94707b46c2a"
+    },
+    "recordSha256": "bb349e44fb243f61e869fd7131c00c9d4c209197152cd652064a2acfe7c45cb2"
+  },
+  "101273f8d107825701b6d0205ef84ea12044cb461022853d2abbf5b7d818fab8": {
+    "sourceReceiptSha256": "101273f8d107825701b6d0205ef84ea12044cb461022853d2abbf5b7d818fab8",
+    "excerpts": [
+      "PASS day-js actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 355b3d9ada1ebe09bb42b5d55301cda609d705fda342ca5ad973d048350f95eb run a0a301acdc28030f98c3ecec8dcbd1fa5b43cf90a936a55f9324356824b12ad5",
+      "PASS day-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "day-js": "13d4047315eefc28e671581e1034512beb688c89341d7009260bd45fbd594baf"
+    },
+    "recordSha256": "ea817a20df3c355eba4640ce944cee3ad5acb6103550a5c35e8dbe3216d31ff3"
+  },
+  "1245c79802246f27001169b821430c22ed43efe2ba06d1f8ce8ecd7645e11046": {
+    "sourceReceiptSha256": "1245c79802246f27001169b821430c22ed43efe2ba06d1f8ce8ecd7645e11046",
+    "excerpts": [
+      "PASS virtual actual hosted initial UI, exact source and notices, no runtime errors or external requests; source afe69ae0545c875f00bcf8ad512315acffebcfb2a44e08d8d71bc1d72c43ca5c run 3f7cb3ea8b017ac74948c82c7a9dd9cba7d34d59e650d70a27b98ad689c5f1d4",
+      "PASS Virtual built example: 8/320 initial, expansion, scroll, reverse, shrink/reset, owner observer and listener teardown {\"resize\":11,\"listeners\":5} -> {\"resize\":0,\"listeners\":0}, fresh remount"
+    ],
+    "claims": {
+      "virtual": "a44861c89f2e92efba9382fd3dba38e91ebe232550276371aa822b3ff5af0f34"
+    },
+    "recordSha256": "14e52e75369a3a532977d8138de616b3557a58510531162905a4794d44eff6ff"
+  },
+  "1519188a9dca9442268304f5d0e442fb6aa75023d49205dd7f3745425bedc428": {
+    "sourceReceiptSha256": "1519188a9dca9442268304f5d0e442fb6aa75023d49205dd7f3745425bedc428",
+    "excerpts": [
+      "PASS daisyui actual hosted initial UI, exact source and notices, no runtime errors or external requests; source d6ac5ad94fe1434e325066624144c62bc6b5966ebc683f34a3c192d8020c9d99 run f34ff726015744fd06dbd6060e513d7b0f478259818f486a7047d97d60f9c3bb",
+      "PASS daisyui actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "daisyui": "ac5833fe968db3f26baf26a81c1221133a8f7ebb96f0c14e8a1ffb3579656d37"
+    },
+    "recordSha256": "9a13c918476de0b1e65d4fc5c78f226d13a78a7f66c1b62b1da951031e5174c1"
+  },
+  "18ec75d8497f536b6d22f17afdf5f2ed8a543224b850fbce8c24062ed4b32153": {
+    "sourceReceiptSha256": "18ec75d8497f536b6d22f17afdf5f2ed8a543224b850fbce8c24062ed4b32153",
+    "excerpts": [
+      "PASS flowbite actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 98f95dc07cbc57e6fd1d285d70c31fc1654b53a13e71ef9983ff32a0acae7613 run d20a5de3e01ea81250dd274cb0aec4ecc221dca6f36c0daedb312464fe779b93",
+      "PASS flowbite actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "flowbite": "897a4f3892b4fe3c22146249abad7db14e055260731a3d4aefbc843df7eda736"
+    },
+    "recordSha256": "53754b517701145180769a94c43db9a469c9080510d96f0989767aedbd24d524"
+  },
+  "1cd33ec0b185042b67b3117e30238e589150ec7a24ae3a50c5732b9a163826a9": {
+    "sourceReceiptSha256": "1cd33ec0b185042b67b3117e30238e589150ec7a24ae3a50c5732b9a163826a9",
+    "excerpts": [
+      "PASS universal-router actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 8d246fba6b31c5582f61daa09fae2ae8f408ab71f94c35272b706b8f16fa6bea run 61a62c72c5fa8410cd2fe2e97634ede1a34460234366d7f4a6f0105c0d0372e5",
+      "PASS built guide universal-router {\"sandboxAttribute\":null,\"direct\":\"direct route: Home/Books, Back/Forward, held route superseded, missing route, retired listeners and fresh owner\",\"embedded\":\"in-frame route: Home/Books, Back/Forward, held route superseded, missing route, retired listeners and fresh owner\",\"lazy\":true,\"closeAndReopen\":true,\"downloads\":\"exact\",\"noJS\":true,\"viewport320\":true,\"explicitStrictRunProfile\":true,\"externalRunRequests\":0}"
+    ],
+    "claims": {
+      "universal-router": "2a240fca9fcf9932a6bdb9405419ef74b87f5045bca84e878de47793f867e8e4"
+    },
+    "recordSha256": "6353b82eada5d4aefdb36be970c9c22646322b329b625fe097cf7746df406014"
+  },
+  "24e8ff5be2bf6c2a51c3a26b78bcf9f23f509d004a342f9ceae1363dbd635ddc": {
+    "sourceReceiptSha256": "24e8ff5be2bf6c2a51c3a26b78bcf9f23f509d004a342f9ceae1363dbd635ddc",
+    "excerpts": [
+      "PASS tailwind-css actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 8656d7e6015d8d0ad2de935c8662f22b267e83dd1fe9313ca25afed2332e7b27 run 5cf44c091ee12c4bbb31d16d757ccbd316c827b793d3a36efc652d7922241c13",
+      "PASS tailwind-css actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "tailwind-css": "ba5a32d746b28f808a1f7d3f593b4efb4cc7f8a2702b8082b0526a65c36208fd"
+    },
+    "recordSha256": "fd2b0111f949c4c4338d7941b1bc75b522ca0aee88072386ae8c870ef9ac0bb0"
+  },
+  "24fa643f0aa84a95ad3b0dce2b32eb7db25ad71bea249b040b03cc24f5066563": {
+    "sourceReceiptSha256": "24fa643f0aa84a95ad3b0dce2b32eb7db25ad71bea249b040b03cc24f5066563",
+    "excerpts": [
+      "PASS ky actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 8e861bc16d6196510bea1929787afe66e97c5cf1ebc2622642ae59bb25d27a25 run 4cad44d22e1dac328599192e0c80434e001f32f39299577f2930c2e5b9beffa1",
+      "PASS ky actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "ky": "e82af7fda488a576d16b9fbafbc22495bbd6cdbf93891f071c94415a94e719fd"
+    },
+    "recordSha256": "9dca010064b5678161e10838a7fe8a717cfb730286e84bd0d22628796cbb58c0"
+  },
+  "25f50550e492ec01f24d3f1ead8ad6ad03006851ea50a90e99f2cab3ed6203fc": {
+    "sourceReceiptSha256": "25f50550e492ec01f24d3f1ead8ad6ad03006851ea50a90e99f2cab3ed6203fc",
+    "excerpts": [
+      "PASS pdf-js actual hosted initial UI, exact source and notices, no runtime errors or external requests; source fcbc73dc08494a335513be7d152dfad99a4b5511eabf84f2c41208f4e28acd7e run 6dcce3fe6cba3a95afff82d0bc4b223865b2dde9e2d73fe4e40471cb8797c9f4",
+      "PASS pdf-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "pdf-js": "00d1913f0cf54dfe08cf878e99fcceec4e5b029b50acdf51db5d3e0c82ede43f"
+    },
+    "recordSha256": "b920a8f110a13ec539fca1e397cb364c773c8f7856d3588b3255c69df796807f"
+  },
+  "29d0abdbf2c650319aa1c3b9f8539d6b2e09de83b69d1a7924489bc0a071294d": {
+    "sourceReceiptSha256": "29d0abdbf2c650319aa1c3b9f8539d6b2e09de83b69d1a7924489bc0a071294d",
+    "excerpts": [
+      "PASS spectrum-web-components actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 9c614718c8f787f3d39d30dc175b102ec4868d533ff95a99295548f99af29a57 run 9e0e041ced97ecfc5384f230edf6cd339f47ca21dbd57bc212903f061f64d0ef",
+      "PASS spectrum-web-components actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "spectrum-web-components": "992a0a771233c236da9d3e527807d4406f786891acd86427db8a2c49bba768a9"
+    },
+    "recordSha256": "46e3fa5bee0bb5518ebf711c326d1b59f3f9bc7cc1c3b1b6aafc4181f2f0c786"
+  },
+  "2a113d2dc09a0073b3f11ef91746f6e599d7fc3148f38ea4f0b0a4e722dfd604": {
+    "sourceReceiptSha256": "2a113d2dc09a0073b3f11ef91746f6e599d7fc3148f38ea4f0b0a4e722dfd604",
+    "excerpts": [
+      "PASS mnjs-formkit actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 05ba2598e66d9e0d0e05ac1964f65c7bf0d37ed09df021d0d20483555d2c85e3 run b93a2e889e9860a1351a187dd72b9a87e04dc28cad809c9054d08a6cc0a6c142",
+      "PASS mnjs-formkit actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "mnjs-formkit": "6eba49c07b826a1543875f66771427984703eeaf7037c87a236335488df5c067"
+    },
+    "recordSha256": "7e082cbb9fb5da3e2f269c9648bb83e134e5873f975aff07abfd8b56de8e8cf7"
+  },
+  "330a67f2038342e71e204652d8d27590e825c242ef79e7ea55cfafe803007c56": {
+    "sourceReceiptSha256": "330a67f2038342e71e204652d8d27590e825c242ef79e7ea55cfafe803007c56",
+    "excerpts": [
+      "PASS radix-colors actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 049753fe16f551bdfa3f84421071bec85d10893acc92b64ba45c8236bf39a8cf run 6da37fcc2ce45cb7731e889edcb66fe5297670bfdcfc8c97d89d293a5ef46569",
+      "PASS radix-colors actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "radix-colors": "5ff53c1a1d028c89a430bb40e45591b917ce0a62244a070a5ccd2f8881d41c63"
+    },
+    "recordSha256": "c8ce2dd3d72c949c9b9c18e2c937a43407521ee7764fe3592d3bd97562eb63aa"
+  },
+  "335a19690feca85bbc6829da8c7c0065f6a4917c94ee0e19ac3bfd34055509b3": {
+    "sourceReceiptSha256": "335a19690feca85bbc6829da8c7c0065f6a4917c94ee0e19ac3bfd34055509b3",
+    "excerpts": [
+      "PASS quill actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 08a4873dfff8b0144b8d7418fedc4de09f6878405a830d10bef444296049dd72 run ddebed5dd09249aa35b0a337492715242d2a845c1771738ddee1c7ff0afd0dfa",
+      "PASS quill actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "quill": "3c9dc2f17513079bf2d0ad39a9773261df897b3924c759b5493b893fdd477cfd"
+    },
+    "recordSha256": "b45cedea433e090812629219d7b8b111cc5511818660711f688e2d6933bebb4a"
+  },
+  "3543842a9ce688358f40594efb8458bb09c552164b68e4cfad5a23ba9f03b109": {
+    "sourceReceiptSha256": "3543842a9ce688358f40594efb8458bb09c552164b68e4cfad5a23ba9f03b109",
+    "excerpts": [
+      "PASS anime-js actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 3682da2e36382022df1b8b68ad9fb1f41c5e42053a09827340f1d15e74c3af34 run 116243d7000696dbc9fe84d747fa08eb5ee1955c300ef478a795f51218fed531",
+      "PASS anime-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "anime-js": "cc65988e627e0e69867cee846dcd3be6c1c7bfd757b91289cdc7aaa454b021cb"
+    },
+    "recordSha256": "5f407bdc752a7c2786757e649c68d2635a8ee319385349a481f00657aba85989"
+  },
+  "3848d7773b0fff756b2cfb022bec95f6be748bb572b64c353c644b7d78ece649": {
+    "sourceReceiptSha256": "3848d7773b0fff756b2cfb022bec95f6be748bb572b64c353c644b7d78ece649",
+    "excerpts": [
+      "PASS zag actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 8704b0f6833af89ead71bc662770aee6ab8f8f03aee838a8167f722ff38c1389 run b7f3ece225a104a5dc1e6652cfd8bca81011de4d402d13e94d67f3462c3af24b",
+      "PASS Zag built example: keyboard filter+selection, disabled/literal, pointer remount, old node stimuli; owner listeners 14 -> 0"
+    ],
+    "claims": {
+      "zag": "82ad058e8d87ea27d2b1361d464b2bc6c3ede917a7afc7d720fd2462d43aeefd"
+    },
+    "recordSha256": "edb2e79e6a9bcbca6ae7cd024cc6cbb607f191bc85b81eab8f394ccf236e5bf4"
+  },
+  "3c4ad8356c9fd6d4fc576ce6261a1ff9f178670927560544df51c76b7f7d6411": {
+    "sourceReceiptSha256": "3c4ad8356c9fd6d4fc576ce6261a1ff9f178670927560544df51c76b7f7d6411",
+    "excerpts": [
+      "PASS a11y-dialog actual hosted initial UI, exact source and notices, no runtime errors or external requests; source d48cda9e31f42a38c42a59319cf5a3388766ed6177675c3945fc59aaf3dcf93b run 0ddc1269246b0614deff611d1c1088ded3a07519dbf8038463a4b2811f9aee7c",
+      "PASS a11y-dialog actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "a11y-dialog": "d751eac021c5b8a23daeff37cb3f327f94e6191c06bb94cce0f2e9bfe1c66f41"
+    },
+    "recordSha256": "92892fdd8c28a2f511bf67f5779df58b49360cb89fb8d24edb2898339fe7ffca"
+  },
+  "3c7b209835b7ac1cfe3061538f0a1fca46e8b7e23e5c10b57e56eefd3f831184": {
+    "sourceReceiptSha256": "3c7b209835b7ac1cfe3061538f0a1fca46e8b7e23e5c10b57e56eefd3f831184",
+    "excerpts": [
+      "PASS d3 actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 3c3c6f8e478faa2c8f5110124e6e004878d90665951bbdd53436922628749565 run 829ca31c921f857e39c9b7f9479780cc2c34b4943905dd7058952c955825f5f6",
+      "PASS d3 deliberate lifecycle fault detected fault-detach"
+    ],
+    "claims": {
+      "d3": "1d48bc6b0deaec1f3542d3511af1038ac4b6abb863553f67d9e88cf25bdd79e7"
+    },
+    "recordSha256": "3d90e7d7142dffafedf41785f84c9793b8b816808b4de9acd6cd4aa75ab6700b"
+  },
+  "3f542b7c1fa84d10118b70110e224c8d238b5c6f68675f2ff93241c00fbceaf5": {
+    "sourceReceiptSha256": "3f542b7c1fa84d10118b70110e224c8d238b5c6f68675f2ff93241c00fbceaf5",
+    "excerpts": [
+      "PASS filepond actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 9b4e0601cdec74f47a305875fd62edc88a2478783f0071a77684ff332c53ad33 run 4774d4b7a6865ae95f148adbd8e6f5c719d3e2ca0dec437e138b79b44b057e46",
+      "PASS filepond actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "filepond": "5a1dacd13a3b6e1af53a57bce627a02c66f2db19903dc582f42c95d1835d3c25"
+    },
+    "recordSha256": "834527469a2782f46df0c8fa15013c2e15a251eeca7439979c6d60c295300160"
+  },
+  "424791f867011a1cae7d86de8f8c75883bb8e4d95695c4b8f0d29b8ae3317ebb": {
+    "sourceReceiptSha256": "424791f867011a1cae7d86de8f8c75883bb8e4d95695c4b8f0d29b8ae3317ebb",
+    "excerpts": [
+      "PASS tiptap actual hosted initial UI, exact source and notices, no runtime errors or external requests; source e44092dbc32d036e31e17c96129f16e309f3eb3d1491673e255eda3e32393901 run 52ee204c4fb39d47adb97f5f8ecd905a888a5d8cf0c4a0e4a8114ac73fb33c6a",
+      "PASS tiptap actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "tiptap": "d1d43717ff75b03ebb181c4c3bac73c0f9e5fc20b6579ec5295a4013097f153e"
+    },
+    "recordSha256": "5013205d8dfdd2bfa7b98f168b0678b8e7db305f8d6376d841c72a10e6ddb9f9"
+  },
+  "4251e398130ed2ac22a1873417f7526b688974be703006c6afd0af49a7ed4ef7": {
+    "sourceReceiptSha256": "4251e398130ed2ac22a1873417f7526b688974be703006c6afd0af49a7ed4ef7",
+    "excerpts": [
+      "PASS tanstack-query-core actual hosted initial UI, exact source and notices, no runtime errors or external requests; source cb320e1c0aa465332e98048c96b8111fe1810aa9c345d593d41354208090ce80 run a645ce10af298a056951eadb448a8c5efdc55ee1e8f6cf882d1a55463f0d4571",
+      "PASS tanstack-query-core actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "tanstack-query-core": "36456a5740faefcf1a534cefa1e047538446ccc3d1bf7227bf03ab0f7e73ce40"
+    },
+    "recordSha256": "8a07806cc0ffd1b1b0c768362787db2e71a6e6fc853f4ba089b91e53c9c339fe"
+  },
+  "44700b4deb32b0a3f70143cb6fe16e2e7e0a2af9c22eaeb43c758befef84d038": {
+    "sourceReceiptSha256": "44700b4deb32b0a3f70143cb6fe16e2e7e0a2af9c22eaeb43c758befef84d038",
+    "excerpts": [
+      "PASS dexie actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 6d5542a36e152aa753801f010c8a0de369f84a4d12294a191dff8246074b341b run c55fcdb1310eaf7a0c3a9cf64e4084e0c61261fa36d01f4690306b725edbbd6a",
+      "PASS dexie actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "dexie": "1f4677d46c2ea13ad83404ec48021b7eb444cad6ca49f695cb1e7999bb420f31"
+    },
+    "recordSha256": "51d5e2bdd003312f733b51f444fd8ab4c967e424d1e46944666900b7f1ac2ff5"
+  },
+  "462e4257be90cc25f8e78446c14d1ac3f266dc48c381126d432e35424b062a62": {
+    "sourceReceiptSha256": "462e4257be90cc25f8e78446c14d1ac3f266dc48c381126d432e35424b062a62",
+    "excerpts": [
+      "PASS gridstack actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 8e1666e4a0dcaa3f281da6fb8537c76fed3719730ec5b14f0781d1b0048eb784 run dbfc2c2f041f8564f8f345b9fc0b8367d20dfcad0350219850e5feafd2eabfb5",
+      "PASS gridstack actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "gridstack": "c78e6cddffa76b3ff57d1aaf1b3eb8863dec221b97328f9ecd26958b160bdb54"
+    },
+    "recordSha256": "55d11ede4add0a60cb13dfde54878829337d2015edb952723e1d0b6d54404e10"
+  },
+  "4ab66ce78ff60807e23c37f8a5268748cb8fdad64490d36fd5e9ffb439e1551f": {
+    "sourceReceiptSha256": "4ab66ce78ff60807e23c37f8a5268748cb8fdad64490d36fd5e9ffb439e1551f",
+    "excerpts": [
+      "PASS cally actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 4a92c06dc0e4322768b87942a1b6d8a589bb09a5f8bcd4475d4d15165a63a851 run 9b2374a0a1ae11f7757406e947283be355a89fa9a2a3ea314f487d79457abc9d",
+      "PASS cally actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "cally": "779717c9eeaa5a05f73ff2721eb7bea41ed7d4b26c0867699beaba3194f1b6f6"
+    },
+    "recordSha256": "2cc00463cf9b526b5903bfbd09b3f48d8532cff09159d45c793fdd8a5d47be93"
+  },
+  "4db8f214ffaf816cf76e0dfe0524679d118a52193d94d99452af2378d5cc5a86": {
+    "sourceReceiptSha256": "4db8f214ffaf816cf76e0dfe0524679d118a52193d94d99452af2378d5cc5a86",
+    "excerpts": [
+      "PASS fuse-js actual hosted initial UI, exact source and notices, no runtime errors or external requests; source be5f5fa9af38acbce8418009d441a9b737f225999b6aff6db5a519d90f3c30ca run 9b87270d37fe2f10b8433e1f840b44d33d219606aaa068341f6f1b24f84745e9",
+      "PASS fuse-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "fuse-js": "1c612898e5e070c9ceb75fb1dd7524822f1ed5cfb129ea94acfe5755c82356fa"
+    },
+    "recordSha256": "cf903f358beb1482d6e96187f3d14a5a90ddbfe33c8620ff9263fbb7b67c5c56"
+  },
+  "4e030fe0cc32e154d6a74fae4275e68d818521e08f948f6fd03b982043272da1": {
+    "sourceReceiptSha256": "4e030fe0cc32e154d6a74fae4275e68d818521e08f948f6fd03b982043272da1",
+    "excerpts": [
+      "PASS bulma actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 82cf0372522f25d79e20737a4b3aeca0cda389d0de75e47499b868a6d6baf7fa run db2dd1fa76d8a6c6b44e14a0a4c356c7f1ac815c4afbc7343188ecbd58c9947b",
+      "PASS bulma actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "bulma": "237be9296c87683c17fd4dc6a58e39340d6e2af351914249fb5c1f4bb2aee590"
+    },
+    "recordSha256": "7611bfa59c3005141b0c4980ee542e2561c46104db3caea6e2d1f4d74e3df282"
+  },
+  "55702286bfde3135324b53eb3b1a2185fb7bf5b77453068530fbf527c532cab3": {
+    "sourceReceiptSha256": "55702286bfde3135324b53eb3b1a2185fb7bf5b77453068530fbf527c532cab3",
+    "excerpts": [
+      "PASS ag-grid actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 8172120b074ee70abc049dc8c3052483767d18e64649cec90d545f6f38c31d27 run 59810befe741d23b504333b2e548e38db66dcec0696e685a9b64a3f2aaeabaa9",
+      "PASS ag-grid actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "ag-grid": "7ba72d6093e5ba510108f70c62c4c4afe73fda0ab95bb10110f391b97790cfa8"
+    },
+    "recordSha256": "3e8ff9a1a0a54a59fafe5d7a28e90e62fbb0201478cb28dfc8ef0fdcb3f090a5"
+  },
+  "5acd96ad3793fe406ad136af2edf7e4042f30212c9f7a0b216081e634d27a434": {
+    "sourceReceiptSha256": "5acd96ad3793fe406ad136af2edf7e4042f30212c9f7a0b216081e634d27a434",
+    "excerpts": [
+      "PASS leaflet actual hosted initial UI, exact source and notices, no runtime errors or external requests; source e4da0285a95e4a28cecf0cb7854144a3ba0602293fac3b6390bf74ba42895e5c run f62deb0736171afab50d2dc0774fd4c6487b9b9c7138fb665fabcb8145091353",
+      "PASS leaflet omitted map.remove fault detected with actual retained layer and panes despite View destruction"
+    ],
+    "claims": {
+      "leaflet": "8bc7f854c4044fa842493c368fa1701701c9238c6546a5aaae770e17f2a6e10d"
+    },
+    "recordSha256": "9bb2cdc489f71fbdac08aae1f9cb4c22a96f21d2bf092ac73f2164bab2217106"
+  },
+  "60f8a6e9cf55fdedc4211fd2041ec40de02f8ef759b6aeaf926ab023dfaa4711": {
+    "sourceReceiptSha256": "60f8a6e9cf55fdedc4211fd2041ec40de02f8ef759b6aeaf926ab023dfaa4711",
+    "excerpts": [
+      "PASS lit actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 55cb25d3f9ad97a8e90ac658c7c63b32bdf96c211743ea1925832080d8fdaa02 run 2b86e8163db3dc7bf3f5d819c2f395871512c0b60eb27963273d397dafe8e565",
+      "PASS lit actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "lit": "8e939c5b201a7e650aa35186757b74cc2bb4e8013911e126dbd01ad9288c5ac9"
+    },
+    "recordSha256": "f6c3af390644c0b31ab9b556e2c7657c6f249b0e3a6d8028ace8afa675d0989f"
+  },
+  "61fca030f94f95cecb693b0d3a2916d9d2251c846701daf5b1c548f1fad91192": {
+    "sourceReceiptSha256": "61fca030f94f95cecb693b0d3a2916d9d2251c846701daf5b1c548f1fad91192",
+    "excerpts": [
+      "PASS uppy actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 3df4f9476ddff6f1e7d48ccf475b85527ae42ce39d116afc57899ec26848c452 run d184380c57436650faa848c14bbbe9763fc33f6484f1bc4811d6d6c3beb43935",
+      "PASS uppy actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "uppy": "dee9bd0b4162b60a5f42c3167a5f826c68221b08d72b8c4c37298d3604ef8e75"
+    },
+    "recordSha256": "62676b203bda6804c0f5d0189e4799de8516a4af7329489993c1e56e604c4b53"
+  },
+  "622862a9259e2899da4167d27b98c1223394444c58deabc34a9577a839e6e28e": {
+    "sourceReceiptSha256": "622862a9259e2899da4167d27b98c1223394444c58deabc34a9577a839e6e28e",
+    "excerpts": [
+      "PASS cytoscape-js actual hosted initial UI, exact source and notices, no runtime errors or external requests; source ce4de9894100cee3f9d1ef257c40550df43ae35059b97b5ba510fb2585a5f1d1 run 79ce92f087e39a7b15f6bd1a562b2911ecc22973d12ef308250a9981d9ba4a93",
+      "PASS exact downloaded Vite module entry cytoscape-js"
+    ],
+    "claims": {
+      "cytoscape-js": "30a19cd88e7737dc8c98cb0899a2f64e1b2d61d9f261473446a43ee8bfe323ba"
+    },
+    "recordSha256": "db127e3d42b8d6854b170e9e4bd79508ed10163bb19add6f57687932991ea7b9"
+  },
+  "63c08b61d79cb1bbca0a10802d298aa2d81c5e54857a44f164a3c49319fba417": {
+    "sourceReceiptSha256": "63c08b61d79cb1bbca0a10802d298aa2d81c5e54857a44f164a3c49319fba417",
+    "excerpts": [
+      "PASS apache-echarts actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 96039bcf6151118e6013bf2955fede87b875b1284e67e4fcae2b49481a57ec1a run 96f9e289f810d44fdeea1a1b0f8d2567789fbc71ce4ad50e50b64a595a91ec44",
+      "PASS apache-echarts deliberate lifecycle fault detected fault-observer"
+    ],
+    "claims": {
+      "apache-echarts": "abc4c1462b0cd1b68264b204c3350103db370f114d2fe817ec62d4dfbdaae6f5"
+    },
+    "recordSha256": "41e1ebf8608c6add9ee1b404697fb76484fea02853b30a628e32ca132279e902"
+  },
+  "6822838cb51646c7695d0d65385bf53a0a8fff9e7be1a9dd3a917cbbf1a30dac": {
+    "sourceReceiptSha256": "6822838cb51646c7695d0d65385bf53a0a8fff9e7be1a9dd3a917cbbf1a30dac",
+    "excerpts": [
+      "PASS rxjs actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 91a9372c7c01d72b20d0263b0e8a2eb3af72015565cb446aaa0820e2734406c3 run 31d1d4ea3c70f22e4ff0fce4df1c23af4153a5d028ec2945a5d0567c7a8dd365",
+      "PASS rxjs guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback"
+    ],
+    "claims": {
+      "rxjs": "fc13440478ff27ba12f00487a46f831aa2d2f060b0c7dbc2094494d3a580dbdc"
+    },
+    "recordSha256": "343135c0ffaae421a6cbfbd81aef9a49cf7f92e1aaacee56600cb56f36f29bdd"
+  },
+  "688241de4bea700f17966c4ba40159eef136975c290be1c036bfd18da700707c": {
+    "sourceReceiptSha256": "688241de4bea700f17966c4ba40159eef136975c290be1c036bfd18da700707c",
+    "excerpts": [
+      "PASS fflate actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 8b043ba6fef889d28cf90fa66b8c6cc0e9872d6dd6fd0346506129b5ccb58376 run 0db4a11660a5c1216ed3b87ce2f167b843554d444df6933152258da811445fc9",
+      "PASS fflate actual guide direct+iframe, fresh reentry, cleanup, 320px responsive, exact downloads/notices, noJS actual direct ZIP readback; iframe preview only"
+    ],
+    "claims": {
+      "fflate": "ccc0eef37701e4847105049c30f88d0499cf27d53a42ccae8a2fac64110cabd5"
+    },
+    "recordSha256": "fd693ce646f73eefd96bcbcc836a1aaff8bb558a3ee9efa55637044828eda628"
+  },
+  "6c029b23cdc24260433335d41a3b122cf58b70e748df3ab20c8ed737d279c9ca": {
+    "sourceReceiptSha256": "6c029b23cdc24260433335d41a3b122cf58b70e748df3ab20c8ed737d279c9ca",
+    "excerpts": [
+      "PASS fullcalendar actual hosted initial UI, exact source and notices, no runtime errors or external requests; source c409118c405ddacd1bd259833ed0ebe4ceefd672f0a3d76b43bea802b43e734b run b67d9061938802785d553d1331339e9416ac3c4589257be5cac4d7085d802b47",
+      "PASS fullcalendar actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "fullcalendar": "513840b4a47c1b3e6fb77f8325ed7b27948a9a477535a3a3379c3f66cef25d0e"
+    },
+    "recordSha256": "e5730b2bffb9d9a2f34b72727916262d8367861ce419436af92785b560fc638d"
+  },
+  "6c24527c3972285e584354a2910bcf6d2f91d4f5a129f085b3fc4bba32aae27f": {
+    "sourceReceiptSha256": "6c24527c3972285e584354a2910bcf6d2f91d4f5a129f085b3fc4bba32aae27f",
+    "excerpts": [
+      "PASS three-js actual hosted initial UI, exact source and notices, no runtime errors or external requests; source d12289de47a5c829a3a457448d023cf47bf0ad39da4114d708ab778fd714b095 run 6d469db0700de867e9104f79f6043b62e5c950982c104f1db8d5bb7b8e23fb3b",
+      "PASS three-js guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback"
+    ],
+    "claims": {
+      "three-js": "81278145831b7ad12dc6244f2ac0f10f27281892c8cd3725377471f0d6cd7f10"
+    },
+    "recordSha256": "daef1d8f57959e48c1f0475dbbece9fbc0bed34b1dff2285e3b22c70853ec6e2"
+  },
+  "7207599143239c424595def86095bd6d15a2ce099f595051a8d12c45dd2bb27e": {
+    "sourceReceiptSha256": "7207599143239c424595def86095bd6d15a2ce099f595051a8d12c45dd2bb27e",
+    "excerpts": [
+      "PASS bootstrap actual hosted initial UI, exact source and notices, no runtime errors or external requests; source bd31bd879cce46f7de745b8a13b56c384fa22611265dad50a32bba573ba834c2 run e20e1d7911848208964e79dee589a21781242515be998a08cb857559eb084fe6",
+      "PASS bootstrap actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "bootstrap": "b7126046d76d981f8191e39944696f8ac713e4231d49f1e284ee1159bd8881f5"
+    },
+    "recordSha256": "3a50d9accbabe9997f23b0e9f5ca997caf27eb91535214449f42566d2709fed5"
+  },
+  "7451628e644b7c8433a900844723e82aa9bdceb20c8a67ff0a1f8ba9dd6d7543": {
+    "sourceReceiptSha256": "7451628e644b7c8433a900844723e82aa9bdceb20c8a67ff0a1f8ba9dd6d7543",
+    "excerpts": [
+      "PASS mnjs-html actual hosted initial UI, exact source and notices, no runtime errors or external requests; source a5fa13c45636a29e2c3c569203c3a7d790900d702f5108a841475db3a7003709 run 5f27d61774bc05bf7c4fef12c8a1199891d8c18cb3a11cbef5cb41adbb6653d5",
+      "PASS mnjs-html guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback"
+    ],
+    "claims": {
+      "mnjs-html": "6e3081fa67f01f330f70e87399da30dc48f4e4aea037eb2d7b39d648daa408ff"
+    },
+    "recordSha256": "a566a3152faca72164764dd994c9a01817d4706119b7f9774239e8de1fa84698"
+  },
+  "771919d50674746c935b309e227860f74fc9f4bccf6afc2581274e2cde75e5a6": {
+    "sourceReceiptSha256": "771919d50674746c935b309e227860f74fc9f4bccf6afc2581274e2cde75e5a6",
+    "excerpts": [
+      "PASS web-awesome actual hosted initial UI, exact source and notices, no runtime errors or external requests; source e6578619ce166cba5d02eece2189d4caa42b583f0cb9c1aecea6fd5cb3e0b25e run dd33a29ea9ab8e955a420eb607c705130a6b47b0291b6117ceb922410870056b",
+      "PASS web-awesome actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "web-awesome": "391856e44aaa93fa96ccc1876be196cf52808c2cb4ffd78c7051220de208a584"
+    },
+    "recordSha256": "0052d818a82031bf4f87ee011afbf1ed315a0e2ab936a4499306da0816cc6bca"
+  },
+  "77f99543f49fcc4ea7595409a51355e1b87230aca91a82d66cd791c2590ebca0": {
+    "sourceReceiptSha256": "77f99543f49fcc4ea7595409a51355e1b87230aca91a82d66cd791c2590ebca0",
+    "excerpts": [
+      "PASS tom-select actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 3b5678ab101dc71d9c1d1c192fb0039f6f8675f3cd5aa6232026f322d497a893 run f09dfe716a3b8b9bdf8920b5a1f6b4285fab97d019f3f696bd1185af402710c5",
+      "PASS tom-select actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "tom-select": "3297a74328dc14c6722e77ecf7fe14cfb27b4296864b69b4c267c7e620662b4e"
+    },
+    "recordSha256": "bdb586c7d6052eac0bffac85a26ea645db466056e352bd41743274b881ad339c"
+  },
+  "7f0ea4d1911b27e4738409858e2212f46c0e3ea684c9dc6b4752d9289ea9242b": {
+    "sourceReceiptSha256": "7f0ea4d1911b27e4738409858e2212f46c0e3ea684c9dc6b4752d9289ea9242b",
+    "excerpts": [
+      "PASS pragmatic-drag-and-drop actual hosted initial UI, exact source and notices, no runtime errors or external requests; source dd9aa5a6f7772c1eeafc6334a273937e9b14c18b861d1bf55e7578e3344e42c6 run 7c0962009f5c2b314add22bb700bacc6277f8defd52fd1ecc7c24bddd903380f",
+      "PASS pragmatic-drag-and-drop actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "pragmatic-drag-and-drop": "054e7a02847bf637bdaa9d1cf2778c063bd1c06899c456f99da2bf802223a136"
+    },
+    "recordSha256": "1361c7b78ba7c571e5f0b4fbb924737ae935b0749aba2b5a400fa8840b6dbb60"
+  },
+  "8219931f428749cc37edcab9ad50295c6f545c132d8c5e04cbdb7edf38996a7a": {
+    "sourceReceiptSha256": "8219931f428749cc37edcab9ad50295c6f545c132d8c5e04cbdb7edf38996a7a",
+    "excerpts": [
+      "PASS sortablejs actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 9c7e5f708e1a54b6687c3b073b4d017a1054dbce7e257999d62daa47656a2cfc run be1eb24fb7cdea1fd2cc80c4a2fef04d2592e755af9aefa911ce537bbe2609e4",
+      "PASS sortablejs actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "sortablejs": "01519f2a4312fa23643bceeddaee1fec150e568d2fe17c5ebfbf3714b7aca032"
+    },
+    "recordSha256": "56e3695dc0dcd403f48f00f9bc8d955c885b4f7fc0a760801ab77f9b88fbb088"
+  },
+  "8279a43bee6837368a062c28a7abf5ecfcea41c0823dde7dbd19bde52afdb56c": {
+    "sourceReceiptSha256": "8279a43bee6837368a062c28a7abf5ecfcea41c0823dde7dbd19bde52afdb56c",
+    "excerpts": [
+      "PASS web-vitals actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 1c74bb604d918ea486eb3de5e805e97e09e471998cf90c74a3a8ee8cecaf9fc5 run 44f45b343248839ff1abb02d309077ce84877a3354a67d85820d31335826bf0a",
+      "PASS web-vitals actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "web-vitals": "033068a72b9f5a6f6ccd9a7419f2a4936da33a8604dca8214df597fb0b75e531"
+    },
+    "recordSha256": "bcbd00156542613d5cf03625ddfdebe80c9365b985315b67a1fdd8f6787ea448"
+  },
+  "8305c51cf9b27963fc656e2799665404cce9d39a25f62405e59e65258f2a4369": {
+    "sourceReceiptSha256": "8305c51cf9b27963fc656e2799665404cce9d39a25f62405e59e65258f2a4369",
+    "excerpts": [
+      "PASS i18next actual hosted initial UI, exact source and notices, no runtime errors or external requests; source db716aa17212ce373f4dd96bea6267a76f69cdb55a2c6bf6c92346d74c57264b run 7245cf1f96f43a81068c0e41972274c3c84df9c98c5736c34156db67b3bdf003",
+      "PASS i18next actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "i18next": "c9468e41382a9fdb05fe0612620e0d9e3e8f908a0757b02f09d60167411d6d50"
+    },
+    "recordSha256": "8f60b94b3660d040e23f8a85695b312591add2b544d0b0da35808c10274e7cd2"
+  },
+  "8a759534a156db160828996e727bf009655d9062e2f471e978e1caea6690caa6": {
+    "sourceReceiptSha256": "8a759534a156db160828996e727bf009655d9062e2f471e978e1caea6690caa6",
+    "excerpts": [
+      "PASS focus-trap actual hosted initial UI, exact source and notices, no runtime errors or external requests; source f113dcf517a96b25924fc2a12995d71e9d70bd0d802442dc615f612ead54b729 run 4c1ce58b05c0ca3b5667aaa5829a708e85e063066a8370690b91103acce97753",
+      "PASS focus-trap actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "focus-trap": "94873a37a5ddf74e85a473ed9d7541f7112d606147734663087d6580e18dffd4"
+    },
+    "recordSha256": "cadaa2019457d07ec776ae0ca3f14ed6f56b5ffa0bffeec0d3011b54a276b7a1"
+  },
+  "8e98966614f8328c429c3ba7aaa7545f33206cef11c49b41defc968f38ba3a53": {
+    "sourceReceiptSha256": "8e98966614f8328c429c3ba7aaa7545f33206cef11c49b41defc968f38ba3a53",
+    "excerpts": [
+      "PASS mnjs-radio actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 4d79852e1f2cf2d19a93c0842648e05af8426da64c770bbc27723582e8bab81b run 55d6307139bc6980d4b5ec089f0a842d6e77a634885a80625b2949db9a7da546",
+      "PASS mnjs-radio guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback"
+    ],
+    "claims": {
+      "mnjs-radio": "29867896b63ade09bd4135afc9d22336dd66d81c901faf8f87e6c192baeb61ed"
+    },
+    "recordSha256": "42f454793390aaee21a8d72f447f7f9f9e6a012c2fcc380e3e4e2d413ae2eceb"
+  },
+  "92da4109be2e3faf6fed28b89af989497a50f101d91bf3fe71ac3da1fa5c1e4d": {
+    "sourceReceiptSha256": "92da4109be2e3faf6fed28b89af989497a50f101d91bf3fe71ac3da1fa5c1e4d",
+    "excerpts": [
+      "PASS mnjs-data actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 6ab39d59f175bc72d0dd4e246c35e7a073ed5ec534c4be3c77f3c7a033ad46e3 run edd47671edcc41289b4bc18bf383ecbb7dab1d2763d7ad099c95345fe289339a",
+      "PASS mnjs-data guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback"
+    ],
+    "claims": {
+      "mnjs-data": "16bfe392cb55437735f78d71be0ca831fbd9011f06232f1747215b50c9166d9a"
+    },
+    "recordSha256": "fa1d8b93358b90f5c7f4eeb83170d4d13c58e731753b8fad3839dce90a517e7b"
+  },
+  "9bb3ee3216360dfac6e68f4cf973fe6c109a753996d8e9a11512dab58efe60c1": {
+    "sourceReceiptSha256": "9bb3ee3216360dfac6e68f4cf973fe6c109a753996d8e9a11512dab58efe60c1",
+    "excerpts": [
+      "PASS axe-core actual hosted initial UI, exact source and notices, no runtime errors or external requests; source c047be339d6ef7dfafb1e3fdd12388ca16715b5041f9afe678b332ab9460bf87 run ee35e0a0e37d3f9f844664277793a12743189085615d5515c5dbb5132ab1317e",
+      "PASS axe-core actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "axe-core": "241e73532162d809b0eb0ff7c354e8262982bd2c01d498ac8f174c19d46c211d"
+    },
+    "recordSha256": "f2fd6030bc31eb57fed833d1ce5d6cc8c65e9bdaed844c53b458bc1e693c46c4"
+  },
+  "a058691462e951e22e2ba23027c65834aca63934fe416a67dfec39fca5effbd6": {
+    "sourceReceiptSha256": "a058691462e951e22e2ba23027c65834aca63934fe416a67dfec39fca5effbd6",
+    "excerpts": [
+      "PASS idb actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 635ed1b33de0ee060dc53d16c5af63283cfeff6043598ebb609b44b4f11c3c86 run 2bf1c29589feadbbb73893d0544f75fb0cfe46155aa4c6d2f27ae6d7723ef209",
+      "PASS idb actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "idb": "4c1872940ea15b1dae616a41a3e6ee3aa954a5f4bcfaff69821000e64a3f0a4d"
+    },
+    "recordSha256": "cafac8768c57d295715190fd787f86a80daef066855b1bc8244a94c6d29f89e4"
+  },
+  "a3417835d996b9776e9bb07553124064497b9aac26fbac10ffb74829a46f0c27": {
+    "sourceReceiptSha256": "a3417835d996b9776e9bb07553124064497b9aac26fbac10ffb74829a46f0c27",
+    "excerpts": [
+      "PASS floating-ui actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 5f95f7447185c72dc1c7c88b0f0df75d2b956d4dbd90f0d9639628a508797e71 run 517f1d146d4cedbb9fbd1629792104f4660e5d9f775644030cd3cecae22868d3",
+      "PASS floating-ui guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback"
+    ],
+    "claims": {
+      "floating-ui": "577e8ef1c62cad9c03d0c44185e1a0fb0a764b1622645744c7a7dc43b9ca33b9"
+    },
+    "recordSha256": "09cc9fc4d2140ec3f91a4219f3748cb5f1b05ca038f8cff90212ba5f497d4559"
+  },
+  "a4b2424614fcdc3774688ad9352371dba5b0a32479521120fe2de472682e9c12": {
+    "sourceReceiptSha256": "a4b2424614fcdc3774688ad9352371dba5b0a32479521120fe2de472682e9c12",
+    "excerpts": [
+      "PASS wayfinder actual hosted initial UI, exact source and notices, no runtime errors or external requests; source ae7a1efa0fc8595552ed2068c6564684b607dd9d53e9aa7b13526aa133aecf2f run cd4e97c4763325d7141b63bc65c7daa05a6270271add650ec6cf2d8ef1edda3c",
+      "PASS built guide wayfinder {\"sandboxAttribute\":null,\"direct\":\"direct route: Home/Books, Back/Forward, held route superseded, missing route, retired listeners and fresh owner\",\"embedded\":\"in-frame route: Home/Books, Back (Forward explicitly unsupported), held route superseded, missing route, retired listeners and fresh owner\",\"lazy\":true,\"closeAndReopen\":true,\"downloads\":\"exact\",\"noJS\":true,\"viewport320\":true,\"explicitStrictRunProfile\":true,\"externalRunRequests\":0}"
+    ],
+    "claims": {
+      "wayfinder": "c100bc11ac92703c0c9de22bbe77ea6015db3d5b1fe6eb1311e4dcdd51b53df7"
+    },
+    "recordSha256": "789c680b98eabb676f4090991a8712889cb24c718b1b497674e0967ffd5eac89"
+  },
+  "a4f3a69eac8a15abbc70421d915b39fa50e835be8792265fc96709f0595f56b2": {
+    "sourceReceiptSha256": "a4f3a69eac8a15abbc70421d915b39fa50e835be8792265fc96709f0595f56b2",
+    "excerpts": [
+      "PASS swiper actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 9c063c8757dff69c3e9205b3be8a76e18205db3f8cf298d0eb33db2bcafd5160 run 1785f8a02537713ebc8494381703324176580e3c40b1cf2427de21d327327a28",
+      "PASS swiper actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "swiper": "d8280509c0c3e8a77c5e15daff12d7698d33dc8adffa001546c5267513ce20dc"
+    },
+    "recordSha256": "2f46a7161d9f8518229bae1909fbf7f46fcadcdd3a99a13086b41f7fa79deabe"
+  },
+  "a56223e6e9a84b5169aed9664a540f9f67e059cb61a7c4bfeffb4b59bb54d8a0": {
+    "sourceReceiptSha256": "a56223e6e9a84b5169aed9664a540f9f67e059cb61a7c4bfeffb4b59bb54d8a0",
+    "excerpts": [
+      "PASS zod actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 98f1e2be4afe44f99f9828efe2020bde4b0d278d123781dd998a99a762230a82 run d10467e158446973587acec9095f1e7438e98e32c74fffb10dd090e84286e133",
+      "PASS zod actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "zod": "a00b72323b109b6fb2b65b323f9ce80eaf337abd22de70a485b307b52df5d8de"
+    },
+    "recordSha256": "7ac074eade11ae86b081821366a1bdd41c0523ddc15d449ff3f17c84f74cc836"
+  },
+  "aa49f5b897071b1c3b4218e4453064736a78e813dead8043833f28edbb21a03e": {
+    "sourceReceiptSha256": "aa49f5b897071b1c3b4218e4453064736a78e813dead8043833f28edbb21a03e",
+    "excerpts": [
+      "PASS isorouter-core actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 25df2a4dcf2c33f402228c772eb4b81452c0c8ba6902afccea3989078db2b4b0 run 90614f25c33f3034d48d6409a5f44c6afe01cb4f96b8bb13fc85491288701026",
+      "PASS built guide isorouter-core {\"sandboxAttribute\":null,\"direct\":\"direct route: Home/Books, Back/Forward, held route superseded, missing route, retired listeners and fresh owner\",\"embedded\":\"Explicit embedded full-size fallback; full-size native run tested separately\",\"lazy\":true,\"closeAndReopen\":true,\"downloads\":\"exact\",\"noJS\":true,\"viewport320\":true,\"explicitStrictRunProfile\":true,\"externalRunRequests\":0}"
+    ],
+    "claims": {
+      "isorouter-core": "1424bddd4a914a88988d2a19cac89fa8cd16b2e3b88e35ac243559a039911456"
+    },
+    "recordSha256": "7e67e828cd0e68c6f4869aeb9895a07a03b92c069eb412adae5ca57de88d3b94"
+  },
+  "ad2caed40060785151e15ccee861fe1debeeb3bcc0dd2d253d92d168019115eb": {
+    "sourceReceiptSha256": "ad2caed40060785151e15ccee861fe1debeeb3bcc0dd2d253d92d168019115eb",
+    "excerpts": [
+      "PASS marionette actual hosted initial UI, exact source and notices, no runtime errors or external requests; source aa284e59d757e68fa77da6517e6863bbb401f5232e557fc47072c894318f449c run eb642ef269b02e889d656dd6ed090a06d1ac2ec03c547f4f672b9f6c08567289",
+      "PASS marionette guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback"
+    ],
+    "claims": {
+      "marionette": "15308958fc70b356ae6aa87105f0ea6ee85d7ecc5e756982e23795d74df11dd8"
+    },
+    "recordSha256": "c07baa5306183e5d37dcefa0d6c803b42116d2301e9b88990b07b887ab1924a6"
+  },
+  "adcb71035ebfefac46f81e750fbbe6f61930bdebd1d6b545b011a8069455498c": {
+    "sourceReceiptSha256": "adcb71035ebfefac46f81e750fbbe6f61930bdebd1d6b545b011a8069455498c",
+    "excerpts": [
+      "PASS mnjs-adapters actual hosted initial UI, exact source and notices, no runtime errors or external requests; source ecdb255f907ee11a29a8d60791dd482631bf4c4692fc79f8d23fd4c73e965643 run 30f60c05539a326fed9dda57101b6ae91519b28980a697da2b91afb02ec37e99",
+      "PASS mnjs-adapters actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "mnjs-adapters": "230d8cd965cd4a41b82fb1b79ae05b4c6ef8c60d6e36b852683270de32691084"
+    },
+    "recordSha256": "bdecce3df81bee22bdb3fc19ba73fc70528bfeb092669ad6156f29789fa0909f"
+  },
+  "b2637072b9dd0f19c8e0bf1c6f4802ceb44fdba8d60daceca46e9b1999b265d7": {
+    "sourceReceiptSha256": "b2637072b9dd0f19c8e0bf1c6f4802ceb44fdba8d60daceca46e9b1999b265d7",
+    "excerpts": [
+      "PASS interact-js actual hosted initial UI, exact source and notices, no runtime errors or external requests; source e0788c08cec2fda78f28ab259f55e863f7e52d7b7d28545a7159ab79c088a19d run 9866e1b339a7a91cc90ec8a0f079b405212c01e6fe90e2096edc4a845453fa40",
+      "PASS interact-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "interact-js": "ee6f97132cae0839ef9db60145929a6ce805ff8fdf14c1d9986ef08a26cf8714"
+    },
+    "recordSha256": "b846b8c891d7ef1e4ec2bb4e8207c3b71bd16c8b239e28c5ebae215d70bbe725"
+  },
+  "b48b82a083280ec058bf09ac8d18e3583a23adb246ed14c2107fefb30c54a48b": {
+    "sourceReceiptSha256": "b48b82a083280ec058bf09ac8d18e3583a23adb246ed14c2107fefb30c54a48b",
+    "excerpts": [
+      "PASS apollo-client actual hosted initial UI, exact source and notices, no runtime errors or external requests; source f7056f3cc3a11e0ed71d1e43025c76858e9f55ffb53cd3d63d7d742e50863e8d run a4005ec8127deb126f134fbe3992dce4bb276423452608197228d0bc70f3ac54",
+      "PASS apollo-client actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "apollo-client": "a0bca3d1a4176204e7b08904cca55f4d1777c563a9aafeb84b457e246fdeea32"
+    },
+    "recordSha256": "ec7bdfe4723622071c197e5d9acfc204395bb68a9bc81ad60a9d64c054541387"
+  },
+  "b725c5a2f2ade77e9fe5cef3df4283c31c50ed0c56ae664722ccc489b1141cf9": {
+    "sourceReceiptSha256": "b725c5a2f2ade77e9fe5cef3df4283c31c50ed0c56ae664722ccc489b1141cf9",
+    "excerpts": [
+      "PASS mnjs-utils actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 991bf448936685e4958d36704da583732d74a5eaa42e3d112053df0289030612 run 6d0f69165dc3518c4ebe75b5c3e3d85df5d3fb5ffa1568b4be8552760992bad7",
+      "PASS mnjs-utils guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback"
+    ],
+    "claims": {
+      "mnjs-utils": "81978625c1db941b03fa9699b6881bec5bc22eefc9be7dd4ac55cf4eb10fbe50"
+    },
+    "recordSha256": "9d550b485b4f3d2503b81a5cccce133f2810f8f62c9c360fa2b6ae74f5a62ca4"
+  },
+  "bb8d296f4ba8cccf85b187f14e80b0a55095f928cbeb0448e6ceb09902395917": {
+    "sourceReceiptSha256": "bb8d296f4ba8cccf85b187f14e80b0a55095f928cbeb0448e6ceb09902395917",
+    "excerpts": [
+      "PASS xstate actual hosted initial UI, exact source and notices, no runtime errors or external requests; source b3f992448282accb757f14efec13bdb3b929f3fe57f72e91527bd12a73feda0c run 6e4d642f530f5da34aef2c32297dc7ec188c354f1416f3c5e9bfd2d88ebd9bc7",
+      "PASS exact downloaded Vite module entry xstate"
+    ],
+    "claims": {
+      "xstate": "166e338f083b1bc20de130c5610d536f02172981cbb20469f9fd4990f9787979"
+    },
+    "recordSha256": "489e5346230c535550456b4e2975c442a776714f7393858b718086d78817d304"
+  },
+  "c0b911f82c0595ad7216a128a146957fcf044c327a226fa1ed5c103f8a000d96": {
+    "sourceReceiptSha256": "c0b911f82c0595ad7216a128a146957fcf044c327a226fa1ed5c103f8a000d96",
+    "excerpts": [
+      "PASS zustand-vanilla actual hosted initial UI, exact source and notices, no runtime errors or external requests; source ac909ceb4f71273a9dace7cf7c30f3273bd999b05b44d783efef9d1a09a575e6 run 9ca644390e283a2ded92db3f195a5c7d7ed0da3fa8dd9fb55c94b565d4703d6b",
+      "PASS zustand-vanilla actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "zustand-vanilla": "366ccbc8f952d6fde43e32db43a0169b7819b48d63aa424e8a2c55b137990ba7"
+    },
+    "recordSha256": "ff1b931eefd236f5d0961e706406d73f4714482dc6e001a61d51dc105298c2f3"
+  },
+  "c491e9ddbdc40d087aff5307d152cf4bf6a008bee707c02a4ca49f28098aba84": {
+    "sourceReceiptSha256": "c491e9ddbdc40d087aff5307d152cf4bf6a008bee707c02a4ca49f28098aba84",
+    "excerpts": [
+      "PASS openlayers actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 45507b02cb7a95f56aeef962a9124ef1f5e1975b586cfbca07bccdd7f7f56276 run bbe72e032ca5a4affbf0e34f48da45692baa709fb94fbac919085829113e5509",
+      "PASS openlayers actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "openlayers": "60ff82f7fdb09fd42775be218d6c7a94dd67c785895ae6dc7c68f1185678c079"
+    },
+    "recordSha256": "268a1de3ef0a90c28f6522a5d598b41f5432c6f8270314a06f4e50d057f491b2"
+  },
+  "ca140d7ca07c10a32edad172a8ad04e299f869d97de8a12924d0034e0035488c": {
+    "sourceReceiptSha256": "ca140d7ca07c10a32edad172a8ad04e299f869d97de8a12924d0034e0035488c",
+    "excerpts": [
+      "PASS embla-carousel actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 3272dc636c485bd30c2c53cbfc501500fb86313318d830cbfb4cdcc1b244f50f run a91d9972e759d68936e7eebc92c5626bf5296cb5bb5dc543c06e205a63199d26",
+      "PASS embla-carousel actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "embla-carousel": "7fe79ec7029b54f82c0a347027d323c1ae9185503b556944fd88d7375152fe8b"
+    },
+    "recordSha256": "2f6e04801e4c4552f29cdc3cca80f324e25692beb22b5802b7cdf7987fa3f789"
+  },
+  "cf61d8efa56015ee6b4d5a7704af17421b3c1e96b648de41325a4a5a96dff38e": {
+    "sourceReceiptSha256": "cf61d8efa56015ee6b4d5a7704af17421b3c1e96b648de41325a4a5a96dff38e",
+    "excerpts": [
+      "PASS cropper-js actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 9e9fdddf3218132c8c07d88397d23607d3ada68f488c515ce09dff2590ec8052 run 474be7052a4aeb3d0e6bfcf7194c56455b50047aab62dbf18ac91a1a0d72f271",
+      "PASS exact downloaded Vite module entry cropper-js"
+    ],
+    "claims": {
+      "cropper-js": "277394a2bbfe3070ca122249839a7467f99c855a6b8dc3f839846890fbc6a730"
+    },
+    "recordSha256": "da33abb24a96825b9b53befaae60d70bb2548f271672a07ce34fa823d3073e15"
+  },
+  "d149cdc40cb3d609d5b8eb424900b4cd10f2d4bc60c17a7254bbe0f096bbdcd9": {
+    "sourceReceiptSha256": "d149cdc40cb3d609d5b8eb424900b4cd10f2d4bc60c17a7254bbe0f096bbdcd9",
+    "excerpts": [
+      "PASS jquery {\"steps\":[\"Actual JQueryDomApi and jQuery 4.1.0, click/keyboard/redraw, retired namespaced handler dead, independent listener retained, fresh View and counter\",\"Actual JQueryDomApi and jQuery 4.1.0, click/keyboard/redraw, retired namespaced handler dead, independent listener retained, fresh View and counter\"],\"network\":7,\"strictCSP\":true,\"viewport320\":true,\"noJS\":true,\"downloads\":\"exact four\",\"notices\":true,\"external\":0,\"pageErrors\":0}"
+    ],
+    "claims": {
+      "jquery": "c54107a3bdb0af553e1841adb2de4bd6a87df4978ff7d2a68d95a9a38a9d04ab"
+    },
+    "recordSha256": "f8848b669c5a108c7e20b5a4a44911adb092cdaeb3cd80073a0ff3304b201005"
+  },
+  "d49cfb3baa742783af6a7d20e5f82a4351a5c2e5f783168981dd575a7d09ed99": {
+    "sourceReceiptSha256": "d49cfb3baa742783af6a7d20e5f82a4351a5c2e5f783168981dd575a7d09ed99",
+    "excerpts": [
+      "PASS tanstack-form actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 725fed2de18c8ce5e6b8ebed5cebe2314caac8050d7f762fe6f7267fb745551b run 9a7a7d8934c45e4cae4487d88ea9031e18ee0f897c13c5aa65cdd216a90621a2",
+      "PASS tanstack-form actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "tanstack-form": "166a8153c56610a42df36c0513b224f0221a26cfeb2622297a656d410f773f74"
+    },
+    "recordSha256": "a0d317d70acad0cab9c3f99cd6af3630fdede4cf218f902b3e27367d255bdf85"
+  },
+  "d53e3115018dacf27ad296769687456c73ff6f7a9c3e18496d0752ce95dbf67e": {
+    "sourceReceiptSha256": "d53e3115018dacf27ad296769687456c73ff6f7a9c3e18496d0752ce95dbf67e",
+    "excerpts": [
+      "PASS yjs actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 7d8ef94ae1f5ef9a956f1a0f5c8c395cd62eab9c5732c95cfeace24ff7fd43eb run c8ec8304bb4a96de741406f5a0bca300a525328338298bbf087768b4b5c41510",
+      "PASS yjs actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "yjs": "025bb6056d8191420eb6aa1e279b811e568f39569d509933a3d74683cff7f2b5"
+    },
+    "recordSha256": "aa3f3ccf57f0eff1826ce9c8441111a05b1d06d93eee242a727ce2420f2bb78c"
+  },
+  "d88a2d087918dbe0d2ca8f11c0abfd448a5d857d20b64cee2b850feb9e288b97": {
+    "sourceReceiptSha256": "d88a2d087918dbe0d2ca8f11c0abfd448a5d857d20b64cee2b850feb9e288b97",
+    "excerpts": [
+      "PASS libphonenumber-js actual hosted initial UI, exact source and notices, no runtime errors or external requests; source ea9c45945aace7c04c1a8aaacc6c12c8a4d1667e83514e5014cefb46e749717b run e1b5b0a93b45c13fd24a9098c88b8668b59d07148188212ebd08b83b1fc56792",
+      "PASS libphonenumber-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "libphonenumber-js": "398d62461133ed0f08bc103391b5307845abe36764e000cc688f715735a2c317"
+    },
+    "recordSha256": "2c9a45a55dcf74c09678662868b488051fd870ffbffa14479015706fe8f77196"
+  },
+  "da8ac3d7d39263380c31d9912b523f8999f847cfbfcab14793049bc6a089e9ee": {
+    "sourceReceiptSha256": "da8ac3d7d39263380c31d9912b523f8999f847cfbfcab14793049bc6a089e9ee",
+    "excerpts": [
+      "PASS mermaid actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 30d5ff51064d77cfe7bae07d2e5a395bda3691a2ec83f8ff35c73f6ed3906b7d run 347a1342386e15e089abc604a421440b28da8619e582d5711e8f834b6a9f0dcb",
+      "PASS mermaid actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "mermaid": "63f8f7362edfbd0a644a3203121062e9d7387a3122c19dbae7be03ccd1a4f618"
+    },
+    "recordSha256": "1e0475276019fac7d469297ab11245d59850656cc3a479287d24ed8c7eb97882"
+  },
+  "e46ac0ce00252c4e2028da6e5d7ab66bd2d6e909915fd6a35023a9f300259ac0": {
+    "sourceReceiptSha256": "e46ac0ce00252c4e2028da6e5d7ab66bd2d6e909915fd6a35023a9f300259ac0",
+    "excerpts": [
+      "PASS date-fns actual hosted initial UI, exact source and notices, no runtime errors or external requests; source d6bae8ce9ecbcd50b1b8e9baddf9709f44ed5d80b80b5d53997b4b8f85ce57e5 run 6e6cad9b51f408d3185449daf46cc78a2e2c0584b689ddcbcff127e89c7c0245",
+      "PASS date-fns actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "date-fns": "8c349f601df0a39041c362639b62bc858fa9b9ddac7044ff55a7142807b34dcc"
+    },
+    "recordSha256": "d9405bec58f9e9223943544620e835baf3258c4b4e4284b3d03b7eca987999de"
+  },
+  "e4f0d380546f8f97130dd0de905f325d9b6a52eaf12ab469d2b72446d55fa95b": {
+    "sourceReceiptSha256": "e4f0d380546f8f97130dd0de905f325d9b6a52eaf12ab469d2b72446d55fa95b",
+    "excerpts": [
+      "PASS dompurify actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 736cea401e6674f09de8a2568ba41ef1ed5c944846b9420a8edc6896f17671ad run 36f5bafb83c7a396d7f8c539531df1df22be4a5f97c94c0191c6f65b7000fb06",
+      "PASS dompurify actual guide direct+iframe, fresh reentry, cleanup, 320px responsive, exact downloads/notices, noJS"
+    ],
+    "claims": {
+      "dompurify": "c3a96736ece9f65f3c48dceea8939dac2d04a67c4dfa17a227a1617f9f1fae7f"
+    },
+    "recordSha256": "ffd466e2c88833aa7023c59c280e7c9348fc3315e7f46fe64e5f0029d72dbaf6"
+  },
+  "eb5b872d6fc5bb2785ff561f6292d42144a09ba5323ce7680b6659ad4e9819af": {
+    "sourceReceiptSha256": "eb5b872d6fc5bb2785ff561f6292d42144a09ba5323ce7680b6659ad4e9819af",
+    "excerpts": [
+      "PASS open-props actual hosted initial UI, exact source and notices, no runtime errors or external requests; source a8e8799b214c8597caae23e5638a5e37fc38bdcbe0ea759d7f909c8eb0175ddb run aa934d7bba22cebe02c0d74c3f4dad93a241dfd51880f2c43cad03de568dc1e0",
+      "PASS open-props actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "open-props": "7abea27ce369f82fb87eb61a4121c56627d8296b41f7373a9d0f185e96d78a1b"
+    },
+    "recordSha256": "9648161250c6a663e57daa4b7979e14c1005a172ac097076b99fc0532fbe4a17"
+  },
+  "ed60b362b4c3cea6c07979dd8d7131059f64e810388a58ee6d76260703c1dc83": {
+    "sourceReceiptSha256": "ed60b362b4c3cea6c07979dd8d7131059f64e810388a58ee6d76260703c1dc83",
+    "excerpts": [
+      "PASS ajv actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 68b3384ba69f4986519a6755edf9e2dba85fb4ce2aa123915106906c89ccd4d3 run 392d789e14ffcb9de989da7ac4615abb76f7b74ca41e1be077bb113d303bf615",
+      "PASS ajv actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "ajv": "f377aa0be91b6f36d82c7ee5ce7032f8095177b8e2e91e324984dec901b723fd"
+    },
+    "recordSha256": "3a87efd3d11117ec38463ea6381462eaebe648bfe114f3d2bc6777a33763c214"
+  },
+  "f0779b26499f9f7e4b037658946a154b7b95cc68cd501c561b31c72282201b96": {
+    "sourceReceiptSha256": "f0779b26499f9f7e4b037658946a154b7b95cc68cd501c561b31c72282201b96",
+    "excerpts": [
+      "PASS ui5-web-components actual hosted initial UI, exact source and notices, no runtime errors or external requests; source c8b383f2e2daf16b72253b4a051c90abab18e0306f2565cf6a575d6a19c2c081 run 12c9f6adf70e0264d050d46250ccb09545828b2d689a62c856b8fbab22ded8c9",
+      "PASS ui5-web-components actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "ui5-web-components": "8a3dd52eef30f86d78d5a4093462984dc7e8c1cc9c436a49710b6e8c0788e8a1"
+    },
+    "recordSha256": "e8edddb65404c252510c1ad634728d350c4086a2200698d15d40edc395ea6aea"
+  },
+  "f53a6055dc8fa7f029f91f95af4595d03aeff029ba4e914b9fd05f4d664fed50": {
+    "sourceReceiptSha256": "f53a6055dc8fa7f029f91f95af4595d03aeff029ba4e914b9fd05f4d664fed50",
+    "excerpts": [
+      "PASS morphdom actual hosted initial UI, exact source and notices, no runtime errors or external requests; source bb8cfde402f7b9d9563e87aacb9612e63d5914b31f27b891c2449608fb791cbe run ccb8f500f54f89f6a31a1a66454d0fb7fde89d889eb6ee0bdf7314303ce9a777",
+      "PASS morphdom actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "morphdom": "f6274c28ffde40353641eb4d6d773c5de1b130870a376aeb31d7c5af87a66266"
+    },
+    "recordSha256": "661100c7075cd171e1a4bbe1f48fd2cb974a8e684e8052abc0dec315c2ac1903"
+  },
+  "f65950300e9cf8a46ea2b0948528a4bb4b140b45451366e55c3e608c2b576c39": {
+    "sourceReceiptSha256": "f65950300e9cf8a46ea2b0948528a4bb4b140b45451366e55c3e608c2b576c39",
+    "excerpts": [
+      "PASS lucide actual hosted initial UI, exact source and notices, no runtime errors or external requests; source 0a3391df4d945ab3af350e4a4168b1acd1cf5daa814cd28dd1d055ee8792ec24 run 0aaaa451979825156b2f65623f3ce3db61b2c5756ff66b7ed1242d5de201a1f9",
+      "PASS lucide actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "lucide": "9a7a95c258c7c3c4d96da260e2ae20243266c19931de14fabec5f851991e3192"
+    },
+    "recordSha256": "b93c15467b5bca217a4bd1aab418dd3e4dcd4c2075da2f4d03dd202cd8b4deca"
+  },
+  "f7d87de537b0f2d17a5536e4bf1b17a1ef85fbdd4f98c72b9f30dbcfcb44a877": {
+    "sourceReceiptSha256": "f7d87de537b0f2d17a5536e4bf1b17a1ef85fbdd4f98c72b9f30dbcfcb44a877",
+    "excerpts": [
+      "PASS tanstack-table actual hosted initial UI, exact source and notices, no runtime errors or external requests; source c536653d1bafa24e8467a2481cde367dc655e9eea9b939f4f7397a6973c9b5d1 run 4e7dcefed251d6d9b3ac955bf45ed56b9ea8b365d34a767adc12928533ce480f",
+      "PASS tanstack-table actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "tanstack-table": "f556ab4dc10e7f5992f85e4bca857a4e38ad84b513fb6fb932d27c133889b495"
+    },
+    "recordSha256": "c508223d1765d89f113940a2808a6ba641c5cf4a63439a20d39a25c491be7747"
+  },
+  "fd29357856f8ac0b37fadfdaa0758160cbd4073a51403de125469c83f1dbe83a": {
+    "sourceReceiptSha256": "fd29357856f8ac0b37fadfdaa0758160cbd4073a51403de125469c83f1dbe83a",
+    "excerpts": [
+      "PASS choices-js actual hosted initial UI, exact source and notices, no runtime errors or external requests; source fe0bd9410541d21d230c6b22b56f6c1da8b53b7b32effcdb6cbdf8b0725d5325 run 26a3819d153877ea33827a64b9d21470c2ada0de33565e23af88b55c1e0a93ad",
+      "PASS choices-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "choices-js": "a68bb535e5a1f893c526033bafab96c24e5702e279356624edee137dd5a303e5"
+    },
+    "recordSha256": "1b8c6f8b69fed67fed6749ca31f048eb9784a68a5fe830e23e90a274ddf68228"
+  },
+  "ff487432c6f2e4f6ce9e818fe49b650b9c094f4eb59e67046009c20906b50dcd": {
+    "sourceReceiptSha256": "ff487432c6f2e4f6ce9e818fe49b650b9c094f4eb59e67046009c20906b50dcd",
+    "excerpts": [
+      "PASS tabulator actual hosted initial UI, exact source and notices, no runtime errors or external requests; source a3178dff1b40b02166c76038ed3f50b847625492749263172eee93954bcb5a53 run 5f99ae7feef879f2c9b03fad73159585e8995b05d06ef8b0b1670b7fb7356b04",
+      "PASS tabulator actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS"
+    ],
+    "claims": {
+      "tabulator": "ba4b5f02eeec98ef993a3af75216122b126b366d57ffa82484b61213d6f09368"
+    },
+    "recordSha256": "a4a05291e9cfb59f86446bd41c42cd1da35831aa4e961186a0dfdf3e94933565"
+  }
+}

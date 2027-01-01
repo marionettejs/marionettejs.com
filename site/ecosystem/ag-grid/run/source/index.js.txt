@@ -4,15 +4,16 @@ import { html } from '@mnjs/html';
 import './style.css';
 setDomApi(HtmlDomApi);
 
-import { createGrid, ModuleRegistry, ClientSideRowModelModule, ClientSideRowModelApiModule, staticCssTheme } from 'ag-grid-community';
+import { createGrid, ModuleRegistry, ClientSideRowModelModule, ClientSideRowModelApiModule, RenderApiModule, staticCssTheme } from 'ag-grid-community';
 import 'ag-grid-community/css/ag-grid.css';
-ModuleRegistry.registerModules([ClientSideRowModelModule, ClientSideRowModelApiModule]);
+ModuleRegistry.registerModules([ClientSideRowModelModule, ClientSideRowModelApiModule, RenderApiModule]);
 
 const DemoView = View.extend({
-  template: () => html`<p class="grid-caption">Try the column headings ↕</p><div class="shelf" aria-label="Library shelf"></div><output aria-live="polite">Three books</output>`,
+  ui: { shelf: '.shelf', status: 'output' },
+  template: () => html`<p class="grid-caption">Try the column headings ↕</p><div class="shelf"></div><output aria-live="polite">Three books</output>`,
   onAttach() {
     if (this.grid) return;
-    this.grid = createGrid(this.el.querySelector('.shelf'), {
+    this.grid = createGrid(this.getUI('shelf')[0], {
       theme: staticCssTheme(),
       ensureDomOrder: true,
       columnDefs: [{ field: 'title', flex: 2 }, { field: 'pages', flex: 1 }],
@@ -21,9 +22,10 @@ const DemoView = View.extend({
       onSortChanged: ({ api }) => {
         const titles = [];
         api.forEachNodeAfterFilterAndSort(node => titles.push(node.data.title));
-        this.el.querySelector('output').textContent = titles.join(', ');
+        this.getUI('status')[0].textContent = titles.join(', ');
       },
     });
+    this.grid.setGridAriaProperty('label', 'Library shelf');
   },
   onBeforeDetach() { this.stopGrid(); },
   onBeforeDestroy() { this.stopGrid(); },

@@ -95,6 +95,9 @@ test('only the 81 qualified guide pages have a local Run example link and comple
       assert.ok(page.body.includes('data-run-src="'+page.url+'run/"'));
       assert.doesNotMatch(page.body,/<iframe/);
       assert.match(page.body,/Download example files/);
+      assert.match(page.body,/npm run build/);
+      assert.match(page.body,/npm exec --offline -- vite preview/);
+      assert.doesNotMatch(page.body,/npm run dev/);
       if(recipe.source) assert.match(page.body,/id="helper-source"/);
       assert.match(page.body,/id="runnable-example"/);
     }

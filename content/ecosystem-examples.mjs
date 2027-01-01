@@ -52,7 +52,7 @@ const examples = {
   },
   "xstate": {
     "title": "Post a postcard to the moon",
-    "description": "Send a simulated postcard with an actual XState invoked actor. Try cancellation, failure and explicit retry; retirement stops pending work and a fresh owner starts ready.",
+    "description": "Send a simulated postcard with an actual XState invoked actor. Try cancellation, failure and explicit retry; keyboard focus follows the available action, retirement stops pending work and a fresh owner starts ready.",
     "versions": "Marionette 5.3.0, @mnjs/html 2.0.0, XState 5.33.5",
     "build": "Vite 8.3.2 build",
     "run": "/ecosystem/xstate/run/",
@@ -522,8 +522,8 @@ const examples = {
   },
   "cytoscape-js": {
     "title": "Follow the project’s trail",
-    "description": "Follow a small local project graph, select a rendered node and retire/remount the graph. Graph keyboard accessibility is not claimed.",
-    "versions": "Marionette 5.3.0, @mnjs/data 5.3.0, @mnjs/html 2.0.0, Cytoscape.js 3.35.1",
+    "description": "Follow a small local project graph. Select a node directly or with the equivalent keyboard-operated step buttons, then retire/remount the graph. This is not a complete accessible graph UI.",
+    "versions": "Marionette 5.3.0, @mnjs/html 2.0.0, Cytoscape.js 3.35.1",
     "build": "Vite 8.3.2 build",
     "run": "/ecosystem/cytoscape-js/run/",
     "sources": {
@@ -717,7 +717,7 @@ const examples = {
   },
   "cropper-js": {
     "title": "Frame an illustration",
-    "description": "Frame a locally drawn synthetic illustration, resize the selection and retire the preview; no image upload.",
+    "description": "Frame a locally drawn synthetic illustration by dragging or using native movement and resize buttons, preview the result and retire the View; no image upload.",
     "versions": "Marionette 5.3.0, @mnjs/html 2.0.0, Cropper.js 2.3.1",
     "build": "Vite 8.3.2 build",
     "run": "/ecosystem/cropper-js/run/",
@@ -902,7 +902,7 @@ const examples = {
   },
   "isorouter-core": {
     "title": "Native navigation",
-    "description": "Open full size for native Navigation API Back/Forward, held-route cancellation and owner retirement. The opaque sandbox intentionally shows a disabled full-size fallback; in-frame navigation and deep reload are not qualified.",
+    "description": "Open full size for native Navigation API Back/Forward, held-route cancellation and owner retirement. The embedded example intentionally shows a disabled full-size fallback, including in a restricted frame; in-frame navigation and deep reload are not qualified.",
     "versions": "@isorouter/core 1.3.0, marionette 5.3.0, @mnjs/html 2.0.0",
     "build": "Vite 8.3.2",
     "run": "/ecosystem/isorouter-core/run/",
@@ -965,11 +965,11 @@ export function integrationExample(recipeId) {
   const sources = exampleSources(recipeId, example);
   const links = Object.entries(sources).map(([name, path]) => '<li><a href="' + escape(path) + '" download="' + escape(name) + '">' + escape(name) + '</a></li>').join('');
   return '<div class="ecosystem-runnable-example">' +
-    '<p>Run the complete example here, open it full size, or download its source files.</p>' +
+    (recipeId === 'isorouter-core' ? '<p>Open this example full size for native navigation. The embedded preview explains that limitation; the source files are available below.</p>' : '<p>Run the complete example here, open it full size, or download its source files.</p>') +
     (example.versions ? '<p>' + escape(example.description) + '</p><p>Tested in Chromium 158 with ' + escape(example.versions) + (example.build ? ' (' + escape(example.build) + ')' : '') + '. This verifies this example only. <a href="' + escape(example.run + 'licenses.txt') + '">Bundled notices</a>.</p>' : '') +
     '<p class="ecosystem-run-actions"><button class="ecosystem-run-button" type="button" data-run-toggle aria-expanded="false" aria-controls="' + escape(recipeId) + '-inline-example" hidden>Run example</button> <a class="ecosystem-run-full" href="' + escape(example.run) + '">Open full-size example</a></p>' +
     '<div id="' + escape(recipeId) + '-inline-example" class="ecosystem-run-host" data-run-src="' + escape(example.run) + '" data-run-title="' + escape(example.title) + ' — interactive example" hidden></div>' +
-    '<details><summary>Download example files</summary><p>Save the files in one folder, then run <code>npm install</code> and <code>npm run dev</code>.</p><ul>' +
+    '<details><summary>Download example files</summary><p>Save the listed files in one folder. Use Node.js 22.22.2 or later in the 22.x line, or 24.15.0 or later. Run <code>npm install</code>, <code>npm run build</code>, then <code>npm exec --offline -- vite preview</code>. The production build preserves the example’s local content security policy; Vite development mode may inject styles that policy blocks.</p><ul>' +
     links + '</ul></details></div>';
 }
 
@@ -985,6 +985,7 @@ export function runnableExampleMarkdown(recipeId) {
     v.scopeText + '\n\n[Open the example](' + record.runUrl + ')\n\n' +
     runtime + (v.buildText ? ' (' + v.buildText + ')' : '') + '. Browser: ' + v.browser + '.\n\n' +
     'Recorded browser checks: ' + v.recordedChecks + '\n\n' + v.limit + '\n\n' +
+    'Save the listed files in one folder. Use Node.js 22.22.2 or later in the 22.x line, or 24.15.0 or later. Run `npm install`, `npm run build`, then `npm exec --offline -- vite preview`. The production build preserves the example’s local content security policy.\n\n' +
     record.sourceFiles.map(({name,url}) => '- [' + name + '](' + url + ')').join('\n') +
     '\n- [Bundled notices](' + record.notices.url + ')\n';
 }

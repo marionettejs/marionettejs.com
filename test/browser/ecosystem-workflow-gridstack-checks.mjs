@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 export async function checkXStateWorkflow(f,page){
  const status=t=>f.locator('output').filter({hasText:t}).waitFor();const button=n=>f.getByRole('button',{name:n,exact:true});
- await status('Ready to send');await button('Send postcard').press('Enter');await status('Rocket en route');assert.equal(await button('Send postcard').isDisabled(),true);
- await button('Cancel').press('Enter');await status('Delivery cancelled');await page.waitForTimeout(1720);await status('Delivery cancelled');
+ await status('Ready to send');await button('Send postcard').press('Enter');await status('Rocket en route');assert.equal(await button('Cancel').evaluate(e=>e.ownerDocument.activeElement===e),true);assert.equal(await button('Send postcard').isDisabled(),true);
+ await button('Cancel').press('Enter');await status('Delivery cancelled');assert.equal(await button('Send postcard').evaluate(e=>e.ownerDocument.activeElement===e),true);await page.waitForTimeout(1720);await status('Delivery cancelled');
 
  await f.getByRole('checkbox',{name:'Simulate an engine fault'}).check();await button('Send postcard').click();await status('Rocket offline');
  await f.getByRole('checkbox',{name:'Simulate an engine fault'}).uncheck();await button('Retry delivery').click();await status('Postcard delivered');

@@ -5,7 +5,7 @@
         <div id="sizer" style=${`height:`+n+`px`}>
           ${Qn(t,e=>e.key,t=>{let n=e[t.index],i=r.has(n.id);return xn`<div class="row" data-index=${t.index} data-row-id=${n.id}
               style=${`height:`+(36+8*(n.index%3)+(i?56:0))+`px;transform:translateY(`+t.start+`px)`}>
-                <button type="button" data-toggle aria-expanded=${String(i)}>${i?`−`:`+`}</button>
+                <button type="button" data-toggle aria-label=${(i?`Collapse`:`Expand`)+` row `+(n.index+1)} aria-expanded=${String(i)}>${i?`−`:`+`}</button>
                 <span>Row ${n.index+1}</span>
                 ${i?xn`<p>Extra detail, measured by the virtualizer.</p>`:``}
               </div>`})}

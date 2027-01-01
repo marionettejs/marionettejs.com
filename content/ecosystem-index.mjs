@@ -40,7 +40,7 @@ function validateRunnable(example, recipe) {
   requireValid(v && ['browser-tested-example','unverified'].includes(v.kind), 'runnable example evidence');
   if (v.kind === 'browser-tested-example') {
     requireValid(text(v.browser,128) && (text(v.runtimeText,2000) || (v.declaredSourceDependencies && Object.entries(v.declaredSourceDependencies).length>0 && Object.entries(v.declaredSourceDependencies).every(([n,ver])=>text(n,128)&&text(ver,128)))) && text(v.scopeText,3000) &&
-      text(v.recordedChecks,4000) && v.recordedChecks.startsWith('PASS ') && text(v.limit,3000) && DIGEST.test(v.runTreeSha256) && DIGEST.test(v.sourceSetSha256) && DIGEST.test(v.qualificationReceiptSha256) &&
+      text(v.recordedChecks,4000) && v.recordedChecks.startsWith('PASS ') && text(v.limit,3000) && DIGEST.test(v.runTreeSha256) && DIGEST.test(v.sourceSetSha256) && DIGEST.test(v.qualificationReceiptSha256) && DIGEST.test(v.qualificationRecordSha256) &&
       (v.buildText === undefined || text(v.buildText,1000)) &&
       (v.qualificationReceiptSha256 === undefined || DIGEST.test(v.qualificationReceiptSha256)) &&
       (v.qualificationScope === undefined || text(v.qualificationScope,2000)), 'browser example evidence');

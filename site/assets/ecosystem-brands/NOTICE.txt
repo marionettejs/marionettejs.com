@@ -46,8 +46,9 @@ msw
   Original artwork: https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/media/msw-logo.svg
   Upstream terms: https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/LICENSE.md
   Exact license/notice: licenses/msw.txt
-  Source SHA256: 637bca3c5c327521da685a7bff4b9b27325da62e8300ea51c7b2bcedaecded57
-  Served SHA256: 637bca3c5c327521da685a7bff4b9b27325da62e8300ea51c7b2bcedaecded57
+  License SHA256: be7690d23425cbcf147da49a90e7c86009e614a51ba60127392546f75166e959
+  Artwork source SHA256: 637bca3c5c327521da685a7bff4b9b27325da62e8300ea51c7b2bcedaecded57
+  Artwork served SHA256: 637bca3c5c327521da685a7bff4b9b27325da62e8300ea51c7b2bcedaecded57
   Original bytes unchanged.
 
 floating-ui

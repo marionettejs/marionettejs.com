@@ -10,7 +10,7 @@
   <script data-ui5-config type="application/json">{"defaultFontLoading":false}</script>
 </head>
 <body><main>
-  <nav aria-label="Example navigation"><a href="/ecosystem/ui5-web-components/">Back to the guide</a> · <a href="./licenses.txt">Third-party notices</a></nav>
+  <nav aria-label="Example navigation"><a href="https://marionettejs.com/ecosystem/ui5-web-components/">Back to the guide</a> · <a href="https://marionettejs.com/ecosystem/ui5-web-components/run/licenses.txt">Third-party notices</a></nav>
   <noscript><p>Enable JavaScript to interact. The guide contains the source and instructions.</p></noscript>
   <h1>The emergency cookie</h1><p>Choose where to go, pack the emergency cookie and confirm your trip plan. UI5 owns the controls; Marionette owns the View.</p>
   <div id="owner"></div>

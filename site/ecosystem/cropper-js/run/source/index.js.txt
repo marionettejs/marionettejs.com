@@ -5,7 +5,7 @@ import { html } from '@mnjs/html';
 import 'cropperjs';
 
 const Crop = View.extend({
-  ui: { selection: 'cropper-selection', preview: '.preview', previewButton: 'button' },
+  ui: { selection: 'cropper-selection', preview: '.preview', previewButton: '.preview-button', adjust: '.crop-adjust', result: '.crop-result' },
   template: () => html`
     <cropper-canvas style="height:240px" background>
       <cropper-image src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22240%22%20viewBox%3D%220%200%20400%20240%22%3E%3Crect%20width%3D%22400%22%20height%3D%22240%22%20fill%3D%22%23d4e7f2%22%2F%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22115%22%20r%3D%2272%22%20fill%3D%22%232b6993%22%2F%3E%3Crect%20x%3D%22210%22%20y%3D%2242%22%20width%3D%22140%22%20height%3D%22140%22%20rx%3D%2220%22%20fill%3D%22%23df9c5e%22%2F%3E%3Cpath%20d%3D%22M15%20224%20190%2055%20382%20231%22%20fill%3D%22none%22%20stroke%3D%22%2324374a%22%20stroke-width%3D%229%22%2F%3E%3C%2Fsvg%3E" alt="Sample illustration"
@@ -16,8 +16,23 @@ const Crop = View.extend({
         <cropper-handle action="se-resize"></cropper-handle>
       </cropper-selection>
     </cropper-canvas>
-    <button>Preview crop</button><div class="preview"></div>`,
-  events: { 'click @ui.previewButton': 'preview' },
+    <div class="crop-controls" role="group" aria-label="Adjust crop frame">
+      <button type="button" class="crop-adjust" data-x="-10" data-y="0">Move left</button>
+      <button type="button" class="crop-adjust" data-x="10" data-y="0">Move right</button>
+      <button type="button" class="crop-adjust" data-x="0" data-y="-10">Move up</button>
+      <button type="button" class="crop-adjust" data-x="0" data-y="10">Move down</button>
+      <button type="button" class="crop-adjust" data-size="10">Grow frame</button>
+      <button type="button" class="crop-adjust" data-size="-10">Shrink frame</button>
+    </div>
+    <button class="preview-button" type="button">Preview crop</button>
+    <div class="preview"></div><p class="crop-result" role="status"></p>`,
+  events: { 'click @ui.previewButton': 'preview', 'click @ui.adjust': 'adjustSelection' },
+  adjustSelection(event) {
+    const selection = this.getUI('selection')[0];
+    const { x, y, size } = event.delegateTarget.dataset;
+    if (size !== undefined) selection.$resize("se-resize", Number(size), Number(size));
+    else selection.$move(Number(x), Number(y));
+  },
   async preview() {
     const owner = {};
     this.previewOwner = owner;
@@ -25,7 +40,12 @@ const Crop = View.extend({
     const preview = this.getUI('preview')[0];
     try {
       const canvas = await selection.$toCanvas();
-      if (this.previewOwner === owner) preview.replaceChildren(canvas);
+      if (this.previewOwner === owner) {
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', 'Cropped illustration');
+        preview.replaceChildren(canvas);
+        this.getUI('result')[0].textContent = canvas.width + ' × ' + canvas.height + ' pixels';
+      }
     } catch {
       if (this.previewOwner === owner) preview.textContent = 'Unable to crop';
     }

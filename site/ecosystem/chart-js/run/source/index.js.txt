@@ -12,7 +12,7 @@ const SalesChart = View.extend({
     <div class="chart-shell">
       <canvas role="img" aria-label="Orders per month"></canvas>
     </div>
-    <p class="chart-summary"></p>`,
+    <p class="chart-summary" aria-live="polite"></p>`,
   modelEvents: { 'change:orders': 'updateChart' },
   onAttach() { this.startChart(); },
   onBeforeRender() { this.stopChart(); },

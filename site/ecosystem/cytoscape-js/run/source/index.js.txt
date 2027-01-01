@@ -13,8 +13,15 @@ const nodes = [
 ];
 
 const Graph = View.extend({
+  ui: { graph: '.graph', status: '.status', node: '.choose-node' },
+  events: { 'click @ui.node': 'chooseNode' },
   template: () => html`
-    <div class="graph" aria-label="Project dependency graph" style="height:240px"></div>
+    <div class="graph" role="img" aria-label="Project dependency graph: Plan, then Build, then Test" style="height:240px"></div>
+    <div class="node-controls" role="group" aria-label="Choose project step">
+      <button type="button" class="choose-node" data-node="plan" aria-pressed="false">Plan</button>
+      <button type="button" class="choose-node" data-node="build" aria-pressed="false">Build</button>
+      <button type="button" class="choose-node" data-node="test" aria-pressed="false">Test</button>
+    </div>
     <p class="status" aria-live="polite">Choose a node</p>`,
   onAttach() { this.start(); },
   onRender() { if (this.isAttached()) this.start(); },
@@ -23,22 +30,34 @@ const Graph = View.extend({
   onBeforeDestroy() { this.stop(); },
   start() {
     if (this.current) return;
-    const status = this.el.querySelector('.status');
     const cy = cytoscape({
-      container: this.el.querySelector('.graph'),
+      container: this.getUI('graph')[0],
       elements: nodes,
       layout: { name: 'preset' },
       style: [
         { selector: 'node', style: { label: 'data(label)', 'background-color': '#2582ab' } },
+        { selector: 'node:selected', style: { 'background-color': '#9b3740', 'border-width': 2, 'border-color': '#79262e' } },
         { selector: 'edge', style: { width: 2, 'line-color': '#7897ac' } },
       ],
     });
     const current = { cy };
     this.current = current;
     current.select = event => {
-      if (this.current === current) status.textContent = event.target.data('label');
+      if (this.current === current) this.selectNode(event.target);
     };
     cy.on('tap', 'node', current.select);
+  },
+  chooseNode(event) {
+    const node = this.current?.cy.getElementById(event.delegateTarget.dataset.node);
+    if (node?.length) this.selectNode(node);
+  },
+  selectNode(node) {
+    this.current.cy.nodes().unselect();
+    node.select();
+    this.getUI('status')[0].textContent = node.data('label');
+    for (const button of this.getUI('node')) {
+      button.setAttribute('aria-pressed', String(button.dataset.node === node.id()));
+    }
   },
   stop() {
     const current = this.current;

@@ -359,7 +359,7 @@ test('local stdio omits a tampered optional ecosystem but keeps exact package co
     'content/ecosystem-brands.json', 'content/ecosystem-identifiers.mjs',
     'content/ecosystem-additional-guides.json', 'content/ecosystem-details.mjs',
     'content/ecosystem-examples.mjs', 'content/ecosystem-runnable-evidence.mjs',
-    'content/ecosystem-runnable-evidence.json', 'mcp/ecosystem-load.mjs',
+    'content/ecosystem-runnable-evidence.json', 'content/ecosystem-runnable-receipts.json', 'content/ecosystem-receipt-contract.mjs', 'mcp/ecosystem-load.mjs',
     'site/ecosystem', 'site/assets/code-colors.js']) {
     await mkdir(join(fixture, path, '..'), { recursive: true });
     await cp(new URL(path, root), join(fixture, path), { recursive: true });

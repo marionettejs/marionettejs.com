@@ -4,6 +4,8 @@ import { createEcosystemIndex } from '../content/ecosystem-index.mjs';
 const hash = text => createHash('sha256').update(text).digest('hex');
 
 function provenanceFor(catalog, guides) {
+  // This is the digest of the exact emitted catalog.json bytes (including key
+  // order, spacing and trailing newline), not a semantic/canonical JSON hash.
   const catalogSha256 = hash(JSON.stringify(catalog,null,2)+'\n');
   const guideDigests = guides.map(({url,sha256})=>({url,sha256})).sort((a,b)=>a.url.localeCompare(b.url,'en'));
   const corpusSha256=hash(JSON.stringify({catalogSha256,guides:guideDigests}));

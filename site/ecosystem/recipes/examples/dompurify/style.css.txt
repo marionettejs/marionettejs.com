@@ -8,7 +8,7 @@ nav a { color:#526171; text-decoration-thickness:.07em; text-underline-offset:2p
 h1 { margin:0; font-size:clamp(1.48rem,4vw,2rem); line-height:1.16; letter-spacing:-.035em; }
 .prompt { margin:.5rem 0 .85rem; color:#485564; font-size:.96rem; max-width:56ch; }
 .stage { border:1px solid #dce2e9; border-radius:1rem; background:#f6f8fa; padding:clamp(.8rem,3vw,1.3rem); min-height:4.3rem; }
-button { font:inherit; border:1px solid #aebac7; background:white; color:#253140; padding:.55rem .8rem; border-radius:.5rem; cursor:pointer; min-height:2.5rem; font-weight:650; }
+button { font:inherit; border:1px solid #697989; background:white; color:#253140; padding:.55rem .8rem; border-radius:.5rem; cursor:pointer; min-height:2.5rem; font-weight:650; }
 button:hover:not(:disabled) { background:#edf2f7; }
 button:disabled { cursor:default; opacity:.55; }
 button:focus-visible,a:focus-visible { outline:3px solid #2577aa; outline-offset:3px; }
@@ -25,7 +25,7 @@ output { display:block; color:#263544; background:#fff; border:1px solid #dce2e9
 .stage h2 { font-size:1rem; margin:0 0 .55rem; }
 .stage p { margin:.5rem 0; }
 .stage label { display:grid; gap:.35rem; font-weight:650; font-size:.88rem; margin:0 0 .7rem; }
-.stage input,.stage select { font:inherit; width:100%; min-width:0; padding:.55rem .7rem; background:white; color:#263544; border:1px solid #bac5d2; border-radius:.5rem; }
+.stage input,.stage select { font:inherit; width:100%; min-width:0; padding:.55rem .7rem; background:white; color:#263544; border:1px solid #697989; border-radius:.5rem; }
 .stage input:focus-visible,.stage select:focus-visible { outline:3px solid #2577aa; outline-offset:2px; }
 .stage .task-actions { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
 .stage .result-label { margin:.75rem 0 .22rem; color:#526171; font-size:.75rem; font-weight:650; }

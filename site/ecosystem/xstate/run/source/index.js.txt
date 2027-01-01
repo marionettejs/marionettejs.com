@@ -71,8 +71,18 @@ const Postcard = View.extend({
   onAttach() {
     if (this.actor) return;
     const actor = this.actor = createActor(postcard);
-    this.subscription = actor.subscribe(() => this.render());
+    this.subscription = actor.subscribe(() => this.renderSnapshot());
     actor.start();
+  },
+  renderSnapshot() {
+    const focus = this.el.ownerDocument.activeElement;
+    const wasAction = this.isRendered() && ['send', 'cancel', 'reset']
+      .some(name => this.getUI(name)[0] === focus);
+    this.render();
+    if (!wasAction || (focus.isConnected && !focus.disabled)) return;
+    const phase = this.actor.getSnapshot().value;
+    const next = phase === 'sending' ? 'cancel' : phase === 'sent' ? 'reset' : 'send';
+    this.getUI(next)[0].focus();
   },
   send() { this.actor?.send({ type: 'SEND', fault: this.getUI('fault')[0].checked }); },
   cancel() { this.actor?.send({ type: 'CANCEL' }); },

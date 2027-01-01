@@ -1,3 +1,4 @@
+import { checkReviewUI } from './ecosystem-review-ui-checks.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -11,6 +12,7 @@ import { checkWave17Demos } from './ecosystem-wave17-demo-checks.mjs';
 import { checkWave27Demos } from './ecosystem-wave27-demo-checks.mjs';
 import { checkThreeDemos } from './ecosystem-three-demo-checks.mjs';
 import { checkEightDemos } from './ecosystem-eight-demo-checks.mjs';
+import { checkRouterJQueryDemos } from './ecosystem-router-jquery-checks.mjs';
 import { checkRunnableExamples } from './ecosystem-runnable-checks.mjs';
 import entries from '../../content/ecosystem.json' with { type: 'json' };
 
@@ -206,5 +208,7 @@ export async function checkEcosystemDetails({ browser, base, localOnly, screensh
   if(includeWave4) await checkWave4Demos({browser,base});
   if(includeWave3) await checkWave3Demos({browser,base});
   if(includeWave1) await checkWave1Demo({browser,base});
+  await checkRouterJQueryDemos({browser,base});
+  await checkReviewUI({ browser, base, localOnly });
   console.log(`PASS individual guides: exact accessible copy/status/fallback, visible syntax colors, ${visibleEntries.length} unique visible records, functional category facets and searches, preserved filter history, ${recipes.length} direct routes and old recipe anchors; original 24 and category samples exercised in depth, source SHA256, no-JS navigation, desktop/mobile overflow checks.`);
 }

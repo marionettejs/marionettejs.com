@@ -1,483 +1,483 @@
 {
   "zag": {
-    "receiptSha256": "1a9b7d50c2722ab8608db6048a73febcba7580a4ecc96c90f55db64995b91d57",
-    "recordedChecks": "PASS zag actual native queue stale-generation red/green, retained same-View detach/reattach app-owned markers and 12 generated bindings, independent owners, original keyboard/pointer literal/disabled and retired listeners 14→0, opaque iframe/noJS/source/notice checks; Chromium 158",
-    "sourceSetSha256": "5c2a81126e7e3c498814f5a76e64682c5ecfd173ced02a0744f5955d31d08a35",
+    "receiptSha256": "3848d7773b0fff756b2cfb022bec95f6be748bb572b64c353c644b7d78ece649",
+    "recordedChecks": "PASS Zag built example: keyboard filter+selection, disabled/literal, pointer remount, old node stimuli; owner listeners 14 -> 0; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "8704b0f6833af89ead71bc662770aee6ab8f8f03aee838a8167f722ff38c1389",
     "runTreeSha256": "b7f3ece225a104a5dc1e6652cfd8bca81011de4d402d13e94d67f3462c3af24b"
   },
   "virtual": {
-    "receiptSha256": "13c3c391d44cf78827f606c3a0f64f945ba8398ab08ac2253b3ecfd9f71a4471",
-    "recordedChecks": "PASS Virtual built example: 8/320 initial, expansion, scroll, reverse, shrink/reset, owner observer and listener teardown {\"resize\":11,\"listeners\":5} -> {\"resize\":0,\"listeners\":0}, fresh remount",
-    "sourceSetSha256": "f1534ed0bc0bd5e0fdd93862e4cce0bc82000a5efa53440c0e9e40d0d7ba6924",
-    "runTreeSha256": "c81d2fb9a9276c870c69bb7ec8f896f9f12facef31cd9ab7d67892a679c687ee"
+    "receiptSha256": "1245c79802246f27001169b821430c22ed43efe2ba06d1f8ce8ecd7645e11046",
+    "recordedChecks": "PASS Virtual built example: 8/320 initial, expansion, scroll, reverse, shrink/reset, owner observer and listener teardown {\"resize\":11,\"listeners\":5} -> {\"resize\":0,\"listeners\":0}, fresh remount; exact standalone build and mounted initial UI; Chromium 158; targeted accessibility/ownership or dead artifact control passed",
+    "sourceSetSha256": "afe69ae0545c875f00bcf8ad512315acffebcfb2a44e08d8d71bc1d72c43ca5c",
+    "runTreeSha256": "3f7cb3ea8b017ac74948c82c7a9dd9cba7d34d59e650d70a27b98ad689c5f1d4"
   },
   "marionette": {
-    "receiptSha256": "f1acc91b8523f91a7752ef856b6839446c1091ba4d0e10771084c1fa8867d4c7",
-    "recordedChecks": "PASS marionette direct + opaque 320px retained interactions, real lifecycle/disconnect, noJS fallback, exact source/notice bytes, zero errors and external",
-    "sourceSetSha256": "f2128b0414c30d71b6713d1262b05f09d0b601db15047720dd67f159e164a4e9",
-    "runTreeSha256": "5d5dada26717fb99342b14ca839409ec938fe67defe8697e47f1dedf5f775004"
+    "receiptSha256": "ad2caed40060785151e15ccee861fe1debeeb3bcc0dd2d253d92d168019115eb",
+    "recordedChecks": "PASS marionette guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "aa284e59d757e68fa77da6517e6863bbb401f5232e557fc47072c894318f449c",
+    "runTreeSha256": "eb642ef269b02e889d656dd6ed090a06d1ac2ec03c547f4f672b9f6c08567289"
   },
   "mnjs-html": {
-    "receiptSha256": "cb2595ad2fc0ccb672dfefdb601f06b6e57a8121028c42d8a953314b2454a6b6",
-    "recordedChecks": "PASS mnjs-html direct + opaque 320px retained interactions, real lifecycle/disconnect, noJS fallback, exact source/notice bytes, zero errors and external",
-    "sourceSetSha256": "048f7a30e053208493367a42e4ac6c57d36448516dddf5af41a5e92fc3416514",
-    "runTreeSha256": "f838d72aeb4169a385afc1d3573ac581b889b6e526225ee1d872d20796295f0f"
+    "receiptSha256": "7451628e644b7c8433a900844723e82aa9bdceb20c8a67ff0a1f8ba9dd6d7543",
+    "recordedChecks": "PASS mnjs-html guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "a5fa13c45636a29e2c3c569203c3a7d790900d702f5108a841475db3a7003709",
+    "runTreeSha256": "5f27d61774bc05bf7c4fef12c8a1199891d8c18cb3a11cbef5cb41adbb6653d5"
   },
   "mnjs-data": {
-    "receiptSha256": "002394ce723c5e930cc9440b7fca66f5b03ee8ec7c8a44327210fadfad45b54a",
-    "recordedChecks": "PASS mnjs-data retained real direct/same-origin behavior and opaque behavior, keyboard, retirement/remount, 320px, exact source/notice HTTP and noJS, no network/errors; Chromium 158.0.8127.0",
-    "sourceSetSha256": "70866ca50b806dce411869b5dd4b3600207b20c2cb8443c50422bb5b74773388",
-    "runTreeSha256": "62c380fb77cc2d7eb0d5a2e570bfd282889283be0f5c18a2fd64d5c3f4d1f936"
+    "receiptSha256": "92da4109be2e3faf6fed28b89af989497a50f101d91bf3fe71ac3da1fa5c1e4d",
+    "recordedChecks": "PASS mnjs-data guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "6ab39d59f175bc72d0dd4e246c35e7a073ed5ec534c4be3c77f3c7a033ad46e3",
+    "runTreeSha256": "edd47671edcc41289b4bc18bf383ecbb7dab1d2763d7ad099c95345fe289339a"
   },
   "mnjs-radio": {
-    "receiptSha256": "cb2595ad2fc0ccb672dfefdb601f06b6e57a8121028c42d8a953314b2454a6b6",
-    "recordedChecks": "PASS mnjs-radio direct + opaque 320px retained interactions, real lifecycle/disconnect, noJS fallback, exact source/notice bytes, zero errors and external",
-    "sourceSetSha256": "59b5237e5fec022433ace2911be0da6688ef6c7608e391903245b60a13538b78",
-    "runTreeSha256": "5eb974565e75ec281c9e6d2c2d689c7bfd2621b77f7eaf7d7da203a7c7be19ad"
+    "receiptSha256": "8e98966614f8328c429c3ba7aaa7545f33206cef11c49b41defc968f38ba3a53",
+    "recordedChecks": "PASS mnjs-radio guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "4d79852e1f2cf2d19a93c0842648e05af8426da64c770bbc27723582e8bab81b",
+    "runTreeSha256": "55d6307139bc6980d4b5ec089f0a842d6e77a634885a80625b2949db9a7da546"
   },
   "mnjs-utils": {
-    "receiptSha256": "2fcbf18b51a070329981866ae3ade0be02493219745be682b3ea45f381065dac",
-    "recordedChecks": "PASS mnjs-utils direct + opaque 320px retained interactions, real lifecycle/disconnect, noJS fallback, exact source/notice bytes, zero errors and external",
-    "sourceSetSha256": "1be903f03ea8cb57ebcbbb0df9cadf1988c66bb7a3f9b7656628b369e922fe90",
-    "runTreeSha256": "7d6c2066d144d8a7f7b83d8ab887a1f3e3cf6df562e96dce1b5c210234d1a32a"
+    "receiptSha256": "b725c5a2f2ade77e9fe5cef3df4283c31c50ed0c56ae664722ccc489b1141cf9",
+    "recordedChecks": "PASS mnjs-utils guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "991bf448936685e4958d36704da583732d74a5eaa42e3d112053df0289030612",
+    "runTreeSha256": "6d0f69165dc3518c4ebe75b5c3e3d85df5d3fb5ffa1568b4be8552760992bad7"
   },
   "floating-ui": {
-    "receiptSha256": "6640953da0135e5aa04077db41e96d23ebd624db9fc1c0f2a994e86da0046b81",
-    "recordedChecks": "PASS direct, actual guide and opaque real geometry, fully-clipped anchor hide/restore, Escape focus, toggle/destroy/remount, tracked listeners/observers return to zero. Exact test-only fixture never-rendered destroy and active redraw cancels tracking once using captured elements, fresh open/Escape. Manifest standalone actual interaction and guide lazy close/reopen; no runtime errors/external/CSP.",
-    "sourceSetSha256": "69ce0ecf4a803c256cc9d467ec154f1586a7b36f0f64c8247157a284e77641c2",
-    "runTreeSha256": "528912ac2c7905439f4d60df597d5bb57704a98c1fea0e32fb4fe8f526834d65"
+    "receiptSha256": "a3417835d996b9776e9bb07553124064497b9aac26fbac10ffb74829a46f0c27",
+    "recordedChecks": "PASS floating-ui guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "5f95f7447185c72dc1c7c88b0f0df75d2b956d4dbd90f0d9639628a508797e71",
+    "runTreeSha256": "517f1d146d4cedbb9fbd1629792104f4660e5d9f775644030cd3cecae22868d3"
   },
   "three-js": {
-    "receiptSha256": "49771f0078f520b941c624258efbc5537fa9135152ef37851afefb70f1efcb7b",
-    "recordedChecks": "PASS three-js guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback; exact Three.js 0.171.0 corrected standalone downloaded source HTML entrypoint builds; actual Chromium WebGL2 same scene/changed canvas pixels and rotation, geometry/material/renderer/observer once-only cleanup and fresh remount, noJS, no external/errors. Hosted runtime unchanged and same actual controls independently passed.",
-    "sourceSetSha256": "95c220ef4b74391b54ec21d6090836e13fb553897ac28b3229ebeaf70f04b0da",
-    "runTreeSha256": "b589796f91b0ea1148b7f002ad8aafa16ca73efecd87eed0ee12d46ac649b2be"
+    "receiptSha256": "6c24527c3972285e584354a2910bcf6d2f91d4f5a129f085b3fc4bba32aae27f",
+    "recordedChecks": "PASS three-js guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "d12289de47a5c829a3a457448d023cf47bf0ad39da4114d708ab778fd714b095",
+    "runTreeSha256": "6d469db0700de867e9104f79f6043b62e5c950982c104f1db8d5bb7b8e23fb3b"
   },
   "mnjs-router": {
-    "receiptSha256": "f32a76ebc3f9793afcf9482d0c64e54d1f65f1a6b710341aa428621329a10a0e",
-    "recordedChecks": "PASS mnjs-router actual held Application startup Stop and Stop→Start cancellation, direct/opaque 320px route retirement/reentry, no host URL change/noJS/downloads, no external/errors in corrected fixture; Chromium 158",
-    "sourceSetSha256": "e9d800799c8f54bc1a8d9ad7b49dd14efb1f9a6b3996c251ef1f79a6089ea36a",
-    "runTreeSha256": "e990dae87875cf8b61c4fb257757275a4d5b99476f01beebedf5a72e81da189b"
+    "receiptSha256": "01e3b5faa72f03653caab35f13415241310f45bfe33a8d43e9546dd7c917515c",
+    "recordedChecks": "PASS mnjs-router actual guide direct+iframe, fresh reentry, cleanup, 320px responsive, exact downloads/notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "ee856c6a8385f787c47dfbe3c6032db2382fc0594c6f79202724d4f58a60c79f",
+    "runTreeSha256": "93f0b557c01436fe6092687631282713e6b9812501fd5dbdc2f3cd67223f8d8a"
   },
   "dompurify": {
-    "receiptSha256": "2fcbf18b51a070329981866ae3ade0be02493219745be682b3ea45f381065dac",
-    "recordedChecks": "PASS dompurify direct + opaque 320px retained interactions, real lifecycle/disconnect, noJS fallback, exact source/notice bytes, zero errors and external",
-    "sourceSetSha256": "c4d34aa31a0f2a07adbb3b2ec2e8f58c2b1c15b8cfe686f9d43f452e83210e44",
-    "runTreeSha256": "39f525aded881a95bcbf8d553461c39a9b679e73d8f37f7a888d34ce50b05682"
+    "receiptSha256": "e4f0d380546f8f97130dd0de905f325d9b6a52eaf12ab469d2b72446d55fa95b",
+    "recordedChecks": "PASS dompurify actual guide direct+iframe, fresh reentry, cleanup, 320px responsive, exact downloads/notices, noJS; exact standalone build and mounted initial UI; Chromium 158; targeted accessibility/ownership or dead artifact control passed",
+    "sourceSetSha256": "736cea401e6674f09de8a2568ba41ef1ed5c944846b9420a8edc6896f17671ad",
+    "runTreeSha256": "36f5bafb83c7a396d7f8c539531df1df22be4a5f97c94c0191c6f65b7000fb06"
   },
   "fflate": {
-    "receiptSha256": "e96e88393ef390c16966faa725481a339e062cbb05b19a0e124dac2abb34adc5",
-    "recordedChecks": "PASS fflate Chromium158. Actual direct ZIP generation/download and decoded synthetic contents; same-origin guide preview and cleanup; opaque native form unsupported (no allow-forms), noJS/320/source/notice; test-only actual detach/re-show and redraw retire Blob URL and clear old href/output, fresh export; standalone build and browser. No external/runtime/CSP errors in supported paths.",
-    "sourceSetSha256": "a836fc46b7573f16915fb036af5ddbd41864b62a9c4cc6d3ce84471030a08435",
-    "runTreeSha256": "35b79b03561f92daf038e5b7e413e1b3cdf2b4249050a3c6c4cbd538e5ccd49d"
+    "receiptSha256": "688241de4bea700f17966c4ba40159eef136975c290be1c036bfd18da700707c",
+    "recordedChecks": "PASS fflate actual guide direct+iframe, fresh reentry, cleanup, 320px responsive, exact downloads/notices, noJS actual direct ZIP readback; iframe preview only; exact standalone build and mounted initial UI; Chromium 158; targeted accessibility/ownership or dead artifact control passed",
+    "sourceSetSha256": "8b043ba6fef889d28cf90fa66b8c6cc0e9872d6dd6fd0346506129b5ccb58376",
+    "runTreeSha256": "0db4a11660a5c1216ed3b87ce2f167b843554d444df6933152258da811445fc9"
   },
   "rxjs": {
-    "receiptSha256": "002394ce723c5e930cc9440b7fca66f5b03ee8ec7c8a44327210fadfad45b54a",
-    "recordedChecks": "PASS rxjs retained real direct/same-origin behavior and opaque behavior, keyboard, retirement/remount, 320px, exact source/notice HTTP and noJS, no network/errors; Chromium 158.0.8127.0",
-    "sourceSetSha256": "c33999b889b9e23c89744db1e06968e13a61fe88038a9e3c0c1e21f1b8e1b08b",
+    "receiptSha256": "6822838cb51646c7695d0d65385bf53a0a8fff9e7be1a9dd3a917cbbf1a30dac",
+    "recordedChecks": "PASS rxjs guide lazy iframe, keyboard and fresh re-entry, direct actual interactions, 320px responsive, exact downloads and notices, noJS fallback; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "91a9372c7c01d72b20d0263b0e8a2eb3af72015565cb446aaa0820e2734406c3",
     "runTreeSha256": "31d1d4ea3c70f22e4ff0fce4df1c23af4153a5d028ec2945a5d0567c7a8dd365"
   },
   "xstate": {
-    "receiptSha256": "d102ed33fe99c4d44500fe133fa6673d7d161ab672dc75d429e44a86ec3cc039",
-    "recordedChecks": "PASS xstate actual direct/opaque, invoked simulated actor cancel/rejection/retry/reset, pending owner destruction and fresh actor, native keyboard/pointer, 320px, exact standalone build/source, noJS and no errors/network/CSP; Chromium 158",
-    "sourceSetSha256": "a03586927ae62901747cdd6dbe19e762dd95e9a6b47a675f48e597e007197a39",
-    "runTreeSha256": "507c107cdfb68a9455ddae2f5b25e1cfb6aa1f56e886894cd8788e03aff87253"
+    "receiptSha256": "bb8d296f4ba8cccf85b187f14e80b0a55095f928cbeb0448e6ceb09902395917",
+    "recordedChecks": "PASS xstate actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158; separately qualified native keyboard/ownership correction retained: Chromium158. Keyboard Send/Cancel/Retry/Reset focus follows enabled action, actual invoked abort/failure/success; external focus retained, stop/remount existing actor assertions retained. Actual direct/guide900/320 and opaque320; central guide close/reopen and 1440/390/320 responsive, exact noJS source downloads/notices; exact ordinary Vite downloadable module build and real controls. No runtime/CSP/network errors observed.",
+    "sourceSetSha256": "b3f992448282accb757f14efec13bdb3b929f3fe57f72e91527bd12a73feda0c",
+    "runTreeSha256": "6e4d642f530f5da34aef2c32297dc7ec188c354f1416f3c5e9bfd2d88ebd9bc7"
   },
   "zustand-vanilla": {
-    "receiptSha256": "002394ce723c5e930cc9440b7fca66f5b03ee8ec7c8a44327210fadfad45b54a",
-    "recordedChecks": "PASS zustand-vanilla retained real direct/same-origin behavior and opaque behavior, keyboard, retirement/remount, 320px, exact source/notice HTTP and noJS, no network/errors; Chromium 158.0.8127.0",
-    "sourceSetSha256": "015021d897063adbb9868c6d9813fa961bb16deb2ed67cf7994c37d032a3cf33",
-    "runTreeSha256": "8137d0558f9dd5e76bbb1688710203a7e137c578569bc662288e78806e52f3d6"
+    "receiptSha256": "c0b911f82c0595ad7216a128a146957fcf044c327a226fa1ed5c103f8a000d96",
+    "recordedChecks": "PASS zustand-vanilla actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "ac909ceb4f71273a9dace7cf7c30f3273bd999b05b44d783efef9d1a09a575e6",
+    "runTreeSha256": "9ca644390e283a2ded92db3f195a5c7d7ed0da3fa8dd9fb55c94b565d4703d6b"
   },
   "fuse-js": {
-    "receiptSha256": "002394ce723c5e930cc9440b7fca66f5b03ee8ec7c8a44327210fadfad45b54a",
-    "recordedChecks": "PASS fuse-js retained real direct/same-origin behavior and opaque behavior, keyboard, retirement/remount, 320px, exact source/notice HTTP and noJS, no network/errors; Chromium 158.0.8127.0",
-    "sourceSetSha256": "b360899b103ebc1a21ed7f10824de722ee288a5b527fcc3c377cdf1a390e64c0",
-    "runTreeSha256": "bf96ac4cbc2097372f073e13db169ee4fae99f8f2f7ce8cda105268c588c6167"
+    "receiptSha256": "4db8f214ffaf816cf76e0dfe0524679d118a52193d94d99452af2378d5cc5a86",
+    "recordedChecks": "PASS fuse-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "be5f5fa9af38acbce8418009d441a9b737f225999b6aff6db5a519d90f3c30ca",
+    "runTreeSha256": "9b87270d37fe2f10b8433e1f840b44d33d219606aaa068341f6f1b24f84745e9"
   },
   "dexie": {
-    "receiptSha256": "a23e5bb126494eaa052f5f21c88802e7548bd229cb0998ee788805a699a4420c",
-    "recordedChecks": "PASS dexie Chromium158. Actual direct/guide IndexedDB add/clear and persisted reload, old query unsubscribe once, late failed save after redraw and failed clear after retired owner ignored. Simulated persisted pagehide retains document; opaque storage-denied fallback only, no real BFCache claim. Actual direct/guide and supported opaque320, noJS/source/notice, exact declared standalone build and actual native interaction. No external/runtime/CSP errors in tested paths.",
-    "sourceSetSha256": "63960bd320db85b491f190230fc1f4ae9e1e9aa9407ed5104c2fdbefca4c5673",
-    "runTreeSha256": "e787b7c056e0122f3a8268e4c841ccc504fdf10349185a618024793343723c0f"
+    "receiptSha256": "44700b4deb32b0a3f70143cb6fe16e2e7e0a2af9c22eaeb43c758befef84d038",
+    "recordedChecks": "PASS dexie actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "6d5542a36e152aa753801f010c8a0de369f84a4d12294a191dff8246074b341b",
+    "runTreeSha256": "c55fcdb1310eaf7a0c3a9cf64e4084e0c61261fa36d01f4690306b725edbbd6a"
   },
   "idb": {
-    "receiptSha256": "6640953da0135e5aa04077db41e96d23ebd624db9fc1c0f2a994e86da0046b81",
-    "recordedChecks": "PASS real IndexedDB held native read preserves newer draft, overlapping writes preserve latest local draft/status and explicit save, reload/remount storage, opaque honest storage fallback, noJS/source/notice. Actual browser navigation was BFCache ineligible, separate actual handler with synthetic persisted event retained document and nonpersisted cleanup retired it. Manifest standalone actual save/reload and actual guide lazy close/reopen persistence, no runtime errors/external/CSP.",
-    "sourceSetSha256": "6f4b28d67d8e1d155ddf751b164f891dcab425c3e4c64a957340b3cb47368df9",
-    "runTreeSha256": "11f9c7dc4db989a219e6ec9688ee45675924ee0620119f9e438ca7ac454366ec"
+    "receiptSha256": "a058691462e951e22e2ba23027c65834aca63934fe416a67dfec39fca5effbd6",
+    "recordedChecks": "PASS idb actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "635ed1b33de0ee060dc53d16c5af63283cfeff6043598ebb609b44b4f11c3c86",
+    "runTreeSha256": "2bf1c29589feadbbb73893d0544f75fb0cfe46155aa4c6d2f27ae6d7723ef209"
   },
   "tanstack-query-core": {
-    "receiptSha256": "0eafcfb6d4170417d304b7bc5aedd6a5cac8a0c890e3317ed885d0b5e672067b",
-    "recordedChecks": "PASS tanstack-query-core actual paused observer waiting/resume, normal refresh/retirement, direct and opaque retained checks/noJS/source and no external/errors; synthetic persisted lifecycle events retained/cleaned; browser BFCache restoration not obtained",
-    "sourceSetSha256": "30e4623c1ee28becd41201d1664939f5d804bfc0d21538644a7612c3fe8643b4",
-    "runTreeSha256": "81954387142e8179dc7f6a7f6919c95b506cbbb0abe749086d82c82685b356be"
+    "receiptSha256": "4251e398130ed2ac22a1873417f7526b688974be703006c6afd0af49a7ed4ef7",
+    "recordedChecks": "PASS tanstack-query-core actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "cb320e1c0aa465332e98048c96b8111fe1810aa9c345d593d41354208090ce80",
+    "runTreeSha256": "a645ce10af298a056951eadb448a8c5efdc55ee1e8f6cf882d1a55463f0d4571"
   },
   "chart-js": {
-    "receiptSha256": "e96e88393ef390c16966faa725481a339e062cbb05b19a0e124dac2abb34adc5",
-    "recordedChecks": "PASS chart-js Chromium158. Actual direct/guide/opaque, real data change and chart retirement, noJS/320/source/notice; unchanged original exact-source lifecycle oracle passes and detects deliberate missing Chart.destroy (0 instead of 1); additional actual attached redraw same owner fresh chart, old disposal and current update; standalone build and browser. No external/runtime/CSP errors in supported paths.",
-    "sourceSetSha256": "0dfb0eea4744c2bf407e257494087d7817833773a64286d400dacee3069dc93d",
-    "runTreeSha256": "69ee24b2b502494ebc5d7d7d120fd593ef6813018f857a33eb78d046e9496d25"
+    "receiptSha256": "0658a60a86375331cadcbd6d8e9cd3c36eef349fed68dc95ff22b88adf3c1a1b",
+    "recordedChecks": "PASS chart-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158; targeted accessibility/ownership or dead artifact control passed",
+    "sourceSetSha256": "f53ec22e4373ca9e182cffcc0f2e7b6b91d20713e903d3de26140769bcdb843a",
+    "runTreeSha256": "22e3de46872af9552efc343154be5b6017b1b2538af75991f11afcd3a95de021"
   },
   "apache-echarts": {
-    "receiptSha256": "a23e5bb126494eaa052f5f21c88802e7548bd229cb0998ee788805a699a4420c",
-    "recordedChecks": "PASS apache-echarts Chromium158. Actual nontransparent canvas, model data same canvas update, native resize 270 to160, old chart disposed/observer disconnected once before attached redraw and fresh update; unchanged original lifecycle oracle positive, omitted dispose/disconnect faults rejected independently. Actual direct/guide and supported opaque320, noJS/source/notice, exact declared standalone build and actual native interaction. No external/runtime/CSP errors in tested paths.",
-    "sourceSetSha256": "31be3d6ade5b571757da9479996bb35c7fc69cac759e67fbd146ddfd002f1b61",
-    "runTreeSha256": "3845986c256aa3a304c07607bdb404b6830133d9280568d6bd0dac3aa3a464e3"
+    "receiptSha256": "63c08b61d79cb1bbca0a10802d298aa2d81c5e54857a44f164a3c49319fba417",
+    "recordedChecks": "PASS apache-echarts actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "96039bcf6151118e6013bf2955fede87b875b1284e67e4fcae2b49481a57ec1a",
+    "runTreeSha256": "96f9e289f810d44fdeea1a1b0f8d2567789fbc71ce4ad50e50b64a595a91ec44"
   },
   "d3": {
-    "receiptSha256": "f13f5c58a2e82845576b2993c67c703d02ae2b36ef25c7255261bed81cf78b83",
-    "recordedChecks": "PASS d3 actual guide lazy iframe/direct interaction, responsive 320px, exact source downloads and notices, noJS, standalone opaque interaction; required exact-source test-only lifecycle proof direct + guide iframe; actual scale widths, distinct destroyed Views, no retired model render; detach-only fault detected despite DOM absence; merged exact standalone download pins/entrypoint build and actual Chromium mount, update, teardown/remount passed.",
-    "sourceSetSha256": "7ddc8106fea65ef795434fdcd14cb78ccdd143be430a331be0bf4c338873d9ef",
-    "runTreeSha256": "f8f234f4e7c6aa87faf1cc2e7aa31c74c22d29be7a634c464bef920f96e56da2"
+    "receiptSha256": "3c7b209835b7ac1cfe3061538f0a1fca46e8b7e23e5c10b57e56eefd3f831184",
+    "recordedChecks": "PASS d3 actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "3c3c6f8e478faa2c8f5110124e6e004878d90665951bbdd53436922628749565",
+    "runTreeSha256": "829ca31c921f857e39c9b7f9479780cc2c34b4943905dd7058952c955825f5f6"
   },
   "tanstack-table": {
-    "receiptSha256": "1a2eee52d6e05eb4f11271115d74927f62fb6cd0451cc183b99c734bccaafd14",
-    "recordedChecks": "PASS tanstack-table actual retained direct/opaque Chromium 158 interaction, teardown/remount, noJS, source/notice and no external/errors; model-less runtime rebuilt from exact existing pins; corrected standalone downloaded package builds and initial UI mounts in Chromium without external/errors.",
-    "sourceSetSha256": "7c1e0e31ad3f3a09fb72f8111a792c6bff6befd5e065c1711fbac045c0210029",
-    "runTreeSha256": "447deb4356216390a2751a53831a7c400e0216fc7efb1c161b9eb0878fe8c614"
+    "receiptSha256": "f7d87de537b0f2d17a5536e4bf1b17a1ef85fbdd4f98c72b9f30dbcfcb44a877",
+    "recordedChecks": "PASS tanstack-table actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "c536653d1bafa24e8467a2481cde367dc655e9eea9b939f4f7397a6973c9b5d1",
+    "runTreeSha256": "4e7dcefed251d6d9b3ac955bf45ed56b9ea8b365d34a767adc12928533ce480f"
   },
   "tabulator": {
-    "receiptSha256": "9661e76458b2e0ccc90d8e54720e58ee09dc1876987515287d1774b3988c8225",
-    "recordedChecks": "PASS tabulator retained real direct/same-origin behavior and opaque behavior, keyboard, retirement/remount, 320px, exact source/notice HTTP and noJS, no network/errors; Chromium 158.0.8127.0; hosted JS unchanged; corrected standalone downloaded package builds and initial UI mounts in Chromium 158 without external/errors.",
-    "sourceSetSha256": "190358366c647634d0080077d84a3518ab6d142f65ab437580caf5c3e8322280",
-    "runTreeSha256": "bc5178c726765ed0a1efe031cc08a6f777446c9a46460a5db2c54a945f7a3184"
+    "receiptSha256": "ff487432c6f2e4f6ce9e818fe49b650b9c094f4eb59e67046009c20906b50dcd",
+    "recordedChecks": "PASS tabulator actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "a3178dff1b40b02166c76038ed3f50b847625492749263172eee93954bcb5a53",
+    "runTreeSha256": "5f99ae7feef879f2c9b03fad73159585e8995b05d06ef8b0b1670b7fb7356b04"
   },
   "quill": {
-    "receiptSha256": "2915fa20a16cf723b103b09fbb465f82d99a3e581432c5ce9fb2650628ea7876",
-    "recordedChecks": "PASS quill genuine toolbar bold formatting and retained formatted draft direct/actual guide900/390/320, independent opaque320, central noJS/source downloads/notices and lifecycle; exact downloadable source test-only actual Delta equals model and restored editor, distinct owner/editor, actual application text-change callback removed, old editor disabled/disconnected, omitted off fault detected despite destroyed disabled View; no claim of all internal listener cleanup",
-    "sourceSetSha256": "1e01261f9cb94c5fb54d735d76d7f515844af94bdad13a6630a97f739dd254d7",
-    "runTreeSha256": "98cc69b8f138b4f76cea37d37be6c8fa1adc501c1faeff12e9fa8b9664bab988"
+    "receiptSha256": "335a19690feca85bbc6829da8c7c0065f6a4917c94ee0e19ac3bfd34055509b3",
+    "recordedChecks": "PASS quill actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "08a4873dfff8b0144b8d7418fedc4de09f6878405a830d10bef444296049dd72",
+    "runTreeSha256": "ddebed5dd09249aa35b0a337492715242d2a845c1771738ddee1c7ff0afd0dfa"
   },
   "bootstrap": {
-    "receiptSha256": "db9c94ce6b18b5f69f6e2fc78ce33afe0de54dfcbe71360934330f5752659a22",
-    "recordedChecks": "PASS bootstrap actual direct, canonical same-origin guide, isolated opaque fixture, native components, pointer/keyboard focus, responsive 320/390/900, owner retirement/remount, exact noJS/source/notices, zero page/network errors; Chromium 158",
-    "sourceSetSha256": "b121f26b96a64eb5c49bd1554c21bcdeee3f49080655c8e5cec8740e9ffb3318",
-    "runTreeSha256": "1dfbea4048846e418e41104448bbb3c29900e14f85be1094647f5170428c4b01"
+    "receiptSha256": "7207599143239c424595def86095bd6d15a2ce099f595051a8d12c45dd2bb27e",
+    "recordedChecks": "PASS bootstrap actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "bd31bd879cce46f7de745b8a13b56c384fa22611265dad50a32bba573ba834c2",
+    "runTreeSha256": "e20e1d7911848208964e79dee589a21781242515be998a08cb857559eb084fe6"
   },
   "morphdom": {
-    "receiptSha256": "cb2595ad2fc0ccb672dfefdb601f06b6e57a8121028c42d8a953314b2454a6b6",
-    "recordedChecks": "PASS morphdom direct + opaque 320px retained interactions, real lifecycle/disconnect, noJS fallback, exact source/notice bytes, zero errors and external",
-    "sourceSetSha256": "e9e2d2f4d319805dcc21ff258fc20c603aace7174bd1366d0c6510b522acf08d",
-    "runTreeSha256": "71e2b3fac16f84d088f128c5b8790f445efc536e8b917ede6027b72950c195cb"
+    "receiptSha256": "f53a6055dc8fa7f029f91f95af4595d03aeff029ba4e914b9fd05f4d664fed50",
+    "recordedChecks": "PASS morphdom actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "bb8cfde402f7b9d9563e87aacb9612e63d5914b31f27b891c2449608fb791cbe",
+    "runTreeSha256": "ccb8f500f54f89f6a31a1a66454d0fb7fde89d889eb6ee0bdf7314303ce9a777"
   },
   "lit-html": {
-    "receiptSha256": "dade1b7adcd566022b48f9d1f0e5d32c37cfcc2404cf9de856cc8ad680ae1f95",
-    "recordedChecks": "PASS lit-html direct + opaque frame interaction, owner destroy/remount, 320px, noJS, exact downloads and notices; no external/errors",
-    "sourceSetSha256": "36e3978355cd687f442812b0ac9c04ba1a9768b24805b6ec9e5056b6ea860af5",
-    "runTreeSha256": "e5ac8e9edc6fe055d5b0791d42a8658f2da061e5c8c03a68f71500cad3679b6b"
+    "receiptSha256": "0e8f4d6bda9bb09de5fe68850595b9a56d0f7e99223a111b26099735fe9686ef",
+    "recordedChecks": "PASS lit-html actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "8b9f9c23cbff62772619b42ad0d68f2e1ec58a70645b8a76e1e2ef9bed4aed64",
+    "runTreeSha256": "9813ab716f776ba29e33b5213c829b2c883458f1da1279829173f3a7807c2de0"
   },
   "web-awesome": {
-    "receiptSha256": "abddf0e102cacc4df831970a248e807e53f33cbb16f832015439872284a65987",
-    "recordedChecks": "PASS web-awesome actual published style/card, button radio group pointer Weekend and ArrowDown wrapped Morning, independent accessible switch, direct and actual guide 900/390/320 and prior opaque module fixture320, owner disconnection/fresh defaults, central exact source downloads/notices/noJS, no errors/external requests; proposed Select excluded after exact demo restrictive connect-src blocked its data-URL icon fetch",
-    "sourceSetSha256": "d0fdb8cc1dcd77cbf3ba67bf73b40b01e16a1cfce1a8baab66260cc273ba1dc2",
-    "runTreeSha256": "6d1cb1fa1bc36111b75390773588cccd1307125a958afdcf8bf4aab77da83e50"
+    "receiptSha256": "771919d50674746c935b309e227860f74fc9f4bccf6afc2581274e2cde75e5a6",
+    "recordedChecks": "PASS web-awesome actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "e6578619ce166cba5d02eece2189d4caa42b583f0cb9c1aecea6fd5cb3e0b25e",
+    "runTreeSha256": "dd33a29ea9ab8e955a420eb607c705130a6b47b0291b6117ceb922410870056b"
   },
   "lit": {
-    "receiptSha256": "cb2595ad2fc0ccb672dfefdb601f06b6e57a8121028c42d8a953314b2454a6b6",
-    "recordedChecks": "PASS lit direct + opaque 320px retained interactions, real lifecycle/disconnect, noJS fallback, exact source/notice bytes, zero errors and external",
-    "sourceSetSha256": "7f21a6da7d1bda669bf2ceea469e64aeba888b123d43a213d278f8414802182e",
-    "runTreeSha256": "8ceb52abef6e55b9e0ce863b469bccfa09afdff0308eeaceb076cc340730cb51"
+    "receiptSha256": "60f8a6e9cf55fdedc4211fd2041ec40de02f8ef759b6aeaf926ab023dfaa4711",
+    "recordedChecks": "PASS lit actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "55cb25d3f9ad97a8e90ac658c7c63b32bdf96c211743ea1925832080d8fdaa02",
+    "runTreeSha256": "2b86e8163db3dc7bf3f5d819c2f395871512c0b60eb27963273d397dafe8e565"
   },
   "lucide": {
-    "receiptSha256": "cb2595ad2fc0ccb672dfefdb601f06b6e57a8121028c42d8a953314b2454a6b6",
-    "recordedChecks": "PASS lucide direct + opaque 320px retained interactions, real lifecycle/disconnect, noJS fallback, exact source/notice bytes, zero errors and external",
-    "sourceSetSha256": "714b8884380d8c6136290ed70377c82886dbb6aa1b43b734078499876092133a",
-    "runTreeSha256": "d4d3f4686b1adfbfcaf1b228962c3022e443df6c1a539c0bdf06361aedd83805"
+    "receiptSha256": "f65950300e9cf8a46ea2b0948528a4bb4b140b45451366e55c3e608c2b576c39",
+    "recordedChecks": "PASS lucide actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "0a3391df4d945ab3af350e4a4168b1acd1cf5daa814cd28dd1d055ee8792ec24",
+    "runTreeSha256": "0aaaa451979825156b2f65623f3ce3db61b2c5756ff66b7ed1242d5de201a1f9"
   },
   "tom-select": {
-    "receiptSha256": "a23e5bb126494eaa052f5f21c88802e7548bd229cb0998ee788805a699a4420c",
-    "recordedChecks": "PASS tom-select Chromium158. Actual selection/search, externally set/clear, native silent widget set, remount and same-View redraw old widget destroyed once and model/output ownership. Actual direct/guide and supported opaque320, noJS/source/notice, exact declared standalone build and actual native interaction. No external/runtime/CSP errors in tested paths.",
-    "sourceSetSha256": "2bf67dd6221d46be77f7a168694efbb243f9eec96a3cd728fcfa4d1bef2e2443",
+    "receiptSha256": "77f99543f49fcc4ea7595409a51355e1b87230aca91a82d66cd791c2590ebca0",
+    "recordedChecks": "PASS tom-select actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "3b5678ab101dc71d9c1d1c192fb0039f6f8675f3cd5aa6232026f322d497a893",
     "runTreeSha256": "f09dfe716a3b8b9bdf8920b5a1f6b4285fab97d019f3f696bd1185af402710c5"
   },
   "zod": {
-    "receiptSha256": "f0929386fd20bbecede8d2e20631ff9f3adddb3e4c5c66c5a7f595333ede1d43",
-    "recordedChecks": "PASS zod actual direct and exact guide loader same-origin iframe 320px native interaction, lifecycle/remount and noJS; zero unexpected requests/errors/strict opaque without allow-forms blocks native submission (not supported)",
-    "sourceSetSha256": "00f157d259411775dbdfbb0a4063f2260febb8b8ba0e3e49fa94ecc83fe19581",
+    "receiptSha256": "a56223e6e9a84b5169aed9664a540f9f67e059cb61a7c4bfeffb4b59bb54d8a0",
+    "recordedChecks": "PASS zod actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "98f1e2be4afe44f99f9828efe2020bde4b0d278d123781dd998a99a762230a82",
     "runTreeSha256": "d10467e158446973587acec9095f1e7438e98e32c74fffb10dd090e84286e133"
   },
   "libphonenumber-js": {
-    "receiptSha256": "f0929386fd20bbecede8d2e20631ff9f3adddb3e4c5c66c5a7f595333ede1d43",
-    "recordedChecks": "PASS libphonenumber-js actual direct and exact guide loader same-origin iframe 320px native interaction, lifecycle/remount and noJS; zero unexpected requests/errors/strict opaque without allow-forms blocks native submission (not supported)",
-    "sourceSetSha256": "11a6c7ef0604fa05b536ca097ae0e60bc5fcd49c9184e8eb632ee53c490a139d",
+    "receiptSha256": "d88a2d087918dbe0d2ca8f11c0abfd448a5d857d20b64cee2b850feb9e288b97",
+    "recordedChecks": "PASS libphonenumber-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "ea9c45945aace7c04c1a8aaacc6c12c8a4d1667e83514e5014cefb46e749717b",
     "runTreeSha256": "e1b5b0a93b45c13fd24a9098c88b8668b59d07148188212ebd08b83b1fc56792"
   },
   "choices-js": {
-    "receiptSha256": "a23e5bb126494eaa052f5f21c88802e7548bd229cb0998ee788805a699a4420c",
-    "recordedChecks": "PASS choices-js Chromium158. Actual native search/select Green/Blue, retained selection after redraw, old widget destroyed once and fresh owner, remount resets. Actual direct/guide and supported opaque320, noJS/source/notice, exact declared standalone build and actual native interaction. No external/runtime/CSP errors in tested paths.",
-    "sourceSetSha256": "7b185fdf6eb289f787e5991595404f4fe9d71eaea4d146d20606155bfe81ba6a",
+    "receiptSha256": "fd29357856f8ac0b37fadfdaa0758160cbd4073a51403de125469c83f1dbe83a",
+    "recordedChecks": "PASS choices-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "fe0bd9410541d21d230c6b22b56f6c1da8b53b7b32effcdb6cbdf8b0725d5325",
     "runTreeSha256": "26a3819d153877ea33827a64b9d21470c2ada0de33565e23af88b55c1e0a93ad"
   },
   "cally": {
-    "receiptSha256": "a23e5bb126494eaa052f5f21c88802e7548bd229cb0998ee788805a699a4420c",
-    "recordedChecks": "PASS cally Chromium158. Actual January18 native date event and external January21, pre-render model change and repeated redraw. Actual direct/guide and supported opaque320, noJS/source/notice, exact declared standalone build and actual native interaction. No external/runtime/CSP errors in tested paths.",
-    "sourceSetSha256": "ce65d118352008cac88c3fdd98ea1764d0365db87c151a4c438a12fd2a1e554a",
+    "receiptSha256": "4ab66ce78ff60807e23c37f8a5268748cb8fdad64490d36fd5e9ffb439e1551f",
+    "recordedChecks": "PASS cally actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "4a92c06dc0e4322768b87942a1b6d8a589bb09a5f8bcd4475d4d15165a63a851",
     "runTreeSha256": "9b2374a0a1ae11f7757406e947283be355a89fa9a2a3ea314f487d79457abc9d"
   },
   "filepond": {
-    "receiptSha256": "3b0f7c9947e3bd488884cbf99e585c793441d14a3a00cd252d17bfbdc9d78ad8",
-    "recordedChecks": "PASS filepond direct + opaque 320px retained interactions, real lifecycle/disconnect, noJS fallback, exact source/notice bytes, zero errors and external",
-    "sourceSetSha256": "f323a360c4e9fa02f26689c72fa5780e76a27bbe0f0e0dd6c34cb3361f87301c",
+    "receiptSha256": "3f542b7c1fa84d10118b70110e224c8d238b5c6f68675f2ff93241c00fbceaf5",
+    "recordedChecks": "PASS filepond actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "9b4e0601cdec74f47a305875fd62edc88a2478783f0071a77684ff332c53ad33",
     "runTreeSha256": "4774d4b7a6865ae95f148adbd8e6f5c719d3e2ca0dec437e138b79b44b057e46"
   },
   "focus-trap": {
-    "receiptSha256": "e96e88393ef390c16966faa725481a339e062cbb05b19a0e124dac2abb34adc5",
-    "recordedChecks": "PASS focus-trap Chromium158. Actual direct/guide/opaque, keyboard trap and restore, noJS/320/source/notice, separately qualified never-rendered destroy and active redraw captured old panel/status, one deactivate, fresh trap and focus restore; exact standalone build and browser. No external/runtime/CSP errors in supported paths.",
-    "sourceSetSha256": "39b67ca7d705c7f042e549abcda9a64f5c564c1a9847ad1db9a62656cca187ea",
-    "runTreeSha256": "fc77152b91e8b00d5f52598101a2fa374983d6250d9e1b068b30bcb2e2eb74d0"
+    "receiptSha256": "8a759534a156db160828996e727bf009655d9062e2f471e978e1caea6690caa6",
+    "recordedChecks": "PASS focus-trap actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "f113dcf517a96b25924fc2a12995d71e9d70bd0d802442dc615f612ead54b729",
+    "runTreeSha256": "4c1ce58b05c0ca3b5667aaa5829a708e85e063066a8370690b91103acce97753"
   },
   "a11y-dialog": {
-    "receiptSha256": "dc9b0e69e28f01d476319ca866e2d84e460002dba6d9b5064082a5b3e6049552",
-    "recordedChecks": "PASS a11y-dialog actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS",
-    "sourceSetSha256": "95cdb9a0d7e95659eb19b7fbb63721bdeb526ee5d89037270ae3f7c5f06db1ce",
-    "runTreeSha256": "6d8d3a0e26910ffbffae26babb3e8c6a3bbd2ccc8a40cfebf84633fa41e1053c"
+    "receiptSha256": "3c4ad8356c9fd6d4fc576ce6261a1ff9f178670927560544df51c76b7f7d6411",
+    "recordedChecks": "PASS a11y-dialog actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158; targeted accessibility/ownership or dead artifact control passed",
+    "sourceSetSha256": "d48cda9e31f42a38c42a59319cf5a3388766ed6177675c3945fc59aaf3dcf93b",
+    "runTreeSha256": "0ddc1269246b0614deff611d1c1088ded3a07519dbf8038463a4b2811f9aee7c"
   },
   "sortablejs": {
-    "receiptSha256": "e96e88393ef390c16966faa725481a339e062cbb05b19a0e124dac2abb34adc5",
-    "recordedChecks": "PASS sortablejs Chromium158. Actual pointer/keyboard order, same moved button focus, direct/guide/opaque, noJS/320/source/notice; separately qualified never-rendered destroy and active redraw destroys old Sortable once and preserves row order; standalone build and browser. No external/runtime/CSP errors in supported paths.",
-    "sourceSetSha256": "b9373a0e765d0fd3f7a08e2fa746493050e5fe5134409337c04b06ae94a96ace",
-    "runTreeSha256": "c5d0552d46aea97d72b90fd8fdcaef9c6cc7e14cd17622d4e29dc351f07bf924"
+    "receiptSha256": "8219931f428749cc37edcab9ad50295c6f545c132d8c5e04cbdb7edf38996a7a",
+    "recordedChecks": "PASS sortablejs actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "9c7e5f708e1a54b6687c3b073b4d017a1054dbce7e257999d62daa47656a2cfc",
+    "runTreeSha256": "be1eb24fb7cdea1fd2cc80c4a2fef04d2592e755af9aefa911ce537bbe2609e4"
   },
   "bulma": {
-    "receiptSha256": "db9c94ce6b18b5f69f6e2fc78ce33afe0de54dfcbe71360934330f5752659a22",
-    "recordedChecks": "PASS bulma actual direct, canonical same-origin guide, isolated opaque fixture, native components, pointer/keyboard focus, responsive 320/390/900, owner retirement/remount, exact noJS/source/notices, zero page/network errors; Chromium 158",
-    "sourceSetSha256": "898afb0365552b1abc75c8bc72c8f13c199f7c3bf5910d85c9ada8d85edde87a",
-    "runTreeSha256": "4841361015286facda9340326482dc502298c6dea6fd8188274dd11fa26af851"
+    "receiptSha256": "4e030fe0cc32e154d6a74fae4275e68d818521e08f948f6fd03b982043272da1",
+    "recordedChecks": "PASS bulma actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158; targeted accessibility/ownership or dead artifact control passed",
+    "sourceSetSha256": "82cf0372522f25d79e20737a4b3aeca0cda389d0de75e47499b868a6d6baf7fa",
+    "runTreeSha256": "db2dd1fa76d8a6c6b44e14a0a4c356c7f1ac815c4afbc7343188ecbd58c9947b"
   },
   "radix-colors": {
-    "receiptSha256": "000bec264ccdd5bc2e1c0bf3f8f56936d7c20763a743b5dfb22c5c2e907e97f1",
-    "recordedChecks": "PASS radix-colors retained real direct/same-origin behavior and opaque behavior, keyboard, retirement/remount, 320px, exact source/notice HTTP and noJS, no network/errors; Chromium 158.0.8127.0",
-    "sourceSetSha256": "202e8563c3496fda8638d2a8bccb78e9cae7125a508f8929ff4f27fa0177ab0e",
-    "runTreeSha256": "fedf8c1850ead6d60dacafb1efc23af9201eed7eecd45cfdd7c1df792b4ab2db"
+    "receiptSha256": "330a67f2038342e71e204652d8d27590e825c242ef79e7ea55cfafe803007c56",
+    "recordedChecks": "PASS radix-colors actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "049753fe16f551bdfa3f84421071bec85d10893acc92b64ba45c8236bf39a8cf",
+    "runTreeSha256": "6da37fcc2ce45cb7731e889edcb66fe5297670bfdcfc8c97d89d293a5ef46569"
   },
   "open-props": {
-    "receiptSha256": "000bec264ccdd5bc2e1c0bf3f8f56936d7c20763a743b5dfb22c5c2e907e97f1",
-    "recordedChecks": "PASS open-props retained real direct/same-origin behavior and opaque behavior, keyboard, retirement/remount, 320px, exact source/notice HTTP and noJS, no network/errors; Chromium 158.0.8127.0",
-    "sourceSetSha256": "c27d6c060667e81994af82f75f59cf5da35b6070fc480e04a92d6b704ad4cdd5",
-    "runTreeSha256": "e34e797b1888cb415d2808cc6196403ea85735fed391751db35d8719f96e40db"
+    "receiptSha256": "eb5b872d6fc5bb2785ff561f6292d42144a09ba5323ce7680b6659ad4e9819af",
+    "recordedChecks": "PASS open-props actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "a8e8799b214c8597caae23e5638a5e37fc38bdcbe0ea759d7f909c8eb0175ddb",
+    "runTreeSha256": "aa934d7bba22cebe02c0d74c3f4dad93a241dfd51880f2c43cad03de568dc1e0"
   },
   "tailwind-css": {
-    "receiptSha256": "000bec264ccdd5bc2e1c0bf3f8f56936d7c20763a743b5dfb22c5c2e907e97f1",
-    "recordedChecks": "PASS tailwind-css retained real direct/same-origin behavior and opaque behavior, keyboard, retirement/remount, 320px, exact source/notice HTTP and noJS, no network/errors; Chromium 158.0.8127.0",
-    "sourceSetSha256": "6f42ed9aea9043ac78cb0ba12f030b8595fa60c048e253a2b8aa1e5df0a684ae",
-    "runTreeSha256": "7b503952160441b088b2824669fb0fec010d10dadf5b3b2d9d696bd534d02a86"
+    "receiptSha256": "24e8ff5be2bf6c2a51c3a26b78bcf9f23f509d004a342f9ceae1363dbd635ddc",
+    "recordedChecks": "PASS tailwind-css actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "8656d7e6015d8d0ad2de935c8662f22b267e83dd1fe9313ca25afed2332e7b27",
+    "runTreeSha256": "5cf44c091ee12c4bbb31d16d757ccbd316c827b793d3a36efc652d7922241c13"
   },
   "daisyui": {
-    "receiptSha256": "db9c94ce6b18b5f69f6e2fc78ce33afe0de54dfcbe71360934330f5752659a22",
-    "recordedChecks": "PASS daisyui actual direct, canonical same-origin guide, isolated opaque fixture, native components, pointer/keyboard focus, responsive 320/390/900, owner retirement/remount, exact noJS/source/notices, zero page/network errors; Chromium 158",
-    "sourceSetSha256": "785d2d1f2c1b99b06c49239fd65018d31a9d9812da2b1c60be6132e8a9efeab0",
-    "runTreeSha256": "6039ef20943c01b1984f0a24dbf24f9fa0d556f907e2c5166f6cfac328859fcc"
+    "receiptSha256": "1519188a9dca9442268304f5d0e442fb6aa75023d49205dd7f3745425bedc428",
+    "recordedChecks": "PASS daisyui actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "d6ac5ad94fe1434e325066624144c62bc6b5966ebc683f34a3c192d8020c9d99",
+    "runTreeSha256": "f34ff726015744fd06dbd6060e513d7b0f478259818f486a7047d97d60f9c3bb"
   },
   "swiper": {
-    "receiptSha256": "a23e5bb126494eaa052f5f21c88802e7548bd229cb0998ee788805a699a4420c",
-    "recordedChecks": "PASS swiper Chromium158. Actual native previous/next, start/end boundaries, reduced motion, active redraw old swiper destroyed once and fresh native navigation exactly one transition. Actual direct/guide and supported opaque320, noJS/source/notice, exact declared standalone build and actual native interaction. No external/runtime/CSP errors in tested paths.",
-    "sourceSetSha256": "cd55e194521f9abf6fe859488fb87d9298a45555a04865ccc1bf0ae85e8a9ee3",
-    "runTreeSha256": "6f81a4432f703846ec0d0357d28fdaaea202dfaee79c228635bce0f29f671b82"
+    "receiptSha256": "a4f3a69eac8a15abbc70421d915b39fa50e835be8792265fc96709f0595f56b2",
+    "recordedChecks": "PASS swiper actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "9c063c8757dff69c3e9205b3be8a76e18205db3f8cf298d0eb33db2bcafd5160",
+    "runTreeSha256": "1785f8a02537713ebc8494381703324176580e3c40b1cf2427de21d327327a28"
   },
   "embla-carousel": {
-    "receiptSha256": "e96e88393ef390c16966faa725481a339e062cbb05b19a0e124dac2abb34adc5",
-    "recordedChecks": "PASS embla-carousel Chromium158. Actual direct/guide/opaque, previous/next and boundaries, noJS/320/source/notice, separately qualified never-rendered destroy and active redraw removes select/reInit callbacks and destroys once, stale callback ignored, fresh initial snap/navigation; standalone build and browser. No external/runtime/CSP errors in supported paths.",
-    "sourceSetSha256": "919bd8de60f9d3de676c19bbabe9a8c8dcebc065b2b6232f19439cb8c2af326d",
-    "runTreeSha256": "3c1744cc2123c11b79a66ba4d5e7df8ed368b2150f91d40906b638e26379d66c"
+    "receiptSha256": "ca140d7ca07c10a32edad172a8ad04e299f869d97de8a12924d0034e0035488c",
+    "recordedChecks": "PASS embla-carousel actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "3272dc636c485bd30c2c53cbfc501500fb86313318d830cbfb4cdcc1b244f50f",
+    "runTreeSha256": "a91d9972e759d68936e7eebc92c5626bf5296cb5bb5dc543c06e205a63199d26"
   },
   "gridstack": {
-    "receiptSha256": "e1b08eed567090576685719c503e8a8e2729117729a143e939f51bd52bf9ddef",
-    "recordedChecks": "PASS gridstack actual direct/opaque native pointer drag/resize, selected tile keyboard movement/resize, real DOM retirement/remount, 320px, standalone build and exact source/noJS, separate exact-source redraw fixture, zero errors/network/CSP; Chromium 158",
-    "sourceSetSha256": "bc4c4b955472334af25f4b26d7e534a208928c0a3c5240305ca483d47f3c9c16",
-    "runTreeSha256": "ab46d96e14774f2beac82ac62562b7971d79c076bfde941bd0a3f8e98677ddc5"
+    "receiptSha256": "462e4257be90cc25f8e78446c14d1ac3f266dc48c381126d432e35424b062a62",
+    "recordedChecks": "PASS gridstack actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "8e1666e4a0dcaa3f281da6fb8537c76fed3719730ec5b14f0781d1b0048eb784",
+    "runTreeSha256": "dbfc2c2f041f8564f8f345b9fc0b8367d20dfcad0350219850e5feafd2eabfb5"
   },
   "leaflet": {
-    "receiptSha256": "9119ca94c7796308f43c672a3961c13d21ee3f876f0a9f5d1dd5514970aa1237",
-    "recordedChecks": "PASS leaflet actual local vector trail/labels, native zoom and fitBounds, moving marker and retained location, direct/actual guide900/390/320 and opaque320, central downloads/notices/noJS; actual source map and route-layer disposal, no retired model mutation, once-only remove, omitted map.remove mutation detected; rapid zoom/fit/retire originally exposed late animation error and now passes with documented zoomAnimation:false",
-    "sourceSetSha256": "658fd2ea5b6ac3d91a7d37e67e3d67ee431c8a4fed4b019712f70bda6cc5a886",
-    "runTreeSha256": "cdf67bbb89803eb5119a7e1aacff82842a3b6c073223848ca6069f572ebcf139"
+    "receiptSha256": "5acd96ad3793fe406ad136af2edf7e4042f30212c9f7a0b216081e634d27a434",
+    "recordedChecks": "PASS leaflet actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "e4da0285a95e4a28cecf0cb7854144a3ba0602293fac3b6390bf74ba42895e5c",
+    "runTreeSha256": "f62deb0736171afab50d2dc0774fd4c6487b9b9c7138fb665fabcb8145091353"
   },
   "cytoscape-js": {
-    "receiptSha256": "c402059616ebe7d5fe18141fb04e168190b3f03c695fd36c305fce8b4333cf07",
-    "recordedChecks": "PASS cytoscape-js actual retained direct/opaque Chromium 158 interaction, teardown/remount, noJS, source/notice and no external/errors; model-less runtime rebuilt from exact existing pins; corrected standalone downloaded package builds and initial UI mounts in Chromium without external/errors.",
-    "sourceSetSha256": "967a22c825e496eb9f90faa932d0fdf9f18b24c0111dc6a6c4386065e61d7096",
-    "runTreeSha256": "ef1fa44a7f21c5fa8deefb3a5ec59afc3e77194a45d628432c257ebcd63713dd"
+    "receiptSha256": "622862a9259e2899da4167d27b98c1223394444c58deabc34a9577a839e6e28e",
+    "recordedChecks": "PASS cytoscape-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158; separately qualified native keyboard/ownership correction retained: Chromium158. Native node buttons and actual canvas pointer select same Cytoscape node, aria-pressed and live status match real public node selection, retired graph and fresh remount. Actual direct/guide900/320 and opaque320; central guide close/reopen and 1440/390/320 responsive, exact noJS source downloads/notices; exact ordinary Vite downloadable module build and real controls. No runtime/CSP/network errors observed.",
+    "sourceSetSha256": "ce4de9894100cee3f9d1ef257c40550df43ae35059b97b5ba510fb2585a5f1d1",
+    "runTreeSha256": "79ce92f087e39a7b15f6bd1a562b2911ecc22973d12ef308250a9981d9ba4a93"
   },
   "mermaid": {
-    "receiptSha256": "d0a9398766c72202079bc50ecf5f89da72221bf5436f7589bcb5c5975e33c9e3",
-    "recordedChecks": "PASS mermaid actual retained direct/opaque Chromium 158 interaction, teardown/remount, noJS, source/notice and no external/errors; model-less runtime rebuilt from exact existing pins; corrected standalone downloaded package builds and initial UI mounts in Chromium without external/errors.",
-    "sourceSetSha256": "206a84fb9d6f622f88769bfdd699f19177ddc69bc5931f3b63a72d1444b815ae",
-    "runTreeSha256": "8182665cd5fc441ebb3bb6ccf68834ec58c07c6a6f25a2ca91d89110b123e50c"
+    "receiptSha256": "da8ac3d7d39263380c31d9912b523f8999f847cfbfcab14793049bc6a089e9ee",
+    "recordedChecks": "PASS mermaid actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "30d5ff51064d77cfe7bae07d2e5a395bda3691a2ec83f8ff35c73f6ed3906b7d",
+    "runTreeSha256": "347a1342386e15e089abc604a421440b28da8619e582d5711e8f834b6a9f0dcb"
   },
   "interact-js": {
-    "receiptSha256": "6640953da0135e5aa04077db41e96d23ebd624db9fc1c0f2a994e86da0046b81",
-    "recordedChecks": "PASS native pointer drag + keyboard arrows/reset and retirement of held gesture in direct/same-origin/opaque320, fresh owner, noJS/source/notice. Test-only exact source never-rendered destroy, active rerender old interaction+observer each released once, retained position and native narrow resize clamp. Manifest standalone actual arrow and guide lazy close/reopen; no runtime errors/external/CSP.",
-    "sourceSetSha256": "af1818396db5d9af02c9496b31e017926e3da1971682f8f6712add711ffedeec",
-    "runTreeSha256": "b74d7bd3700bec18257421b376c00803151b80034fb4fc2858851275191aeb5c"
+    "receiptSha256": "b2637072b9dd0f19c8e0bf1c6f4802ceb44fdba8d60daceca46e9b1999b265d7",
+    "recordedChecks": "PASS interact-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "e0788c08cec2fda78f28ab259f55e863f7e52d7b7d28545a7159ab79c088a19d",
+    "runTreeSha256": "9866e1b339a7a91cc90ec8a0f079b405212c01e6fe90e2096edc4a845453fa40"
   },
   "motion": {
-    "receiptSha256": "9c544b61178294d2a075d18bd83d202ca88ce210f00feb8bbc89ad556e9c71c3",
-    "recordedChecks": "PASS motion actual reduced motion final state without running animation",
-    "sourceSetSha256": "773a9dc30d7a23dda8ca6a64b2635aaa7722d23c9bad6f0b57ef9cd95dfe2e50",
-    "runTreeSha256": "9cb633933deba9e62b51b2fe97531211d44f6d35db5c120810957f4db14d5ece"
+    "receiptSha256": "06337731f8f3da6cebd1acf895e101f80519859744045fd150aff1aa74dad24e",
+    "recordedChecks": "PASS motion actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "e2268d4e9f529776815fb725601e0841dc50eb45db111a15d04cc556163f16b9",
+    "runTreeSha256": "c74af04a4a0761f334e9694a7325a7751f125b30b8b34fb800bde7af6804a378"
   },
   "anime-js": {
-    "receiptSha256": "9c544b61178294d2a075d18bd83d202ca88ce210f00feb8bbc89ad556e9c71c3",
-    "recordedChecks": "PASS anime-js actual reduced motion final state without running animation",
-    "sourceSetSha256": "6f8090b79f8d4d08e7b2e4210cba413e958d98d978f4b258104dc36f4fb0726e",
-    "runTreeSha256": "486175cbe6d6809ccfb7797ec35fd3a0b23d074cef2ff40181e34250eae40fda"
+    "receiptSha256": "3543842a9ce688358f40594efb8458bb09c552164b68e4cfad5a23ba9f03b109",
+    "recordedChecks": "PASS anime-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "3682da2e36382022df1b8b68ad9fb1f41c5e42053a09827340f1d15e74c3af34",
+    "runTreeSha256": "116243d7000696dbc9fe84d747fa08eb5ee1955c300ef478a795f51218fed531"
   },
   "i18next": {
-    "receiptSha256": "f1acc91b8523f91a7752ef856b6839446c1091ba4d0e10771084c1fa8867d4c7",
-    "recordedChecks": "PASS i18next direct + opaque 320px retained interactions, real lifecycle/disconnect, noJS fallback, exact source/notice bytes, zero errors and external",
-    "sourceSetSha256": "d28ac60682590c06a388874f7e1b3209b12ea306e1a0303dcf49d99e0d339c0d",
-    "runTreeSha256": "e612b594c7920fde6fd41db07807e65b84e33227a53440241c1940da78a5c8e7"
+    "receiptSha256": "8305c51cf9b27963fc656e2799665404cce9d39a25f62405e59e65258f2a4369",
+    "recordedChecks": "PASS i18next actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "db716aa17212ce373f4dd96bea6267a76f69cdb55a2c6bf6c92346d74c57264b",
+    "runTreeSha256": "7245cf1f96f43a81068c0e41972274c3c84df9c98c5736c34156db67b3bdf003"
   },
   "date-fns": {
-    "receiptSha256": "2fcbf18b51a070329981866ae3ade0be02493219745be682b3ea45f381065dac",
-    "recordedChecks": "PASS date-fns direct + opaque 320px retained interactions, real lifecycle/disconnect, noJS fallback, exact source/notice bytes, zero errors and external",
-    "sourceSetSha256": "29c08fdb385a781ff8b26f0c0ce192df363080f2ad22811fffe955bdc83ad873",
-    "runTreeSha256": "257bfe0a9fcdec02d8e71dbe44e61330d3fa6fcfb181b649603acb4cf9145072"
+    "receiptSha256": "e46ac0ce00252c4e2028da6e5d7ab66bd2d6e909915fd6a35023a9f300259ac0",
+    "recordedChecks": "PASS date-fns actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158; targeted accessibility/ownership or dead artifact control passed",
+    "sourceSetSha256": "d6bae8ce9ecbcd50b1b8e9baddf9709f44ed5d80b80b5d53997b4b8f85ce57e5",
+    "runTreeSha256": "6e6cad9b51f408d3185449daf46cc78a2e2c0584b689ddcbcff127e89c7c0245"
   },
   "day-js": {
-    "receiptSha256": "f1acc91b8523f91a7752ef856b6839446c1091ba4d0e10771084c1fa8867d4c7",
-    "recordedChecks": "PASS day-js direct + opaque 320px retained interactions, real lifecycle/disconnect, noJS fallback, exact source/notice bytes, zero errors and external",
-    "sourceSetSha256": "87082de39f8111b752bf775e3e046fe8c8db2117db67880562eb85ca0ab4af61",
-    "runTreeSha256": "a7bd2e7771741e89f444a87216ff7216de7009b95b3c557e9072eb27e1e42af3"
+    "receiptSha256": "101273f8d107825701b6d0205ef84ea12044cb461022853d2abbf5b7d818fab8",
+    "recordedChecks": "PASS day-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158; targeted accessibility/ownership or dead artifact control passed",
+    "sourceSetSha256": "355b3d9ada1ebe09bb42b5d55301cda609d705fda342ca5ad973d048350f95eb",
+    "runTreeSha256": "a0a301acdc28030f98c3ecec8dcbd1fa5b43cf90a936a55f9324356824b12ad5"
   },
   "ui5-web-components": {
-    "receiptSha256": "b6a1a19f4575ac26252d7ebc91ca9837428ea54fffc1828fbc54430946e3a5c8",
-    "recordedChecks": "PASS ui5-web-components actual accessible keyboard ArrowDown and real popup pointer option selection, UI5 cookie checkbox gates Button.disabled and confirmation, invalidates on unpacking, task-first arrangement; direct and actual guide 900/390/320 and prior opaque module fixture320, disconnected old custom elements, fresh remount defaults, exact source downloads/notices/noJS, no errors/external fonts or requests",
-    "sourceSetSha256": "a39ee85ac50e298b129347424619c8334e2d6f73e0eae76939f8ff7753608b86",
-    "runTreeSha256": "d0cc2efc9e279c376ebe606e65f87a2ea4a82b06c1a07099f5b40c0775bd1199"
+    "receiptSha256": "f0779b26499f9f7e4b037658946a154b7b95cc68cd501c561b31c72282201b96",
+    "recordedChecks": "PASS ui5-web-components actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "c8b383f2e2daf16b72253b4a051c90abab18e0306f2565cf6a575d6a19c2c081",
+    "runTreeSha256": "12c9f6adf70e0264d050d46250ccb09545828b2d689a62c856b8fbab22ded8c9"
   },
   "mnjs-adapters": {
-    "receiptSha256": "f1acc91b8523f91a7752ef856b6839446c1091ba4d0e10771084c1fa8867d4c7",
-    "recordedChecks": "PASS mnjs-adapters direct + opaque 320px retained interactions, real lifecycle/disconnect, noJS fallback, exact source/notice bytes, zero errors and external",
-    "sourceSetSha256": "dd2c00dac9d7b52792ad6d171d340c3190c3c6a43eaf62e70c33e6ed371dc50a",
-    "runTreeSha256": "7d70b17fc9f7b06be86ed73f409f24ed485fc561e05aa842428f479315628983"
+    "receiptSha256": "adcb71035ebfefac46f81e750fbbe6f61930bdebd1d6b545b011a8069455498c",
+    "recordedChecks": "PASS mnjs-adapters actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "ecdb255f907ee11a29a8d60791dd482631bf4c4692fc79f8d23fd4c73e965643",
+    "runTreeSha256": "30f60c05539a326fed9dda57101b6ae91519b28980a697da2b91afb02ec37e99"
   },
   "mnjs-formkit": {
-    "receiptSha256": "2398c0010c9646d0b192160a5aee4cd01184427542affb4d2313d8fc20245545",
-    "recordedChecks": "PASS mnjs-formkit direct + opaque 320px retained interactions, real lifecycle/disconnect, noJS fallback, exact source/notice bytes, zero errors and external",
-    "sourceSetSha256": "cc77a843d806386f6675559bd4aa3c50f9fda51026ae666bbee19d0793447381",
-    "runTreeSha256": "e7504efc4c8ee6bb45f8ddb17903716ca8302aa990d24269addc6a62b1c2958c"
+    "receiptSha256": "2a113d2dc09a0073b3f11ef91746f6e599d7fc3148f38ea4f0b0a4e722dfd604",
+    "recordedChecks": "PASS mnjs-formkit actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "05ba2598e66d9e0d0e05ac1964f65c7bf0d37ed09df021d0d20483555d2c85e3",
+    "runTreeSha256": "b93a2e889e9860a1351a187dd72b9a87e04dc28cad809c9054d08a6cc0a6c142"
   },
   "ky": {
-    "receiptSha256": "3938083471d728eed10a427af76d32d87c40f767d7249a67d808442bbf9d87a8",
-    "recordedChecks": "PASS ky retained real direct/same-origin behavior and opaque behavior, keyboard, retirement/remount, 320px, exact source/notice HTTP and noJS, no network/errors; Chromium 158.0.8127.0; hosted JS unchanged; corrected standalone downloaded package builds and initial UI mounts in Chromium 158 without external/errors.",
-    "sourceSetSha256": "62dd3d275ffad93a7bd1bf7df23b60b8cc8f70aa97cca04c3da3e106fe391e7b",
-    "runTreeSha256": "57ae94e0490c637bf2a24ec1a5f347a99277365a670f0783a18da2e3f1302232"
+    "receiptSha256": "24fa643f0aa84a95ad3b0dce2b32eb7db25ad71bea249b040b03cc24f5066563",
+    "recordedChecks": "PASS ky actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "8e861bc16d6196510bea1929787afe66e97c5cf1ebc2622642ae59bb25d27a25",
+    "runTreeSha256": "4cad44d22e1dac328599192e0c80434e001f32f39299577f2930c2e5b9beffa1"
   },
   "yjs": {
-    "receiptSha256": "5ab52dd5cccdac413e1c6cbc2f52f7ac3c20cbc6481db1676bfd59c1698ca1fa",
-    "recordedChecks": "PASS yjs actual direct and same-origin iframe behavior, opaque supported observation/interaction, keyboard, teardown/remount, 320px, noJS, exact source/notice HTTP bytes, no external requests/errors; Chromium 158.0.8127.0; hosted JS unchanged; corrected standalone downloaded package builds and initial UI mounts in Chromium 158 without external/errors.",
-    "sourceSetSha256": "907a45be114e279afa636a431ae188e7f7ed6b0b7225119a35d9a8d8235b1175",
-    "runTreeSha256": "a837d4b503e192a4b19c9b024c3d5e21ab7506aa4c8106b7703494c47fb5fef7"
+    "receiptSha256": "d53e3115018dacf27ad296769687456c73ff6f7a9c3e18496d0752ce95dbf67e",
+    "recordedChecks": "PASS yjs actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "7d8ef94ae1f5ef9a956f1a0f5c8c395cd62eab9c5732c95cfeace24ff7fd43eb",
+    "runTreeSha256": "c8ec8304bb4a96de741406f5a0bca300a525328338298bbf087768b4b5c41510"
   },
   "apollo-client": {
-    "receiptSha256": "621bc27a397415809a10592705cf5f49059fad827b8ece8d5138574e5ab7373d",
-    "recordedChecks": "PASS apollo-client retained real direct/same-origin behavior and opaque behavior, keyboard, retirement/remount, 320px, exact source/notice HTTP and noJS, no network/errors; Chromium 158.0.8127.0; hosted JS unchanged; corrected standalone downloaded package builds and initial UI mounts in Chromium 158 without external/errors.",
-    "sourceSetSha256": "6817c38f2f01016eeeef1241c6de526610701fa3e2c1a483f03b409fd6d0d194",
-    "runTreeSha256": "5267963085f40e97ad4d63291c7fd2c8ebd195b6df311093c04f1b642a574979"
+    "receiptSha256": "b48b82a083280ec058bf09ac8d18e3583a23adb246ed14c2107fefb30c54a48b",
+    "recordedChecks": "PASS apollo-client actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "f7056f3cc3a11e0ed71d1e43025c76858e9f55ffb53cd3d63d7d742e50863e8d",
+    "runTreeSha256": "a4005ec8127deb126f134fbe3992dce4bb276423452608197228d0bc70f3ac54"
   },
   "fullcalendar": {
-    "receiptSha256": "7dc4bf0117e3c6259f06c166607c6eebb6384084413a5af8f2fea85c453000ad",
-    "recordedChecks": "PASS fullcalendar retained actual guide/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; actual rendered range bounds of both complete event titles contained in all four 320/390 direct and guide cases and after remount, original clipping control reproduced; auto height presents all January dates without a nested scroll pane; exact final downloaded project built and actual corrected interaction/teardown/remount also passed.",
-    "sourceSetSha256": "0234ce1b3d957859616a6306729a0196bf420119cbc0fa1a1cd70fdc3a2e8615",
-    "runTreeSha256": "54fdfe4e9ec139505ef10d7f23c89e66bf5303da1c889a9d3fd5ebf8ed6e4b9d"
+    "receiptSha256": "6c029b23cdc24260433335d41a3b122cf58b70e748df3ab20c8ed737d279c9ca",
+    "recordedChecks": "PASS fullcalendar actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "c409118c405ddacd1bd259833ed0ebe4ceefd672f0a3d76b43bea802b43e734b",
+    "runTreeSha256": "b67d9061938802785d553d1331339e9416ac3c4589257be5cac4d7085d802b47"
   },
   "cropper-js": {
-    "receiptSha256": "a23e5bb126494eaa052f5f21c88802e7548bd229cb0998ee788805a699a4420c",
-    "recordedChecks": "PASS cropper-js Chromium158. Actual local illustration selection and nonzero preview canvas; held older result ignored after redraw/detach, prior successful canvas retained. Actual direct/guide and supported opaque320, noJS/source/notice, exact declared standalone build and actual native interaction. No external/runtime/CSP errors in tested paths.",
-    "sourceSetSha256": "17615008a42871600aebf61c463e9f38b60147c5bce39fb7806056b1f7cec145",
-    "runTreeSha256": "7c7b5c7829aa4b3ed1782c88aa96cb3946d92ca954a22b9ad87d445ad3bcb180"
+    "receiptSha256": "cf61d8efa56015ee6b4d5a7704af17421b3c1e96b648de41325a4a5a96dff38e",
+    "recordedChecks": "PASS cropper-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158; separately qualified native keyboard/ownership correction retained: Chromium158. Native keyboard movement and actual Cropper selection resize, real exported pixel dimensions, old owner retired and fresh remount; previous held export guard unchanged. Actual direct/guide900/320 and opaque320; central guide close/reopen and 1440/390/320 responsive, exact noJS source downloads/notices; exact ordinary Vite downloadable module build and real controls. No runtime/CSP/network errors observed.",
+    "sourceSetSha256": "9e9fdddf3218132c8c07d88397d23607d3ada68f488c515ce09dff2590ec8052",
+    "runTreeSha256": "474be7052a4aeb3d0e6bfcf7194c56455b50047aab62dbf18ac91a1a0d72f271"
   },
   "uppy": {
-    "receiptSha256": "bf0b4a21e4fa07c76201b73b37c38af81b583e0d2f585d60a17a9ddb3b95e28c",
-    "recordedChecks": "PASS actual Uppy Dashboard native picker with synthetic plain-text fixture and browser DataTransfer drop, native remove/clear, sample duplicate, no uploader/network, owner teardown and fresh mount, actual direct/opaque 320, standalone actual, noJS/exact downloads and notices; Chromium 158.",
-    "sourceSetSha256": "2bb3371b36f1f84bbb10131381f5d263e35afe01ec41d249d02fbb36b577b430",
-    "runTreeSha256": "20bdf04518acd18253ed2efb5473b901af08a2a08ac6e1f9f5d2c57c4b647fc3"
+    "receiptSha256": "61fca030f94f95cecb693b0d3a2916d9d2251c846701daf5b1c548f1fad91192",
+    "recordedChecks": "PASS uppy actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "3df4f9476ddff6f1e7d48ccf475b85527ae42ce39d116afc57899ec26848c452",
+    "runTreeSha256": "d184380c57436650faa848c14bbbe9763fc33f6484f1bc4811d6d6c3beb43935"
   },
   "axe-core": {
-    "receiptSha256": "6640953da0135e5aa04077db41e96d23ebd624db9fc1c0f2a994e86da0046b81",
-    "recordedChecks": "PASS actual native local label rule failure/fix, direct/opaque remount/noJS/320/source/notice. Test-only exact source never-rendered destroy, held native checks across retained detach/re-show, label invalidation and old owner replacement, four real runs serialized with maximum one active. Manifest standalone actual check and guide lazy close/reopen; no runtime errors/external/CSP.",
-    "sourceSetSha256": "e12cf7a3ab24440c077bc6b31bc3d9ec7fcda466a6c922d9996d11283ae96225",
-    "runTreeSha256": "68fbd797d59fa627fbce113e968e98f186573a1507f12c2ff91ea65611c88f8d"
+    "receiptSha256": "9bb3ee3216360dfac6e68f4cf973fe6c109a753996d8e9a11512dab58efe60c1",
+    "recordedChecks": "PASS axe-core actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158; targeted accessibility/ownership or dead artifact control passed",
+    "sourceSetSha256": "c047be339d6ef7dfafb1e3fdd12388ca16715b5041f9afe678b332ab9460bf87",
+    "runTreeSha256": "ee35e0a0e37d3f9f844664277793a12743189085615d5515c5dbb5132ab1317e"
   },
   "web-vitals": {
-    "receiptSha256": "3bdb8e2ca0f7c9118cd1f000646b61af822d7976ba1e0df0ab50a5fcf2d187a1",
-    "recordedChecks": "PASS web-vitals actual direct and same-origin iframe behavior, opaque supported observation/interaction, keyboard, teardown/remount, 320px, noJS, exact source/notice HTTP bytes, no external requests/errors; Chromium 158.0.8127.0",
+    "receiptSha256": "8279a43bee6837368a062c28a7abf5ecfcea41c0823dde7dbd19bde52afdb56c",
+    "recordedChecks": "PASS web-vitals actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
     "sourceSetSha256": "1c74bb604d918ea486eb3de5e805e97e09e471998cf90c74a3a8ee8cecaf9fc5",
-    "runTreeSha256": "34fa9a9a27a5fe2356bcdc8b545a5f28b72d0b847b6d4d31ad655bc34d01e282"
+    "runTreeSha256": "44f45b343248839ff1abb02d309077ce84877a3354a67d85820d31335826bf0a"
   },
   "pdf-js": {
-    "receiptSha256": "6640953da0135e5aa04077db41e96d23ebd624db9fc1c0f2a994e86da0046b81",
-    "recordedChecks": "PASS Chromium158 direct actual pixel pages1/2/1 and dedicated worker closure; opaque honest hidden-canvas same-origin fallback, noJS/320/exact source/notice. Test-only exact source never-rendered destroy, pending next plus same-View redraw starts new owner/job, old worker closed, no stale paint, new worker closes. Manifest standalone actual page change and actual guide lazy frame close/reopen. No runtime errors/external/CSP.",
+    "receiptSha256": "25f50550e492ec01f24d3f1ead8ad6ad03006851ea50a90e99f2cab3ed6203fc",
+    "recordedChecks": "PASS pdf-js actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
     "sourceSetSha256": "fcbc73dc08494a335513be7d152dfad99a4b5511eabf84f2c41208f4e28acd7e",
-    "runTreeSha256": "d5552365e089daae37a361d62a54acccb7c3b296c2d50adab91644a29c8c41ea"
+    "runTreeSha256": "6dcce3fe6cba3a95afff82d0bc4b223865b2dde9e2d73fe4e40471cb8797c9f4"
   },
   "spectrum-web-components": {
-    "receiptSha256": "79a1cf0d994070fb47b1c10d060851a5659dcfa2dd08bbc58ce4c4e3939dada0",
-    "recordedChecks": "PASS spectrum-web-components actual Spectrum checkbox keyboard/pointer, independent reminder switch and native token-styled labeled progress 0/1/2, direct and actual guide 900/390/320, prior test-only opaque fixture at 320, disconnected old custom elements and reset on remount, central exact source downloads/notices/noJS, no errors/external requests; determinate upstream progress-circle excluded after actual restrictive CSP inline-style failure",
-    "sourceSetSha256": "a87e49beb6d536202760c100ac9452b1e0da3cecd66a0c76cc270ff307e76718",
-    "runTreeSha256": "686f6ea961b2ab00a11a20a6987a4434ed619dbb4a06e8cf8364e40faa0fb9b5"
+    "receiptSha256": "29d0abdbf2c650319aa1c3b9f8539d6b2e09de83b69d1a7924489bc0a071294d",
+    "recordedChecks": "PASS spectrum-web-components actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "9c614718c8f787f3d39d30dc175b102ec4868d533ff95a99295548f99af29a57",
+    "runTreeSha256": "9e0e041ced97ecfc5384f230edf6cd339f47ca21dbd57bc212903f061f64d0ef"
   },
   "flowbite": {
-    "receiptSha256": "ed93ff0321cdf1fda877b2287936d6b4676e687c193f841c588b7856eeea1a33",
-    "recordedChecks": "PASS flowbite actual published stylesheet, real Collapse and Popper-positioned Dropdown, keyboard Tab/Enter/Escape and pointer selection/outside dismissal, actual direct and guide iframe 900/390/320, noJS/source downloads/notice bytes, fresh remount; independent two-owner exact downloadable source fixture, same retained View detach/re-show and render while open, distinct registry IDs and exact outside-click listener removal, no errors or external requests",
-    "sourceSetSha256": "f2e74e4a11b86e5c2583474c80d8eacdc5095cad9e2b2a399269ab781d634c2b",
-    "runTreeSha256": "08cc87d0d71f7783124943c8fd565a3ef036a45f48c6b44becefb1f70d06a4f8"
+    "receiptSha256": "18ec75d8497f536b6d22f17afdf5f2ed8a543224b850fbce8c24062ed4b32153",
+    "recordedChecks": "PASS flowbite actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "98f95dc07cbc57e6fd1d285d70c31fc1654b53a13e71ef9983ff32a0acae7613",
+    "runTreeSha256": "d20a5de3e01ea81250dd274cb0aec4ecc221dca6f36c0daedb312464fe779b93"
   },
   "tanstack-form": {
-    "receiptSha256": "506f9acda22a27a9c35be2de41d639d1d2dff869a9f791525cd07186c5940491",
-    "recordedChecks": "PASS tanstack-form direct + opaque 320px retained interactions, real lifecycle/disconnect, noJS fallback, exact source/notice bytes, zero errors and external; hosted JS unchanged; corrected standalone downloaded package builds and initial UI mounts in Chromium 158 without external/errors.",
-    "sourceSetSha256": "2011a4edf6ae7f463c10449b056c22bdb582f07318e19910d071cf4037e344c8",
-    "runTreeSha256": "da90ecd7333258829017f7df8598a2aaa00de33fac154336c268a6375b812998"
+    "receiptSha256": "d49cfb3baa742783af6a7d20e5f82a4351a5c2e5f783168981dd575a7d09ed99",
+    "recordedChecks": "PASS tanstack-form actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "725fed2de18c8ce5e6b8ebed5cebe2314caac8050d7f762fe6f7267fb745551b",
+    "runTreeSha256": "9a7a7d8934c45e4cae4487d88ea9031e18ee0f897c13c5aa65cdd216a90621a2"
   },
   "ajv": {
-    "receiptSha256": "a23e5bb126494eaa052f5f21c88802e7548bd229cb0998ee788805a699a4420c",
-    "recordedChecks": "PASS ajv Chromium158. Actual precompiled validator generator reproduces exact validate.js, invalid/missing/enum/type and valid JSON, edited text retained on redraw; actual native forms in direct/guide and opaque explicit button only. Actual direct/guide and supported opaque320, noJS/source/notice, exact declared standalone build and actual native interaction. No external/runtime/CSP errors in tested paths.",
-    "sourceSetSha256": "7cf543a38c2bf92b635deb408e04e522cff7a2e50cfe898fa4f74d057e0f2f4c",
-    "runTreeSha256": "96469e7009a87fdae778596cbb68f32535ebec79a9d6833055f98a87d5b20e4b"
+    "receiptSha256": "ed60b362b4c3cea6c07979dd8d7131059f64e810388a58ee6d76260703c1dc83",
+    "recordedChecks": "PASS ajv actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "68b3384ba69f4986519a6755edf9e2dba85fb4ce2aa123915106906c89ccd4d3",
+    "runTreeSha256": "392d789e14ffcb9de989da7ac4615abb76f7b74ca41e1be077bb113d303bf615"
   },
   "tiptap": {
-    "receiptSha256": "cb1ce5d9f0b00ff0b2662f33ce7f84cae6091f05244da73ff6ee100d77bd6840",
-    "recordedChecks": "PASS tiptap direct + opaque 320px retained interactions, real lifecycle/disconnect, noJS fallback, exact source/notice bytes, zero errors and external; hosted JS unchanged; corrected standalone downloaded package builds and initial UI mounts in Chromium 158 without external/errors.",
-    "sourceSetSha256": "75e81a000eb7801454d00cd080edc2e5558973d4c0584e21674b8ad44b0f6587",
-    "runTreeSha256": "c2ef07a79534849ce9609652cb6ca8d7bcab5649819176c5a31b2316dce11ab8"
+    "receiptSha256": "424791f867011a1cae7d86de8f8c75883bb8e4d95695c4b8f0d29b8ae3317ebb",
+    "recordedChecks": "PASS tiptap actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "e44092dbc32d036e31e17c96129f16e309f3eb3d1491673e255eda3e32393901",
+    "runTreeSha256": "52ee204c4fb39d47adb97f5f8ecd905a888a5d8cf0c4a0e4a8114ac73fb33c6a"
   },
   "openlayers": {
-    "receiptSha256": "3723b80265f5a10a75abc77065f4227872fdca5d937869920ddd6b655590c7df",
-    "recordedChecks": "PASS openlayers actual projected local polygon and point intersection, zoom/fit and retained geographic coordinates, direct/actual guide900/390/320 and opaque320, central exact downloads/notices/noJS; actual source geometry equals fromLonLat, real disposal distinct owners/stale model isolation, omitted dispose fault despite target detach; quick zoom/fit prior in-progress animation fixed with documented cancelAnimations",
-    "sourceSetSha256": "ffe88bb16341df89e8131ecd7049b49ce5c56148fa91e015efc3ba9138fd978c",
-    "runTreeSha256": "5f31151a42472966656b82105ae06af2827b804cc9a1dea2ed0a5da283471e94"
+    "receiptSha256": "c491e9ddbdc40d087aff5307d152cf4bf6a008bee707c02a4ca49f28098aba84",
+    "recordedChecks": "PASS openlayers actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "45507b02cb7a95f56aeef962a9124ef1f5e1975b586cfbca07bccdd7f7f56276",
+    "runTreeSha256": "bbe72e032ca5a4affbf0e34f48da45692baa709fb94fbac919085829113e5509"
   },
   "pragmatic-drag-and-drop": {
-    "receiptSha256": "07db92d63fd351a8ebe56dadfba137db621c5c037fb64c70e39a260ca091a762",
-    "recordedChecks": "PASS pragmatic-drag-and-drop actual retained direct/opaque Chromium 158 interaction, teardown/remount, noJS, source/notice and no external/errors; model-less runtime rebuilt from exact existing pins; corrected standalone downloaded package builds and initial UI mounts in Chromium without external/errors.",
-    "sourceSetSha256": "1af76d2a5849a67bcc743a8e1f9f3abe1a5b654faa160114a35f6fca54a4e04a",
-    "runTreeSha256": "eed2431f2250f1d41817fb36e00d3284da878a378ebb20ed5a096a964bb6760a"
+    "receiptSha256": "7f0ea4d1911b27e4738409858e2212f46c0e3ea684c9dc6b4752d9289ea9242b",
+    "recordedChecks": "PASS pragmatic-drag-and-drop actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158",
+    "sourceSetSha256": "dd9aa5a6f7772c1eeafc6334a273937e9b14c18b861d1bf55e7578e3344e42c6",
+    "runTreeSha256": "7c0962009f5c2b314add22bb700bacc6277f8defd52fd1ecc7c24bddd903380f"
   },
   "ag-grid": {
-    "receiptSha256": "dade1b7adcd566022b48f9d1f0e5d32c37cfcc2404cf9de856cc8ad680ae1f95",
-    "recordedChecks": "PASS ag-grid direct + opaque frame interaction, owner destroy/remount, 320px, noJS, exact downloads and notices; no external/errors",
-    "sourceSetSha256": "ae5521bae1c5029ec369a00a2be8d66b1b404cb51ee39562dc7e7d5655fe52f0",
-    "runTreeSha256": "6177c237fcdbb5cb71fdd326faae069ba36e756de4cc59cfa8f8cddae413939b"
+    "receiptSha256": "55702286bfde3135324b53eb3b1a2185fb7bf5b77453068530fbf527c532cab3",
+    "recordedChecks": "PASS ag-grid actual guide lazy iframe/direct interaction, lifecycle, close/reopen, 320px responsive, exact source downloads and notices, noJS; exact standalone build and mounted initial UI; Chromium 158; targeted accessibility/ownership or dead artifact control passed",
+    "sourceSetSha256": "8172120b074ee70abc049dc8c3052483767d18e64649cec90d545f6f38c31d27",
+    "runTreeSha256": "59810befe741d23b504333b2e548e38db66dcec0696e685a9b64a3f2aaeabaa9"
   },
   "universal-router": {
-    "receiptSha256": "1a9b7d50c2722ab8608db6048a73febcba7580a4ecc96c90f55db64995b91d57",
-    "recordedChecks": "PASS universal-router actual direct incoming hash Books/unknown, reload, back/forward, delayed stale route, retirement/remount, opaque local memory and source/noJS/notice checks; Chromium 158",
+    "receiptSha256": "1cd33ec0b185042b67b3117e30238e589150ec7a24ae3a50c5732b9a163826a9",
+    "recordedChecks": "PASS universal-router built guide {\"sandboxAttribute\":null,\"direct\":\"direct route: Home/Books, Back/Forward, held route superseded, missing route, retired listeners and fresh owner\",\"embedded\":\"in-frame route: Home/Books, Back/Forward, held route superseded, missing route, retired listeners and fresh owner\",\"lazy\":true,\"closeAndReopen\":true,\"downloads\":\"exact\",\"noJS\":true,\"viewport320\":true,\"explicitStrictRunProfile\":true,\"externalRunRequests\":0}; exact standalone build and mounted initial UI; Chromium 158",
     "sourceSetSha256": "8d246fba6b31c5582f61daa09fae2ae8f408ab71f94c35272b706b8f16fa6bea",
-    "runTreeSha256": "4851803b7d134d467d578d8ac12dba497e18160fdfc9ec88089d28ade2deec21"
+    "runTreeSha256": "61a62c72c5fa8410cd2fe2e97634ede1a34460234366d7f4a6f0105c0d0372e5"
   },
   "isorouter-core": {
-    "receiptSha256": "d149cdc40cb3d609d5b8eb424900b4cd10f2d4bc60c17a7254bbe0f096bbdcd9",
-    "recordedChecks": "PASS isorouter-core {\"steps\":[\"direct route: Home/Books, Back/Forward, held route superseded, missing route, retired listeners and fresh owner\",\"Explicit opaque iframe fallback; full-size native run tested separately\"],\"network\":7,\"strictCSP\":true,\"viewport320\":true,\"noJS\":true,\"downloads\":\"exact four\",\"notices\":true,\"external\":0,\"pageErrors\":0}",
+    "receiptSha256": "aa49f5b897071b1c3b4218e4453064736a78e813dead8043833f28edbb21a03e",
+    "recordedChecks": "PASS isorouter-core built guide {\"sandboxAttribute\":null,\"direct\":\"direct route: Home/Books, Back/Forward, held route superseded, missing route, retired listeners and fresh owner\",\"embedded\":\"Explicit embedded full-size fallback; full-size native run tested separately\",\"lazy\":true,\"closeAndReopen\":true,\"downloads\":\"exact\",\"noJS\":true,\"viewport320\":true,\"explicitStrictRunProfile\":true,\"externalRunRequests\":0}; exact standalone build and mounted initial UI; Chromium 158",
     "sourceSetSha256": "25df2a4dcf2c33f402228c772eb4b81452c0c8ba6902afccea3989078db2b4b0",
-    "runTreeSha256": "a668ebf0560f5981bb9d51835acaee668e20f60c393bc3ef58d5918e733c8958"
+    "runTreeSha256": "90614f25c33f3034d48d6409a5f44c6afe01cb4f96b8bb13fc85491288701026"
   },
   "wayfinder": {
-    "receiptSha256": "1a9b7d50c2722ab8608db6048a73febcba7580a4ecc96c90f55db64995b91d57",
-    "recordedChecks": "PASS wayfinder actual direct incoming hash Books/unknown, reload, back/forward, delayed stale route, retirement/remount, opaque local memory; Back tested, Forward explicitly unsupported; exact built same-origin/direct, source/noJS/notice checks; Chromium 158",
+    "receiptSha256": "a4b2424614fcdc3774688ad9352371dba5b0a32479521120fe2de472682e9c12",
+    "recordedChecks": "PASS wayfinder built guide {\"sandboxAttribute\":null,\"direct\":\"direct route: Home/Books, Back/Forward, held route superseded, missing route, retired listeners and fresh owner\",\"embedded\":\"in-frame route: Home/Books, Back (Forward explicitly unsupported), held route superseded, missing route, retired listeners and fresh owner\",\"lazy\":true,\"closeAndReopen\":true,\"downloads\":\"exact\",\"noJS\":true,\"viewport320\":true,\"explicitStrictRunProfile\":true,\"externalRunRequests\":0}; exact standalone build and mounted initial UI; Chromium 158",
     "sourceSetSha256": "ae7a1efa0fc8595552ed2068c6564684b607dd9d53e9aa7b13526aa133aecf2f",
-    "runTreeSha256": "b7c1a359c9e072d7636cb0df95013869f6feb5832af4ad7dc5bbe052d973be1b"
+    "runTreeSha256": "cd4e97c4763325d7141b63bc65c7daa05a6270271add650ec6cf2d8ef1edda3c"
   },
   "jquery": {
     "receiptSha256": "d149cdc40cb3d609d5b8eb424900b4cd10f2d4bc60c17a7254bbe0f096bbdcd9",

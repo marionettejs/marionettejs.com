@@ -1,9 +1,15 @@
 import { runnableExampleIds } from '../content/ecosystem-examples.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { normalizeReceipts } from '../scripts/normalize-ecosystem-receipts.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { runnableEvidence } from '../content/ecosystem-runnable-evidence.mjs';
+import receipts from '../content/ecosystem-runnable-evidence.json' with {type:'json'};
+import receiptRecords from '../content/ecosystem-runnable-receipts.json' with {type:'json'};
+import { verifyReceiptClaim, receiptRecordDigest } from '../content/ecosystem-receipt-contract.mjs';
 import { createHash } from 'node:crypto';
 import entries from '../content/ecosystem.json' with { type: 'json' };
 import { ecosystem, catalogJson } from '../content/ecosystem.mjs';
@@ -103,7 +109,7 @@ test('runnable evidence is distinct from directory and guide evidence', () => {
     assert.equal(v.kind, 'browser-tested-example');
     assert.ok(v.runtimeText || v.declaredSourceDependencies);
     assert.match(v.recordedChecks, /^PASS /);
-    for (const digest of [v.qualificationReceiptSha256, v.sourceSetSha256, v.runTreeSha256, runnable.notices.sha256])
+    for (const digest of [v.qualificationReceiptSha256, v.qualificationRecordSha256, v.sourceSetSha256, v.runTreeSha256, runnable.notices.sha256])
       assert.match(digest, /^[a-f0-9]{64}$/);
     assert.ok(runnable.sourceFiles.every(file => file.url.startsWith('/ecosystem/') && /^[a-f0-9]{64}$/.test(file.sha256)));
     const md = ecosystemDetailMarkdown.find(guide => guide.url === item.markdownUrl).body;
@@ -138,4 +144,42 @@ test('an altered runnable source or bundle cannot inherit an older browser PASS'
   const bundles = readdirSync(new URL('../site'+grid.runUrl+'assets/', import.meta.url)).filter(name => /^index-.*\.js$/.test(name));
   assert.equal(bundles.length, 1, 'qualify mutation against actual current bundle');
   assert.throws(() => runnableEvidence('ag-grid',gridExample,gridSources,mutate('/assets/'+bundles[0])),/Unqualified runnable artifact changes/);
+});
+
+
+test('normalized historical receipt binds each scope and exact artifact claim, without publishing raw logs',()=>{
+  const actualIds=[];
+  for(const [source,record] of Object.entries(receiptRecords)) {
+    assert.equal(record.sourceReceiptSha256,source);
+    assert.equal(receiptRecordDigest(record),record.recordSha256);
+    for(const id of Object.keys(record.claims)) {actualIds.push(id);assert.equal(verifyReceiptClaim(id,receipts[id],receiptRecords),record.recordSha256);}
+  }
+  assert.deepEqual(actualIds.sort(),Object.keys(receipts).sort());
+  const id='flowbite',raw=receipts[id],source=raw.receiptSha256;
+  for(const field of ['sourceSetSha256','runTreeSha256','recordedChecks']) {
+    assert.throws(()=>verifyReceiptClaim(id,{...raw,[field]:field==='recordedChecks'?raw.recordedChecks+' Changed scope.':'0'.repeat(64)},receiptRecords),/Browser receipt claim differs/);
+  }
+  const changed=structuredClone(receiptRecords);changed[source].excerpts[0]+=' Changed excerpt.';
+  assert.throws(()=>verifyReceiptClaim(id,raw,changed),/Missing or changed normalized browser receipt/);
+  const missing=structuredClone(receiptRecords);delete missing[source];
+  assert.throws(()=>verifyReceiptClaim(id,raw,missing),/Missing or changed normalized browser receipt/);
+  const wrong=structuredClone(receiptRecords);delete wrong[source].claims[id];wrong[source].recordSha256=receiptRecordDigest(wrong[source]);
+  assert.throws(()=>verifyReceiptClaim(id,raw,wrong),/Browser receipt claim differs/);
+});
+
+
+test('receipt normalization uses actual hash-matching inputs, filters private paths, and is deterministic',async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'receipt-normalization-'));t.after(()=>rm(dir,{recursive:true,force:true}));
+  // Synthetic unit fixture only: test the normalization contract, not browser coverage.
+  const payload='PASS sample actual control\nPASS local path /tmp/example-folder/result.log\n';
+  const receipt={receiptSha256:sha(payload),recordedChecks:'PASS sample actual control',sourceSetSha256:'a'.repeat(64),runTreeSha256:'b'.repeat(64)};
+  const file=join(dir,receipt.receiptSha256+'.txt');await writeFile(file,payload);
+  const records=await normalizeReceipts({sample:receipt},dir);
+  assert.deepEqual(records[receipt.receiptSha256].excerpts,['PASS sample actual control']);
+  assert.deepEqual(await normalizeReceipts({sample:receipt},dir),records);
+  const changed=structuredClone(records);changed[receipt.receiptSha256].excerpts.push('PASS /tmp/example-folder/result.log');
+  changed[receipt.receiptSha256].recordSha256=receiptRecordDigest(changed[receipt.receiptSha256]);
+  assert.throws(()=>verifyReceiptClaim('sample',receipt,changed),/Missing or changed normalized browser receipt/);
+  await writeFile(file,payload+'Different byte');
+  await assert.rejects(normalizeReceipts({sample:receipt},dir),/Historical receipt bytes differ/);
 });

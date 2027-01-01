@@ -26,7 +26,7 @@ const List = View.extend({
             const active = expanded.has(row.id);
             return html`<div class="row" data-index=${item.index} data-row-id=${row.id}
               style=${'height:' + (36 + 8 * (row.index % 3) + (active ? 56 : 0)) + 'px;transform:translateY(' + item.start + 'px)'}>
-                <button type="button" data-toggle aria-expanded=${String(active)}>${active ? '−' : '+'}</button>
+                <button type="button" data-toggle aria-label=${(active ? 'Collapse' : 'Expand') + ' row ' + (row.index + 1)} aria-expanded=${String(active)}>${active ? '−' : '+'}</button>
                 <span>Row ${row.index + 1}</span>
                 ${active ? html`<p>Extra detail, measured by the virtualizer.</p>` : ''}
               </div>`;

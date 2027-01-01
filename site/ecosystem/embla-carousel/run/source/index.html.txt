@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 </head>
 <body><main>
-  <nav aria-label="Example navigation"><a href="/ecosystem/embla-carousel/">Back to the guide</a> · <a href="./licenses.txt">Third-party notices</a></nav>
+  <nav aria-label="Example navigation"><a href="https://marionettejs.com/ecosystem/embla-carousel/">Back to the guide</a> · <a href="https://marionettejs.com/ecosystem/embla-carousel/run/licenses.txt">Third-party notices</a></nav>
   <noscript><p>Enable JavaScript to interact. The guide contains the source and instructions.</p></noscript>
   <h1>Postcards from nowhere</h1><p>Flip through three imaginary destinations using Embla and View-owned navigation.</p>
   <div class="controls"><button id="mount" type="button" disabled>Mount</button><button id="destroy" type="button" disabled>Destroy</button></div>

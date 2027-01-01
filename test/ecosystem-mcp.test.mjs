@@ -11,7 +11,7 @@ import { createEcosystemIndex } from '../content/ecosystem-index.mjs';
 import { loadEcosystemSnapshot } from '../mcp/ecosystem-load.mjs';
 import { createEcosystemSnapshot, verifyEcosystemSnapshot } from '../mcp/ecosystem-integrity.mjs';
 import { createEcosystemSupport } from '../mcp/ecosystem.mjs';
-import { verifyEcosystemPublication } from '../scripts/verify-ecosystem.mjs';
+import { verifyEcosystemPublication, readCanonical } from '../scripts/verify-ecosystem.mjs';
 import { writeEcosystemArtifacts } from '../scripts/write-ecosystem-artifacts.mjs';
 const hash=value=>createHash('sha256').update(value).digest('hex'),copy=obj=>JSON.parse(JSON.stringify(obj));
 const snapshot=loadEcosystemSnapshot(),index=verifyEcosystemSnapshot(snapshot);
@@ -114,8 +114,8 @@ test('new routing and jQuery examples retain narrow direct and embedded browser 
     assert.match(guide.runnableExample.verification.recordedChecks,new RegExp('^PASS '+id+' '));
   }
   const native=index.guide('isorouter-core');
-  assert.match(native.runnableExample.verification.scopeText,/opaque sandbox intentionally shows a disabled full-size fallback/);
-  assert.match(native.runnableExample.verification.recordedChecks,/Explicit opaque iframe fallback/);
+  assert.match(native.runnableExample.verification.scopeText,/embedded example intentionally shows a disabled full-size fallback/);
+  assert.match(native.runnableExample.verification.recordedChecks,/Explicit (?:opaque iframe|embedded full-size) fallback/);
   const wayfinder=index.guide('wayfinder');
   assert.match(wayfinder.runnableExample.verification.scopeText,/Forward intentionally disabled in memory mode/);
   assert.match(wayfinder.runnableExample.verification.recordedChecks,/Forward explicitly unsupported/);
@@ -149,6 +149,9 @@ test('catalog-only and guide-only changes advance independent digest and artifac
   const emitted=await writeEcosystemArtifacts(dir,catalogJson,ecosystemDetailMarkdown);
   assert.deepEqual(emitted.provenance,snapshot.provenance);
   assert.equal(hash(await readFile(resolve(dir,'ecosystem/catalog.json'))),snapshot.provenance.catalogSha256);
+  const reordered=Object.fromEntries(Object.entries(catalogJson).reverse());
+  assert.deepEqual(reordered,catalogJson);
+  assert.notEqual(createEcosystemSnapshot(reordered,ecosystemDetailMarkdown).provenance.catalogSha256,snapshot.provenance.catalogSha256,'digest identifies exact served serialization, not semantic JSON');
   assert.deepEqual(JSON.parse(await readFile(resolve(dir,'ecosystem/revision.json'),'utf8')),snapshot.provenance);
   const markdown=await readFile(resolve(dir,'ecosystem/index.md'),'utf8');
   assert.ok(markdown.includes('[Machine-readable catalog]'));assert.equal(markdown.split('\n').filter(line=>line.startsWith('- ')).length,index.summary().categories.reduce((n,cat)=>n+cat.count,0));
@@ -181,9 +184,14 @@ test('registration callbacks use actual Zod, revision-bound read-only pages and 
 });
 test('fixed-reader postdeploy proof distinguishes stale Pages, stale Worker and mismatched deployed bytes',async()=>{
  const guide=index.guide('zag'),mcpGuide={...guide,markdownUrl:'https://marionettejs.com'+guide.markdownUrl},mcpResource={provenance:snapshot.provenance};
- const fixed=new Map([['/ecosystem/revision.json',JSON.stringify(snapshot.provenance)],['/ecosystem/catalog.json',JSON.stringify(catalogJson,null,2)+'\n'],['/ecosystem/zag/guide.md',guide.markdown]]);
- const read=async path=>{assert.ok(fixed.has(path));return fixed.get(path);};
- assert.equal((await verifyEcosystemPublication(snapshot,mcpResource,mcpGuide,read)).corpusSha256,revision);
+ const fixed=new Map([['/ecosystem/revision.json',JSON.stringify(snapshot.provenance)],['/ecosystem/catalog.json',JSON.stringify(catalogJson,null,2)+'\n'],...snapshot.guides.map(({url,body})=>[url,body])]);
+ const visited=new Set(); let active=0,peak=0;
+ const read=async path=>{assert.ok(fixed.has(path));visited.add(path);peak=Math.max(peak,++active);await new Promise(r=>setImmediate(r));active--;return fixed.get(path);};
+ const published=await verifyEcosystemPublication(snapshot,mcpResource,mcpGuide,read);
+ assert.equal(published.corpusSha256,revision);assert.equal(published.guidesVerified,snapshot.guides.length);
+ assert.deepEqual([...visited].sort(),[...fixed.keys()].sort());assert.ok(peak<=8&&peak>1);
+ const different=snapshot.guides.find(x=>x.url!=='/ecosystem/zag/guide.md').url;
+ await assert.rejects(verifyEcosystemPublication(snapshot,mcpResource,mcpGuide,async path=>path===different?'stale guide':read(path)),/Deployed canonical guide bytes differ/);
  const changed=copy(catalogJson);changed.entries[0].description+='Updated';
  const newer=createEcosystemSnapshot(changed,ecosystemDetailMarkdown);
  const readNew=async path=>path==='/ecosystem/revision.json'?JSON.stringify(newer.provenance):fixed.get(path);
@@ -191,4 +199,22 @@ test('fixed-reader postdeploy proof distinguishes stale Pages, stale Worker and 
  await assert.rejects(verifyEcosystemPublication(newer,{provenance:newer.provenance},mcpGuide,read),/Pages ecosystem revision differs/);
  await assert.rejects(verifyEcosystemPublication(snapshot,mcpResource,mcpGuide,async path=>path==='/ecosystem/catalog.json'?'wrong':read(path)),/catalog bytes differ/);
  await assert.rejects(verifyEcosystemPublication(snapshot,mcpResource,mcpGuide,async path=>path==='/ecosystem/zag/guide.md'?'wrong':read(path)),/guide bytes differ/);
+});
+
+
+test('canonical publication reader requires the served MIME type and has a bounded read deadline', async () => {
+  const bytes=Buffer.from('Example guide 내용\n');
+  const correct=async (url,options)=>{assert.equal(url,'https://marionettejs.com/ecosystem/zag/guide.md');assert.equal(options.redirect,'error');return new Response(bytes,{headers:{'content-type':'text/markdown; charset=utf-8'}});};
+  assert.deepEqual(await readCanonical('/ecosystem/zag/guide.md',{fetcher:correct}),bytes);
+  await assert.rejects(readCanonical('/ecosystem/zag/guide.md',{fetcher:async()=>new Response(bytes,{headers:{'content-type':'text/plain'}})}),/Deployed content type differs/);
+  await assert.rejects(readCanonical('/ecosystem/catalog.json',{fetcher:async()=>new Response('{}',{headers:{'content-type':'text/html'}})}),/Deployed content type differs/);
+  // An ordinary unavailable response honors the same signal as native fetch.
+  const stalled=async (_, {signal})=>new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}));
+  const keepAlive=setTimeout(()=>{},100);
+  try { await assert.rejects(readCanonical('/ecosystem/catalog.json',{fetcher:stalled,timeout:10}),{name:'TimeoutError'}); }
+  finally {clearTimeout(keepAlive);}
+  const readBody=async (_, {signal})=>new Response(new ReadableStream({start(controller){controller.enqueue(bytes);signal.addEventListener('abort',()=>controller.error(signal.reason),{once:true});}}),{headers:{'content-type':'text/markdown'}});
+  const keepBody=setTimeout(()=>{},100);
+  try { await assert.rejects(readCanonical('/ecosystem/zag/guide.md',{fetcher:readBody,timeout:10}),{name:'TimeoutError'}); }
+  finally {clearTimeout(keepBody);}
 });
