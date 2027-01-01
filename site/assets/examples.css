@@ -74,12 +74,6 @@
 .example-source .source-editor textarea::selection { color:transparent; background:#9abafa55; }
 .source-editor-highlight { pointer-events:none; overflow:hidden; color:#d7e6dc; padding-right:40px; padding-bottom:40px; }
 .source-editor-highlight code { padding:0; margin:0; background:none; font:inherit; white-space:inherit; color:inherit; }
-.source-editor .syntax-keyword { color:#cfabff; }
-.source-editor .syntax-string { color:#badb9a; }
-.source-editor .syntax-number { color:#f4c17e; }
-.source-editor .syntax-comment { color:#91a1b5; }
-.source-editor .syntax-name { color:#9fd9ed; }
-.source-editor .syntax-punctuation { color:#d5dce5; }
 @media(max-width:600px) { .source-editor-toolbar select { flex-basis:100%; } .source-editor-position { margin-left:auto; } .source-editor-viewport { height:420px; } }
 @media(forced-colors:active) { .source-editor-highlight { display:none; } .example-source .source-editor textarea { color:CanvasText; caret-color:CanvasText; background:Canvas; } .example-source .source-editor textarea::selection { color:HighlightText; background:Highlight; } }
 .flagship { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:center; gap:0; margin:0 0 72px; border:1px solid #6d4a43; border-radius:10px; overflow:hidden; background:#1b1c20; color:var(--ink); text-decoration:none; }

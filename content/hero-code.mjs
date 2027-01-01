@@ -1,7 +1,8 @@
 import { codeTabs, initialCodePanels, isFocusedCodeLine } from '../site/assets/hero-code.js';
 import { escapeHtml as escape } from '../scripts/html.mjs';
+import { javascriptParts, colorMarkup } from '../site/assets/code-colors.js';
 
-const line = (text, classes = '', attributes = '') => `<span class="hero-code-line ${classes}"${attributes}>${escape(text)}</span>`;
+const line = (text, classes = '', attributes = '') => `<span class="hero-code-line ${classes}"${attributes}>${colorMarkup(javascriptParts(text))}</span>`;
 function sketch(frame) {
   const blank = '<span class="hero-code-line hero-code-blank" aria-hidden="true"></span>';
   return (frame.source.before ? line(frame.source.before, 'hero-code-muted') + blank : '') + frame.source.methods.map(method =>

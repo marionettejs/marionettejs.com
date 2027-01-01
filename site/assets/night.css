@@ -734,3 +734,14 @@ body { -webkit-font-smoothing:antialiased; }
  .site-footer .motion-toggle { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
  .night-closing h2 { overflow-wrap:anywhere; }
 }
+
+/* Shared, restrained syntax palette for the docs, homepage and source editor. */
+.hero-code-source .syntax-keyword,.docs-prose pre .syntax-keyword,.source-editor-highlight .syntax-keyword { color:#91baff; }
+.hero-code-source .syntax-string,.docs-prose pre .syntax-string,.source-editor-highlight .syntax-string { color:#b4dfa0; }
+.hero-code-source .syntax-number,.docs-prose pre .syntax-number,.source-editor-highlight .syntax-number { color:#edc18e; }
+.hero-code-source .syntax-comment,.docs-prose pre .syntax-comment,.source-editor-highlight .syntax-comment { color:#9ba6b8; }
+.hero-code-source .syntax-builtin,.docs-prose pre .syntax-builtin,.source-editor-highlight .syntax-builtin,.source-editor-highlight .syntax-name { color:#8ddce5; }
+.hero-code-source .syntax-operator,.docs-prose pre .syntax-operator,.source-editor-highlight .syntax-operator,.source-editor-highlight .syntax-punctuation { color:#bccbed; }
+@media(forced-colors:active) {
+ .hero-code-source span[class^="syntax-"],.docs-prose pre span[class^="syntax-"] { color:CanvasText; }
+}

@@ -1,12 +1,15 @@
 // The homepage is a small Application with independently owned interactions.
 import { Application, View, CollectionView, html, Model, Collection, DataApi, setDataApi } from './demo-setup.js';
+import { javascriptParts } from './code-colors.js';
 import { startup, startupSource, interactionSource, listSource, ideaSource, sentenceEventsSource, codeTabs, initialCodePanels, isFocusedCodeLine } from './hero-code.js';
 
 // Configure the optional hero's observable data adapter once at its entry.
 setDataApi(DataApi);
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const codeSketch = frame => html`${frame.source.before ? html`<span class="hero-code-line hero-code-muted">${frame.source.before}</span><span class="hero-code-line hero-code-blank" aria-hidden="true"></span>` : null}${frame.source.methods.map(({ name, lines, label }) => html`${label ? html`<span class="hero-code-line hero-code-muted">${label}</span>` : null}<span class="hero-code-method" data-active=${name === frame.active}>${lines.map(line => html`<span class="hero-code-line" data-focus=${isFocusedCodeLine(name, frame.active, line)}>${line}</span>`)}</span><span class="hero-code-line hero-code-blank" aria-hidden="true"></span>`)}${frame.source.after ? html`<span class="hero-code-line hero-code-muted">${frame.source.after}</span>` : null}`;
+const paintCode = source => javascriptParts(source).map(({ type, text }) =>
+  type ? html`<span class=${'syntax-' + type}>${text}</span>` : text);
+const codeSketch = frame => html`${frame.source.before ? html`<span class="hero-code-line hero-code-muted">${paintCode(frame.source.before)}</span><span class="hero-code-line hero-code-blank" aria-hidden="true"></span>` : null}${frame.source.methods.map(({ name, lines, label }) => html`${label ? html`<span class="hero-code-line hero-code-muted">${paintCode(label)}</span>` : null}<span class="hero-code-method" data-active=${name === frame.active}>${lines.map(line => html`<span class="hero-code-line" data-focus=${isFocusedCodeLine(name, frame.active, line)}>${paintCode(line)}</span>`)}</span><span class="hero-code-line hero-code-blank" aria-hidden="true"></span>`)}${frame.source.after ? html`<span class="hero-code-line hero-code-muted">${paintCode(frame.source.after)}</span>` : null}`;
 
 const CodeTrace = View.extend({
   className: 'hero-code',
