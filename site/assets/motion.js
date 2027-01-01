@@ -128,10 +128,6 @@ function render() {
   }
   rig?.style.setProperty('--rig-tilt', `${off ? 0 : pointerX * 10}deg`);
   rig?.style.setProperty('--rig-y', `${off ? 0 : pointerY * 6}px`);
-  if (scene) {
-    const sceneBox = scene.getBoundingClientRect();
-    scene.style.setProperty('--scene-lift', `${off ? 0 : Math.max(-12, Math.min(12, (innerHeight / 2 - sceneBox.top) * .04))}px`);
-  }
   let starTilt = 0;
   let starPresence = 0;
   if (!off && finePointer.matches && innerWidth > 760 && invitationPointer) {

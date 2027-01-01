@@ -43,6 +43,17 @@ try {
     assert.equal(await page.locator('[data-phase="2"][type="button"]').getAttribute('aria-pressed'), 'true');
     await page.locator('[data-phase="0"][type="button"]').click();
     assert.match(await page.locator('#lifecycle-events').innerText(), /NotesView: attach/);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('[data-phase="1"][type="button"]').click();
+    assert.equal(await page.locator('#lifecycle').evaluate(el => {
+      const scene = el.querySelector('.ownership-scene').getBoundingClientRect();
+      const card = el.querySelector('.diagram-view').getBoundingClientRect();
+      const receipt = el.querySelector('.exit-receipt').getBoundingClientRect();
+      const status = el.querySelector('.story-status').getBoundingClientRect();
+      return card.bottom < receipt.top && receipt.bottom <= scene.bottom &&
+        scene.bottom < status.top && document.body.scrollWidth <= innerWidth;
+    }), true, 'The narrow lifecycle stage and status stay separate and readable');
+    await page.setViewportSize({ width: 1440, height: 1000 });
     console.log('PASS homepage retained controls and Why real lifecycle replacement, legacy anchor, reduced motion and announcements');
 
     await page.goto(base + '/demos/#list-detail');
