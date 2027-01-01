@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { newPageWithStubbedContext7 } from './stub-context7-widget.mjs';
 import { builtSite } from './built-site.mjs';
 import { mkdir } from 'node:fs/promises';
 const { base, close } = await builtSite();
@@ -7,7 +8,7 @@ let browser;
 try {
   browser = await chromium.launch({ headless: true });
   await mkdir('output/playwright', { recursive: true });
- const page = await browser.newPage(); const errors = [];
+ const page = await newPageWithStubbedContext7(browser); const errors = [];
  page.on('pageerror', error => errors.push(error.message));
  await page.emulateMedia({ reducedMotion: 'reduce' });
  const inspect = () => page.evaluate(() => window.MarionetteHero.inspect());

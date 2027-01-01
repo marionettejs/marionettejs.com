@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFile, mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
+import { newPageWithStubbedContext7 } from './stub-context7-widget.mjs';
 import { builtSite } from './built-site.mjs';
 import AdmZip from 'adm-zip';
 import { recipes, recipeRuntime } from '../../site/assets/playground-recipes.js';
@@ -15,7 +16,7 @@ const license = await readFile('site/vendor/DEMOS-LICENSE.txt', 'utf8');
 let browser;
 try {
   browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+  const page = await newPageWithStubbedContext7(browser, { viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await mkdir('output/playwright', { recursive: true });
@@ -219,7 +220,7 @@ try {
   }
   // Execute actual ZIP modules and generated CodePen panels, including source excerpts.
   const literal = '<img src=x onerror="window.injected=true"> & "\'';
-  const exportPage = await browser.newPage();
+  const exportPage = await newPageWithStubbedContext7(browser);
   exportPage.on('pageerror', error => errors.push(error.message));
   for (const recipe of recipes) {
     const files = { ...recipe.sourceFiles };

@@ -7,6 +7,7 @@ import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import AdmZip from 'adm-zip';
 import { chromium } from 'playwright';
+import { newPageWithStubbedContext7 } from './stub-context7-widget.mjs';
 import { recipes, recipeRuntime } from '../../site/assets/playground-recipes.js';
 import { starter } from '../../site/assets/playground-runtime.js';
 import { runnerDocument } from '../../site/assets/playground-runtime.js';
@@ -16,7 +17,7 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const { base, close } = await staticServer({ root, types });
 const browser = await chromium.launch({ headless: true, args: ['--enable-experimental-web-platform-features'] });
 try {
-  const failedHero = await browser.newPage();
+  const failedHero = await newPageWithStubbedContext7(browser);
   const fallbackErrors = [];
   failedHero.on('pageerror', error => fallbackErrors.push(error.message));
   await failedHero.route('**/assets/hero.js*', route => route.abort());
@@ -31,7 +32,7 @@ try {
   assert.deepEqual(fallbackErrors, []);
   await failedHero.close();
   console.log('PASS hero module failure: readable homepage fallback, working motion control and independent Backstage');
-  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  const page = await newPageWithStubbedContext7(browser, { reducedMotion: 'reduce' });
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.goto(`${base}/#playground`);
@@ -175,7 +176,7 @@ const VictoryList =`);
   console.log('PASS personal negative controls: handler-only rendering and unowned DOM listener rejected');
 
   execFileSync(process.execPath, ['test/browser/playground-ownership.mjs']);
-  const ownershipPage = await browser.newPage();
+  const ownershipPage = await newPageWithStubbedContext7(browser);
   await ownershipPage.goto(`${base}/_ownership-check.html`);
   await ownershipPage.frameLocator('iframe').locator('#run-ownership-checks').click();
   await ownershipPage.frameLocator('iframe').locator('#ownership-result').filter({ hasText: '18 BROWSER CHECKS PASSED' }).waitFor({ timeout: 10000 }).catch(async error => {
@@ -205,7 +206,7 @@ const VictoryList =`);
   await page.setViewportSize({ width: 1280, height: 720 });
   console.log('PASS Backstage: personal app only, successful-run exports, mobile layout');
 
-  const galleryPage = await browser.newPage({ reducedMotion: 'reduce' });
+  const galleryPage = await newPageWithStubbedContext7(browser, { reducedMotion: 'reduce' });
   await galleryPage.goto(`${base}/`);
   assert.equal(await galleryPage.locator('.home-demo-cards a').count(), 3);
   assert.equal(await galleryPage.locator('.home-demo-cards a[href="/demos/#mission-control"] strong').innerText(), 'CHEESE PATROL');
@@ -472,7 +473,7 @@ const VictoryList =`);
   await mkdir(exportDirectory, { recursive: true });
   new AdmZip(await download.path()).extractAllTo(exportDirectory, true);
   assert.match(await readFile(resolve(exportDirectory, 'app.js'), 'utf8'), /import \{ Radio \} from '\.\/radio-view.js'/);
-  const exported = await browser.newPage();
+  const exported = await newPageWithStubbedContext7(browser);
   await exported.goto(`${base}/downloaded-project/`);
   await exported.locator('#replace-widget').click();
   await exported.locator('#broadcast-radio').click();
@@ -534,7 +535,7 @@ const VictoryList =`);
     const pen = await galleryPage.evaluate(() => window.capturedPen);
     assert.equal(pen.title, recipe.title);
     assert.deepEqual(JSON.parse(pen.html.match(/<script[^>]*>([\s\S]*)<\/script>/)[1]).project.entry, 'main.js');
-    const penPage = await browser.newPage();
+    const penPage = await newPageWithStubbedContext7(browser);
     await penPage.setContent(pen.html);
     await penPage.addStyleTag({ content: pen.css });
     await penPage.addScriptTag({ content: pen.js });
@@ -851,7 +852,7 @@ export function increment() { count += amount; }`,
     'delayed.js': 'export const ready = true;',
     'resumed.js': 'export const resumed = true;',
   }});
-  const linkingPage = await browser.newPage();
+  const linkingPage = await newPageWithStubbedContext7(browser);
   await linkingPage.setContent('<iframe sandbox="allow-scripts"></iframe>');
   const vendorForLinking = await readFile(resolve(root, 'vendor/demos.js'), 'utf8');
   await linkingPage.locator('iframe').evaluate((iframe, doc) => { iframe.srcdoc = doc; }, runnerDocument({ ...nativeProject, vendor: vendorForLinking, token: 'abcd-1234', standalone: true }));

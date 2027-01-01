@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { newsPosts } from '../../content/news.mjs';
 
 // Verify only our shared page integration, never the third-party app or a live chat.
 export async function checkContext7Widget({ browser, base }) {
@@ -7,7 +8,7 @@ export async function checkContext7Widget({ browser, base }) {
   const selector = 'script[src="https://context7.com/widget.js"]';
   const ordinary = [
     '/', '/why/', '/docs/', '/ecosystem/', '/ecosystem/zag/', '/demos/',
-    '/news/', '/news/the-ecosystem-was-already-there/', '/privacy/', '/thanks/',
+    '/news/', ...newsPosts.map(post => post.path), '/privacy/', '/thanks/',
     '/case-studies/', '/404.html'
   ];
   const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
@@ -46,7 +47,8 @@ export async function checkContext7Widget({ browser, base }) {
     }
     const before = requests.length;
     for (const path of ['/ecosystem/zag/run/', '/zh-CN/news/react-show-your-work/']) {
-      await page.goto(base+path);
+      const response = await page.goto(base+path);
+      assert.equal(response.status(),200,path);
       assert.equal(await page.locator(selector).count(),0,path);
     }
     assert.equal(requests.length,before);
@@ -60,7 +62,7 @@ export async function checkContext7Widget({ browser, base }) {
     assert.deepEqual(requests.slice(before),['/ecosystem/zag/']);
     assert.deepEqual(foreign,[]);
     assert.deepEqual(errors,[]);
-    console.log('PASS shared Context7 widget: all 12 representative public pages, one script each, standalone and guide iframe excluded; no external requests or script errors.');
+    console.log(`PASS shared Context7 widget: all ${ordinary.length} representative public pages, one script each, standalone and guide iframe excluded; no external requests or script errors.`);
   } finally {
     await context.close();
   }
