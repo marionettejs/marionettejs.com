@@ -1,0 +1,24 @@
+.github/workflows/deploy.yml
+  h_0f06c286dda36f 69-70
+content/ecosystem-receipt-contract.mjs
+  h_0f06c286dda36f 10
+scripts/verify-ecosystem.mjs
+  h_0f06c286dda36f 3-10,17,19-20,41-42,45,63
+scripts/verify-mcp.mjs
+  h_0f06c286dda36f 2,10-11,107,238
+test/ecosystem-mcp.test.mjs
+  h_0f06c286dda36f 14,193-202,219-224
+test/ecosystem-recipes.test.mjs
+  h_0f06c286dda36f 12,174-182
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e9c4c6e48232d2f31ea6155cd88ae58cf78e5685",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
