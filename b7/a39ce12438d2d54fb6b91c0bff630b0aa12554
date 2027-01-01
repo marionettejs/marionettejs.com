@@ -1,0 +1,23 @@
+content/pages.mjs
+  s_098636fa0c962b::t_afe493a5d973e1 21
+site/assets/motion.js
+  s_098636fa0c962b::t_60e5e2d675e325 6,116,121-135,140-142
+site/assets/night.css
+  s_098636fa0c962b::t_76929d1d0ed74e 134-135,287,616
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b7a39ce12438d2d54fb6b91c0bff630b0aa12554",
+  "prompts": {},
+  "sessions": {
+    "s_098636fa0c962b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0702a-0e3f-78c3-af1f-c71d8900f7fb",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
