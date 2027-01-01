@@ -1,0 +1,460 @@
+.github/workflows/deploy.yml
+  h_0f06c286dda36f 71
+README.md
+  h_0f06c286dda36f 538-548
+content/ecosystem-additional-guides.json
+  h_0f06c286dda36f 10,23,2068,2271,2795,2803,2825,3042,3050,3254,3262,4104,4111-4112,4117,4135,4813
+content/ecosystem-examples.mjs
+  h_0f06c286dda36f 55,525-526,720,905,968,972,988
+content/ecosystem-index.mjs
+  h_0f06c286dda36f 43
+content/ecosystem-receipt-contract.mjs
+  h_0f06c286dda36f 1-28
+content/ecosystem-runnable-evidence.json
+  h_0f06c286dda36f 3-5,9-12,15-18,21-24,27-30,33-36,39-42,45-48,51-54,57-60,63-66,69-72,75-77,81-84,87-90,93-96,99-102,105-108,111-114,117-120,123-126,129-132,135-138,141-144,147-150,153-156,159-162,165-168,171-174,177-180,183-186,189-191,195-197,201-203,207-209,213-215,219-221,225-228,231-234,237-240,243-246,249-252,255-258,261-264,267-270,273-276,279-282,285-288,291-294,297-300,303-306,309-312,315-318,321-324,327-330,333-336,339-342,345-348,351-354,357-360,363-366,369-372,375-378,381-384,387-390,393-396,399-402,405-406,408,411-412,414,417-420,423-426,429-432,435-438,441-444,447-450,453-456,459-462,465-466,468,471-472,474,477-478,480
+content/ecosystem-runnable-evidence.mjs
+  h_0f06c286dda36f 6-7,47,75,77
+content/ecosystem-runnable-receipts.json
+  h_0f06c286dda36f 1-892
+content/ecosystem.json
+  h_0f06c286dda36f 30,39
+mcp/ecosystem-integrity.mjs
+  h_0f06c286dda36f 7-8
+scripts/normalize-ecosystem-receipts.mjs
+  h_0f06c286dda36f 1-59
+scripts/verify-ecosystem.mjs
+  h_0f06c286dda36f 4-8,10,13-18,26,30,35-37,40,42-44,46-47,49-60
+scripts/verify-mcp.mjs
+  h_0f06c286dda36f 228
+site/assets/ecosystem-brands/NOTICE.txt
+  h_0f06c286dda36f 49-51
+site/ecosystem/a11y-dialog/run/index.html
+  h_0f06c286dda36f 2
+site/ecosystem/a11y-dialog/run/source/package.json.txt
+  h_0f06c286dda36f 19
+site/ecosystem/a11y-dialog/run/source/style.css.txt
+  h_0f06c286dda36f 2
+site/ecosystem/a11y-dialog/run/style.css
+  h_0f06c286dda36f 2
+site/ecosystem/ag-grid/run/assets/index-CpQOyMdA.js
+  h_0f06c286dda36f 2,6-7,9,15-16,19-21
+site/ecosystem/ag-grid/run/index.html
+  h_0f06c286dda36f 9
+site/ecosystem/ag-grid/run/licenses.txt
+  h_0f06c286dda36f 40-65
+site/ecosystem/ag-grid/run/source/index.html.txt
+  h_0f06c286dda36f 11
+site/ecosystem/ag-grid/run/source/index.js.txt
+  h_0f06c286dda36f 7,9,12-13,16,25,28
+site/ecosystem/ajv/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/ajv/run/licenses.json
+  h_0f06c286dda36f 6
+site/ecosystem/ajv/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/anime-js/run/index.html
+  h_0f06c286dda36f 2
+site/ecosystem/anime-js/run/source/package.json.txt
+  h_0f06c286dda36f 19
+site/ecosystem/apache-echarts/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/apache-echarts/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/apollo-client/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/apollo-client/run/licenses.json
+  h_0f06c286dda36f 12
+site/ecosystem/apollo-client/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/axe-core/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/axe-core/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/bootstrap/run/licenses.txt
+  h_0f06c286dda36f 40-65
+site/ecosystem/bootstrap/run/source/index.html.txt
+  h_0f06c286dda36f 10
+site/ecosystem/bulma/run/index.html
+  h_0f06c286dda36f 2
+site/ecosystem/bulma/run/licenses.txt
+  h_0f06c286dda36f 40-65
+site/ecosystem/bulma/run/source/index.html.txt
+  h_0f06c286dda36f 2,10
+site/ecosystem/chart-js/run/assets/demo.js
+  h_0f06c286dda36f 8
+site/ecosystem/chart-js/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/chart-js/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/chart-js/run/source/index.js.txt
+  h_0f06c286dda36f 15
+site/ecosystem/cropper-js/run/assets/demo.js
+  h_0f06c286dda36f 2,12-21
+site/ecosystem/cropper-js/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/cropper-js/run/licenses.json
+  h_0f06c286dda36f 78
+site/ecosystem/cropper-js/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/cropper-js/run/source/index.js.txt
+  h_0f06c286dda36f 8,19-35,43-48
+site/ecosystem/cropper-js/run/source/style.css.txt
+  h_0f06c286dda36f 37-38
+site/ecosystem/cropper-js/run/style.css
+  h_0f06c286dda36f 37-38
+site/ecosystem/cytoscape-js/run/assets/demo.js
+  h_0f06c286dda36f 325-332
+site/ecosystem/cytoscape-js/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/cytoscape-js/run/licenses.json
+  h_0f06c286dda36f 12
+site/ecosystem/cytoscape-js/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/cytoscape-js/run/source/index.js.txt
+  h_0f06c286dda36f 16-17,19-24,34,39,46,50-61
+site/ecosystem/cytoscape-js/run/source/style.css.txt
+  h_0f06c286dda36f 2-3
+site/ecosystem/cytoscape-js/run/style.css
+  h_0f06c286dda36f 2-3
+site/ecosystem/d3/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/d3/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/daisyui/run/licenses.txt
+  h_0f06c286dda36f 40-65
+site/ecosystem/daisyui/run/source/index.html.txt
+  h_0f06c286dda36f 10
+site/ecosystem/date-fns/run/assets/style-00561e0f1e31.css
+  h_0f06c286dda36f 11,28
+site/ecosystem/date-fns/run/index.html
+  h_0f06c286dda36f 2
+site/ecosystem/date-fns/run/source/index.html.txt
+  h_0f06c286dda36f 2
+site/ecosystem/date-fns/run/source/style.css.txt
+  h_0f06c286dda36f 11,28
+site/ecosystem/day-js/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/day-js/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/day-js/run/source/style.css.txt
+  h_0f06c286dda36f 11,28
+site/ecosystem/day-js/run/style.css
+  h_0f06c286dda36f 11,28
+site/ecosystem/dexie/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/dexie/run/licenses.json
+  h_0f06c286dda36f 6
+site/ecosystem/dexie/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/dompurify/run/assets/style-09e44c5f4751.css
+  h_0f06c286dda36f 11,28
+site/ecosystem/dompurify/run/index.html
+  h_0f06c286dda36f 5
+site/ecosystem/embla-carousel/run/licenses.txt
+  h_0f06c286dda36f 40-65
+site/ecosystem/embla-carousel/run/source/index.html.txt
+  h_0f06c286dda36f 11
+site/ecosystem/floating-ui/run/index.html
+  h_0f06c286dda36f 2
+site/ecosystem/floating-ui/run/licenses.json
+  h_0f06c286dda36f 24
+site/ecosystem/floating-ui/run/source/index.html.txt
+  h_0f06c286dda36f 2
+site/ecosystem/floating-ui/run/source/package.json.txt
+  h_0f06c286dda36f 19
+site/ecosystem/flowbite/run/licenses.txt
+  h_0f06c286dda36f 40-65
+site/ecosystem/flowbite/run/source/index.html.txt
+  h_0f06c286dda36f 10
+site/ecosystem/focus-trap/run/index.html
+  h_0f06c286dda36f 2
+site/ecosystem/focus-trap/run/source/package.json.txt
+  h_0f06c286dda36f 19
+site/ecosystem/fullcalendar/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/fullcalendar/run/licenses.json
+  h_0f06c286dda36f 18
+site/ecosystem/fullcalendar/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/fullcalendar/run/source/package.json.txt
+  h_0f06c286dda36f 12-13
+site/ecosystem/fuse-js/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/fuse-js/run/licenses.json
+  h_0f06c286dda36f 6
+site/ecosystem/fuse-js/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/gridstack/run/licenses.txt
+  h_0f06c286dda36f 40-65
+site/ecosystem/gridstack/run/source/index.html.txt
+  h_0f06c286dda36f 11
+site/ecosystem/i18next/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/i18next/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/idb/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/idb/run/licenses.json
+  h_0f06c286dda36f 6
+site/ecosystem/idb/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/interact-js/run/index.html
+  h_0f06c286dda36f 2
+site/ecosystem/interact-js/run/source/package.json.txt
+  h_0f06c286dda36f 19
+site/ecosystem/isorouter-core/run/licenses.txt
+  h_0f06c286dda36f 68-93
+site/ecosystem/ky/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/ky/run/licenses.json
+  h_0f06c286dda36f 12
+site/ecosystem/ky/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/leaflet/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/leaflet/run/licenses.json
+  h_0f06c286dda36f 12
+site/ecosystem/leaflet/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/lit-html/run/source/index.html.txt
+  h_0f06c286dda36f 11
+site/ecosystem/lit/run/licenses.txt
+  h_0f06c286dda36f 102-127
+site/ecosystem/lit/run/source/index.html.txt
+  h_0f06c286dda36f 9
+site/ecosystem/lucide/run/licenses.txt
+  h_0f06c286dda36f 40-65
+site/ecosystem/lucide/run/source/index.html.txt
+  h_0f06c286dda36f 9
+site/ecosystem/marionette/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/marionette/run/licenses.json
+  h_0f06c286dda36f 6
+site/ecosystem/marionette/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/mermaid/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/mermaid/run/licenses.json
+  h_0f06c286dda36f 234
+site/ecosystem/mermaid/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/mnjs-adapters/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/mnjs-adapters/run/licenses.txt
+  h_0f06c286dda36f 68-93
+site/ecosystem/mnjs-adapters/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/mnjs-data/run/index.html
+  h_0f06c286dda36f 3
+site/ecosystem/mnjs-data/run/licenses.json
+  h_0f06c286dda36f 12
+site/ecosystem/mnjs-data/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/mnjs-formkit/run/source/index.html.txt
+  h_0f06c286dda36f 9
+site/ecosystem/mnjs-html/run/index.html
+  h_0f06c286dda36f 3
+site/ecosystem/mnjs-html/run/licenses.json
+  h_0f06c286dda36f 6
+site/ecosystem/mnjs-html/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/mnjs-radio/run/index.html
+  h_0f06c286dda36f 3
+site/ecosystem/mnjs-radio/run/licenses.json
+  h_0f06c286dda36f 6
+site/ecosystem/mnjs-radio/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/mnjs-router/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/mnjs-router/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/mnjs-utils/run/index.html
+  h_0f06c286dda36f 3
+site/ecosystem/mnjs-utils/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/morphdom/run/source/index.html.txt
+  h_0f06c286dda36f 9
+site/ecosystem/motion/run/index.html
+  h_0f06c286dda36f 2
+site/ecosystem/motion/run/source/package.json.txt
+  h_0f06c286dda36f 19
+site/ecosystem/open-props/run/licenses.txt
+  h_0f06c286dda36f 40-65
+site/ecosystem/open-props/run/source/index.html.txt
+  h_0f06c286dda36f 10
+site/ecosystem/openlayers/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/openlayers/run/licenses.json
+  h_0f06c286dda36f 12
+site/ecosystem/openlayers/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/pdf-js/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/pragmatic-drag-and-drop/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/pragmatic-drag-and-drop/run/licenses.json
+  h_0f06c286dda36f 24
+site/ecosystem/pragmatic-drag-and-drop/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/quill/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/quill/run/licenses.json
+  h_0f06c286dda36f 12
+site/ecosystem/quill/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/radix-colors/run/licenses.txt
+  h_0f06c286dda36f 40-65
+site/ecosystem/radix-colors/run/source/index.html.txt
+  h_0f06c286dda36f 10
+site/ecosystem/recipes/examples/cally/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/recipes/examples/choices-js/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/recipes/examples/dompurify/index.html.txt
+  h_0f06c286dda36f 5
+site/ecosystem/recipes/examples/dompurify/style.css.txt
+  h_0f06c286dda36f 11,28
+site/ecosystem/recipes/examples/fflate/index.html.txt
+  h_0f06c286dda36f 5
+site/ecosystem/recipes/examples/filepond/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/recipes/examples/libphonenumber-js/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/recipes/examples/rxjs/index.html.txt
+  h_0f06c286dda36f 11
+site/ecosystem/recipes/examples/tom-select/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/recipes/examples/virtual/index.js.txt
+  h_0f06c286dda36f 29
+site/ecosystem/recipes/examples/virtual/package.json.txt
+  h_0f06c286dda36f 19
+site/ecosystem/recipes/examples/zag/package.json.txt
+  h_0f06c286dda36f 21
+site/ecosystem/recipes/examples/zod/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/sortablejs/run/index.html
+  h_0f06c286dda36f 2
+site/ecosystem/sortablejs/run/source/package.json.txt
+  h_0f06c286dda36f 19
+site/ecosystem/spectrum-web-components/run/licenses.txt
+  h_0f06c286dda36f 74-99
+site/ecosystem/spectrum-web-components/run/source/index.html.txt
+  h_0f06c286dda36f 11
+site/ecosystem/swiper/run/licenses.txt
+  h_0f06c286dda36f 40-65
+site/ecosystem/swiper/run/source/index.html.txt
+  h_0f06c286dda36f 11
+site/ecosystem/tabulator/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/tabulator/run/licenses.json
+  h_0f06c286dda36f 12
+site/ecosystem/tabulator/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/tailwind-css/run/licenses.txt
+  h_0f06c286dda36f 40-65
+site/ecosystem/tailwind-css/run/source/index.html.txt
+  h_0f06c286dda36f 10
+site/ecosystem/tanstack-form/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/tanstack-form/run/licenses.json
+  h_0f06c286dda36f 6
+site/ecosystem/tanstack-form/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/tanstack-query-core/run/index.html
+  h_0f06c286dda36f 3
+site/ecosystem/tanstack-query-core/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/tanstack-table/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/tanstack-table/run/licenses.json
+  h_0f06c286dda36f 12
+site/ecosystem/tanstack-table/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/tanstack-virtual/run/assets/index-BlLG8QVL.js
+  h_0f06c286dda36f 8
+site/ecosystem/tanstack-virtual/run/index.html
+  h_0f06c286dda36f 3
+site/ecosystem/three-js/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/three-js/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/tiptap/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/tiptap/run/licenses.json
+  h_0f06c286dda36f 12
+site/ecosystem/tiptap/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/ui5-web-components/run/licenses.txt
+  h_0f06c286dda36f 40-65
+site/ecosystem/ui5-web-components/run/source/index.html.txt
+  h_0f06c286dda36f 13
+site/ecosystem/universal-router/run/licenses.txt
+  h_0f06c286dda36f 67-92
+site/ecosystem/uppy/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/uppy/run/licenses.json
+  h_0f06c286dda36f 12
+site/ecosystem/uppy/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/wayfinder/run/licenses.txt
+  h_0f06c286dda36f 40-65
+site/ecosystem/web-awesome/run/licenses.txt
+  h_0f06c286dda36f 88-113
+site/ecosystem/web-awesome/run/source/index.html.txt
+  h_0f06c286dda36f 9
+site/ecosystem/web-vitals/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/xstate/run/assets/index-LmR1yikm.js
+  h_0f06c286dda36f 12
+site/ecosystem/xstate/run/index.html
+  h_0f06c286dda36f 1,3
+site/ecosystem/xstate/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/xstate/run/source/index.js.txt
+  h_0f06c286dda36f 74,77-86
+site/ecosystem/yjs/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/yjs/run/licenses.json
+  h_0f06c286dda36f 6
+site/ecosystem/yjs/run/source/index.html.txt
+  h_0f06c286dda36f 1
+site/ecosystem/zustand-vanilla/run/index.html
+  h_0f06c286dda36f 1
+site/ecosystem/zustand-vanilla/run/licenses.json
+  h_0f06c286dda36f 6
+site/ecosystem/zustand-vanilla/run/source/index.html.txt
+  h_0f06c286dda36f 1
+test/browser/ecosystem-detail-checks.mjs
+  h_0f06c286dda36f 1,15,211-212
+test/browser/ecosystem-review-ui-checks.mjs
+  h_0f06c286dda36f 1-79
+test/browser/ecosystem-router-jquery-checks.mjs
+  h_0f06c286dda36f 1-154
+test/browser/ecosystem-wave12-demo-checks.mjs
+  h_0f06c286dda36f 32
+test/browser/ecosystem-wave17-demo-checks.mjs
+  h_0f06c286dda36f 33
+test/browser/ecosystem-workflow-gridstack-checks.mjs
+  h_0f06c286dda36f 4-5
+test/ecosystem-details.test.mjs
+  h_0f06c286dda36f 98-100
+test/ecosystem-downloads.test.mjs
+  h_0f06c286dda36f 1-71
+test/ecosystem-mcp.test.mjs
+  h_0f06c286dda36f 14,117-118,152-154,187-194,203-220
+test/ecosystem-recipes.test.mjs
+  h_0f06c286dda36f 4-7,10-12,112,148-185
+test/mcp.test.mjs
+  h_0f06c286dda36f 362
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3e11412b30768cee05509cb0d2456ec20f406778",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
