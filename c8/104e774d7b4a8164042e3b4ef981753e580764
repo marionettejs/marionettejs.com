@@ -1,0 +1,18 @@
+examples/ai-sdk/README.md
+  h_0f06c286dda36f 29
+examples/ai-sdk/main.js
+  h_0f06c286dda36f 4,114-116
+examples/ai-sdk/test.js
+  h_0f06c286dda36f 70-90,164-177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c8104e774d7b4a8164042e3b4ef981753e580764",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
