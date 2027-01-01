@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { newPageWithStubbedContext7 } from './stub-context7-widget.mjs';
 import { builtSite } from './built-site.mjs';
 import { mkdir } from 'node:fs/promises';
 const { base, close } = await builtSite();
@@ -7,7 +8,7 @@ let browser;
 try {
   browser = await chromium.launch({ headless: true });
   await mkdir('output/playwright', { recursive: true });
-  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  const page = await newPageWithStubbedContext7(browser, { reducedMotion: 'reduce' });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   const inspect = () => page.evaluate(() => window.MarionetteHero.inspect());
@@ -63,7 +64,7 @@ try {
   assert.match(await page.locator('.integration-ledger').innerText(), /@mnjs\/html, based on Lit HTML/);
   await page.screenshot({ path:'output/playwright/why-rendering-320.png', fullPage:true });
   assert.deepEqual(errors, []);
-  const staticPage = await browser.newPage({ javaScriptEnabled:false });
+  const staticPage = await newPageWithStubbedContext7(browser, { javaScriptEnabled:false });
   await staticPage.goto(base);
   assert.equal(await staticPage.locator('h1').innerText(), 'The frontend framework for coding agents');
   assert.equal(await staticPage.getByRole('link', { name:/Explore Marionette/ }).count(), 1);

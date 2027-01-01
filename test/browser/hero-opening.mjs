@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
+import { newPageWithStubbedContext7 } from './stub-context7-widget.mjs';
 import { builtSite } from './built-site.mjs';
 
 const { base, close } = await builtSite();
@@ -15,7 +16,7 @@ try {
   await mkdir('output/playwright', { recursive: true });
   const errors = [];
   for (const [width, reducedMotion] of [[1440, 'no-preference'], [390, 'no-preference'], [390, 'reduce']]) {
-    const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion });
+    const page = await newPageWithStubbedContext7(browser, { viewport: { width, height: 1000 }, reducedMotion });
     page.on('pageerror', error => errors.push(error.message));
     let release;
     const held = new Promise(resolve => { release = resolve; });
@@ -79,7 +80,7 @@ try {
   }
   console.log('PASS opening: matching first/static/live View trace at desktop and 390px; delayed hydration retains reading focus, scroll and disclosure with normal/reduced motion');
 
-  const compact = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const compact = await newPageWithStubbedContext7(browser, { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   compact.on('pageerror', error => errors.push(error.message));
   let releaseCompact;
   const compactHeld = new Promise(resolve => { releaseCompact = resolve; });
@@ -98,7 +99,7 @@ try {
   console.log('PASS compact default disclosure stays closed with the same footprint through hydration; user-opened fallback stays open');
 
   for (const javaScriptEnabled of [false, true]) {
-    const page = await browser.newPage({ javaScriptEnabled, viewport: { width: 390, height: 844 } });
+    const page = await newPageWithStubbedContext7(browser, { javaScriptEnabled, viewport: { width: 390, height: 844 } });
     page.on('pageerror', error => errors.push(error.message));
     if (javaScriptEnabled) await page.route('**/assets/hero-code.js*', route => route.abort());
     await page.goto(base);
@@ -135,7 +136,7 @@ try {
   console.log('PASS no-JS and failed code-module fallback: readable indented code, keyboard access and no horizontal overflow');
 
   for (const width of [1440, 980, 792, 760, 640, 390, 320]) {
-    const page = await browser.newPage({ viewport: { width, height: 1400 }, reducedMotion: 'reduce' });
+    const page = await newPageWithStubbedContext7(browser, { viewport: { width, height: 1400 }, reducedMotion: 'reduce' });
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base);
     await page.waitForFunction(() => window.MarionetteHero?.inspect().ready);
@@ -169,7 +170,7 @@ try {
     await page.screenshot({ path: `output/playwright/hero-mobile-selection-${width}.png` });
     await page.close();
   }
-  const smooth = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const smooth = await newPageWithStubbedContext7(browser, { viewport: { width: 390, height: 844 } });
   smooth.on('pageerror', error => errors.push(error.message));
   await smooth.goto(base);
   await smooth.waitForFunction(() => window.MarionetteHero?.inspect().ready);

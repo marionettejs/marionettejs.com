@@ -1,6 +1,7 @@
 // Inspect the actual built imported corpus; no deployment or workshop execution.
 import assert from 'node:assert/strict';
 import { staticServer } from './static-server.mjs';
+import { checkContext7Widget } from './context7-widget-checks.mjs';
 import { readFile, mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
@@ -13,6 +14,7 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const { base, close } = await staticServer({ root, types, fallbackType: 'text/plain' });
 const browser = await chromium.launch({ headless: true });
 try {
+  await checkContext7Widget({ browser, base });
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   // Documentation and search must work when the optional chat service is unavailable.
   await page.route('https://context7.com/widget.js', route => route.abort());

@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
+import { newPageWithStubbedContext7, stubContext7Widget } from './stub-context7-widget.mjs';
 import { builtSite } from './built-site.mjs';
 const { base, close } = await builtSite();
 let browser;
@@ -10,7 +11,7 @@ try {
   // modifier/middle-click regression: microsoft/playwright#42142.
   browser = await chromium.launch({ channel: 'chromium', headless: true });
   await mkdir('output/playwright', { recursive: true });
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1080 } });
+  const page = await newPageWithStubbedContext7(browser, { viewport: { width: 1440, height: 1080 } });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.addInitScript(() => {
@@ -362,7 +363,7 @@ try {
   // Motion binds independently of the delayed hero module or data.
   // Releasing the module also exercises motion binding to the newly mounted rig.
   for (const resource of ['module', 'answers']) {
-    const delayed = await browser.newPage({ viewport: { width: 1440, height: 1080 }, reducedMotion: 'reduce' });
+    const delayed = await newPageWithStubbedContext7(browser, { viewport: { width: 1440, height: 1080 }, reducedMotion: 'reduce' });
     delayed.on('pageerror', error => errors.push(error.message));
     let release;
     let markHeld;
@@ -396,7 +397,7 @@ try {
   }
   console.log('PASS delayed hero module/data: independent motion controls, live rig binding and sticky connector');
 
-  const failed = await browser.newPage({ viewport: { width: 320, height: 844 }, reducedMotion: 'reduce' });
+  const failed = await newPageWithStubbedContext7(browser, { viewport: { width: 320, height: 844 }, reducedMotion: 'reduce' });
   failed.on('pageerror', error => errors.push(error.message));
   await failed.route('**/hero-answers.json', route => route.fulfill({ status: 503, body: 'Test failure' }));
   await failed.goto(base);
@@ -424,6 +425,7 @@ try {
 
   // Real links: no timer/preventDefault; modified click opens a new tab.
   const navContext = await browser.newContext();
+  await stubContext7Widget(navContext);
   const nav = await navContext.newPage();
   nav.on('pageerror', error => errors.push(error.message));
   await nav.emulateMedia({ reducedMotion: 'reduce' });
