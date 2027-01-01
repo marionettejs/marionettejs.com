@@ -1,0 +1,20 @@
+content/pages.mjs
+  h_0f06c286dda36f 20-21
+site/assets/night.css
+  h_0f06c286dda36f 126-127
+test/browser/hero-opening.mjs
+  h_0f06c286dda36f 118-131
+test/homepage-lifecycle.test.mjs
+  h_0f06c286dda36f 6,8-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "daff992da0ff9317d17fbead8a8e3bc54de2d175",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
