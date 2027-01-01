@@ -1,0 +1,148 @@
+README.md
+  h_0f06c286dda36f 529-554
+mcp/README.md
+  h_0f06c286dda36f 9-11,15-20,187,189,200-221,285,291
+mcp/ecosystem-load.mjs
+  h_0f06c286dda36f 1-7
+mcp/load.mjs
+  h_0f06c286dda36f 10,67-75
+mcp/server.mjs
+  h_0f06c286dda36f 7-9
+mcp/skills/marionette/SKILL.md
+  h_0f06c286dda36f 9,11-12
+mcp/tools.mjs
+  h_0f06c286dda36f 9,29-33,55,90,177
+scripts/agent-discovery.mjs
+  h_0f06c286dda36f 37-38,62-65
+scripts/build-mcp.mjs
+  h_0f06c286dda36f 4
+scripts/verify-ecosystem.mjs
+  h_0f06c286dda36f 1-43
+scripts/verify-mcp.mjs
+  h_0f06c286dda36f 2,10,12,52,62-106,228,232-233,235,237
+test/agent-discovery.test.mjs
+  h_0f06c286dda36f 109-115
+test/agent-setup.test.mjs
+  h_0f06c286dda36f 27-69
+test/browser/built-site.mjs
+  h_0f06c286dda36f 9
+test/browser/ecosystem-component-showcase-checks.mjs
+  h_0f06c286dda36f 1-69
+test/browser/ecosystem-detail-checks.mjs
+  h_0f06c286dda36f 1-210
+test/browser/ecosystem-eight-demo-checks.mjs
+  h_0f06c286dda36f 1-79
+test/browser/ecosystem-local-route.mjs
+  h_0f06c286dda36f 1-27
+test/browser/ecosystem-runnable-checks.mjs
+  h_0f06c286dda36f 1-183
+test/browser/ecosystem-three-demo-checks.mjs
+  h_0f06c286dda36f 1-72
+test/browser/ecosystem-uppy-local-checks.mjs
+  h_0f06c286dda36f 1-24
+test/browser/ecosystem-wave1-demo-checks.mjs
+  h_0f06c286dda36f 1-53
+test/browser/ecosystem-wave12-demo-checks.mjs
+  h_0f06c286dda36f 1-77
+test/browser/ecosystem-wave17-demo-checks.mjs
+  h_0f06c286dda36f 1-97
+test/browser/ecosystem-wave27-demo-checks.mjs
+  h_0f06c286dda36f 1-118
+test/browser/ecosystem-wave3-demo-checks.mjs
+  h_0f06c286dda36f 1-71
+test/browser/ecosystem-wave4-demo-checks.mjs
+  h_0f06c286dda36f 1-79
+test/browser/ecosystem-workflow-gridstack-checks.mjs
+  h_0f06c286dda36f 1-46
+test/browser/ecosystem.mjs
+  h_0f06c286dda36f 1-143
+test/browser/fixtures/chart-js/check-chart-lifecycle.mjs
+  h_0f06c286dda36f 1-34
+test/browser/fixtures/chart-js/deps/package-lock.json
+  h_0f06c286dda36f 1-1569
+test/browser/fixtures/chart-js/deps/package.json
+  h_0f06c286dda36f 1-20
+test/browser/fixtures/chart-js/observe-chart.mjs
+  h_0f06c286dda36f 1-56
+test/browser/fixtures/chart-js/rebuild.mjs
+  h_0f06c286dda36f 1-29
+test/browser/fixtures/chart-js/run.mjs
+  h_0f06c286dda36f 1-39
+test/browser/fixtures/echarts-d3/check-lifecycle.mjs
+  h_0f06c286dda36f 1-29
+test/browser/fixtures/echarts-d3/deps/package-lock.json
+  h_0f06c286dda36f 1-1550
+test/browser/fixtures/echarts-d3/deps/package.json
+  h_0f06c286dda36f 1-19
+test/browser/fixtures/echarts-d3/observe-d3.mjs
+  h_0f06c286dda36f 1-20
+test/browser/fixtures/echarts-d3/observe-echarts.mjs
+  h_0f06c286dda36f 1-52
+test/browser/fixtures/echarts-d3/rebuild.mjs
+  h_0f06c286dda36f 1-52
+test/browser/fixtures/echarts-d3/run.mjs
+  h_0f06c286dda36f 1-33
+test/browser/fixtures/leaflet/deps/package-lock.json
+  h_0f06c286dda36f 1-1071
+test/browser/fixtures/leaflet/deps/package.json
+  h_0f06c286dda36f 1-18
+test/browser/fixtures/leaflet/observe.mjs
+  h_0f06c286dda36f 1-29
+test/browser/fixtures/leaflet/rebuild.mjs
+  h_0f06c286dda36f 1-49
+test/browser/fixtures/leaflet/run.mjs
+  h_0f06c286dda36f 1-63
+test/browser/fixtures/openlayers/deps/package-lock.json
+  h_0f06c286dda36f 1-1270
+test/browser/fixtures/openlayers/deps/package.json
+  h_0f06c286dda36f 1-18
+test/browser/fixtures/openlayers/observe.mjs
+  h_0f06c286dda36f 1-17
+test/browser/fixtures/openlayers/rebuild.mjs
+  h_0f06c286dda36f 1-49
+test/browser/fixtures/openlayers/run.mjs
+  h_0f06c286dda36f 1-27
+test/browser/fixtures/quill/deps/package-lock.json
+  h_0f06c286dda36f 1-1131
+test/browser/fixtures/quill/deps/package.json
+  h_0f06c286dda36f 1-18
+test/browser/fixtures/quill/observe.mjs
+  h_0f06c286dda36f 1-24
+test/browser/fixtures/quill/rebuild.mjs
+  h_0f06c286dda36f 1-49
+test/browser/fixtures/quill/run.mjs
+  h_0f06c286dda36f 1-35
+test/ecosystem-brands.test.mjs
+  h_0f06c286dda36f 1-63
+test/ecosystem-card-contrast.test.mjs
+  h_0f06c286dda36f 1-25
+test/ecosystem-categories.test.mjs
+  h_0f06c286dda36f 1-69
+test/ecosystem-details.test.mjs
+  h_0f06c286dda36f 1-102
+test/ecosystem-mcp.test.mjs
+  h_0f06c286dda36f 1-194
+test/ecosystem-recipes.test.mjs
+  h_0f06c286dda36f 1-141
+test/ecosystem.test.mjs
+  h_0f06c286dda36f 1-79
+test/mcp-http.test.mjs
+  h_0f06c286dda36f 5,9,38-77
+test/mcp.test.mjs
+  h_0f06c286dda36f 41,53,65-99,322,344-346,356-397
+test/release.test.mjs
+  h_0f06c286dda36f 2,148,152
+test/site-navigation.test.mjs
+  h_0f06c286dda36f 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b07fb0e749e88a97b9f7993f734deda1cb07bd3e",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
