@@ -1,0 +1,20 @@
+site/assets/code-colors.js
+  h_0f06c286dda36f 24,28
+site/assets/night.css
+  h_0f06c286dda36f 658-672
+test/browser/hero-opening.mjs
+  h_0f06c286dda36f 43-54
+test/code-colors.test.mjs
+  h_0f06c286dda36f 15-16,34-45,72-73,79-87,89-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "28e622b7c2c5b758c1dcafed4c55d2a9f19f6e75",
+  "prompts": {},
+  "humans": {
+    "h_0f06c286dda36f": {
+      "author": "Paul Falgout <paul.falgout@roundingwell.com>"
+    }
+  }
+}
